@@ -1,0 +1,31 @@
+{
+  "name": "kalkulator-video",
+  "version": "1.0.0",
+  "description": "Tutorial kalkulator interaktif Python + Textual di Termux — Remotion 1920x1080",
+  "license": "UNLICENSED",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "remotion studio",
+    "lint": "tsc --noEmit",
+    "verify": "node scripts/verify.mjs && tsc --noEmit",
+    "build:cues": "python3 scripts/build_cues.py",
+    "render": "bash scripts/render.sh",
+    "still": "remotion still KalkulatorTutorial out/still.jpeg --frame",
+    "render:stills": "node scripts/render.mjs --stills",
+    "render:remotion": "node scripts/render.mjs"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.532",
+    "@remotion/google-fonts": "4.0.532",
+    "@remotion/media": "4.0.532",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "remotion": "4.0.532"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.7",
+    "esbuild": "0.28.1",
+    "typescript": "5.9.3"
+  }
+}

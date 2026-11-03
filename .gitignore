@@ -1,0 +1,11 @@
+node_modules
+.DS_Store
+*.log
+
+# Artefak render lokal (dibuat ulang oleh pipeline)
+out/*
+!out/laporan.md
+
+# Transkrip rekaman (tidak dipakai render)
+public/voice/*.json
+public/voice/files.txt

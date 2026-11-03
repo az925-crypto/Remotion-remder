@@ -1,0 +1,171 @@
+name: Render Video
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "check = verifikasi + 2 still | render = render penuh + artifact"
+        type: choice
+        options: [check, render]
+        default: check
+
+permissions:
+  contents: read
+
+concurrency:
+  group: render-video-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  CI: "true"
+  TOTAL_FRAMES: "19992"
+  CHUNK_FRAMES: "4998"
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Pasang ffmpeg + font emoji
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg fonts-noto-color-emoji
+
+      - name: Install dependensi
+        run: npm ci
+
+      - name: Verifikasi timeline, audio, source, demo
+        run: npm run verify
+
+      - name: Render uji (intro + demo)
+        run: |
+          mkdir -p out
+          npx remotion still KalkulatorTutorial out/check-intro.jpeg --frame 90 --props='{"mute":true}'
+          npx remotion still KalkulatorTutorial out/check-demo.jpeg --frame 19200 --props='{"mute":true}'
+
+      - name: Simpan still pemeriksaan
+        uses: actions/upload-artifact@v4
+        with:
+          name: check-stills-${{ github.run_number }}
+          path: out/check-*.jpeg
+          retention-days: 3
+
+  render:
+    if: ${{ inputs.mode == 'render' }}
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        chunk: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Pasang ffmpeg + font emoji
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg fonts-noto-color-emoji
+
+      - name: Install dependensi
+        run: npm ci
+
+      - name: Hitung rentang frame
+        id: range
+        run: |
+          START=$(( CHUNK * CHUNK_FRAMES ))
+          END=$(( START + CHUNK_FRAMES - 1 ))
+          if [ "$END" -ge "$TOTAL_FRAMES" ]; then END=$(( TOTAL_FRAMES - 1 )); fi
+          echo "start=$START" >> "$GITHUB_OUTPUT"
+          echo "end=$END" >> "$GITHUB_OUTPUT"
+          echo "chunk $CHUNK: frame $START-$END"
+        env:
+          CHUNK: ${{ matrix.chunk }}
+
+      - name: Render chunk
+        run: |
+          mkdir -p out
+          npx remotion render KalkulatorTutorial "out/chunk-$CHUNK.mp4" \
+            --frames="$START-$END" \
+            --codec=h264 --crf=18 --pixel-format=yuv420p \
+            --concurrency=2 --timeout=60000 --muted \
+            --props='{"mute":true}'
+        env:
+          CHUNK: ${{ matrix.chunk }}
+          START: ${{ steps.range.outputs.start }}
+          END: ${{ steps.range.outputs.end }}
+
+      - name: Simpan chunk
+        uses: actions/upload-artifact@v4
+        with:
+          name: render-chunk-${{ matrix.chunk }}-${{ github.run_number }}
+          path: out/chunk-${{ matrix.chunk }}.mp4
+          compression-level: 0
+          retention-days: 2
+
+  finalize:
+    if: ${{ inputs.mode == 'render' }}
+    needs: render
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Pasang ffmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg
+
+      - name: Unduh semua chunk
+        uses: actions/download-artifact@v4
+        with:
+          pattern: render-chunk-*-${{ github.run_number }}
+          path: out/chunks
+          merge-multiple: true
+
+      - name: Gabung chunk
+        run: |
+          mkdir -p out
+          : > out/chunks.txt
+          for i in 0 1 2 3; do
+            test -f "out/chunks/chunk-$i.mp4" || { echo "chunk-$i hilang"; exit 1; }
+            echo "file 'chunks/chunk-$i.mp4'" >> out/chunks.txt
+          done
+          ffmpeg -hide_banner -loglevel warning -y \
+            -f concat -safe 0 -i out/chunks.txt -c copy out/video-mute.mp4
+
+      - name: Susun audio dari rekaman asli
+        run: |
+          cp src/data/cues.json out/cues.json
+          python3 scripts/build_audio.py
+
+      - name: Mux video + audio
+        run: |
+          ffmpeg -hide_banner -loglevel warning -y \
+            -i out/video-mute.mp4 -i out/audio.m4a \
+            -map 0:v:0 -map 1:a:0 \
+            -c:v copy -c:a copy -shortest -movflags +faststart \
+            out/tutorial-kalkulator.mp4
+
+      - name: Periksa hasil akhir
+        run: python3 scripts/check_final.py out/tutorial-kalkulator.mp4
+
+      - name: Simpan artifact video
+        uses: actions/upload-artifact@v4
+        with:
+          name: tutorial-kalkulator-${{ github.run_number }}
+          path: out/tutorial-kalkulator.mp4
+          compression-level: 0
+          retention-days: 7
