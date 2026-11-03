@@ -9,3 +9,7 @@ out/*
 # Transkrip rekaman (tidak dipakai render)
 public/voice/*.json
 public/voice/files.txt
+
+# Python cache
+__pycache__/
+*.pyc
