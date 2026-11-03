@@ -50,6 +50,14 @@ jobs:
           npx remotion still KalkulatorTutorial out/check-intro.jpeg --frame 90 --props='{"mute":true}'
           npx remotion still KalkulatorTutorial out/check-demo.jpeg --frame 19200 --props='{"mute":true}'
 
+      - name: Uji tag warna output
+        run: |
+          npx remotion render KalkulatorTutorial out/color-check.mp4 \
+            --frames=3000-3002 \
+            --codec=h264 --crf=18 --pixel-format=yuv420p --color-space=bt709 \
+            --concurrency=2 --muted --props='{"mute":true}'
+          python3 scripts/check_color.py out/color-check.mp4
+
       - name: Simpan still pemeriksaan
         uses: actions/upload-artifact@v4
         with:
@@ -99,7 +107,7 @@ jobs:
           mkdir -p out
           npx remotion render KalkulatorTutorial "out/chunk-$CHUNK.mp4" \
             --frames="$START-$END" \
-            --codec=h264 --crf=18 --pixel-format=yuv420p \
+            --codec=h264 --crf=18 --pixel-format=yuv420p --color-space=bt709 \
             --concurrency=2 --timeout=60000 --muted \
             --props='{"mute":true}'
         env:

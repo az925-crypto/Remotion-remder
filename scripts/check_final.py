@@ -15,6 +15,7 @@ def probe(path: pathlib.Path) -> dict:
             "-count_frames",
             "-show_entries",
             "stream=codec_type,codec_name,width,height,r_frame_rate,nb_read_frames,"
+            "pix_fmt,color_range,color_space,color_primaries,color_transfer,"
             "sample_rate,channels:format=duration,size",
             "-of", "json", str(path),
         ],
@@ -48,6 +49,15 @@ def main() -> None:
             errors.append(f"fps {video['r_frame_rate']} != 30/1")
         if int(video["nb_read_frames"]) != want_frames:
             errors.append(f"frame {video['nb_read_frames']} != {want_frames}")
+        for key, want in (
+            ("pix_fmt", "yuv420p"),
+            ("color_range", "tv"),
+            ("color_space", "bt709"),
+            ("color_primaries", "bt709"),
+            ("color_transfer", "bt709"),
+        ):
+            if video.get(key) != want:
+                errors.append(f"{key} {video.get(key)} != {want}")
     if not audio:
         errors.append("track audio tidak ada")
     elif (audio["codec_name"], int(audio["sample_rate"]), int(audio["channels"])) != ("aac", 48000, 2):
@@ -67,6 +77,7 @@ def main() -> None:
     print(
         f"PASS — {path.name}: {video['width']}x{video['height']} {video['r_frame_rate']} "
         f"{video['nb_read_frames']} frame, {duration:.3f}s, "
+        f"{video['pix_fmt']}/{video['color_range']}/{video['color_space']}, "
         f"audio {audio['codec_name']} {audio['sample_rate']}Hz {audio['channels']}ch, "
         f"{size / 1024 / 1024:.1f} MiB"
     )
