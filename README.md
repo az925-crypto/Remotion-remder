@@ -1,12 +1,21 @@
 # Remotion Render Repository
 
-Repositori ini khusus digunakan untuk proses rendering video **Remotion**.
+Repositori ini khusus digunakan untuk proses rendering video **Remotion** menggunakan **GitHub Actions**.
 
 ## Alur Kerja & Struktur Direktori
 
 1. **Khusus Render Remotion**: Repositori ini difokuskan sebagai tempat pengerjaan dan render proyek-proyek Remotion.
-2. **Penyimpanan Konten yang Selesai**: Setiap kali proses produksi sebuah konten selesai (misalnya konten **a** sudah selesai dibuat dan selesai dirender), pindahkan seluruh berkas proyek **a** tersebut ke dalam folder/direktori tersendiri (misal: folder `a/`, `kalku/`, dst.).
+2. **Penyimpanan Konten yang Selesai**: Setiap kali proses produksi sebuah konten selesai (misalnya konten **a** sudah selesai dibuat dan selesai dirender), pindahkan seluruh berkas proyek **a** tersebut ke dalam folder/direktori tersendiri (misal: folder `a/`, `kalku/`, `inf/`, dst.).
 
 ## Direktori Proyek
 
-- `kalku/` — Proyek video kalkulator yang telah selesai diproduksi dan dirender.
+- `inf/` — Proyek video *"Behind the Scenes: Membuat Aplikasi dari Nol"* (Materi Pembelajaran Produk Digital — Informatika Kelas XII, 16:9 1080p, 117s).
+- `kalku/` — Proyek video tutorial kalkulator.
+
+## Cara Render di GitHub Actions
+
+1. Buka tab **Actions** di repositori GitHub ini.
+2. Pilih workflow **Render Remotion Video**.
+3. Klik tombol **Run workflow**.
+4. Pilih folder proyek yang ingin dirender (`inf` atau `kalku`) dan komposisi (default: `Main`).
+5. Tunggu proses render selesai, lalu unduh file `.mp4` hasil render dari bagian **Artifacts**.

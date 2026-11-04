@@ -1,0 +1,120 @@
+name: Render Remotion Video
+
+on:
+  workflow_dispatch:
+    inputs:
+      project:
+        description: "Pilih folder proyek yang ingin dirender"
+        required: true
+        type: choice
+        options:
+          - inf
+          - kalku
+        default: inf
+      composition:
+        description: "ID Komposisi Remotion"
+        required: true
+        default: "Main"
+      scale:
+        description: "Skala render (1 = 1080p, 1920x1080)"
+        required: true
+        default: "1"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: render-${{ github.event.inputs.project || 'inf' }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  render-inf:
+    name: Render Video inf (Behind the Scenes)
+    if: ${{ github.event.inputs.project == 'inf' || github.event.inputs.project == '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: inf/package-lock.json
+
+      - name: Install dependensi
+        working-directory: inf
+        run: |
+          npm ci
+
+      - name: Validasi TypeScript
+        working-directory: inf
+        run: |
+          npm run lint
+
+      - name: Render Video 1080p (MP4, H.264)
+        working-directory: inf
+        run: |
+          mkdir -p out
+          npx remotion render "${{ github.event.inputs.composition || 'Main' }}" "out/bts-aplikasi.mp4" \
+            --scale="${{ github.event.inputs.scale || '1' }}" \
+            --codec=h264 \
+            --crf=18 \
+            --pixel-format=yuv420p \
+            --color-space=bt709 \
+            --concurrency=2
+
+      - name: Unggah Artefak Video
+        uses: actions/upload-artifact@v4
+        with:
+          name: bts-aplikasi-1080p-${{ github.run_number }}
+          path: inf/out/bts-aplikasi.mp4
+          retention-days: 14
+
+  render-kalku:
+    name: Render Video kalku (Tutorial Kalkulator)
+    if: ${{ github.event.inputs.project == 'kalku' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: kalku/package-lock.json
+
+      - name: Pasang ffmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg fonts-noto-color-emoji
+
+      - name: Install dependensi
+        working-directory: kalku
+        run: |
+          npm ci
+
+      - name: Render Video kalku
+        working-directory: kalku
+        run: |
+          mkdir -p out
+          npx remotion render "${{ github.event.inputs.composition || 'KalkulatorTutorial' }}" "out/tutorial-kalkulator.mp4" \
+            --codec=h264 \
+            --crf=18 \
+            --pixel-format=yuv420p \
+            --color-space=bt709 \
+            --concurrency=2
+
+      - name: Unggah Artefak Video
+        uses: actions/upload-artifact@v4
+        with:
+          name: tutorial-kalkulator-${{ github.run_number }}
+          path: kalku/out/tutorial-kalkulator.mp4
+          retention-days: 14

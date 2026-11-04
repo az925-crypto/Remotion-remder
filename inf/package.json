@@ -1,0 +1,26 @@
+{
+  "name": "bts-aplikasi",
+  "version": "1.0.0",
+  "description": "Behind the Scenes: Membuat Aplikasi dari Nol — Remotion 1920x1080",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "postinstall": "node -e \"const fs=require('fs');const p='./node_modules/@remotion/google-fonts/package.json';if(fs.existsSync(p)){const j=JSON.parse(fs.readFileSync(p));j.exports['./*']={types:'./dist/cjs/*.d.ts',default:'./dist/cjs/*.js'};fs.writeFileSync(p,JSON.stringify(j,null,2));}\"",
+    "dev": "remotion studio",
+    "build": "remotion render Main out/bts-aplikasi.mp4 --scale=1",
+    "lint": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.532",
+    "@remotion/google-fonts": "4.0.532",
+    "@remotion/media": "4.0.532",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "remotion": "4.0.532"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.7",
+    "esbuild": "0.28.1",
+    "typescript": "5.9.3"
+  }
+}
