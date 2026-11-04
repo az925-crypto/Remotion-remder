@@ -1,5 +1,5 @@
 import React from "react";
-import {useCurrentFrame} from "remotion";
+import {useCurrentFrame, interpolate} from "remotion";
 import {COLORS, backOut, clamp} from "../theme";
 import {Background} from "../components/Background";
 import {Header} from "../components/Header";
@@ -9,246 +9,239 @@ import {FONT_HEADLINE, FONT_SERIF, FONT_CODE, FONT_BODY} from "../fonts";
 export const Scene3Idea: React.FC = () => {
   const frame = useCurrentFrame();
 
-  const problemPop = backOut(clamp(frame / 20));
-  const solutionPop = backOut(clamp((frame - 20) / 25));
-  const arrowPop = clamp((frame - 35) / 15);
+  // Phase 1 (0-200 frames): Problem at Canteen
+  // Phase 2 (200-450 frames): Solution KasirSaku Emerges
+  const showSolution = frame >= 200;
+  const solutionScale = showSolution ? backOut(clamp((frame - 200) / 18), 1.3) : 0;
+  const problemOffset = showSolution ? interpolate(frame, [200, 260], [0, -500]) : 0;
+
+  // Subtitles
+  const sub1 = "Semua berawal dari sebuah masalah nyata di sekitar kita.";
+  const sub2 = "Di kantin sekolah, transaksi sering salah hitung dan buku catatan gampang hilang.";
+  const sub3 = "Dari sanalah lahir ide: KasirSaku, aplikasi kasir dan pencatat keuangan ringkas.";
+
+  const currentSub = frame < 120 ? sub1 : frame < 280 ? sub2 : sub3;
 
   return (
-    <div style={{width: 1920, height: 1080, position: "relative", overflow: "hidden"}}>
-      <Background sceneIndex={2} />
+    <div style={{position: "relative", width: "100%", height: "100%", overflow: "hidden"}}>
+      <Background glowColor="rgba(46, 59, 255, 0.2)" />
 
-      {/* Header */}
-      <div style={{position: "absolute", top: 50, left: 0, right: 0}}>
-        <Header
-          line1="MASALAH NYATA JADI IDE PRODUK"
-          line2="Identifikasi Kebutuhan & Target Pengguna."
-        />
-      </div>
+      <Header
+        category="FASE 01 • IDENTIFIKASI MASALAH & IDE"
+        line1="MASALAH DI SEKITAR"
+        line2="Lahirnya Ide KasirSaku"
+        tag="PROBLEM FIT"
+      />
 
-      {/* Stepper */}
-      <div style={{position: "absolute", top: 200, left: 0, right: 0}}>
-        <Stepper activeStep={1} />
-      </div>
-
-      {/* Main Content: Split Masalah vs Solusi */}
+      {/* Center 3D Showcase Area */}
       <div
         style={{
           position: "absolute",
-          top: 280,
-          left: 100,
-          right: 100,
-          bottom: 60,
+          top: 420,
+          left: 50,
+          right: 50,
+          height: 980,
           display: "flex",
-          justifyContent: "center",
+          flexDirection: "column",
           alignItems: "center",
-          gap: 40,
+          justifyContent: "center",
+          zIndex: 30,
         }}
       >
-        {/* KARTU MASALAH (Kiri) */}
+        {/* PROBLEM CARD: KANTIN SEKOLAH (moves away when solution arrives) */}
         <div
           style={{
-            flex: 1,
-            height: 480,
-            backgroundColor: "#161026",
-            border: `2px solid #5A2A44`,
-            borderRadius: 24,
-            padding: 32,
-            boxSizing: "border-box",
-            display: "flex",
-            flexDirection: "column",
-            transform: `scale(${problemPop})`,
-            opacity: problemPop,
+            width: 760,
+            backgroundColor: "#0B0F2A",
+            border: `2px solid ${COLORS.error}`,
+            borderRadius: 32,
+            padding: 36,
+            boxShadow: "0 24px 48px rgba(0,0,0,0.7), 0 0 24px rgba(255,77,109,0.25)",
+            transform: `translateY(${problemOffset}px)`,
+            opacity: showSolution ? interpolate(frame, [200, 240], [1, 0]) : 1,
+            position: "relative",
           }}
         >
-          <div style={{display: "flex", justifyContent: "space-between", alignItems: "center"}}>
-            <span
-              style={{
-                fontFamily: FONT_CODE,
-                fontSize: 13,
-                color: "#FF6B8B",
-                fontWeight: 700,
-                letterSpacing: 1.5,
-              }}
-            >
-              MASALAH DI LAPANGAN
-            </span>
+          <div style={{display: "flex", alignItems: "center", gap: 14, marginBottom: 20}}>
             <div
               style={{
-                padding: "4px 10px",
-                backgroundColor: "rgba(255, 77, 109, 0.2)",
-                borderRadius: 8,
-                color: "#FF4D6D",
+                backgroundColor: COLORS.error,
+                color: COLORS.white,
                 fontFamily: FONT_CODE,
-                fontSize: 12,
-                fontWeight: 700,
+                fontSize: 14,
+                fontWeight: 900,
+                padding: "6px 14px",
+                borderRadius: 8,
               }}
             >
-              MANUAL & RAWAN ERROR
+              MASALAH KANTIN
+            </div>
+            <div style={{fontFamily: FONT_CODE, fontSize: 14, color: COLORS.muted}}>
+              Pencatatan Konvensional Manual
             </div>
           </div>
 
-          <h3
-            style={{
-              fontFamily: FONT_HEADLINE,
-              fontSize: 26,
-              color: COLORS.white,
-              marginTop: 16,
-              marginBottom: 8,
-            }}
-          >
-            Pencatatan Buku Kertas
-          </h3>
-          <p style={{fontFamily: FONT_BODY, fontSize: 16, color: COLORS.muted, lineHeight: 1.5}}>
-            Kantin sekolah dan siswa wirausaha sering kehilangan lembar catatan transaksi harian.
-          </p>
-
-          {/* List Poin Masalah */}
-          <div style={{display: "flex", flexDirection: "column", gap: 12, marginTop: 16}}>
-            {[
-              "Salah hitung total harga saat antrean ramai",
-              "Buku catatan basah, robek, atau terselip",
-              "Rekap keuntungan harian butuh waktu berjam-jam",
-            ].map((p, idx) => (
-              <div
-                key={idx}
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: 12,
-                  padding: "10px 14px",
-                  backgroundColor: "rgba(255, 255, 255, 0.04)",
-                  borderRadius: 10,
-                  border: "1px solid rgba(255, 77, 109, 0.3)",
-                }}
-              >
-                <span style={{color: "#FF4D6D", fontWeight: 700, fontSize: 16}}>✕</span>
-                <span style={{fontFamily: FONT_BODY, fontSize: 14, color: COLORS.white}}>{p}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Panah Transformasi */}
-        <div
-          style={{
-            display: "flex",
-            flexDirection: "column",
-            alignItems: "center",
-            opacity: arrowPop,
-            transform: `scale(${arrowPop})`,
-          }}
-        >
+          {/* Calculator Error Graphic */}
           <div
             style={{
-              width: 56,
-              height: 56,
-              borderRadius: 28,
-              backgroundColor: COLORS.lime,
-              color: COLORS.ink,
+              backgroundColor: "#161D4C",
+              border: `1.5px solid ${COLORS.stroke}`,
+              borderRadius: 20,
+              padding: 24,
               display: "flex",
+              justifyContent: "space-between",
               alignItems: "center",
-              justifyContent: "center",
-              fontFamily: FONT_HEADLINE,
-              fontSize: 24,
+              marginBottom: 16,
             }}
           >
-            →
+            <div>
+              <div style={{fontFamily: FONT_CODE, fontSize: 13, color: COLORS.muted}}>Kalkulator Kasir:</div>
+              <div style={{fontFamily: FONT_HEADLINE, fontSize: 32, color: COLORS.error, marginTop: 4}}>
+                45.000 + 15.000 = 80.000 ❌
+              </div>
+            </div>
+            <div style={{fontSize: 36}}>⚠️</div>
           </div>
-          <span
+
+          {/* Paper Ledger lost warning */}
+          <div
             style={{
-              fontFamily: FONT_CODE,
-              fontSize: 11,
-              color: COLORS.lime,
-              marginTop: 8,
-              fontWeight: 700,
+              backgroundColor: "rgba(255, 77, 109, 0.12)",
+              border: `1px dashed ${COLORS.error}`,
+              borderRadius: 18,
+              padding: "16px 20px",
+              display: "flex",
+              gap: 16,
+              alignItems: "center",
             }}
           >
-            SOLUSI
-          </span>
-        </div>
-
-        {/* KARTU SOLUSI (Kanan) */}
-        <div
-          style={{
-            flex: 1,
-            height: 480,
-            backgroundColor: COLORS.card,
-            border: `2.5px solid ${COLORS.lime}`,
-            borderRadius: 24,
-            padding: 32,
-            boxSizing: "border-box",
-            display: "flex",
-            flexDirection: "column",
-            transform: `scale(${solutionPop})`,
-            opacity: solutionPop,
-          }}
-        >
-          <div style={{display: "flex", justifyContent: "space-between", alignItems: "center"}}>
-            <span
-              style={{
-                fontFamily: FONT_CODE,
-                fontSize: 13,
-                color: COLORS.lime,
-                fontWeight: 700,
-                letterSpacing: 1.5,
-              }}
-            >
-              PRODUK DIGITAL TERENCANA
-            </span>
-            <div
-              style={{
-                padding: "4px 10px",
-                backgroundColor: COLORS.lime,
-                borderRadius: 8,
-                color: COLORS.ink,
-                fontFamily: FONT_CODE,
-                fontSize: 12,
-                fontWeight: 700,
-              }}
-            >
-              OTOMATIS & RINGKAS
+            <div style={{fontSize: 32}}>📖</div>
+            <div>
+              <div style={{fontFamily: FONT_BODY, fontSize: 16, color: COLORS.white, fontWeight: 700}}>
+                Buku Catatan Keuangan Hilang / Rusak
+              </div>
+              <div style={{fontFamily: FONT_CODE, fontSize: 12, color: COLORS.muted, marginTop: 2}}>
+                Rekap kas harian selisih & nota kertas tercecer
+              </div>
             </div>
           </div>
+        </div>
 
-          <h3
+        {/* SOLUTION 3D CARD: KASIRSAKU HERO */}
+        {showSolution && (
+          <div
             style={{
-              fontFamily: FONT_HEADLINE,
-              fontSize: 30,
-              color: COLORS.white,
-              marginTop: 14,
-              marginBottom: 6,
+              position: "absolute",
+              width: 760,
+              backgroundColor: "#070E30",
+              border: `3px solid ${COLORS.lime}`,
+              borderRadius: 36,
+              padding: 40,
+              boxShadow: "0 28px 56px rgba(0,0,0,0.85), 0 0 40px rgba(215,255,62,0.3)",
+              transform: `scale(${solutionScale})`,
+              display: "flex",
+              flexDirection: "column",
+              gap: 20,
             }}
           >
-            Kasir<span style={{color: COLORS.lime}}>Saku</span>
-          </h3>
-          <p style={{fontFamily: FONT_BODY, fontSize: 16, color: COLORS.muted, lineHeight: 1.5}}>
-            Aplikasi kasir mobile-first yang dirancang khusus untuk mempermudah transaksi kantin dan siswa wirausaha.
-          </p>
-
-          {/* List Poin Solusi */}
-          <div style={{display: "flex", flexDirection: "column", gap: 12, marginTop: 16}}>
-            {[
-              "Input pesanan instan hanya dengan satu kali tap",
-              "Perhitungan total dan kembalian otomatis tanpa kalkulator",
-              "Struk digital dan riwayat penjualan tersimpan aman",
-            ].map((s, idx) => (
+            <div style={{display: "flex", justifyContent: "space-between", alignItems: "center"}}>
               <div
-                key={idx}
                 style={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: 12,
-                  padding: "10px 14px",
-                  backgroundColor: COLORS.card2,
+                  backgroundColor: COLORS.lime,
+                  color: COLORS.ink,
+                  fontFamily: FONT_CODE,
+                  fontSize: 15,
+                  fontWeight: 900,
+                  padding: "6px 18px",
                   borderRadius: 10,
-                  border: `1.5px solid ${COLORS.stroke}`,
                 }}
               >
-                <span style={{color: COLORS.lime, fontWeight: 700, fontSize: 16}}>✓</span>
-                <span style={{fontFamily: FONT_BODY, fontSize: 14, color: COLORS.white}}>{s}</span>
+                SOLUSI PRODUK DIGITAL
               </div>
-            ))}
+              <div style={{fontFamily: FONT_CODE, fontSize: 14, color: COLORS.lime}}>
+                Kelas XII Informatika
+              </div>
+            </div>
+
+            <div>
+              <div
+                style={{
+                  fontFamily: FONT_HEADLINE,
+                  fontSize: 48,
+                  color: COLORS.white,
+                  letterSpacing: -1,
+                }}
+              >
+                Kasir<span style={{color: COLORS.lime}}>Saku</span>
+              </div>
+              <div
+                style={{
+                  fontFamily: FONT_SERIF,
+                  fontSize: 28,
+                  fontStyle: "italic",
+                  color: COLORS.muted,
+                  marginTop: 4,
+                }}
+              >
+                Aplikasi POS & Pembukuan Ringkas Wirausaha Muda
+              </div>
+            </div>
+
+            {/* Feature Pills */}
+            <div style={{display: "grid", gridTemplateColumns: "1fr 1fr", gap: 14, marginTop: 10}}>
+              {[
+                {title: "Katalog Cepat", desc: "Input pesanan 2 ketukan", icon: "⚡"},
+                {title: "Otomasi Diskon", desc: "Kalkulasi anti selisih", icon: "🧮"},
+                {title: "Struk Digital", desc: "Tercatat di cloud SQLite", icon: "🧾"},
+                {title: "Laporan Kas", desc: "Grafik omzet real-time", icon: "📊"},
+              ].map((feat) => (
+                <div
+                  key={feat.title}
+                  style={{
+                    backgroundColor: COLORS.card2,
+                    border: `1.5px solid ${COLORS.stroke}`,
+                    borderRadius: 18,
+                    padding: 16,
+                    display: "flex",
+                    gap: 12,
+                    alignItems: "center",
+                  }}
+                >
+                  <div style={{fontSize: 26}}>{feat.icon}</div>
+                  <div>
+                    <div style={{fontFamily: FONT_BODY, fontSize: 15, fontWeight: 700, color: COLORS.white}}>
+                      {feat.title}
+                    </div>
+                    <div style={{fontFamily: FONT_CODE, fontSize: 11, color: COLORS.muted}}>
+                      {feat.desc}
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
+        )}
+      </div>
+
+      <Stepper activeStep={1} />
+
+      {/* Subtitle Bar at Bottom */}
+      <div
+        style={{
+          position: "absolute",
+          bottom: 220,
+          left: 60,
+          right: 60,
+          backgroundColor: "rgba(7, 11, 36, 0.9)",
+          border: `1.5px solid ${COLORS.stroke}`,
+          padding: "16px 24px",
+          borderRadius: 20,
+          textAlign: "center",
+          zIndex: 70,
+        }}
+      >
+        <div style={{fontFamily: FONT_CODE, fontSize: 20, color: COLORS.white}}>
+          "{currentSub}"
         </div>
       </div>
     </div>

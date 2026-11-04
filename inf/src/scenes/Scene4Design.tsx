@@ -1,5 +1,5 @@
 import React from "react";
-import {useCurrentFrame} from "remotion";
+import {useCurrentFrame, interpolate} from "remotion";
 import {COLORS, backOut, clamp} from "../theme";
 import {Background} from "../components/Background";
 import {Header} from "../components/Header";
@@ -9,288 +9,212 @@ import {FONT_HEADLINE, FONT_SERIF, FONT_CODE, FONT_BODY} from "../fonts";
 export const Scene4Design: React.FC = () => {
   const frame = useCurrentFrame();
 
-  const wireframeEnter = backOut(clamp(frame / 20));
-  const hifiEnter = backOut(clamp((frame - 18) / 25));
-  const cardsEnter = backOut(clamp((frame - 35) / 20));
+  const isSplit = frame >= 180;
+  const splitOffset = isSplit ? interpolate(frame, [180, 240], [0, 160], {extrapolateRight: "clamp"}) : 0;
+  const tapStep = Math.floor(interpolate(frame, [250, 435], [0, 3], {extrapolateRight: "clamp"}));
+
+  // Subtitles
+  const sub1 = "Sebelum menulis satu baris kode pun, langkah pertama adalah merancang antarmuka.";
+  const sub2 = "Desain UI dibuat agar visualnya menarik dan rapi, sementara UX dirancang agar alur tombolnya intuitif.";
+
+  const currentSub = frame < 200 ? sub1 : sub2;
 
   return (
-    <div style={{width: 1920, height: 1080, position: "relative", overflow: "hidden"}}>
-      <Background sceneIndex={3} />
+    <div style={{position: "relative", width: "100%", height: "100%", overflow: "hidden"}}>
+      <Background glowColor="rgba(46, 59, 255, 0.22)" />
 
-      {/* Header */}
-      <div style={{position: "absolute", top: 50, left: 0, right: 0}}>
-        <Header
-          line1="MERANCANG UI & UX APLIKASI"
-          line2="Antarmuka Menarik, Pengalaman Pengguna Nyaman."
-        />
-      </div>
+      <Header
+        category="FASE 02 • PERANCANGAN UI/UX"
+        line1="DESAIN ANTARMUKA"
+        line2="Estetika Visual & Alur Pengguna"
+        tag="FIGMA & WIREFRAME"
+      />
 
-      {/* Stepper */}
-      <div style={{position: "absolute", top: 200, left: 0, right: 0}}>
-        <Stepper activeStep={2} />
-      </div>
-
-      {/* Main Visual Stage: Wireframe vs Hi-Fi */}
+      {/* Center 3D Workspace */}
       <div
         style={{
           position: "absolute",
-          top: 270,
-          left: 120,
-          right: 120,
+          top: 380,
+          left: 50,
+          right: 50,
+          height: 1020,
           display: "flex",
           justifyContent: "center",
           alignItems: "center",
-          gap: 60,
+          perspective: 1200,
+          transformStyle: "preserve-3d",
+          zIndex: 30,
         }}
       >
-        {/* KIRI: WIREFRAME (Sketsa Struktur Dasar) */}
-        <div
-          style={{
-            width: 320,
-            height: 470,
-            backgroundColor: "#0D122B",
-            borderRadius: 24,
-            border: `2px dashed ${COLORS.muted}`,
-            padding: 20,
-            boxSizing: "border-box",
-            display: "flex",
-            flexDirection: "column",
-            gap: 12,
-            transform: `scale(${wireframeEnter})`,
-            opacity: wireframeEnter,
-          }}
-        >
-          <div
-            style={{
-              padding: "4px 8px",
-              backgroundColor: "rgba(255,255,255,0.08)",
-              borderRadius: 6,
-              color: COLORS.muted,
-              fontFamily: FONT_CODE,
-              fontSize: 11,
-              textAlign: "center",
-            }}
-          >
-            WIREFRAME (LOW-FI)
-          </div>
-          {/* Header wireframe */}
-          <div style={{height: 36, backgroundColor: "rgba(255,255,255,0.06)", borderRadius: 8}} />
-          {/* Menu items wireframe */}
-          {[1, 2, 3].map((n) => (
-            <div
-              key={n}
-              style={{
-                height: 54,
-                backgroundColor: "rgba(255,255,255,0.04)",
-                borderRadius: 8,
-                border: "1px dashed rgba(255,255,255,0.2)",
-                display: "flex",
-                alignItems: "center",
-                padding: "0 12px",
-                justifyContent: "space-between",
-              }}
-            >
-              <div style={{width: 80, height: 10, backgroundColor: "rgba(255,255,255,0.1)", borderRadius: 4}} />
-              <div style={{width: 24, height: 24, backgroundColor: "rgba(255,255,255,0.1)", borderRadius: 4}} />
-            </div>
-          ))}
-          {/* Bottom wireframe button */}
-          <div
-            style={{
-              marginTop: "auto",
-              height: 44,
-              backgroundColor: "rgba(255,255,255,0.1)",
-              borderRadius: 10,
-            }}
-          />
-        </div>
-
-        {/* Panah Transformasi */}
-        <div style={{display: "flex", flexDirection: "column", alignItems: "center"}}>
-          <div
-            style={{
-              width: 50,
-              height: 50,
-              borderRadius: 25,
-              backgroundColor: COLORS.lime,
-              color: COLORS.ink,
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              fontFamily: FONT_HEADLINE,
-              fontSize: 22,
-            }}
-          >
-            →
-          </div>
-          <span style={{fontFamily: FONT_CODE, fontSize: 11, color: COLORS.lime, marginTop: 6, fontWeight: 700}}>
-            FIGMA DESIGN
-          </span>
-        </div>
-
-        {/* KANAN: HIGH-FIDELITY MOCKUP (Desain Jadi) */}
-        <div
-          style={{
-            width: 320,
-            height: 470,
-            backgroundColor: COLORS.card,
-            borderRadius: 24,
-            border: `3px solid ${COLORS.lime}`,
-            padding: 20,
-            boxSizing: "border-box",
-            display: "flex",
-            flexDirection: "column",
-            gap: 12,
-            transform: `scale(${hifiEnter})`,
-            opacity: hifiEnter,
-          }}
-        >
-          <div
-            style={{
-              padding: "4px 8px",
-              backgroundColor: COLORS.lime,
-              borderRadius: 6,
-              color: COLORS.ink,
-              fontFamily: FONT_CODE,
-              fontSize: 11,
-              fontWeight: 700,
-              textAlign: "center",
-            }}
-          >
-            UI/UX FINAL (HIGH-FI)
-          </div>
-          {/* Header Hi-Fi */}
-          <div
-            style={{
-              height: 38,
-              backgroundColor: COLORS.card2,
-              borderRadius: 8,
-              border: `1px solid ${COLORS.stroke}`,
-              display: "flex",
-              alignItems: "center",
-              padding: "0 12px",
-              justifyContent: "space-between",
-            }}
-          >
-            <span style={{fontFamily: FONT_HEADLINE, fontSize: 13, color: COLORS.white}}>KasirSaku</span>
-            <span style={{fontFamily: FONT_CODE, fontSize: 10, color: COLORS.lime}}>Kantin Stand</span>
-          </div>
-          {/* Menu items Hi-Fi */}
-          {[
-            {name: "Nasi Geprek", price: "Rp 15.000"},
-            {name: "Es Teh Manis", price: "Rp 4.000"},
-            {name: "Roti Bakar", price: "Rp 8.000"},
-          ].map((item, idx) => (
-            <div
-              key={idx}
-              style={{
-                height: 54,
-                backgroundColor: COLORS.card2,
-                borderRadius: 8,
-                border: `1px solid ${COLORS.stroke}`,
-                display: "flex",
-                alignItems: "center",
-                padding: "0 12px",
-                justifyContent: "space-between",
-              }}
-            >
-              <div>
-                <div style={{fontFamily: FONT_BODY, fontSize: 12, color: COLORS.white, fontWeight: 600}}>
-                  {item.name}
-                </div>
-                <div style={{fontFamily: FONT_CODE, fontSize: 11, color: COLORS.lime}}>
-                  {item.price}
-                </div>
-              </div>
-              <div
-                style={{
-                  width: 24,
-                  height: 24,
-                  borderRadius: 6,
-                  backgroundColor: COLORS.lime,
-                  color: COLORS.ink,
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  fontFamily: FONT_CODE,
-                  fontSize: 14,
-                  fontWeight: 700,
-                }}
-              >
-                +
-              </div>
-            </div>
-          ))}
-          {/* Bottom Button Hi-Fi */}
-          <div
-            style={{
-              marginTop: "auto",
-              height: 44,
-              backgroundColor: COLORS.lime,
-              borderRadius: 10,
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              fontFamily: FONT_CODE,
-              fontSize: 12,
-              color: COLORS.ink,
-              fontWeight: 700,
-            }}
-          >
-            BAYAR TRANSAKSI
-          </div>
-        </div>
-
-        {/* KARTU PENJELASAN KONSEP (Sisi Paling Kanan) */}
+        {/* LEFT LAYER: UI (User Interface) */}
         <div
           style={{
             width: 440,
-            display: "flex",
-            flexDirection: "column",
-            gap: 20,
-            transform: `translateX(${40 * (1 - cardsEnter)}px)`,
-            opacity: cardsEnter,
+            backgroundColor: "#0C1236",
+            border: `2.5px solid ${COLORS.stroke}`,
+            borderRadius: 32,
+            padding: 28,
+            boxShadow: "0 24px 48px rgba(0,0,0,0.8)",
+            transform: `translateX(${-splitOffset}px) rotateY(${isSplit ? 12 : 0}deg) translateZ(${isSplit ? 20 : 0}px)`,
+            transition: "transform 0.1s ease",
           }}
         >
-          {/* Card UI */}
           <div
             style={{
-              padding: 24,
-              backgroundColor: COLORS.card,
-              borderRadius: 18,
-              border: `2px solid ${COLORS.stroke}`,
+              backgroundColor: COLORS.card2,
+              border: `1px solid ${COLORS.stroke}`,
+              borderRadius: 12,
+              padding: "6px 14px",
+              display: "inline-block",
+              fontFamily: FONT_CODE,
+              fontSize: 13,
+              color: COLORS.lime,
+              fontWeight: 900,
+              marginBottom: 16,
             }}
           >
-            <div style={{display: "flex", alignItems: "center", gap: 10, marginBottom: 8}}>
-              <div style={{width: 12, height: 12, borderRadius: 6, backgroundColor: COLORS.lime}} />
-              <div style={{fontFamily: FONT_HEADLINE, fontSize: 20, color: COLORS.white}}>
-                UI · User Interface
-              </div>
-            </div>
-            <div style={{fontFamily: FONT_BODY, fontSize: 15, color: COLORS.muted, lineHeight: 1.5}}>
-              Tampilan visual antarmuka: pemilihan palet warna yang kontras, tipografi yang terbaca jelas, dan tata letak tombol yang bersih.
-            </div>
+            UI • USER INTERFACE
+          </div>
+          <div style={{fontFamily: FONT_HEADLINE, fontSize: 26, color: COLORS.white, marginBottom: 8}}>
+            Tampilan Visual
+          </div>
+          <div style={{fontFamily: FONT_BODY, fontSize: 13, color: COLORS.muted, lineHeight: 1.4, marginBottom: 20}}>
+            Warna tema, tipografi terbaca, radius sudut tombol, dan kerapian elemen.
           </div>
 
-          {/* Card UX */}
-          <div
-            style={{
-              padding: 24,
-              backgroundColor: COLORS.card,
-              borderRadius: 18,
-              border: `2px solid ${COLORS.stroke}`,
-            }}
-          >
-            <div style={{display: "flex", alignItems: "center", gap: 10, marginBottom: 8}}>
-              <div style={{width: 12, height: 12, borderRadius: 6, backgroundColor: COLORS.blue}} />
-              <div style={{fontFamily: FONT_HEADLINE, fontSize: 20, color: COLORS.white}}>
-                UX · User Experience
+          {/* UI Color Swatches */}
+          <div style={{display: "flex", gap: 10, marginBottom: 16}}>
+            {[
+              {color: COLORS.bg, label: "Dark"},
+              {color: COLORS.card, label: "Navy"},
+              {color: COLORS.lime, label: "Lime"},
+              {color: COLORS.blue, label: "Blue"},
+            ].map((sw) => (
+              <div key={sw.label} style={{display: "flex", flexDirection: "column", alignItems: "center", gap: 4}}>
+                <div style={{width: 44, height: 44, borderRadius: 12, backgroundColor: sw.color, border: `1.5px solid ${COLORS.stroke}`}} />
+                <span style={{fontFamily: FONT_CODE, fontSize: 10, color: COLORS.muted}}>{sw.label}</span>
               </div>
-            </div>
-            <div style={{fontFamily: FONT_BODY, fontSize: 15, color: COLORS.muted, lineHeight: 1.5}}>
-              Kenyamanan alur pengguna: bagaimana kasir bisa menyelesaikan pesanan hanya dalam 2 kali ketukan tanpa kebingungan.
+            ))}
+          </div>
+
+          {/* Mini Mockup UI Card */}
+          <div style={{backgroundColor: COLORS.card, borderRadius: 16, padding: 14, border: `1.5px solid ${COLORS.lime}`}}>
+            <div style={{fontFamily: FONT_HEADLINE, fontSize: 14, color: COLORS.white}}>Tombol Transaksi Kasir</div>
+            <div style={{backgroundColor: COLORS.lime, color: COLORS.ink, padding: "8px 12px", borderRadius: 8, textAlign: "center", fontFamily: FONT_CODE, fontSize: 12, fontWeight: 700, marginTop: 8}}>
+              Bayar Pesanan (Rp 11.700)
             </div>
           </div>
+        </div>
+
+        {/* RIGHT LAYER: UX (User Experience) */}
+        {isSplit && (
+          <div
+            style={{
+              position: "absolute",
+              width: 440,
+              backgroundColor: "#070E2D",
+              border: `2.5px solid ${COLORS.lime}`,
+              borderRadius: 32,
+              padding: 28,
+              boxShadow: "0 28px 56px rgba(0,0,0,0.85), 0 0 32px rgba(215,255,62,0.25)",
+              transform: `translateX(${splitOffset}px) rotateY(-12deg) translateZ(40px)`,
+            }}
+          >
+            <div
+              style={{
+                backgroundColor: COLORS.lime,
+                color: COLORS.ink,
+                borderRadius: 12,
+                padding: "6px 14px",
+                display: "inline-block",
+                fontFamily: FONT_CODE,
+                fontSize: 13,
+                fontWeight: 900,
+                marginBottom: 16,
+              }}
+            >
+              UX • USER EXPERIENCE
+            </div>
+            <div style={{fontFamily: FONT_HEADLINE, fontSize: 26, color: COLORS.white, marginBottom: 8}}>
+              Alur & Interaksi
+            </div>
+            <div style={{fontFamily: FONT_BODY, fontSize: 13, color: COLORS.muted, lineHeight: 1.4, marginBottom: 20}}>
+              Kemudahan navigasi tombol, kecepatan transaksi, dan zero kebingungan.
+            </div>
+
+            {/* 3-Step Interactive UX Workflow */}
+            <div style={{display: "flex", flexDirection: "column", gap: 12}}>
+              {[
+                {step: 1, title: "1. Pilih Produk", desc: "1 ketukan langsung masuk keranjang"},
+                {step: 2, title: "2. Hitung Diskon", desc: "Otomatis terpangkas 10%"},
+                {step: 3, title: "3. Cetak Struk", desc: "Selesai dalam < 3 detik"},
+              ].map((item, idx) => {
+                const isItemActive = tapStep >= idx;
+                return (
+                  <div
+                    key={item.step}
+                    style={{
+                      backgroundColor: isItemActive ? COLORS.card2 : "transparent",
+                      border: isItemActive ? `1.5px solid ${COLORS.lime}` : `1px dashed ${COLORS.stroke}`,
+                      borderRadius: 14,
+                      padding: "10px 14px",
+                      display: "flex",
+                      alignItems: "center",
+                      gap: 12,
+                    }}
+                  >
+                    <div
+                      style={{
+                        width: 26,
+                        height: 26,
+                        borderRadius: "50%",
+                        backgroundColor: isItemActive ? COLORS.lime : COLORS.track,
+                        color: isItemActive ? COLORS.ink : COLORS.white,
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        fontFamily: FONT_CODE,
+                        fontSize: 12,
+                        fontWeight: 900,
+                      }}
+                    >
+                      {isItemActive ? "✓" : item.step}
+                    </div>
+                    <div>
+                      <div style={{fontFamily: FONT_BODY, fontSize: 13, fontWeight: 700, color: COLORS.white}}>
+                        {item.title}
+                      </div>
+                      <div style={{fontFamily: FONT_CODE, fontSize: 10, color: COLORS.muted}}>
+                        {item.desc}
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        )}
+      </div>
+
+      <Stepper activeStep={2} />
+
+      {/* Subtitle Bar at Bottom */}
+      <div
+        style={{
+          position: "absolute",
+          bottom: 220,
+          left: 60,
+          right: 60,
+          backgroundColor: "rgba(7, 11, 36, 0.9)",
+          border: `1.5px solid ${COLORS.stroke}`,
+          padding: "16px 24px",
+          borderRadius: 20,
+          textAlign: "center",
+          zIndex: 70,
+        }}
+      >
+        <div style={{fontFamily: FONT_CODE, fontSize: 20, color: COLORS.white}}>
+          "{currentSub}"
         </div>
       </div>
     </div>

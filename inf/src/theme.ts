@@ -1,6 +1,6 @@
 /**
- * theme.ts — Token visual & tipografi untuk Video
- * Sesuai THEME.md dan agent-guide.md (dark editorial-tech)
+ * theme.ts — Token visual & tipografi untuk Video Portrait 9:16
+ * Sesuai THEME.md (dark editorial-tech + 3D depth)
  */
 
 export const COLORS = {
@@ -15,21 +15,30 @@ export const COLORS = {
   ink: "#0A0F1E",
   white: "#FFFFFF",
   error: "#FF4D6D",
+  gold: "#FFD166",
+  cyan: "#06D6A0",
+  // 3D Shading tones
+  cubeTop: "#3D4DB5",
+  cubeLeft: "#1E2670",
+  cubeRight: "#13184E",
+  phoneBody: "#0D1333",
+  phoneRim: "#2E3BFF",
+  glassOverlay: "rgba(255, 255, 255, 0.08)",
 } as const;
 
 export const CANVAS = {
-  width: 1920,
-  height: 1080,
+  width: 1080,
+  height: 1920,
   fps: 30,
   totalFrames: 3510,
 } as const;
 
 export const STEPS = [
-  {id: 1, label: "01 IDE & MASALAH"},
-  {id: 2, label: "02 DESAIN UI/UX"},
-  {id: 3, label: "03 PENGEMBANGAN"},
-  {id: 4, label: "04 DEBUGGING"},
-  {id: 5, label: "05 TESTING & RILIS"},
+  {id: 1, label: "01 IDE"},
+  {id: 2, label: "02 DESAIN"},
+  {id: 3, label: "03 KODING"},
+  {id: 4, label: "04 DEBUG"},
+  {id: 5, label: "05 TEST & RILIS"},
 ] as const;
 
 // Helper clamp & easing

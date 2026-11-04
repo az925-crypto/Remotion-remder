@@ -1,181 +1,103 @@
 import React from "react";
-import {useCurrentFrame} from "remotion";
+import {useCurrentFrame, interpolate} from "remotion";
 import {COLORS, backOut, clamp} from "../theme";
 import {Background} from "../components/Background";
 import {Header} from "../components/Header";
-import {Stepper} from "../components/Stepper";
-import {PhoneMockup} from "../components/PhoneMockup";
-import {FONT_CODE, FONT_HEADLINE, FONT_BODY} from "../fonts";
+import {PhoneMockup3D} from "../components/PhoneMockup3D";
+import {FONT_HEADLINE, FONT_SERIF, FONT_CODE} from "../fonts";
 
 export const Scene8Result: React.FC = () => {
   const frame = useCurrentFrame();
 
-  const heroPop = backOut(clamp(frame / 20));
-  const leftCard = backOut(clamp((frame - 15) / 25));
-  const rightCard = backOut(clamp((frame - 25) / 25));
+  const rotY = interpolate(frame, [0, 270], [-18, 12]);
+  const receiptSlide = interpolate(frame, [40, 110], [0, 1], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
+
+  // Subtitles
+  const sub1 = "Dan inilah hasil akhirnya: KasirSaku.";
+  const sub2 = "Dari sebuah ide sederhana di buku catatan, kini resmi menjadi produk digital nyata yang siap digunakan.";
+
+  const currentSub = frame < 110 ? sub1 : sub2;
 
   return (
-    <div style={{width: 1920, height: 1080, position: "relative", overflow: "hidden"}}>
-      <Background sceneIndex={3} />
+    <div style={{position: "relative", width: "100%", height: "100%", overflow: "hidden"}}>
+      <Background glowColor="rgba(215, 255, 62, 0.28)" />
 
-      {/* Header */}
-      <div style={{position: "absolute", top: 50, left: 0, right: 0}}>
-        <Header
-          line1="HASIL AKHIR: PRODUK DIGITAL JADI"
-          line2="KasirSaku Resmi Siap Digunakan di Lapangan."
-        />
-      </div>
+      <Header
+        category="HASIL AKHIR • PRODUK DIGITAL SIAP PAKAI"
+        line1="KASIRSAKU BERHASIL DILUNCURKAN"
+        line2="Dari Ide Menjadi Aplikasi Nyata"
+        tag="FINISHED"
+      />
 
-      {/* Stepper (Semua Menyala LIME) */}
-      <div style={{position: "absolute", top: 200, left: 0, right: 0}}>
-        <Stepper allLit={true} />
-      </div>
-
-      {/* Main Hero Showcase */}
+      {/* Center 3D Showcase */}
       <div
         style={{
           position: "absolute",
-          top: 280,
-          left: 100,
-          right: 100,
+          top: 380,
+          left: 50,
+          right: 50,
+          height: 1050,
           display: "flex",
-          justifyContent: "center",
+          flexDirection: "column",
           alignItems: "center",
-          gap: 60,
+          justifyContent: "center",
+          zIndex: 30,
         }}
       >
-        {/* KIRI: SPESIFIKASI PRODUK */}
+        <PhoneMockup3D
+          screenType="receipt"
+          scale={1.08}
+          rotateX={12}
+          rotateY={rotY}
+          receiptSlideProgress={receiptSlide}
+        />
+
+        {/* 3D Success Seal */}
         <div
           style={{
-            flex: 1,
-            padding: 32,
-            backgroundColor: COLORS.card,
+            marginTop: 20,
+            backgroundColor: "rgba(10, 15, 30, 0.95)",
+            border: `2px solid ${COLORS.lime}`,
             borderRadius: 24,
-            border: `2px solid ${COLORS.stroke}`,
-            transform: `translateX(${-50 * (1 - leftCard)}px)`,
-            opacity: leftCard,
+            padding: "16px 36px",
+            display: "flex",
+            alignItems: "center",
+            gap: 16,
+            boxShadow: "0 16px 32px rgba(0,0,0,0.7), 0 0 24px rgba(215,255,62,0.3)",
           }}
         >
-          <div
-            style={{
-              padding: "4px 12px",
-              backgroundColor: COLORS.lime,
-              color: COLORS.ink,
-              borderRadius: 6,
-              fontFamily: FONT_CODE,
-              fontSize: 12,
-              fontWeight: 700,
-              display: "inline-block",
-              marginBottom: 16,
-            }}
-          >
-            PRODUK DIGITAL KELAS XII
-          </div>
-
-          <h3 style={{fontFamily: FONT_HEADLINE, fontSize: 32, color: COLORS.white, margin: 0}}>
-            Kasir<span style={{color: COLORS.lime}}>Saku</span>
-          </h3>
-          <p style={{fontFamily: FONT_BODY, fontSize: 16, color: COLORS.muted, marginTop: 8, lineHeight: 1.5}}>
-            Aplikasi pencatat transaksi kasir kantin dan manajemen keuangan UMKM siswa.
-          </p>
-
-          <div style={{display: "flex", flexDirection: "column", gap: 12, marginTop: 24}}>
-            {[
-              {k: "Platform", v: "Mobile Web & Android"},
-              {k: "Teknologi", v: "React Native + TypeScript"},
-              {k: "Target Pengguna", v: "Kantin Sekolah & Siswa Wirausaha"},
-            ].map((spec) => (
-              <div
-                key={spec.k}
-                style={{
-                  display: "flex",
-                  justifyContent: "space-between",
-                  padding: "10px 14px",
-                  backgroundColor: COLORS.card2,
-                  borderRadius: 10,
-                  border: `1px solid ${COLORS.stroke}`,
-                }}
-              >
-                <span style={{fontFamily: FONT_CODE, fontSize: 13, color: COLORS.muted}}>{spec.k}</span>
-                <span style={{fontFamily: FONT_BODY, fontSize: 13, color: COLORS.white, fontWeight: 600}}>{spec.v}</span>
-              </div>
-            ))}
+          <div style={{fontSize: 32}}>🚀</div>
+          <div>
+            <div style={{fontFamily: FONT_HEADLINE, fontSize: 22, color: COLORS.white}}>
+              KasirSaku v1.0 • Ready for Production
+            </div>
+            <div style={{fontFamily: FONT_CODE, fontSize: 13, color: COLORS.lime}}>
+              Mata Pelajaran Informatika Kelas XII • Bab VIII
+            </div>
           </div>
         </div>
+      </div>
 
-        {/* TENGAH: PHONE MOCKUP MENAMPILKAN STRUK SUKSES */}
-        <div
-          style={{
-            transform: `scale(${heroPop})`,
-            opacity: heroPop,
-          }}
-        >
-          <PhoneMockup screen="receipt" cartCount={2} />
-        </div>
-
-        {/* KANAN: DAMPAK & NILAI MANFAAT */}
-        <div
-          style={{
-            flex: 1,
-            padding: 32,
-            backgroundColor: COLORS.card,
-            borderRadius: 24,
-            border: `2px solid ${COLORS.stroke}`,
-            transform: `translateX(${50 * (1 - rightCard)}px)`,
-            opacity: rightCard,
-          }}
-        >
-          <div
-            style={{
-              padding: "4px 12px",
-              backgroundColor: COLORS.card2,
-              border: `1px solid ${COLORS.stroke}`,
-              color: COLORS.lime,
-              borderRadius: 6,
-              fontFamily: FONT_CODE,
-              fontSize: 12,
-              fontWeight: 700,
-              display: "inline-block",
-              marginBottom: 16,
-            }}
-          >
-            MANFAAT NYATA DI KANTIN
-          </div>
-
-          <div style={{display: "flex", flexDirection: "column", gap: 16}}>
-            {[
-              {val: "0%", label: "Tingkat Kesalahan Hitung (100% otomatis)"},
-              {val: "3x", label: "Lebih Cepat Melayani Antrean Siswa"},
-              {val: "100%", label: "Paperless (Catatan tersimpan di cloud)"},
-            ].map((stat, i) => (
-              <div
-                key={i}
-                style={{
-                  padding: 16,
-                  backgroundColor: COLORS.card2,
-                  borderRadius: 14,
-                  border: `1.5px solid ${COLORS.stroke}`,
-                  display: "flex",
-                  alignItems: "center",
-                  gap: 16,
-                }}
-              >
-                <span
-                  style={{
-                    fontFamily: FONT_HEADLINE,
-                    fontSize: 32,
-                    color: COLORS.lime,
-                    minWidth: 80,
-                  }}
-                >
-                  {stat.val}
-                </span>
-                <span style={{fontFamily: FONT_BODY, fontSize: 14, color: COLORS.white}}>
-                  {stat.label}
-                </span>
-              </div>
-            ))}
-          </div>
+      {/* Subtitle Bar at Bottom */}
+      <div
+        style={{
+          position: "absolute",
+          bottom: 140,
+          left: 60,
+          right: 60,
+          backgroundColor: "rgba(7, 11, 36, 0.9)",
+          border: `1.5px solid ${COLORS.stroke}`,
+          padding: "18px 24px",
+          borderRadius: 20,
+          textAlign: "center",
+          zIndex: 70,
+        }}
+      >
+        <div style={{fontFamily: FONT_CODE, fontSize: 20, color: COLORS.white}}>
+          "{currentSub}"
         </div>
       </div>
     </div>

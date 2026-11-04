@@ -1,130 +1,150 @@
 import React from "react";
-import {useCurrentFrame} from "remotion";
+import {useCurrentFrame, interpolate} from "remotion";
 import {COLORS, backOut, clamp} from "../theme";
 import {Background} from "../components/Background";
 import {Header} from "../components/Header";
 import {Stepper} from "../components/Stepper";
-import {CodeEditor} from "../components/CodeEditor";
-import {Terminal} from "../components/Terminal";
-import {PhoneMockup} from "../components/PhoneMockup";
-import {FONT_CODE, FONT_HEADLINE} from "../fonts";
+import {PhoneMockup3D} from "../components/PhoneMockup3D";
+import {Terminal3D} from "../components/Terminal3D";
+import {FONT_CODE} from "../fonts";
 
 export const Scene6Debugging: React.FC = () => {
   const frame = useCurrentFrame();
 
-  const isResolved = frame > 250; // Setelah detik ke-8, bug terselesaikan
+  // Phase 1 (0-180): Crash occurs (phone freezes, error screen)
+  // Phase 2 (180-360): Terminal slides in with red error
+  // Phase 3 (360-510): Bug fixed, terminal turns green, phone unfreezes
+  const isFixed = frame >= 360;
+  const terminalOffset = interpolate(frame, [140, 200], [500, 0], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
 
-  const editorEnter = backOut(clamp(frame / 20));
-  const terminalEnter = backOut(clamp((frame - 15) / 20));
-
-  const buggyCodeLines = [
-    {num: 21, text: '// Fungsi hitung total sebelum & sesudah diperbaiki'},
-    {num: 22, text: 'export const prosesCart = (cart: Item[]) => {'},
-    {
-      num: 23,
-      text: isResolved
-        ? '  const validTotal = cart.reduce((acc, it) => acc + (it?.harga ?? 0), 0); // ✓ Fixed'
-        : '  const errorTotal = cart.reduce((acc, it) => acc + it.harga, 0); // ✕ Error undefined',
-      highlight: isResolved,
-      isError: !isResolved,
-    },
-    {num: 24, text: '  return formatRupiah(validTotal);'},
-    {num: 25, text: '};'},
-  ];
-
-  const terminalLogs = isResolved
+  const terminalLines = isFixed
     ? [
-        {text: 'npm run test:cart', type: 'cmd' as const},
-        {text: 'Compiling src/KasirLogic.ts...', type: 'info' as const},
-        {text: 'PASS  src/__tests__/KasirLogic.test.ts', type: 'success' as const},
-        {text: '✓ calculateTotal handles undefined or null prices safely', type: 'success' as const},
-        {text: '✓ All 12 unit tests passed. Exit code 0.', type: 'success' as const},
+        {prefix: "$", text: "npm test -- KasirLogic.test.ts", color: COLORS.white},
+        {prefix: "PASS", text: "src/logic/KasirLogic.test.ts (4 tests passed)", color: COLORS.lime},
+        {prefix: "✓", text: "calculateTotal() handles undefined price safely", color: COLORS.lime},
+        {prefix: "✓", text: "Zero negative balance crash resolved", color: COLORS.lime},
+        {prefix: "STATE:", text: "Hot Reload Complete • App Running Normal", color: COLORS.cyan},
       ]
     : [
-        {text: 'npm run dev:simulator', type: 'cmd' as const},
-        {text: 'Uncaught TypeError: Cannot read properties of undefined (reading "harga")', type: 'error' as const},
-        {text: '  at hitungTotal (src/KasirLogic.ts:23:48)', type: 'error' as const},
-        {text: '  at onPress (src/components/PhoneMockup.tsx:94)', type: 'error' as const},
-        {text: 'Simulator halted due to unhandled exception.', type: 'error' as const},
+        {prefix: "$", text: "npm start", color: COLORS.white},
+        {prefix: "FATAL", text: "TypeError: Cannot read properties of undefined (reading 'price')", color: COLORS.error},
+        {prefix: "AT", text: "calculateTotal (KasirLogic.ts:3:44)", color: COLORS.error},
+        {prefix: "WARN", text: "Render process frozen! Total balance: NaN / Negative", color: COLORS.error},
       ];
 
+  // Subtitles
+  const sub1 = "Tentu saja prosesnya tidak selalu berjalan lancar.";
+  const sub2 = "Layar tiba-tiba freeze, dan perhitungan total belanjaan sempat meleset.";
+  const sub3 = "Di sinilah seni debugging: membaca pesan error di terminal, melacak penyebab masalah, dan memperbaiki kodenya.";
+
+  const currentSub = frame < 120 ? sub1 : frame < 280 ? sub2 : sub3;
+
   return (
-    <div style={{width: 1920, height: 1080, position: "relative", overflow: "hidden"}}>
-      <Background sceneIndex={1} />
+    <div style={{position: "relative", width: "100%", height: "100%", overflow: "hidden"}}>
+      <Background
+        glowColor={isFixed ? "rgba(215, 255, 62, 0.2)" : "rgba(255, 77, 109, 0.28)"}
+      />
 
-      {/* Header */}
-      <div style={{position: "absolute", top: 50, left: 0, right: 0}}>
-        <Header
-          line1="SENI DEBUGGING & RESOLUSI ERROR"
-          line2={isResolved ? "Bug Teratasi: Kode Berjalan Stabil Kembali." : "Menghadapi Error Nyata: Melacak Penyebab Masalah."}
-        />
-      </div>
+      <Header
+        category="FASE 04 • DEBUGGING & TROUBLESHOOTING"
+        line1={isFixed ? "ERROR TERSELESAIKAN" : "MENGHADAPI ERROR"}
+        line2={isFixed ? "Aplikasi Berjalan Stabil Kembali" : "Seni Melacak & Memperbaiki Bug"}
+        tag={isFixed ? "FIXED" : "DEBUGGING"}
+      />
 
-      {/* Stepper */}
-      <div style={{position: "absolute", top: 200, left: 0, right: 0}}>
-        <Stepper activeStep={4} />
-      </div>
-
-      {/* Main Debugging Stage */}
+      {/* Center 3D Showcase */}
       <div
         style={{
           position: "absolute",
-          top: 280,
-          left: 100,
-          right: 100,
+          top: 380,
+          left: 50,
+          right: 50,
+          height: 1020,
           display: "flex",
-          justifyContent: "center",
+          flexDirection: "column",
           alignItems: "center",
-          gap: 40,
+          justifyContent: "center",
+          zIndex: 30,
         }}
       >
-        {/* KIRI: CODE EDITOR DENGAN PERBAIKAN KODE */}
-        <div
-          style={{
-            display: "flex",
-            flexDirection: "column",
-            gap: 16,
-            transform: `scale(${editorEnter})`,
-            opacity: editorEnter,
-          }}
-        >
-          <CodeEditor filename="FixBugLogic.ts" lines={buggyCodeLines} width={740} />
+        {frame < 220 ? (
+          <PhoneMockup3D
+            screenType="error"
+            scale={1.05}
+            rotateX={12}
+            rotateY={-12}
+            freezeGlitch={!isFixed}
+          />
+        ) : (
           <div
             style={{
-              padding: "10px 16px",
-              backgroundColor: isResolved ? "rgba(215, 255, 62, 0.15)" : "rgba(255, 77, 109, 0.15)",
-              border: isResolved ? `1.5px solid ${COLORS.lime}` : `1.5px solid ${COLORS.error}`,
-              borderRadius: 10,
-              fontFamily: FONT_CODE,
-              fontSize: 13,
-              color: isResolved ? COLORS.lime : COLORS.error,
-              fontWeight: 700,
               display: "flex",
+              flexDirection: "column",
               alignItems: "center",
-              gap: 10,
+              gap: 20,
+              transform: `translateY(${terminalOffset}px)`,
             }}
           >
-            <span>{isResolved ? "✓ SOLUSI: Defensive Coding (Nullish Coalescing diterapkan)" : "✕ ROOT CAUSE: Data item kosong menyebabkan crash aplikasi"}</span>
+            <Terminal3D
+              title={isFixed ? "Terminal • Vitest Success" : "Terminal • Error Exception"}
+              lines={terminalLines}
+              scale={1.05}
+              rotateX={10}
+              rotateY={-8}
+            />
+
+            {/* Status Indicator Pill */}
+            <div
+              style={{
+                backgroundColor: isFixed ? "rgba(215, 255, 62, 0.15)" : "rgba(255, 77, 109, 0.18)",
+                border: `2px solid ${isFixed ? COLORS.lime : COLORS.error}`,
+                borderRadius: 16,
+                padding: "12px 24px",
+                display: "flex",
+                alignItems: "center",
+                gap: 12,
+              }}
+            >
+              <span style={{fontSize: 20}}>{isFixed ? "✅" : "🛠️"}</span>
+              <span
+                style={{
+                  fontFamily: FONT_CODE,
+                  fontSize: 14,
+                  fontWeight: 700,
+                  color: isFixed ? COLORS.lime : COLORS.error,
+                }}
+              >
+                {isFixed
+                  ? "KODE TELAH DIPERBAIKI (NULL-SAFE CHECK BERHASIL)"
+                  : "PROSES PELACAKAN ERROR DI TERMINAL"}
+              </span>
+            </div>
           </div>
-        </div>
+        )}
+      </div>
 
-        {/* TENGAH: TERMINAL LOGS */}
-        <div
-          style={{
-            transform: `scale(${terminalEnter})`,
-            opacity: terminalEnter,
-          }}
-        >
-          <Terminal logs={terminalLogs} width={560} />
-        </div>
+      <Stepper activeStep={4} />
 
-        {/* KANAN: PHONE SIMULATOR (Error freeze vs Pulih) */}
-        <div>
-          <PhoneMockup
-            screen={isResolved ? "catalog" : "error"}
-            cartCount={isResolved ? 2 : 0}
-            highlightItemIndex={isResolved ? 1 : -1}
-          />
+      {/* Subtitle Bar at Bottom */}
+      <div
+        style={{
+          position: "absolute",
+          bottom: 220,
+          left: 60,
+          right: 60,
+          backgroundColor: "rgba(7, 11, 36, 0.9)",
+          border: `1.5px solid ${COLORS.stroke}`,
+          padding: "16px 24px",
+          borderRadius: 20,
+          textAlign: "center",
+          zIndex: 70,
+        }}
+      >
+        <div style={{fontFamily: FONT_CODE, fontSize: 20, color: COLORS.white}}>
+          "{currentSub}"
         </div>
       </div>
     </div>

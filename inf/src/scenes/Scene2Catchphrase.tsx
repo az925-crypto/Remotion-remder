@@ -1,207 +1,150 @@
 import React from "react";
-import {useCurrentFrame} from "remotion";
-import {COLORS, clamp, backOut, expoOut} from "../theme";
+import {useCurrentFrame, interpolate} from "remotion";
+import {COLORS, backOut, clamp} from "../theme";
 import {Background} from "../components/Background";
 import {FONT_HEADLINE, FONT_SERIF, FONT_CODE} from "../fonts";
 
 export const Scene2Catchphrase: React.FC = () => {
   const frame = useCurrentFrame();
-  const t = frame / 30; // Detik di dalam scene ini (0 - 3.5s)
 
-  // Timeline aksi di dalam scene (105 frames):
-  // 0.0 - 0.7s (frames 0-21): Gembok jatuh dan mengunci, shake, judul "MUSTAHIL?" pop
-  // 0.8 - 1.6s (frames 24-48): Kunci lime meluncur masuk
-  // 1.6 - 2.1s (frames 48-63): Kunci berputar 90 derajat
-  // 2.1 - 2.8s (frames 63-84): Gembok klik terbuka, lubang jadi lime, judul "Kita coba dulu." naik
-  // 2.8 - 3.5s (frames 84-105): Hold and transition
+  const isFlipped = frame >= 38;
+  const leverRot = interpolate(frame, [25, 42], [-35, 35], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
 
-  const lockDrop = clamp(t / 0.6);
-  const isLocked = t >= 0.6;
-  const shake =
-    t >= 0.6 && t < 0.85
-      ? Math.sin((t - 0.6) * 80) * 8 * (1 - (t - 0.6) / 0.25)
-      : 0;
-
-  const h1Pop = backOut(clamp((t - 0.55) / 0.3));
-
-  const keyIn = expoOut(clamp((t - 0.8) / 0.5));
-  const keyTurn = clamp((t - 1.5) / 0.4);
-  const isOpen = t >= 1.9;
-  const lift = clamp((t - 1.9) / 0.3);
-  const h2Rise = expoOut(clamp((t - 1.9) / 0.4));
+  const punchScale = isFlipped ? backOut(clamp((frame - 38) / 12), 1.5) : 1;
 
   return (
-    <div style={{width: 1920, height: 1080, position: "relative", overflow: "hidden"}}>
-      <Background sceneIndex={1} />
+    <div style={{position: "relative", width: "100%", height: "100%", overflow: "hidden"}}>
+      <Background
+        glowColor={isFlipped ? "rgba(215, 255, 62, 0.28)" : "rgba(255, 77, 109, 0.25)"}
+      />
 
-      {/* Headline Catchphrase di Atas */}
       <div
         style={{
           position: "absolute",
-          top: 100,
-          left: 0,
-          right: 0,
+          top: 360,
+          left: 60,
+          right: 60,
           display: "flex",
           flexDirection: "column",
           alignItems: "center",
           textAlign: "center",
+          zIndex: 40,
         }}
       >
-        <div
-          style={{
-            fontFamily: FONT_CODE,
-            fontSize: 14,
-            color: COLORS.lime,
-            letterSpacing: 2,
-            marginBottom: 8,
-          }}
-        >
-          KATA KUNCI DEVELOPER
-        </div>
-        <div
-          style={{
-            fontFamily: FONT_HEADLINE,
-            fontSize: 64,
-            color: COLORS.white,
-            transform: `scale(${Math.max(0.01, h1Pop)})`,
-            opacity: clamp((t - 0.55) / 0.1),
-          }}
-        >
-          MUSTAHIL?
-        </div>
+        {/* Top Question */}
         <div
           style={{
             fontFamily: FONT_SERIF,
-            fontSize: 54,
+            fontSize: 48,
             fontStyle: "italic",
-            color: COLORS.lime,
-            marginTop: 4,
-            transform: `translateY(${20 * (1 - h2Rise)}px)`,
-            opacity: h2Rise,
+            color: COLORS.muted,
+            marginBottom: 20,
           }}
         >
-          Kita coba dulu.
+          Kelihatannya rumit?
+        </div>
+
+        {/* 3D Tactile Industrial Switch Lever */}
+        <div
+          style={{
+            width: 220,
+            height: 320,
+            backgroundColor: "#0A0E2A",
+            border: `4px solid ${isFlipped ? COLORS.lime : COLORS.error}`,
+            borderRadius: 32,
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            justifyContent: "center",
+            boxShadow: `0 24px 48px rgba(0,0,0,0.8), 0 0 32px ${isFlipped ? "rgba(215,255,62,0.3)" : "rgba(255,77,109,0.3)"}`,
+            position: "relative",
+            margin: "30px 0",
+          }}
+        >
+          {/* Lever Track */}
+          <div
+            style={{
+              width: 24,
+              height: 200,
+              backgroundColor: "#030612",
+              borderRadius: 12,
+              border: `1px solid ${COLORS.stroke}`,
+              position: "relative",
+              display: "flex",
+              justifyContent: "center",
+            }}
+          >
+            {/* 3D Pivot Handle */}
+            <div
+              style={{
+                position: "absolute",
+                top: isFlipped ? 140 : 20,
+                width: 68,
+                height: 48,
+                borderRadius: 14,
+                backgroundColor: isFlipped ? COLORS.lime : COLORS.error,
+                boxShadow: "0 8px 16px rgba(0,0,0,0.6)",
+                transform: `rotate(${leverRot}deg)`,
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                fontFamily: FONT_CODE,
+                fontSize: 12,
+                fontWeight: 900,
+                color: COLORS.ink,
+              }}
+            >
+              {isFlipped ? "ON" : "OFF"}
+            </div>
+          </div>
+        </div>
+
+        {/* Impact Catchphrase Banner */}
+        <div
+          style={{
+            transform: `scale(${punchScale})`,
+            marginTop: 20,
+            backgroundColor: isFlipped ? COLORS.lime : COLORS.card2,
+            border: `3px solid ${isFlipped ? COLORS.white : COLORS.stroke}`,
+            padding: "20px 48px",
+            borderRadius: 24,
+            boxShadow: isFlipped ? "0 20px 40px rgba(215,255,62,0.35)" : "none",
+          }}
+        >
+          <div
+            style={{
+              fontFamily: FONT_HEADLINE,
+              fontSize: 46,
+              color: isFlipped ? COLORS.ink : COLORS.white,
+              letterSpacing: -0.5,
+            }}
+          >
+            TENANG... KITA COBA DULU!
+          </div>
         </div>
       </div>
 
-      {/* Visual Gembok & Kunci di Tengah */}
+      {/* Subtitle Bar at Bottom */}
       <div
         style={{
           position: "absolute",
-          top: 380,
-          left: "50%",
-          transform: `translateX(-50%) translateY(${shake}px)`,
-          display: "flex",
-          justifyContent: "center",
-          alignItems: "center",
+          bottom: 140,
+          left: 60,
+          right: 60,
+          backgroundColor: "rgba(7, 11, 36, 0.9)",
+          border: `1.5px solid ${COLORS.stroke}`,
+          padding: "16px 24px",
+          borderRadius: 20,
+          textAlign: "center",
+          zIndex: 70,
         }}
       >
-        <svg width={700} height={500} viewBox="-350 -250 700 500">
-          {/* Siluet di sisi kiri gembok */}
-          <g transform={`translate(-220 120)`}>
-            <rect x={-20} y={-40} width={40} height={70} rx={18} fill={COLORS.blue} stroke={COLORS.white} strokeWidth={3} />
-            <circle cx={0} cy={-60} r={16} fill={COLORS.blue} stroke={COLORS.white} strokeWidth={3} />
-          </g>
-
-          {/* Dinding Bata Latar */}
-          {Array.from({length: 4}).map((_, r) =>
-            Array.from({length: 5}).map((__, c) => (
-              <rect
-                key={`${r}-${c}`}
-                x={-240 + c * 96}
-                y={60 - r * 56}
-                width={88}
-                height={48}
-                rx={10}
-                fill={r % 2 ? COLORS.card2 : COLORS.card}
-                stroke={COLORS.stroke}
-                strokeWidth={1.5}
-                opacity={0.4}
-              />
-            )),
-          )}
-
-          {/* GEMBOK BIRU BESAR */}
-          <g transform={`translate(0 ${-120 * (1 - lockDrop)})`}>
-            {/* Kait Gembok (Polygon Terisi) */}
-            <g
-              transform={
-                isOpen
-                  ? `translate(0 ${-25 * lift}) rotate(${-35 * lift} -80 -100)`
-                  : isLocked
-                  ? "translate(0 0)"
-                  : "translate(0 -30)"
-              }
-            >
-              {/* Outer polygon putih */}
-              <path
-                d="M -70 -70 L -70 -140 A 70 70 0 0 1 70 -140 L 70 -70 L 46 -70 L 46 -140 A 46 46 0 0 0 -46 -140 L -46 -70 Z"
-                fill={COLORS.white}
-              />
-              {/* Inner polygon biru */}
-              <path
-                d="M -60 -70 L -60 -136 A 60 60 0 0 1 60 -136 L 60 -70 L 48 -70 L 48 -136 A 48 48 0 0 0 -48 -136 L -48 -70 Z"
-                fill={COLORS.blue}
-              />
-            </g>
-
-            {/* Badan Gembok */}
-            <rect
-              x={-120}
-              y={-80}
-              width={240}
-              height={180}
-              rx={24}
-              fill={COLORS.blue}
-              stroke={COLORS.white}
-              strokeWidth={6}
-            />
-
-            {/* Garis Aksen Internal */}
-            <rect
-              x={-96}
-              y={-60}
-              width={192}
-              height={140}
-              rx={16}
-              fill="none"
-              stroke={COLORS.white}
-              strokeOpacity={0.3}
-              strokeWidth={3}
-            />
-
-            {/* 4 Sekrup */}
-            {[
-              [-100, -64],
-              [100, -64],
-              [-100, 64],
-              [100, 64],
-            ].map(([sx, sy], i) => (
-              <circle key={i} cx={sx} cy={sy} r={5} fill={COLORS.white} fillOpacity={0.7} />
-            ))}
-
-            {/* Lubang Kunci (Berubah jadi LIME saat terbuka) */}
-            <g fill={isOpen ? COLORS.lime : COLORS.ink}>
-              <circle cx={0} cy={10} r={16} />
-              <path d="M -9 18 H 9 L 14 55 H -14 Z" />
-            </g>
-          </g>
-
-          {/* KUNCI LIME */}
-          <g
-            transform={`translate(0 15) translate(${320 * (1 - keyIn)} 0) rotate(${90 * keyTurn} 0 0)`}
-            opacity={keyIn}
-          >
-            {/* Batang kunci */}
-            <rect x={-8} y={-10} width={130} height={20} rx={4} fill={COLORS.lime} stroke={COLORS.white} strokeWidth={3.5} />
-            {/* Gigi kunci */}
-            <rect x={35} y={10} width={12} height={18} rx={3} fill={COLORS.lime} stroke={COLORS.white} strokeWidth={3.5} />
-            <rect x={60} y={10} width={12} height={14} rx={3} fill={COLORS.lime} stroke={COLORS.white} strokeWidth={3.5} />
-            {/* Pegangan Kunci Cincin */}
-            <circle cx={140} cy={0} r={30} fill={COLORS.lime} stroke={COLORS.white} strokeWidth={3.5} />
-            <circle cx={140} cy={0} r={12} fill={COLORS.ink} />
-          </g>
-        </svg>
+        <div style={{fontFamily: FONT_CODE, fontSize: 20, color: COLORS.white}}>
+          "Kelihatannya rumit? Tenang... kita coba dulu."
+        </div>
       </div>
     </div>
   );

@@ -1,132 +1,112 @@
 import React from "react";
-import {useCurrentFrame} from "remotion";
+import {useCurrentFrame, interpolate} from "remotion";
 import {COLORS, backOut, clamp} from "../theme";
 import {Background} from "../components/Background";
 import {Header} from "../components/Header";
 import {Stepper} from "../components/Stepper";
-import {CodeEditor} from "../components/CodeEditor";
-import {PhoneMockup} from "../components/PhoneMockup";
-import {FONT_CODE, FONT_HEADLINE, FONT_BODY} from "../fonts";
+import {CodeEditor3D} from "../components/CodeEditor3D";
+import {PhoneMockup3D} from "../components/PhoneMockup3D";
+import {FONT_CODE} from "../fonts";
 
 export const Scene5Development: React.FC = () => {
   const frame = useCurrentFrame();
 
-  const editorEnter = backOut(clamp(frame / 20));
-  const phoneEnter = backOut(clamp((frame - 15) / 25));
-
-  // Animasi pergantian baris kode aktif
-  const activeLineIndex = Math.min(8, 2 + Math.floor(frame / 45));
-
   const codeLines = [
-    {num: 1, text: '// KasirSaku - Logika Perhitungan Transaksi'},
-    {num: 2, text: 'interface Pesanan { id: string; nama: string; harga: number; }'},
-    {num: 3, text: 'export const hitungTotal = (items: Pesanan[], diskon: number = 0) => {', highlight: activeLineIndex === 3},
-    {num: 4, text: '  const subtotal = items.reduce((sum, item) => sum + item.harga, 0);', highlight: activeLineIndex === 4},
-    {num: 5, text: '  const potong = (subtotal * diskon) / 100;', highlight: activeLineIndex === 5},
-    {num: 6, text: '  return Math.max(0, subtotal - potong);', highlight: activeLineIndex === 6},
-    {num: 7, text: '};'},
-    {num: 8, text: 'export const renderKomponen = () => <TombolBayar onPress={hitungTotal} />;', highlight: activeLineIndex >= 7},
+    {lineNum: 1, content: "interface CartItem { id: string; name: string; price: number; qty: number; }"},
+    {lineNum: 2, content: "export const calculateTotal = (cart: CartItem[], discountRate = 0.1): number => {"},
+    {lineNum: 3, content: "  const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);", highlight: frame > 120},
+    {lineNum: 4, content: "  const discount = subtotal * discountRate;", highlight: frame > 200},
+    {lineNum: 5, content: "  return subtotal - discount;", highlight: frame > 260},
+    {lineNum: 6, content: "};"},
   ];
 
+  const activeLine = frame < 120 ? 2 : frame < 200 ? 3 : frame < 260 ? 4 : 5;
+
+  // Subtitles
+  const sub1 = "Masuk ke tahap inti: pengembangan aplikasi.";
+  const sub2 = "Di sinilah desain mulai dihidupkan menggunakan bahasa pemrograman di dalam code editor.";
+  const sub3 = "Setiap tombol, input harga, hingga logika diskon dirangkai baris demi baris menjadi fitur nyata.";
+
+  const currentSub = frame < 100 ? sub1 : frame < 250 ? sub2 : sub3;
+
   return (
-    <div style={{width: 1920, height: 1080, position: "relative", overflow: "hidden"}}>
-      <Background sceneIndex={0} />
+    <div style={{position: "relative", width: "100%", height: "100%", overflow: "hidden"}}>
+      <Background glowColor="rgba(46, 59, 255, 0.2)" />
 
-      {/* Header */}
-      <div style={{position: "absolute", top: 50, left: 0, right: 0}}>
-        <Header
-          line1="TAHAP PENGEMBANGAN KODE"
-          line2="Mengubah Desain Menjadi Fitur Interaktif Nyata."
-        />
-      </div>
+      <Header
+        category="FASE 03 • PENGEMBANGAN LOGIKA & KODE"
+        line1="TAHAP CODING"
+        line2="Mengubah Desain Menjadi Logika Nyata"
+        tag="TYPESCRIPT & REACT"
+      />
 
-      {/* Stepper */}
-      <div style={{position: "absolute", top: 200, left: 0, right: 0}}>
-        <Stepper activeStep={3} />
-      </div>
-
-      {/* Main Developer Split Screen */}
+      {/* 3D Code Editor & Interactive Showcase */}
       <div
         style={{
           position: "absolute",
-          top: 280,
-          left: 120,
-          right: 120,
+          top: 380,
+          left: 50,
+          right: 50,
           display: "flex",
-          justifyContent: "center",
+          flexDirection: "column",
           alignItems: "center",
-          gap: 60,
+          gap: 30,
+          zIndex: 30,
         }}
       >
-        {/* KIRI: CODE EDITOR */}
+        <CodeEditor3D
+          filename="KasirLogic.ts"
+          codeLines={codeLines}
+          activeLine={activeLine}
+          scale={1}
+          rotateX={8}
+          rotateY={-10}
+        />
+
+        {/* Feature Connection Badge */}
         <div
           style={{
+            backgroundColor: "rgba(10, 15, 30, 0.9)",
+            border: `1.5px solid ${COLORS.lime}`,
+            borderRadius: 20,
+            padding: "16px 28px",
             display: "flex",
-            flexDirection: "column",
+            alignItems: "center",
             gap: 16,
-            transform: `scale(${editorEnter})`,
-            opacity: editorEnter,
+            boxShadow: "0 12px 24px rgba(0,0,0,0.6)",
           }}
         >
-          <CodeEditor filename="KasirLogic.ts" lines={codeLines} width={760} />
-
-          {/* Tech Stack Pills */}
-          <div style={{display: "flex", gap: 12}}>
-            {[
-              {name: "TypeScript", color: COLORS.blue},
-              {name: "React Native", color: COLORS.lime},
-              {name: "VS Code Editor", color: COLORS.white},
-              {name: "Live Simulator", color: COLORS.lime},
-            ].map((tech) => (
-              <div
-                key={tech.name}
-                style={{
-                  padding: "6px 14px",
-                  backgroundColor: COLORS.card,
-                  border: `1.5px solid ${COLORS.stroke}`,
-                  borderRadius: 8,
-                  fontFamily: FONT_CODE,
-                  fontSize: 12,
-                  color: tech.color,
-                  fontWeight: 700,
-                }}
-              >
-                ● {tech.name}
-              </div>
-            ))}
+          <div style={{fontSize: 28}}>⚡</div>
+          <div>
+            <div style={{fontFamily: FONT_CODE, fontSize: 15, color: COLORS.lime, fontWeight: 700}}>
+              Logic → UI Integration: Active
+            </div>
+            <div style={{fontFamily: FONT_CODE, fontSize: 12, color: COLORS.muted}}>
+              Fungsi calculateTotal() menghubungkan katalog & total keranjang
+            </div>
           </div>
         </div>
+      </div>
 
-        {/* Live Linking Graphic (Panah Interaktif) */}
-        <div style={{display: "flex", flexDirection: "column", alignItems: "center", gap: 6}}>
-          <div
-            style={{
-              padding: "6px 14px",
-              backgroundColor: COLORS.lime,
-              borderRadius: 8,
-              color: COLORS.ink,
-              fontFamily: FONT_CODE,
-              fontSize: 12,
-              fontWeight: 700,
-            }}
-          >
-            LIVE COMPILING
-          </div>
-          <span style={{color: COLORS.lime, fontSize: 24}}>→</span>
-        </div>
+      <Stepper activeStep={3} />
 
-        {/* KANAN: PHONE MOCKUP MENAMPILKAN HASIL REALTIME */}
-        <div
-          style={{
-            transform: `scale(${phoneEnter})`,
-            opacity: phoneEnter,
-          }}
-        >
-          <PhoneMockup
-            screen="catalog"
-            cartCount={activeLineIndex >= 5 ? 3 : 1}
-            highlightItemIndex={activeLineIndex % 3}
-          />
+      {/* Subtitle Bar at Bottom */}
+      <div
+        style={{
+          position: "absolute",
+          bottom: 220,
+          left: 60,
+          right: 60,
+          backgroundColor: "rgba(7, 11, 36, 0.9)",
+          border: `1.5px solid ${COLORS.stroke}`,
+          padding: "16px 24px",
+          borderRadius: 20,
+          textAlign: "center",
+          zIndex: 70,
+        }}
+      >
+        <div style={{fontFamily: FONT_CODE, fontSize: 20, color: COLORS.white}}>
+          "{currentSub}"
         </div>
       </div>
     </div>

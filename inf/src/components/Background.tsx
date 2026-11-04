@@ -1,101 +1,102 @@
 import React from "react";
-import {AbsoluteFill, useCurrentFrame} from "remotion";
-import {COLORS} from "../theme";
+import {useCurrentFrame} from "remotion";
+import {COLORS, CANVAS} from "../theme";
 
 interface BackgroundProps {
-  sceneIndex?: number;
+  glowColor?: string;
+  gridOpacity?: number;
 }
 
-export const Background: React.FC<BackgroundProps> = ({sceneIndex = 0}) => {
+export const Background: React.FC<BackgroundProps> = ({
+  glowColor = "rgba(46, 59, 255, 0.18)",
+  gridOpacity = 0.08,
+}) => {
   const frame = useCurrentFrame();
 
-  // Floating idle motion (fungsi sinus murni dari frame, tanpa Math.random)
-  const float1 = Math.sin((frame + sceneIndex * 20) * 0.05) * 8;
-  const float2 = Math.cos((frame + sceneIndex * 15) * 0.04) * 6;
-  const float3 = Math.sin((frame + sceneIndex * 30) * 0.06) * 10;
-  const starPulse = 0.5 + 0.5 * Math.sin(frame * 0.08);
-
-  // Posisi 3 decor mengambang (mod 4)
-  const decorPositions = [
-    {star: [120, 100], circle: [1800, 140], pill: [1750, 960]},
-    {star: [1820, 120], circle: [100, 980], pill: [240, 990]},
-    {star: [140, 960], circle: [1780, 940], pill: [160, 120]},
-    {star: [1740, 100], circle: [140, 160], pill: [1820, 980]},
-  ][sceneIndex % 4];
+  // Pure deterministic 3D particle drift
+  const driftY = (frame * 0.4) % 64;
+  const floatA = Math.sin(frame * 0.04) * 18;
+  const floatB = Math.cos(frame * 0.03) * 22;
 
   return (
-    <AbsoluteFill style={{backgroundColor: COLORS.bg, overflow: "hidden"}}>
-      <svg
-        width={1920}
-        height={1080}
-        viewBox="0 0 1920 1080"
-        style={{position: "absolute", top: 0, left: 0}}
-      >
-        <defs>
-          <pattern
-            id={`bg-grid-${sceneIndex}`}
-            width={48}
-            height={48}
-            patternUnits="userSpaceOnUse"
-          >
-            <path
-              d="M 48 0 L 0 0 0 48"
-              fill="none"
-              stroke="#FFFFFF"
-              strokeOpacity={0.06}
-              strokeWidth={1}
-            />
-          </pattern>
-          <radialGradient
-            id={`bg-vignette-${sceneIndex}`}
-            cx="50%"
-            cy="50%"
-            r="75%"
-          >
-            <stop offset="50%" stopColor="#070B24" stopOpacity={0} />
-            <stop offset="100%" stopColor="#000000" stopOpacity={0.65} />
-          </radialGradient>
-        </defs>
+    <div
+      style={{
+        position: "absolute",
+        width: CANVAS.width,
+        height: CANVAS.height,
+        backgroundColor: COLORS.bg,
+        overflow: "hidden",
+        pointerEvents: "none",
+      }}
+    >
+      {/* Dynamic 3D depth background grid (64px) */}
+      <div
+        style={{
+          position: "absolute",
+          width: CANVAS.width + 128,
+          height: CANVAS.height + 128,
+          left: -64,
+          top: -64 + driftY,
+          backgroundImage: `
+            linear-gradient(to right, rgba(255, 255, 255, ${gridOpacity}) 1.5px, transparent 1.5px),
+            linear-gradient(to bottom, rgba(255, 255, 255, ${gridOpacity}) 1.5px, transparent 1.5px)
+          `,
+          backgroundSize: "64px 64px",
+        }}
+      />
 
-        {/* Latar Belakang & Grid */}
-        <rect width={1920} height={1080} fill={COLORS.bg} />
-        <rect width={1920} height={1080} fill={`url(#bg-grid-${sceneIndex})`} />
-        <rect width={1920} height={1080} fill={`url(#bg-vignette-${sceneIndex})`} />
+      {/* Radial Vignette & depth lighting */}
+      <div
+        style={{
+          position: "absolute",
+          width: "100%",
+          height: "100%",
+          background: `
+            radial-gradient(circle at 50% 35%, ${glowColor} 0%, rgba(7, 11, 36, 0) 65%),
+            radial-gradient(circle at 50% 85%, rgba(215, 255, 62, 0.06) 0%, rgba(7, 11, 36, 0) 50%),
+            radial-gradient(circle at 50% 50%, transparent 60%, rgba(0, 0, 0, 0.75) 100%)
+          `,
+        }}
+      />
 
-        {/* 3 Decor Mengambang (Sesuai agent-guide Section 1) */}
-        {/* 1. Bintang 4-titik putih */}
-        <g
-          transform={`translate(${decorPositions.star[0]} ${decorPositions.star[1] + float1})`}
-          opacity={starPulse}
-        >
-          <path
-            d="M 0 -14 L 3.5 -3.5 L 14 0 L 3.5 3.5 L 0 14 L -3.5 3.5 L -14 0 L -3.5 -3.5 Z"
-            fill={COLORS.white}
-          />
-        </g>
-
-        {/* 2. Lingkaran lime solid */}
-        <circle
-          cx={decorPositions.circle[0]}
-          cy={decorPositions.circle[1] + float2}
-          r={10}
-          fill={COLORS.lime}
-        />
-
-        {/* 3. Pil pixel biru beroutline putih */}
-        <g transform={`translate(${decorPositions.pill[0]} ${decorPositions.pill[1] + float3})`}>
-          <rect
-            x={-19}
-            y={-8}
-            width={38}
-            height={16}
-            rx={3}
-            fill={COLORS.blue}
-            stroke={COLORS.white}
-            strokeWidth={2.5}
-          />
-        </g>
-      </svg>
-    </AbsoluteFill>
+      {/* Floating 3D Geometric Depth Accents */}
+      <div
+        style={{
+          position: "absolute",
+          left: 80,
+          top: 360 + floatA,
+          width: 32,
+          height: 32,
+          border: `2px solid ${COLORS.lime}`,
+          transform: `rotate(${frame * 0.8}deg)`,
+          opacity: 0.35,
+        }}
+      />
+      <div
+        style={{
+          position: "absolute",
+          right: 90,
+          top: 680 + floatB,
+          width: 24,
+          height: 24,
+          borderRadius: "50%",
+          backgroundColor: COLORS.blue,
+          opacity: 0.4,
+        }}
+      />
+      <div
+        style={{
+          position: "absolute",
+          right: 120,
+          top: 1320 - floatA,
+          width: 48,
+          height: 8,
+          borderRadius: 4,
+          backgroundColor: COLORS.lime,
+          opacity: 0.3,
+          transform: `rotate(-15deg)`,
+        }}
+      />
+    </div>
   );
 };

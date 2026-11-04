@@ -1,63 +1,77 @@
 import React from "react";
-import {useCurrentFrame} from "remotion";
-import {COLORS, STEPS, clamp, backOut} from "../theme";
+import {COLORS, STEPS} from "../theme";
 import {FONT_CODE} from "../fonts";
 
 interface StepperProps {
-  activeStep?: number | null;
-  allLit?: boolean;
+  activeStep: number; // 1 to 5
 }
 
-export const Stepper: React.FC<StepperProps> = ({activeStep = null, allLit = false}) => {
-  const frame = useCurrentFrame();
-  const enter = clamp(frame / 15);
-
+export const Stepper: React.FC<StepperProps> = ({activeStep}) => {
   return (
     <div
       style={{
+        position: "absolute",
+        bottom: 110,
+        left: 50,
+        right: 50,
         display: "flex",
-        justifyContent: "center",
+        justifyContent: "space-between",
         alignItems: "center",
-        gap: 16,
-        opacity: enter,
+        backgroundColor: "rgba(10, 15, 30, 0.85)",
+        border: `1.5px solid ${COLORS.stroke}`,
+        padding: "16px 20px",
+        borderRadius: 24,
+        zIndex: 60,
+        boxShadow: "0 16px 32px rgba(0,0,0,0.5)",
       }}
     >
       {STEPS.map((step) => {
-        const isActive = allLit || step.id === activeStep;
-        const isDone = activeStep !== null && step.id < activeStep;
-
-        // Punch animasi saat step aktif
-        const punch = isActive ? 1 + 0.08 * backOut(clamp((frame - 5) / 15)) : 1;
+        const isActive = step.id === activeStep;
+        const isPassed = step.id < activeStep;
 
         return (
           <div
             key={step.id}
             style={{
-              padding: "8px 20px",
-              borderRadius: 12,
-              backgroundColor: isActive
-                ? COLORS.lime
-                : isDone
-                ? COLORS.card2
-                : COLORS.card,
-              border: isActive
-                ? `2px solid ${COLORS.white}`
-                : isDone
-                ? `1.5px solid ${COLORS.lime}`
-                : `1.5px solid ${COLORS.stroke}`,
-              color: isActive ? COLORS.ink : isDone ? COLORS.lime : COLORS.muted,
-              fontFamily: FONT_CODE,
-              fontSize: 15,
-              fontWeight: 700,
-              letterSpacing: 1,
-              transform: `scale(${punch})`,
               display: "flex",
               alignItems: "center",
               gap: 8,
+              padding: "8px 16px",
+              borderRadius: 14,
+              backgroundColor: isActive
+                ? COLORS.lime
+                : isPassed
+                  ? COLORS.card2
+                  : "transparent",
+              border: isActive
+                ? `1.5px solid ${COLORS.lime}`
+                : isPassed
+                  ? `1.5px solid ${COLORS.stroke}`
+                  : `1px solid rgba(255,255,255,0.1)`,
+              transform: isActive ? "scale(1.05)" : "scale(1)",
+              transition: "all 0.2s ease",
             }}
           >
-            {isDone && !allLit && <span>✓</span>}
-            <span>{step.label}</span>
+            <span
+              style={{
+                fontFamily: FONT_CODE,
+                fontSize: 16,
+                fontWeight: 700,
+                color: isActive ? COLORS.ink : isPassed ? COLORS.lime : COLORS.muted,
+              }}
+            >
+              {isPassed ? "✓" : `0${step.id}`}
+            </span>
+            <span
+              style={{
+                fontFamily: FONT_CODE,
+                fontSize: 15,
+                fontWeight: 700,
+                color: isActive ? COLORS.ink : isPassed ? COLORS.white : COLORS.muted,
+              }}
+            >
+              {step.label.split(" ")[1]}
+            </span>
           </div>
         );
       })}

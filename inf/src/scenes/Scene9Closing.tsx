@@ -1,165 +1,150 @@
 import React from "react";
-import {useCurrentFrame} from "remotion";
+import {useCurrentFrame, interpolate} from "remotion";
 import {COLORS, backOut, clamp} from "../theme";
 import {Background} from "../components/Background";
 import {Header} from "../components/Header";
-import {FONT_CODE, FONT_HEADLINE, FONT_SERIF, FONT_BODY} from "../fonts";
+import {FONT_HEADLINE, FONT_SERIF, FONT_CODE, FONT_BODY} from "../fonts";
 
 export const Scene9Closing: React.FC = () => {
   const frame = useCurrentFrame();
 
-  const quoteEnter = backOut(clamp(frame / 20));
-  const stepsEnter = backOut(clamp((frame - 15) / 25));
+  const scalePillars = backOut(clamp(frame / 20), 1.3);
 
-  const stepsList = [
-    {no: "01", title: "Masalah & Ide", desc: "Observasi kebutuhan nyata"},
-    {no: "02", title: "Desain UI/UX", desc: "Rancang visual & alur"},
-    {no: "03", title: "Coding", desc: "Bangun fitur dengan kode"},
-    {no: "04", title: "Debugging", desc: "Perbaiki error sistem"},
-    {no: "05", title: "Testing & Rilis", desc: "Validasi produk final"},
+  const pillars = [
+    {num: "01", title: "Riset Masalah", desc: "Melihat kebutuhan di sekitar", icon: "💡"},
+    {num: "02", title: "Desain UI/UX", desc: "Merancang visual & alur", icon: "🎨"},
+    {num: "03", title: "Pengembangan", desc: "Menulis kode & logika", icon: "💻"},
+    {num: "04", title: "Pengujian", desc: "Memastikan stabilitas produk", icon: "🧪"},
   ];
 
+  // Subtitles
+  const sub1 = "Membuat aplikasi bukan hanya tentang menulis kode.";
+  const sub2 = "Ada proses perencanaan, desain, pengembangan, dan pengujian di dalamnya.";
+  const sub3 = "Teknologi bukan hanya untuk digunakan, tetapi bisa menjadi alat untuk menciptakan hal yang bermanfaat.";
+
+  const currentSub = frame < 120 ? sub1 : frame < 260 ? sub2 : sub3;
+
   return (
-    <div style={{width: 1920, height: 1080, position: "relative", overflow: "hidden"}}>
-      <Background sceneIndex={0} />
+    <div style={{position: "relative", width: "100%", height: "100%", overflow: "hidden"}}>
+      <Background glowColor="rgba(215, 255, 62, 0.22)" />
 
-      {/* Header */}
-      <div style={{position: "absolute", top: 60, left: 0, right: 0}}>
-        <Header
-          badge="KESIMPULAN PROYEK INFORMATIKA KELAS XII"
-          line1="DARI IDE MENJADI PRODUK DIGITAL"
-          line2="From an idea to a digital product."
-        />
-      </div>
+      <Header
+        category="KESIMPULAN AKHIR • INFORMATIKA KELAS XII"
+        line1="LEBIH DARI SEKADAR KODE"
+        line2="Menciptakan Solusi Digital Nyata"
+        tag="TAKEAWAY"
+      />
 
-      {/* Main Content Stage */}
+      {/* 4 Pillars Grid & Closing Quote */}
       <div
         style={{
           position: "absolute",
-          top: 260,
-          left: 140,
-          right: 140,
+          top: 380,
+          left: 50,
+          right: 50,
+          height: 1050,
           display: "flex",
           flexDirection: "column",
           alignItems: "center",
-          gap: 40,
+          justifyContent: "center",
+          gap: 28,
+          zIndex: 30,
         }}
       >
-        {/* RECAP 5 TAHAPAN PENGEMBANGAN */}
+        {/* 4 Pillars Monoliths */}
         <div
           style={{
-            width: "100%",
-            display: "flex",
-            justifyContent: "space-between",
+            display: "grid",
+            gridTemplateColumns: "1fr 1fr",
             gap: 16,
-            transform: `scale(${stepsEnter})`,
-            opacity: stepsEnter,
+            width: 760,
+            transform: `scale(${scalePillars})`,
           }}
         >
-          {stepsList.map((st) => (
+          {pillars.map((item) => (
             <div
-              key={st.no}
+              key={item.num}
               style={{
-                flex: 1,
-                padding: "20px 16px",
-                backgroundColor: COLORS.card,
-                border: `1.5px solid ${COLORS.stroke}`,
-                borderRadius: 16,
+                backgroundColor: "#0A0F2E",
+                border: `2px solid ${COLORS.stroke}`,
+                borderRadius: 24,
+                padding: 24,
                 display: "flex",
                 flexDirection: "column",
-                alignItems: "center",
-                textAlign: "center",
+                gap: 8,
+                boxShadow: "0 16px 32px rgba(0,0,0,0.6)",
               }}
             >
-              <div
-                style={{
-                  width: 36,
-                  height: 36,
-                  borderRadius: 18,
-                  backgroundColor: COLORS.lime,
-                  color: COLORS.ink,
-                  fontFamily: FONT_CODE,
-                  fontSize: 14,
-                  fontWeight: 700,
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  marginBottom: 10,
-                }}
-              >
-                {st.no}
+              <div style={{display: "flex", justifyContent: "space-between", alignItems: "center"}}>
+                <span style={{fontSize: 32}}>{item.icon}</span>
+                <span style={{fontFamily: FONT_CODE, fontSize: 13, color: COLORS.lime, fontWeight: 700}}>
+                  PILAR {item.num}
+                </span>
               </div>
-              <div style={{fontFamily: FONT_HEADLINE, fontSize: 16, color: COLORS.white, marginBottom: 4}}>
-                {st.title}
+              <div style={{fontFamily: FONT_HEADLINE, fontSize: 20, color: COLORS.white}}>
+                {item.title}
               </div>
-              <div style={{fontFamily: FONT_BODY, fontSize: 12, color: COLORS.muted}}>
-                {st.desc}
+              <div style={{fontFamily: FONT_BODY, fontSize: 13, color: COLORS.muted}}>
+                {item.desc}
               </div>
             </div>
           ))}
         </div>
 
-        {/* QUOTE CARD BESAR */}
+        {/* Closing Highlight Quote Card */}
         <div
           style={{
-            width: "100%",
-            padding: "36px 48px",
+            width: 760,
             backgroundColor: COLORS.card2,
-            border: `3px solid ${COLORS.lime}`,
-            borderRadius: 24,
+            border: `2.5px solid ${COLORS.lime}`,
+            borderRadius: 28,
+            padding: "28px 36px",
             textAlign: "center",
-            boxSizing: "border-box",
-            transform: `scale(${quoteEnter})`,
-            opacity: quoteEnter,
+            boxShadow: "0 20px 40px rgba(0,0,0,0.7), 0 0 32px rgba(215,255,62,0.25)",
           }}
         >
           <div
             style={{
               fontFamily: FONT_SERIF,
-              fontSize: 42,
+              fontSize: 36,
               fontStyle: "italic",
-              color: COLORS.white,
-              lineHeight: 1.4,
+              color: COLORS.lime,
+              lineHeight: 1.2,
             }}
           >
-            "Teknologi ada di tangan kita—bukan hanya untuk dinikmati,
-            <br />
-            tapi untuk <span style={{color: COLORS.lime}}>menciptakan sesuatu yang bermanfaat</span>."
+            "From an idea to a digital product."
           </div>
           <div
             style={{
               fontFamily: FONT_CODE,
               fontSize: 14,
-              color: COLORS.lime,
-              letterSpacing: 2,
-              marginTop: 20,
-              fontWeight: 700,
+              color: COLORS.white,
+              marginTop: 10,
+              letterSpacing: 1,
             }}
           >
-            BEHIND THE SCENES: MEMBUAT APLIKASI DARI NOL
+            PROYEK PEMBELAJARAN INFORMATIKA KELAS XII • BAB VIII
           </div>
         </div>
+      </div>
 
-        {/* IDENTITY FOOTER */}
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            gap: 20,
-            padding: "10px 24px",
-            backgroundColor: COLORS.card,
-            borderRadius: 12,
-            border: `1.5px solid ${COLORS.stroke}`,
-          }}
-        >
-          <span style={{fontFamily: FONT_CODE, fontSize: 13, color: COLORS.muted}}>Mata Pelajaran:</span>
-          <span style={{fontFamily: FONT_CODE, fontSize: 13, color: COLORS.white, fontWeight: 700}}>
-            Informatika Kelas XII · Bab VIII (Produk Digital & Kewirausahaan)
-          </span>
-          <span style={{color: COLORS.stroke}}>|</span>
-          <span style={{fontFamily: FONT_CODE, fontSize: 13, color: COLORS.lime, fontWeight: 700}}>
-            KasirSaku Proyek Akhir ✓
-          </span>
+      {/* Subtitle Bar at Bottom */}
+      <div
+        style={{
+          position: "absolute",
+          bottom: 140,
+          left: 60,
+          right: 60,
+          backgroundColor: "rgba(7, 11, 36, 0.9)",
+          border: `1.5px solid ${COLORS.stroke}`,
+          padding: "18px 24px",
+          borderRadius: 20,
+          textAlign: "center",
+          zIndex: 70,
+        }}
+      >
+        <div style={{fontFamily: FONT_CODE, fontSize: 20, color: COLORS.white}}>
+          "{currentSub}"
         </div>
       </div>
     </div>
