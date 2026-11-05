@@ -1,0 +1,19 @@
+Tugas Azzam Alfarisy, kelas 12 P 1 B.
+
+Kenapa Python menjadi bahasa favorit dalam pengembangan Artificial Intelligence?
+
+ChatGPT, sistem rekomendasi, hingga teknologi pengenalan gambar. Di balik banyak teknologi AI tersebut, ada satu bahasa pemrograman yang sangat populer: Python. Tapi, kenapa harus Python?
+
+Python adalah bahasa pemrograman yang banyak digunakan untuk membangun berbagai sistem AI. Mulai dari mengolah data, melatih model machine learning, hingga mengembangkan aplikasi berbasis kecerdasan buatan.
+
+Alasan pertama adalah sintaksnya relatif sederhana dan mudah dibaca. Ini membuat pengembang bisa lebih fokus pada logika program dan eksperimen, daripada menghabiskan banyak waktu menulis kode yang rumit.
+
+Alasan kedua adalah ekosistem library yang sangat besar. Pengembang tidak harus membuat semuanya dari nol. Ada TensorFlow dan PyTorch untuk deep learning, serta Scikit-learn untuk berbagai algoritma machine learning.
+
+Alasan ketiga adalah kemudahan dalam mengolah dan menganalisis data. Padahal, data merupakan salah satu komponen penting dalam machine learning. Python juga memiliki library seperti NumPy dan Pandas untuk membantu pekerjaan tersebut.
+
+Tapi ada satu hal yang perlu diketahui. Python tidak selalu menjadi bahasa yang paling cepat. Dalam banyak sistem AI, pekerjaan komputasi berat dapat dijalankan oleh komponen yang dioptimalkan menggunakan C, C++, atau GPU. Python sering menjadi penghubung yang memudahkan pengembang mengatur semuanya.
+
+Jadi, Python populer dalam pengembangan AI bukan karena selalu paling cepat, melainkan karena sintaksnya mudah dipahami, library-nya lengkap, dan ekosistemnya mendukung eksperimen serta pengembangan model AI.
+
+Teknologi AI tidak dibangun dalam satu bahasa saja. Namun, Python membuat proses pengembangannya jauh lebih mudah diakses.

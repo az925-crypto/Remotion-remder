@@ -5,17 +5,18 @@ Repositori ini khusus digunakan untuk proses rendering video **Remotion** menggu
 ## Alur Kerja & Struktur Direktori
 
 1. **Khusus Render Remotion**: Repositori ini difokuskan sebagai tempat pengerjaan dan render proyek-proyek Remotion.
-2. **Penyimpanan Konten yang Selesai**: Setiap kali proses produksi sebuah konten selesai (misalnya konten **a** sudah selesai dibuat dan selesai dirender), pindahkan seluruh berkas proyek **a** tersebut ke dalam folder/direktori tersendiri (misal: folder `a/`, `kalku/`, `inf/`, dst.).
+2. **Penyimpanan Konten yang Selesai**: Setiap kali proses produksi sebuah konten selesai (misalnya konten **a** sudah selesai dibuat dan selesai dirender), pindahkan seluruh berkas proyek **a** tersebut ke dalam folder/direktori tersendiri (misal: folder `a/`, `kalku/`, `inf/`, `tgs/`, dst.).
 
 ## Direktori Proyek
 
+- `tgs/` — Proyek video *"Kenapa Python Menjadi Bahasa Favorit dalam Pengembangan AI?"* (Tugas Informatika — Azzam Alfarisy Kelas 12P1B, 9:16 Portrait 1080x1920, ~175s).
 - `inf/` — Proyek video *"Behind the Scenes: Membuat Aplikasi dari Nol"* (Materi Pembelajaran Produk Digital — Informatika Kelas XII, 16:9 1080p, 117s).
 - `kalku/` — Proyek video tutorial kalkulator.
 
 ## Cara Render di GitHub Actions
 
-1. Buka tab **Actions** di repositori GitHub ini.
+1. Buka tab **Actions** di repositori GitHub ini (`https://github.com/az925-crypto/Remotion-remder`).
 2. Pilih workflow **Render Remotion Video**.
 3. Klik tombol **Run workflow**.
-4. Pilih folder proyek yang ingin dirender (`inf` atau `kalku`) dan komposisi (default: `Main`).
+4. Pilih folder proyek yang ingin dirender (`tgs`, `inf`, atau `kalku`) dan komposisi (default: `Main`).
 5. Tunggu proses render selesai, lalu unduh file `.mp4` hasil render dari bagian **Artifacts**.
