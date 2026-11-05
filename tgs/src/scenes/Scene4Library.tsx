@@ -13,22 +13,22 @@ export const Scene4Library: React.FC = () => {
 
   // Entrance springs
   const tfSpring = spring({frame: frame - 20, fps, config: {damping: 12}});
-  const torchSpring = spring({frame: frame - 160, fps, config: {damping: 12}});
-  const sklearnSpring = spring({frame: frame - 300, fps, config: {damping: 12}});
+  const torchSpring = spring({frame: frame - 90, fps, config: {damping: 12}});
+  const sklearnSpring = spring({frame: frame - 160, fps, config: {damping: 12}});
 
-  // Convergence to ecosystem center in final phase (frame 500+)
-  const convergeProgress = interpolate(frame, [500, 580], [0, 1], {
+  // Convergence to ecosystem center in final phase (frame 280+)
+  const convergeProgress = interpolate(frame, [280, 350], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
 
   const getSub = () => {
-    if (frame < 260) {
+    if (frame < 140) {
       return {
-        text: "Alasan kedua adalah ekosistem library yang sangat besar. Tak perlu membuat dari nol...",
+        text: "Alasan kedua adalah ekosistem library yang sangat besar. Pengembang tak harus buat dari nol...",
         words: ["ekosistem library", "dari nol"],
       };
-    } else if (frame < 520) {
+    } else if (frame < 320) {
       return {
         text: "Ada TensorFlow dan PyTorch untuk Deep Learning, serta Scikit-learn untuk Machine Learning.",
         words: ["TensorFlow", "PyTorch", "Deep Learning", "Scikit-learn", "Machine Learning"],
@@ -64,11 +64,11 @@ export const Scene4Library: React.FC = () => {
           display: "flex",
           flexDirection: "column",
           alignItems: "center",
-          gap: 24,
+          gap: 20,
           marginTop: -60,
         }}
       >
-        <div style={{textAlign: "center", marginBottom: 8}}>
+        <div style={{textAlign: "center", marginBottom: 6}}>
           <div
             style={{
               display: "inline-block",
@@ -79,7 +79,7 @@ export const Scene4Library: React.FC = () => {
               fontSize: 20,
               padding: "6px 16px",
               borderRadius: 20,
-              marginBottom: 10,
+              marginBottom: 8,
               fontWeight: 700,
             }}
           >
@@ -105,33 +105,33 @@ export const Scene4Library: React.FC = () => {
             backgroundColor: COLORS.bgCard,
             border: `1.5px solid #FF6F00`,
             borderRadius: 24,
-            padding: "24px 32px",
+            padding: "20px 30px",
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
             boxShadow: "0 12px 30px rgba(255, 111, 0, 0.15)",
           }}
         >
-          <div style={{display: "flex", alignItems: "center", gap: 20}}>
+          <div style={{display: "flex", alignItems: "center", gap: 18}}>
             <div
               style={{
-                width: 68,
-                height: 68,
-                borderRadius: 18,
+                width: 60,
+                height: 60,
+                borderRadius: 16,
                 backgroundColor: "rgba(255, 111, 0, 0.2)",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                fontSize: 32,
+                fontSize: 30,
               }}
             >
               🟧
             </div>
             <div>
-              <div style={{fontFamily: FONT_HEADLINE, fontSize: 32, color: "#FFA000"}}>
+              <div style={{fontFamily: FONT_HEADLINE, fontSize: 30, color: "#FFA000"}}>
                 TensorFlow
               </div>
-              <div style={{fontFamily: FONT_BODY, fontSize: 20, color: COLORS.textMuted}}>
+              <div style={{fontFamily: FONT_BODY, fontSize: 18, color: COLORS.textMuted}}>
                 Neural Network & Enterprise AI Production
               </div>
             </div>
@@ -139,10 +139,10 @@ export const Scene4Library: React.FC = () => {
           <div
             style={{
               fontFamily: FONT_CODE,
-              fontSize: 18,
+              fontSize: 16,
               color: "#FFA000",
               backgroundColor: "rgba(255, 111, 0, 0.15)",
-              padding: "8px 16px",
+              padding: "6px 14px",
               borderRadius: 12,
               fontWeight: 700,
             }}
@@ -159,33 +159,33 @@ export const Scene4Library: React.FC = () => {
             backgroundColor: COLORS.bgCard,
             border: `1.5px solid #EE4C2C`,
             borderRadius: 24,
-            padding: "24px 32px",
+            padding: "20px 30px",
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
             boxShadow: "0 12px 30px rgba(238, 76, 44, 0.15)",
           }}
         >
-          <div style={{display: "flex", alignItems: "center", gap: 20}}>
+          <div style={{display: "flex", alignItems: "center", gap: 18}}>
             <div
               style={{
-                width: 68,
-                height: 68,
-                borderRadius: 18,
+                width: 60,
+                height: 60,
+                borderRadius: 16,
                 backgroundColor: "rgba(238, 76, 44, 0.2)",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                fontSize: 32,
+                fontSize: 30,
               }}
             >
               🔥
             </div>
             <div>
-              <div style={{fontFamily: FONT_HEADLINE, fontSize: 32, color: "#FF6E40"}}>
+              <div style={{fontFamily: FONT_HEADLINE, fontSize: 30, color: "#FF6E40"}}>
                 PyTorch
               </div>
-              <div style={{fontFamily: FONT_BODY, fontSize: 20, color: COLORS.textMuted}}>
+              <div style={{fontFamily: FONT_BODY, fontSize: 18, color: COLORS.textMuted}}>
                 Dynamic Tensors & Academic AI Research
               </div>
             </div>
@@ -193,10 +193,10 @@ export const Scene4Library: React.FC = () => {
           <div
             style={{
               fontFamily: FONT_CODE,
-              fontSize: 18,
+              fontSize: 16,
               color: "#FF6E40",
               backgroundColor: "rgba(238, 76, 44, 0.15)",
-              padding: "8px 16px",
+              padding: "6px 14px",
               borderRadius: 12,
               fontWeight: 700,
             }}
@@ -213,33 +213,33 @@ export const Scene4Library: React.FC = () => {
             backgroundColor: COLORS.bgCard,
             border: `1.5px solid #3499CD`,
             borderRadius: 24,
-            padding: "24px 32px",
+            padding: "20px 30px",
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
             boxShadow: "0 12px 30px rgba(52, 153, 205, 0.15)",
           }}
         >
-          <div style={{display: "flex", alignItems: "center", gap: 20}}>
+          <div style={{display: "flex", alignItems: "center", gap: 18}}>
             <div
               style={{
-                width: 68,
-                height: 68,
-                borderRadius: 18,
+                width: 60,
+                height: 60,
+                borderRadius: 16,
                 backgroundColor: "rgba(52, 153, 205, 0.2)",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                fontSize: 32,
+                fontSize: 30,
               }}
             >
               📐
             </div>
             <div>
-              <div style={{fontFamily: FONT_HEADLINE, fontSize: 32, color: "#00E5FF"}}>
+              <div style={{fontFamily: FONT_HEADLINE, fontSize: 30, color: "#00E5FF"}}>
                 Scikit-learn
               </div>
-              <div style={{fontFamily: FONT_BODY, fontSize: 20, color: COLORS.textMuted}}>
+              <div style={{fontFamily: FONT_BODY, fontSize: 18, color: COLORS.textMuted}}>
                 Klasifikasi, Regresi, & Klastering Klasik
               </div>
             </div>
@@ -247,10 +247,10 @@ export const Scene4Library: React.FC = () => {
           <div
             style={{
               fontFamily: FONT_CODE,
-              fontSize: 18,
+              fontSize: 16,
               color: "#00E5FF",
               backgroundColor: "rgba(52, 153, 205, 0.15)",
-              padding: "8px 16px",
+              padding: "6px 14px",
               borderRadius: 12,
               fontWeight: 700,
             }}
@@ -260,17 +260,17 @@ export const Scene4Library: React.FC = () => {
         </div>
 
         {/* Central Converged Badge */}
-        {frame >= 480 && (
+        {frame >= 280 && (
           <div
             style={{
-              marginTop: 16,
+              marginTop: 12,
               opacity: convergeProgress,
               transform: `scale(${0.9 + 0.1 * convergeProgress})`,
               width: "100%",
               backgroundColor: "rgba(10, 20, 50, 0.95)",
               border: `2px solid ${COLORS.yellow}`,
               borderRadius: 24,
-              padding: "22px 32px",
+              padding: "20px 32px",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
@@ -278,8 +278,8 @@ export const Scene4Library: React.FC = () => {
               boxShadow: `0 0 35px rgba(255, 214, 0, 0.35)`,
             }}
           >
-            <PythonIcon size={52} />
-            <div style={{fontFamily: FONT_HEADLINE, fontSize: 30, color: COLORS.yellow}}>
+            <PythonIcon size={48} />
+            <div style={{fontFamily: FONT_HEADLINE, fontSize: 28, color: COLORS.yellow}}>
               PYTHON ECOSYSTEM INTEGRATION
             </div>
           </div>

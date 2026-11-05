@@ -10,25 +10,19 @@ export const Scene3Sintaks: React.FC = () => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
 
-  // Step 1: Line 1 appears (frame 0)
-  // Step 2: Line 2 appears (frame 120)
-  // Step 3: Numbers cards appear (frame 220)
-  // Step 4: Line 3 appears & numbers morph to squared (frame 380)
-  // Step 5: Output appears (frame 520)
-
   const line1Visible = frame >= 20;
-  const line2Visible = frame >= 140;
-  const line3Visible = frame >= 260;
+  const line2Visible = frame >= 100;
+  const line3Visible = frame >= 180;
 
-  // Number morphing progress from frame 380 to 480
-  const isMorphDone = frame >= 460;
-  const morphProgress = interpolate(frame, [380, 460], [0, 1], {
+  // Number morphing progress from frame 260 to 360
+  const isMorphDone = frame >= 360;
+  const morphProgress = interpolate(frame, [260, 360], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
 
   const outputSpring = spring({
-    frame: frame - 500,
+    frame: frame - 400,
     fps,
     config: {damping: 12},
   });
@@ -38,12 +32,12 @@ export const Scene3Sintaks: React.FC = () => {
 
   // Subtitles
   const getSub = () => {
-    if (frame < 260) {
+    if (frame < 180) {
       return {
         text: "Alasan pertama adalah sintaksnya relatif sederhana dan mudah dibaca...",
         words: ["sederhana", "mudah dibaca"],
       };
-    } else if (frame < 500) {
+    } else if (frame < 360) {
       return {
         text: "Pengembang bisa fokus pada logika program dan eksperimen tanpa terbebani kode rumit.",
         words: ["logika program", "eksperimen"],
@@ -79,7 +73,7 @@ export const Scene3Sintaks: React.FC = () => {
           display: "flex",
           flexDirection: "column",
           alignItems: "center",
-          gap: 36,
+          gap: 32,
           marginTop: -60,
         }}
       >
@@ -189,14 +183,14 @@ export const Scene3Sintaks: React.FC = () => {
         </div>
 
         {/* Visual Morphing Elements */}
-        {frame >= 200 && (
+        {frame >= 140 && (
           <div
             style={{
               width: "100%",
               display: "flex",
               flexDirection: "column",
               alignItems: "center",
-              gap: 20,
+              gap: 18,
             }}
           >
             <div style={{fontFamily: FONT_CODE, fontSize: 20, color: COLORS.textMuted}}>
@@ -214,9 +208,9 @@ export const Scene3Sintaks: React.FC = () => {
                   <div
                     key={i}
                     style={{
-                      width: 120,
-                      height: 120,
-                      borderRadius: 24,
+                      width: 110,
+                      height: 110,
+                      borderRadius: 22,
                       backgroundColor: COLORS.bgCard,
                       border: `2px solid ${itemColor}`,
                       display: "flex",
@@ -231,7 +225,7 @@ export const Scene3Sintaks: React.FC = () => {
                     <span
                       style={{
                         fontFamily: FONT_HEADLINE,
-                        fontSize: 42,
+                        fontSize: 38,
                         color: COLORS.white,
                       }}
                     >
@@ -240,7 +234,7 @@ export const Scene3Sintaks: React.FC = () => {
                     <span
                       style={{
                         fontFamily: FONT_CODE,
-                        fontSize: 16,
+                        fontSize: 15,
                         color: itemColor,
                       }}
                     >
@@ -254,7 +248,7 @@ export const Scene3Sintaks: React.FC = () => {
         )}
 
         {/* Terminal Output */}
-        {frame >= 500 && (
+        {frame >= 400 && (
           <div
             style={{
               transform: `scale(${outputSpring})`,

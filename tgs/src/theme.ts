@@ -2,25 +2,26 @@
  * Theme & Canvas Configuration
  * TechLearn: Kenapa Python Menjadi Bahasa Favorit dalam Pengembangan AI?
  * Format: 9:16 Portrait (1080 x 1920, 30 FPS)
+ * Durasi disinkronkan presisi dengan ElevenLabs Voice: 117.7s (~3540 frames)
  */
 
 export const CANVAS = {
   width: 1080,
   height: 1920,
   fps: 30,
-  totalFrames: 5250, // 175s (~2m 55s)
+  totalFrames: 3540, // 118s (Audio: 117.7s)
 } as const;
 
 export const DURATIONS = {
-  scene0Intro: 180,       // 0:00 - 0:06 (6s)
-  scene1Hook: 420,        // 0:06 - 0:20 (14s)
-  scene2Hubungan: 660,    // 0:20 - 0:42 (22s)
-  scene3Sintaks: 750,     // 0:42 - 1:07 (25s)
-  scene4Library: 840,     // 1:07 - 1:35 (28s)
-  scene5Data: 750,        // 1:35 - 2:00 (25s)
-  scene6Perf: 750,        // 2:00 - 2:25 (25s)
-  scene7Summary: 600,     // 2:25 - 2:45 (20s)
-  scene8Outro: 300,       // 2:45 - 2:55 (10s)
+  scene0Intro: 210,       // 0.0s - 7.0s (7s)
+  scene1Hook: 300,        // 7.0s - 17.0s (10s)
+  scene2Hubungan: 435,    // 17.0s - 31.5s (14.5s)
+  scene3Sintaks: 570,     // 31.5s - 50.5s (19.0s)
+  scene4Library: 510,     // 50.5s - 67.5s (17.0s)
+  scene5Data: 480,        // 67.5s - 83.5s (16.0s)
+  scene6Perf: 510,        // 83.5s - 100.5s (17.0s)
+  scene7Summary: 300,     // 100.5s - 110.5s (10.0s)
+  scene8Outro: 225,       // 110.5s - 118.0s (7.5s)
 } as const;
 
 export const COLORS = {

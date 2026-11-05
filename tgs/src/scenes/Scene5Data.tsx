@@ -10,19 +10,19 @@ export const Scene5Data: React.FC = () => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
 
-  // Phase 1 (0-220f): Data Table (Pandas / Raw Data)
-  // Phase 2 (220-450f): Visual Bar Chart
-  // Phase 3 (450-750f): Clustered Scatter Points (Pattern / K-Means)
+  // Phase 1 (0-150f): Data Table (Pandas / Raw Data)
+  // Phase 2 (150-310f): Visual Bar Chart
+  // Phase 3 (310-480f): Clustered Scatter Points (Pattern / K-Means)
 
-  const mode = frame < 240 ? "table" : frame < 480 ? "chart" : "cluster";
+  const mode = frame < 150 ? "table" : frame < 310 ? "chart" : "cluster";
 
   const getSub = () => {
-    if (frame < 260) {
+    if (frame < 150) {
       return {
         text: "Alasan ketiga adalah kemudahan dalam mengolah dan menganalisis data...",
         words: ["mengolah", "menganalisis data"],
       };
-    } else if (frame < 520) {
+    } else if (frame < 310) {
       return {
         text: "Data merupakan fondasi utama AI. Library seperti NumPy dan Pandas membuat analisis begitu cepat.",
         words: ["fondasi utama AI", "NumPy", "Pandas"],
@@ -58,7 +58,7 @@ export const Scene5Data: React.FC = () => {
           display: "flex",
           flexDirection: "column",
           alignItems: "center",
-          gap: 28,
+          gap: 24,
           marginTop: -60,
         }}
       >
@@ -132,11 +132,11 @@ export const Scene5Data: React.FC = () => {
         <div
           style={{
             width: "100%",
-            height: 540,
+            height: 520,
             backgroundColor: COLORS.bgCard,
             border: `1.5px solid ${COLORS.borderCard}`,
             borderRadius: 28,
-            padding: 32,
+            padding: 30,
             boxShadow: "0 20px 50px rgba(0,0,0,0.5)",
             position: "relative",
             display: "flex",
@@ -224,17 +224,17 @@ export const Scene5Data: React.FC = () => {
                   display: "flex",
                   alignItems: "flex-end",
                   gap: 32,
-                  height: 340,
+                  height: 330,
                   width: "80%",
                   borderBottom: `2px solid ${COLORS.textMuted}`,
                   paddingBottom: 8,
                 }}
               >
                 {[
-                  {val: 280, label: "Epoch 1", color: COLORS.blue},
-                  {val: 220, label: "Epoch 2", color: COLORS.blue},
-                  {val: 170, label: "Epoch 3", color: COLORS.cyan},
-                  {val: 110, label: "Epoch 4", color: COLORS.cyan},
+                  {val: 270, label: "Epoch 1", color: COLORS.blue},
+                  {val: 210, label: "Epoch 2", color: COLORS.blue},
+                  {val: 160, label: "Epoch 3", color: COLORS.cyan},
+                  {val: 100, label: "Epoch 4", color: COLORS.cyan},
                   {val: 45, label: "Final Loss", color: COLORS.green},
                 ].map((bar, i) => (
                   <div
@@ -295,7 +295,7 @@ export const Scene5Data: React.FC = () => {
                 const angle = (i / 14) * Math.PI * 2;
                 const r = 40 + (i % 3) * 25;
                 const x = 240 + Math.cos(angle) * r;
-                const y = 260 + Math.sin(angle) * r;
+                const y = 250 + Math.sin(angle) * r;
                 return (
                   <div
                     key={`c1-${i}`}
@@ -318,7 +318,7 @@ export const Scene5Data: React.FC = () => {
                 const angle = (i / 14) * Math.PI * 2;
                 const r = 40 + (i % 3) * 25;
                 const x = 560 + Math.cos(angle) * r;
-                const y = 240 + Math.sin(angle) * r;
+                const y = 230 + Math.sin(angle) * r;
                 return (
                   <div
                     key={`c2-${i}`}

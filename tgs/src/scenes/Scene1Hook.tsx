@@ -11,28 +11,28 @@ export const Scene1Hook: React.FC = () => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
 
-  // Phase 1 (0-110f): Chatbot
-  // Phase 2 (110-220f): Recommendation System
-  // Phase 3 (220-310f): Computer Vision
-  // Phase 4 (310-420f): Convergence into Python + Big Title "WHY PYTHON FOR AI?"
+  // Phase 1 (0-75f): Chatbot
+  // Phase 2 (75-150f): Recommendation System
+  // Phase 3 (150-220f): Computer Vision
+  // Phase 4 (220-300f): Convergence into Python + Big Title "WHY PYTHON FOR AI?"
 
-  const phase = frame < 110 ? 1 : frame < 220 ? 2 : frame < 310 ? 3 : 4;
+  const phase = frame < 75 ? 1 : frame < 150 ? 2 : frame < 220 ? 3 : 4;
 
   // Title bounce in Phase 4
   const titleSpring = spring({
-    frame: frame - 310,
+    frame: frame - 220,
     fps,
     config: {damping: 10, mass: 0.7},
   });
 
-  // Current subtitle text based on narration timeline
+  // Subtitle timing aligned with ElevenLabs VO
   const subtitleInfo = () => {
-    if (frame < 110) {
+    if (frame < 75) {
       return {
         text: "ChatGPT, sistem rekomendasi, hingga teknologi pengenalan gambar...",
         words: ["ChatGPT", "rekomendasi", "pengenalan gambar"],
       };
-    } else if (frame < 260) {
+    } else if (frame < 190) {
       return {
         text: "Di balik banyak teknologi AI tersebut, ada satu bahasa yang sangat populer: Python.",
         words: ["teknologi AI", "Python"],
@@ -226,7 +226,7 @@ export const Scene1Hook: React.FC = () => {
             <div
               style={{
                 position: "absolute",
-                top: `${(frame * 4) % 520}px`,
+                top: `${(frame * 6) % 520}px`,
                 left: 0,
                 right: 0,
                 height: 4,

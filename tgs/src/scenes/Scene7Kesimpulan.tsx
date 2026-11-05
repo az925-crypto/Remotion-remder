@@ -11,14 +11,14 @@ export const Scene7Kesimpulan: React.FC = () => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
 
-  const badge1Spring = spring({frame: frame - 20, fps, config: {damping: 12}});
-  const badge2Spring = spring({frame: frame - 100, fps, config: {damping: 12}});
-  const badge3Spring = spring({frame: frame - 180, fps, config: {damping: 12}});
+  const badge1Spring = spring({frame: frame - 15, fps, config: {damping: 12}});
+  const badge2Spring = spring({frame: frame - 60, fps, config: {damping: 12}});
+  const badge3Spring = spring({frame: frame - 105, fps, config: {damping: 12}});
 
-  const finalSpring = spring({frame: frame - 320, fps, config: {damping: 10, mass: 0.8}});
+  const finalSpring = spring({frame: frame - 160, fps, config: {damping: 10, mass: 0.8}});
 
   const getSub = () => {
-    if (frame < 300) {
+    if (frame < 150) {
       return {
         text: "Jadi, Python populer bukan karena paling cepat, melainkan sintaksnya mudah dipahami...",
         words: ["populer", "mudah dipahami"],
@@ -54,7 +54,7 @@ export const Scene7Kesimpulan: React.FC = () => {
           display: "flex",
           flexDirection: "column",
           alignItems: "center",
-          gap: 32,
+          gap: 24,
           marginTop: -60,
         }}
       >
@@ -69,7 +69,7 @@ export const Scene7Kesimpulan: React.FC = () => {
               fontSize: 20,
               padding: "6px 16px",
               borderRadius: 20,
-              marginBottom: 10,
+              marginBottom: 8,
               fontWeight: 700,
             }}
           >
@@ -88,8 +88,8 @@ export const Scene7Kesimpulan: React.FC = () => {
         </div>
 
         {/* Center Python Symbol */}
-        <div style={{position: "relative", margin: "10px 0"}}>
-          <PythonIcon size={130} />
+        <div style={{position: "relative", margin: "6px 0"}}>
+          <PythonIcon size={120} />
         </div>
 
         {/* 3 Pillar Cards */}
@@ -98,7 +98,7 @@ export const Scene7Kesimpulan: React.FC = () => {
             width: "100%",
             display: "flex",
             flexDirection: "column",
-            gap: 18,
+            gap: 16,
           }}
         >
           {/* Pillar 1 */}
@@ -109,19 +109,19 @@ export const Scene7Kesimpulan: React.FC = () => {
               backgroundColor: COLORS.bgCard,
               border: `1.5px solid ${COLORS.yellow}`,
               borderRadius: 20,
-              padding: "20px 28px",
+              padding: "18px 26px",
               display: "flex",
               alignItems: "center",
               gap: 20,
               boxShadow: "0 8px 24px rgba(255, 214, 0, 0.15)",
             }}
           >
-            <span style={{fontSize: 32}}>✨</span>
+            <span style={{fontSize: 30}}>✨</span>
             <div>
-              <div style={{fontFamily: FONT_HEADLINE, fontSize: 26, color: COLORS.yellow}}>
+              <div style={{fontFamily: FONT_HEADLINE, fontSize: 24, color: COLORS.yellow}}>
                 1. EASY TO READ & EXPERIMENT
               </div>
-              <div style={{fontFamily: FONT_BODY, fontSize: 18, color: COLORS.textMuted}}>
+              <div style={{fontFamily: FONT_BODY, fontSize: 17, color: COLORS.textMuted}}>
                 Sintaks ekspresif yang ramah logika dan mempercepat prototipe.
               </div>
             </div>
@@ -135,19 +135,19 @@ export const Scene7Kesimpulan: React.FC = () => {
               backgroundColor: COLORS.bgCard,
               border: `1.5px solid ${COLORS.cyan}`,
               borderRadius: 20,
-              padding: "20px 28px",
+              padding: "18px 26px",
               display: "flex",
               alignItems: "center",
               gap: 20,
               boxShadow: "0 8px 24px rgba(0, 229, 255, 0.15)",
             }}
           >
-            <span style={{fontSize: 32}}>🌐</span>
+            <span style={{fontSize: 30}}>🌐</span>
             <div>
-              <div style={{fontFamily: FONT_HEADLINE, fontSize: 26, color: COLORS.cyan}}>
+              <div style={{fontFamily: FONT_HEADLINE, fontSize: 24, color: COLORS.cyan}}>
                 2. RICH & MATURE ECOSYSTEM
               </div>
-              <div style={{fontFamily: FONT_BODY, fontSize: 18, color: COLORS.textMuted}}>
+              <div style={{fontFamily: FONT_BODY, fontSize: 17, color: COLORS.textMuted}}>
                 Dukungan pustaka standar emas industri (TensorFlow, PyTorch, Scikit-learn).
               </div>
             </div>
@@ -161,19 +161,19 @@ export const Scene7Kesimpulan: React.FC = () => {
               backgroundColor: COLORS.bgCard,
               border: `1.5px solid ${COLORS.blue}`,
               borderRadius: 20,
-              padding: "20px 28px",
+              padding: "18px 26px",
               display: "flex",
               alignItems: "center",
               gap: 20,
               boxShadow: "0 8px 24px rgba(41, 121, 255, 0.15)",
             }}
           >
-            <span style={{fontSize: 32}}>📊</span>
+            <span style={{fontSize: 30}}>📊</span>
             <div>
-              <div style={{fontFamily: FONT_HEADLINE, fontSize: 26, color: COLORS.blue}}>
+              <div style={{fontFamily: FONT_HEADLINE, fontSize: 24, color: COLORS.blue}}>
                 3. POWERFUL DATA & AI TOOLS
               </div>
-              <div style={{fontFamily: FONT_BODY, fontSize: 18, color: COLORS.textMuted}}>
+              <div style={{fontFamily: FONT_BODY, fontSize: 17, color: COLORS.textMuted}}>
                 Pemrosesan data mulus lewat Pandas, NumPy, dan akselerasi GPU.
               </div>
             </div>
@@ -181,23 +181,23 @@ export const Scene7Kesimpulan: React.FC = () => {
         </div>
 
         {/* Final Conclusion Title */}
-        {frame >= 320 && (
+        {frame >= 160 && (
           <div
             style={{
               transform: `scale(${finalSpring})`,
-              marginTop: 10,
+              marginTop: 6,
               textAlign: "center",
               backgroundColor: "rgba(10, 20, 50, 0.9)",
               border: `2px solid ${COLORS.borderBright}`,
               borderRadius: 24,
-              padding: "16px 36px",
+              padding: "14px 32px",
               boxShadow: `0 0 35px rgba(0, 229, 255, 0.35)`,
             }}
           >
             <span
               style={{
                 fontFamily: FONT_HEADLINE,
-                fontSize: 34,
+                fontSize: 32,
                 color: COLORS.white,
                 letterSpacing: "0.05em",
               }}

@@ -13,29 +13,26 @@ export const Scene2Hubungan: React.FC = () => {
 
   // Animation progress for the pipeline
   const step1Spring = spring({frame, fps, config: {damping: 12}});
-  const step2Spring = spring({frame: frame - 120, fps, config: {damping: 12}});
-  const step3Spring = spring({frame: frame - 240, fps, config: {damping: 12}});
-  const step4Spring = spring({frame: frame - 380, fps, config: {damping: 12}});
+  const step2Spring = spring({frame: frame - 80, fps, config: {damping: 12}});
+  const step3Spring = spring({frame: frame - 180, fps, config: {damping: 12}});
+  const step4Spring = spring({frame: frame - 280, fps, config: {damping: 12}});
 
-  // Data flow pulse
-  const dataFlowOffset = (frame * 6) % 180;
-
-  // Subtitle timing
+  // Subtitle timing aligned with ElevenLabs VO
   const getSub = () => {
-    if (frame < 220) {
+    if (frame < 140) {
       return {
-        text: "Python adalah bahasa pemrograman yang banyak digunakan untuk membangun sistem AI...",
+        text: "Python adalah bahasa pemrograman yang banyak digunakan untuk membangun berbagai sistem AI...",
         words: ["Python", "bahasa pemrograman", "sistem AI"],
       };
-    } else if (frame < 440) {
+    } else if (frame < 280) {
       return {
-        text: "Mulai dari mengolah data mentah hingga melatih model Machine Learning...",
-        words: ["mengolah data", "Machine Learning"],
+        text: "Mulai dari mengolah data, melatih model Machine Learning, hingga aplikasi kecerdasan buatan.",
+        words: ["mengolah data", "Machine Learning", "kecerdasan buatan"],
       };
     } else {
       return {
-        text: "Hingga akhirnya menghasilkan output berupa prediksi yang akurat.",
-        words: ["prediksi yang akurat"],
+        text: "Diagram alur: Data mentah diproses menjadi prediksi akurat melalui ekosistem Python.",
+        words: ["Data mentah", "prediksi akurat", "Python"],
       };
     }
   };
@@ -64,11 +61,11 @@ export const Scene2Hubungan: React.FC = () => {
           display: "flex",
           flexDirection: "column",
           alignItems: "center",
-          gap: 28,
+          gap: 24,
           marginTop: -60,
         }}
       >
-        <div style={{textAlign: "center", marginBottom: 12}}>
+        <div style={{textAlign: "center", marginBottom: 8}}>
           <h2
             style={{
               fontFamily: FONT_CODE,
@@ -98,9 +95,9 @@ export const Scene2Hubungan: React.FC = () => {
             transform: `scale(${step1Spring})`,
             width: "100%",
             backgroundColor: COLORS.bgCard,
-            border: `1.5px solid ${frame >= 120 ? COLORS.borderCard : COLORS.cyan}`,
+            border: `1.5px solid ${frame >= 80 ? COLORS.borderCard : COLORS.cyan}`,
             borderRadius: 24,
-            padding: "24px 32px",
+            padding: "20px 32px",
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
@@ -110,23 +107,23 @@ export const Scene2Hubungan: React.FC = () => {
           <div style={{display: "flex", alignItems: "center", gap: 20}}>
             <div
               style={{
-                width: 60,
-                height: 60,
+                width: 56,
+                height: 56,
                 borderRadius: 16,
                 backgroundColor: "rgba(0, 229, 255, 0.15)",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                fontSize: 30,
+                fontSize: 28,
               }}
             >
               📊
             </div>
             <div>
-              <div style={{fontFamily: FONT_HEADLINE, fontSize: 30, color: COLORS.white}}>
+              <div style={{fontFamily: FONT_HEADLINE, fontSize: 28, color: COLORS.white}}>
                 1. RAW DATA
               </div>
-              <div style={{fontFamily: FONT_BODY, fontSize: 20, color: COLORS.textMuted}}>
+              <div style={{fontFamily: FONT_BODY, fontSize: 18, color: COLORS.textMuted}}>
                 Dataset mentah: Gambar, Teks, & Angka
               </div>
             </div>
@@ -134,10 +131,10 @@ export const Scene2Hubungan: React.FC = () => {
           <div
             style={{
               fontFamily: FONT_CODE,
-              fontSize: 20,
+              fontSize: 18,
               color: COLORS.cyan,
               backgroundColor: "rgba(0, 229, 255, 0.1)",
-              padding: "6px 16px",
+              padding: "6px 14px",
               borderRadius: 12,
             }}
           >
@@ -146,9 +143,9 @@ export const Scene2Hubungan: React.FC = () => {
         </div>
 
         {/* CONNECTOR 1 */}
-        <div style={{display: "flex", alignItems: "center", gap: 8, height: 24}}>
-          <span style={{color: COLORS.cyan, fontSize: 26}}>↓</span>
-          <span style={{fontFamily: FONT_CODE, fontSize: 16, color: COLORS.cyan}}>
+        <div style={{display: "flex", alignItems: "center", gap: 8, height: 20}}>
+          <span style={{color: COLORS.cyan, fontSize: 22}}>↓</span>
+          <span style={{fontFamily: FONT_CODE, fontSize: 15, color: COLORS.cyan}}>
             Data Ingestion
           </span>
         </div>
@@ -161,7 +158,7 @@ export const Scene2Hubungan: React.FC = () => {
             backgroundColor: "rgba(30, 45, 90, 0.85)",
             border: `2px solid ${COLORS.yellow}`,
             borderRadius: 24,
-            padding: "24px 32px",
+            padding: "20px 32px",
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
@@ -169,12 +166,12 @@ export const Scene2Hubungan: React.FC = () => {
           }}
         >
           <div style={{display: "flex", alignItems: "center", gap: 20}}>
-            <PythonIcon size={64} />
+            <PythonIcon size={56} />
             <div>
-              <div style={{fontFamily: FONT_HEADLINE, fontSize: 30, color: COLORS.yellow}}>
+              <div style={{fontFamily: FONT_HEADLINE, fontSize: 28, color: COLORS.yellow}}>
                 2. PYTHON ENGINE
               </div>
-              <div style={{fontFamily: FONT_BODY, fontSize: 20, color: COLORS.white}}>
+              <div style={{fontFamily: FONT_BODY, fontSize: 18, color: COLORS.white}}>
                 Pembersihan, transformasi, & rekayasa fitur
               </div>
             </div>
@@ -182,10 +179,10 @@ export const Scene2Hubungan: React.FC = () => {
           <div
             style={{
               fontFamily: FONT_CODE,
-              fontSize: 20,
+              fontSize: 18,
               color: COLORS.yellow,
               backgroundColor: "rgba(255, 214, 0, 0.15)",
-              padding: "6px 16px",
+              padding: "6px 14px",
               borderRadius: 12,
               fontWeight: 700,
             }}
@@ -195,9 +192,9 @@ export const Scene2Hubungan: React.FC = () => {
         </div>
 
         {/* CONNECTOR 2 */}
-        <div style={{display: "flex", alignItems: "center", gap: 8, height: 24}}>
-          <span style={{color: COLORS.yellow, fontSize: 26}}>↓</span>
-          <span style={{fontFamily: FONT_CODE, fontSize: 16, color: COLORS.yellow}}>
+        <div style={{display: "flex", alignItems: "center", gap: 8, height: 20}}>
+          <span style={{color: COLORS.yellow, fontSize: 22}}>↓</span>
+          <span style={{fontFamily: FONT_CODE, fontSize: 15, color: COLORS.yellow}}>
             Training Model
           </span>
         </div>
@@ -210,7 +207,7 @@ export const Scene2Hubungan: React.FC = () => {
             backgroundColor: COLORS.bgCard,
             border: `1.5px solid ${COLORS.borderCard}`,
             borderRadius: 24,
-            padding: "24px 32px",
+            padding: "20px 32px",
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
@@ -220,34 +217,34 @@ export const Scene2Hubungan: React.FC = () => {
           <div style={{display: "flex", alignItems: "center", gap: 20}}>
             <div
               style={{
-                width: 60,
-                height: 60,
+                width: 56,
+                height: 56,
                 borderRadius: 16,
                 backgroundColor: "rgba(124, 77, 255, 0.2)",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                fontSize: 30,
+                fontSize: 28,
               }}
             >
               🧠
             </div>
             <div>
-              <div style={{fontFamily: FONT_HEADLINE, fontSize: 30, color: COLORS.white}}>
+              <div style={{fontFamily: FONT_HEADLINE, fontSize: 28, color: COLORS.white}}>
                 3. NEURAL NETWORK / ML
               </div>
-              <div style={{fontFamily: FONT_BODY, fontSize: 20, color: COLORS.textMuted}}>
-                Penyesuaian bobot (weights) & backpropagation
+              <div style={{fontFamily: FONT_BODY, fontSize: 18, color: COLORS.textMuted}}>
+                Penyesuaian bobot (weights) & optimasi model
               </div>
             </div>
           </div>
           <div
             style={{
               fontFamily: FONT_CODE,
-              fontSize: 20,
+              fontSize: 18,
               color: COLORS.purple,
               backgroundColor: "rgba(124, 77, 255, 0.15)",
-              padding: "6px 16px",
+              padding: "6px 14px",
               borderRadius: 12,
             }}
           >
@@ -256,9 +253,9 @@ export const Scene2Hubungan: React.FC = () => {
         </div>
 
         {/* CONNECTOR 3 */}
-        <div style={{display: "flex", alignItems: "center", gap: 8, height: 24}}>
-          <span style={{color: COLORS.green, fontSize: 26}}>↓</span>
-          <span style={{fontFamily: FONT_CODE, fontSize: 16, color: COLORS.green}}>
+        <div style={{display: "flex", alignItems: "center", gap: 8, height: 20}}>
+          <span style={{color: COLORS.green, fontSize: 22}}>↓</span>
+          <span style={{fontFamily: FONT_CODE, fontSize: 15, color: COLORS.green}}>
             Inference
           </span>
         </div>
@@ -271,7 +268,7 @@ export const Scene2Hubungan: React.FC = () => {
             backgroundColor: "rgba(0, 230, 118, 0.12)",
             border: `1.5px solid ${COLORS.green}`,
             borderRadius: 24,
-            padding: "24px 32px",
+            padding: "20px 32px",
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
@@ -281,35 +278,35 @@ export const Scene2Hubungan: React.FC = () => {
           <div style={{display: "flex", alignItems: "center", gap: 20}}>
             <div
               style={{
-                width: 60,
-                height: 60,
+                width: 56,
+                height: 56,
                 borderRadius: 16,
                 backgroundColor: "rgba(0, 230, 118, 0.2)",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                fontSize: 30,
+                fontSize: 28,
               }}
             >
               🎯
             </div>
             <div>
-              <div style={{fontFamily: FONT_HEADLINE, fontSize: 30, color: COLORS.green}}>
+              <div style={{fontFamily: FONT_HEADLINE, fontSize: 28, color: COLORS.green}}>
                 4. PREDICTION OUTPUT
               </div>
-              <div style={{fontFamily: FONT_BODY, fontSize: 20, color: COLORS.white}}>
-                Keputusan cerdas, rekomendasi, & deteksi
+              <div style={{fontFamily: FONT_BODY, fontSize: 18, color: COLORS.white}}>
+                Hasil analisis cerdas & keputusan model AI
               </div>
             </div>
           </div>
           <div
             style={{
               fontFamily: FONT_CODE,
-              fontSize: 20,
+              fontSize: 18,
               color: COLORS.green,
               fontWeight: 700,
               backgroundColor: "rgba(0, 230, 118, 0.2)",
-              padding: "6px 16px",
+              padding: "6px 14px",
               borderRadius: 12,
             }}
           >
