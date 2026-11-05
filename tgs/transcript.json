@@ -1,0 +1,147 @@
+[
+  {
+    "start": 0.0,
+    "end": 2.9,
+    "text": " Assalamualaikum warahmatullahi wabarakatuh."
+  },
+  {
+    "start": 3.42,
+    "end": 6.92,
+    "text": " Ini tugas Azam Al-Farisi, kelas 12P 1B."
+  },
+  {
+    "start": 7.46,
+    "end": 11.38,
+    "text": " Kenapa Python menjadi bahasa favorit dalam pengembangan Artificial Intelligence?"
+  },
+  {
+    "start": 12.1,
+    "end": 16.6,
+    "text": " Chat GPT, sistem rekomendasi, hingga teknologi pengenalan gambar."
+  },
+  {
+    "start": 17.04,
+    "end": 22.94,
+    "text": " Di balik banyak teknologi AI tersebut, ada satu bahasa pemerogaman yang sangat populer, Python."
+  },
+  {
+    "start": 23.6,
+    "end": 25.2,
+    "text": " Tapi kenapa harus Python?"
+  },
+  {
+    "start": 25.759999999999998,
+    "end": 30.86,
+    "text": " Python adalah bahasa pemerogaman yang banyak digunakan untuk membangun berbagai sistem AI."
+  },
+  {
+    "start": 31.44,
+    "end": 34.42,
+    "text": " Mulai dari mengolah data, melatih model Machine Learning,"
+  },
+  {
+    "start": 34.64,
+    "end": 37.86,
+    "text": " hingga mengembangkan aplikasi berbasi skercerdasan buatan."
+  },
+  {
+    "start": 38.3,
+    "end": 42.28,
+    "text": " Alasan pertama adalah sintaksnya relatif sederhana dan mudah dibaca."
+  },
+  {
+    "start": 42.84,
+    "end": 46.62,
+    "text": " Ini membuat pengembang bisa lebih fokus pada logika program dan eksperimen,"
+  },
+  {
+    "start": 46.98,
+    "end": 50.04,
+    "text": " daripada menghabiskan banyak waktu menulis kode yang rumit."
+  },
+  {
+    "start": 50.48,
+    "end": 53.8,
+    "text": " Alasan kedua adalah ekosistem library yang sangat besar."
+  },
+  {
+    "start": 54.400000000000006,
+    "end": 56.7,
+    "text": " Pengembang tidak harus membuat semuanya dari enol."
+  },
+  {
+    "start": 57.04,
+    "end": 59.64,
+    "text": " Ada TensorFlow dan PyTorch untuk deep learning,"
+  },
+  {
+    "start": 59.94,
+    "end": 63.16,
+    "text": " serta scikit-learn untuk berbagai algoritma Machine Learning."
+  },
+  {
+    "start": 63.64,
+    "end": 67.44,
+    "text": " Alasan ketiga adalah kemudahan dalam mengolah dan menganalisis data."
+  },
+  {
+    "start": 67.98,
+    "end": 71.88,
+    "text": " Padahal, data merupakan salah satu komponen penting dalam Machine Learning."
+  },
+  {
+    "start": 72.32,
+    "end": 77.4,
+    "text": " Python juga memiliki library seperti NumPy dan Pandas untuk membantu pekerjaan tersebut."
+  },
+  {
+    "start": 77.78,
+    "end": 80.14,
+    "text": " Tapi ada satu hal yang perlu diketahui."
+  },
+  {
+    "start": 80.62,
+    "end": 83.26,
+    "text": " Python tidak selalu menjadi bahasa yang paling cepat."
+  },
+  {
+    "start": 83.26,
+    "end": 88.32,
+    "text": " Dalam banyak sistem AI, pekerjaan komputasi berat dapat dijalankan oleh komponen"
+  },
+  {
+    "start": 88.32,
+    "end": 92.1,
+    "text": " yang dioptimalkan menggunakan C, C++ atau GPU."
+  },
+  {
+    "start": 92.68,
+    "end": 96.5,
+    "text": " Python sering menjadi penghubung yang memudahkan pengembang mengatur semuanya."
+  },
+  {
+    "start": 96.98,
+    "end": 101.6,
+    "text": " Jadi, Python populer dalam pengembangan AI bukan karena selalu paling cepat,"
+  },
+  {
+    "start": 101.92,
+    "end": 105.62,
+    "text": " melayankan karena sintaksnya mudah dipahami, librarynya lengkap"
+  },
+  {
+    "start": 105.62,
+    "end": 109.58,
+    "text": " dan ekosistemnya mendukung eksperimen serta pengembangan model AI."
+  },
+  {
+    "start": 110.02,
+    "end": 112.94,
+    "text": " Teknologi AI tidak dibangun dalam satu bahasa saja."
+  },
+  {
+    "start": 112.94,
+    "end": 117.44,
+    "text": " Namun, Python membuat proses pengembangannya jauh lebih mudah diakses."
+  }
+]

@@ -1,48 +1,43 @@
 import React from "react";
 import {COLORS} from "../theme";
-import {FONT_BODY} from "../fonts";
+import {FONT_BODY, FONT_CODE} from "../fonts";
 
 interface SubtitleBarProps {
   text: string;
   highlightWords?: string[];
-  subText?: string;
+  subLabel?: string;
 }
 
 export const SubtitleBar: React.FC<SubtitleBarProps> = ({
   text,
   highlightWords = [],
-  subText,
+  subLabel,
 }) => {
-  // Split text and color highlight words
-  const renderHighlightedText = () => {
-    if (!highlightWords || highlightWords.length === 0) {
-      return text;
-    }
+  const renderHighlighted = () => {
+    if (!highlightWords || highlightWords.length === 0) return text;
 
-    // Escape regex characters
     const escaped = highlightWords.map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
     const regex = new RegExp(`(${escaped.join("|")})`, "gi");
     const parts = text.split(regex);
 
-    return parts.map((part, index) => {
+    return parts.map((part, idx) => {
       const isMatch = highlightWords.some(
         (hw) => hw.toLowerCase() === part.toLowerCase()
       );
       if (isMatch) {
         return (
           <span
-            key={index}
+            key={idx}
             style={{
-              color: COLORS.yellow,
-              fontWeight: 700,
-              textShadow: `0 0 12px rgba(255, 214, 0, 0.4)`,
+              color: COLORS.lime,
+              fontWeight: 800,
             }}
           >
             {part}
           </span>
         );
       }
-      return <span key={index}>{part}</span>;
+      return <span key={idx}>{part}</span>;
     });
   };
 
@@ -53,14 +48,11 @@ export const SubtitleBar: React.FC<SubtitleBarProps> = ({
         bottom: 120,
         left: 50,
         right: 50,
-        backgroundColor: "rgba(10, 15, 36, 0.88)",
-        backdropFilter: "blur(12px)",
-        WebkitBackdropFilter: "blur(12px)",
-        borderRadius: 24,
-        padding: "24px 32px",
-        border: `1.5px solid ${COLORS.borderCard}`,
-        boxShadow: "0 12px 36px rgba(0, 0, 0, 0.6)",
-        zIndex: 50,
+        backgroundColor: "rgba(10, 15, 30, 0.96)",
+        borderRadius: 22,
+        padding: "22px 30px",
+        border: `2px solid ${COLORS.stroke}`,
+        zIndex: 90,
         textAlign: "center",
       }}
     >
@@ -68,28 +60,28 @@ export const SubtitleBar: React.FC<SubtitleBarProps> = ({
         style={{
           fontFamily: FONT_BODY,
           fontSize: 34,
-          lineHeight: 1.4,
+          lineHeight: 1.35,
           color: COLORS.white,
-          fontWeight: 500,
+          fontWeight: 600,
           letterSpacing: "-0.01em",
         }}
       >
-        {renderHighlightedText()}
+        "{renderHighlighted()}"
       </div>
 
-      {subText && (
+      {subLabel && (
         <div
           style={{
             marginTop: 8,
-            fontFamily: FONT_BODY,
-            fontSize: 22,
-            color: COLORS.cyan,
-            fontWeight: 600,
-            textTransform: "uppercase",
+            fontFamily: FONT_CODE,
+            fontSize: 20,
+            color: COLORS.muted,
+            fontWeight: 700,
             letterSpacing: "0.08em",
+            textTransform: "uppercase",
           }}
         >
-          {subText}
+          {subLabel}
         </div>
       )}
     </div>

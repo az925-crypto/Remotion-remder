@@ -1,338 +1,368 @@
 import React from "react";
 import {useCurrentFrame, interpolate, spring, useVideoConfig} from "remotion";
 import {Background} from "../components/Background";
+import {Header} from "../components/Header";
 import {SubtitleBar} from "../components/SubtitleBar";
-import {TechHeader} from "../components/TechHeader";
 import {PythonIcon} from "../components/PythonIcon";
 import {COLORS} from "../theme";
-import {FONT_HEADLINE, FONT_BODY, FONT_CODE} from "../fonts";
+import {FONT_HEADLINE, FONT_CODE, FONT_BODY} from "../fonts";
 
 export const Scene1Hook: React.FC = () => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
 
-  // Phase 1 (0-75f): Chatbot
-  // Phase 2 (75-150f): Recommendation System
-  // Phase 3 (150-220f): Computer Vision
-  // Phase 4 (220-300f): Convergence into Python + Big Title "WHY PYTHON FOR AI?"
+  // Phase 1 (0-150f): 3 AI Technologies (ChatGPT, Recommender, Computer Vision)
+  // Phase 2 (150-340f): The Common Denominator -> Python Emblem
+  // Phase 3 (340-411f): Big Question -> "WHY PYTHON FOR AI?"
 
-  const phase = frame < 75 ? 1 : frame < 150 ? 2 : frame < 220 ? 3 : 4;
+  // Spring physics for Phase 1 components
+  const card1Spring = spring({frame, fps, config: {damping: 10, mass: 0.6}});
+  const card2Spring = spring({frame: frame - 45, fps, config: {damping: 10, mass: 0.6}});
+  const card3Spring = spring({frame: frame - 90, fps, config: {damping: 10, mass: 0.6}});
 
-  // Title bounce in Phase 4
-  const titleSpring = spring({
-    frame: frame - 220,
-    fps,
-    config: {damping: 10, mass: 0.7},
-  });
+  // Convergence in Phase 2
+  const pyEmblemSpring = spring({frame: frame - 150, fps, config: {damping: 10, mass: 0.7}});
+  const floatPy = Math.sin(frame * 0.08) * 8;
 
-  // Subtitle timing aligned with ElevenLabs VO
-  const subtitleInfo = () => {
-    if (frame < 75) {
+  // Question punch in Phase 3
+  const questionSpring = spring({frame: frame - 340, fps, config: {damping: 9, mass: 0.6}});
+
+  const getSub = () => {
+    if (frame < 150) {
       return {
         text: "ChatGPT, sistem rekomendasi, hingga teknologi pengenalan gambar...",
-        words: ["ChatGPT", "rekomendasi", "pengenalan gambar"],
+        words: ["ChatGPT", "sistem rekomendasi", "pengenalan gambar"],
+        sub: "CONTOH PENERAPAN AI MODERN",
       };
-    } else if (frame < 190) {
+    } else if (frame < 340) {
       return {
-        text: "Di balik banyak teknologi AI tersebut, ada satu bahasa yang sangat populer: Python.",
+        text: "Di balik banyak teknologi AI tersebut, ada satu bahasa pemrograman yang sangat populer: Python.",
         words: ["teknologi AI", "Python"],
+        sub: "FONDASI BAHASA PEMROGRAMAN",
       };
     } else {
       return {
-        text: "Tapi, kenapa harus Python?",
+        text: "Tapi... kenapa harus Python?",
         words: ["kenapa harus Python?"],
+        sub: "PERTANYAAN KUNCI",
       };
     }
   };
 
-  const sub = subtitleInfo();
+  const currentSub = getSub();
 
   return (
-    <div
-      style={{
-        position: "relative",
-        width: "100%",
-        height: "100%",
-        display: "flex",
-        flexDirection: "column",
-        alignItems: "center",
-        justifyContent: "center",
-      }}
-    >
-      <Background />
-      <TechHeader stepText="01 • THE HOOK" />
+    <div style={{position: "relative", width: "100%", height: "100%", overflow: "hidden"}}>
+      <Background decorIndex={1} />
 
-      {/* Main Dynamic Stage */}
+      <Header
+        category="01 • OPENING & HOOK"
+        line1="REVOLUSI DUNIA AI"
+        line2="Satu Bahasa di Balik Layar"
+        tag="THE HOOK"
+      />
+
+      {/* Main Dynamic Visual Area */}
       <div
         style={{
-          width: 920,
-          height: 1000,
+          position: "absolute",
+          top: 320,
+          left: 60,
+          right: 60,
+          height: 1020,
           display: "flex",
           flexDirection: "column",
           alignItems: "center",
           justifyContent: "center",
-          position: "relative",
         }}
       >
-        {/* PHASE 1: CHATBOT UI */}
-        {phase === 1 && (
-          <div
-            style={{
-              width: 760,
-              backgroundColor: COLORS.bgCard,
-              borderRadius: 28,
-              border: `1.5px solid ${COLORS.borderCard}`,
-              padding: 40,
-              boxShadow: "0 20px 50px rgba(0,0,0,0.5)",
-              display: "flex",
-              flexDirection: "column",
-              gap: 24,
-            }}
-          >
-            <div style={{display: "flex", alignItems: "center", gap: 16}}>
-              <div
-                style={{
-                  width: 54,
-                  height: 54,
-                  borderRadius: 16,
-                  backgroundColor: COLORS.cyan,
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  boxShadow: `0 0 20px ${COLORS.cyan}`,
-                }}
-              >
-                <span style={{fontSize: 28}}>🤖</span>
-              </div>
-              <div>
-                <div style={{fontFamily: FONT_HEADLINE, fontSize: 28, color: COLORS.white}}>
-                  AI Chatbot Model
-                </div>
-                <div style={{fontFamily: FONT_CODE, fontSize: 20, color: COLORS.cyan}}>
-                  STATUS: STREAMING TOKENS
-                </div>
-              </div>
-            </div>
-
+        {/* PHASE 1: 3 TECH SHOWCASE CARDS */}
+        {frame < 150 && (
+          <div style={{width: "100%", display: "flex", flexDirection: "column", gap: 20}}>
+            {/* Card 1: ChatGPT */}
             <div
               style={{
-                backgroundColor: "rgba(0,0,0,0.4)",
-                borderRadius: 18,
-                padding: 24,
-                fontFamily: FONT_BODY,
-                fontSize: 26,
-                color: COLORS.white,
-                lineHeight: 1.5,
+                transform: `scale(${card1Spring})`,
+                backgroundColor: COLORS.card,
+                border: `2px solid ${COLORS.stroke}`,
+                borderRadius: 24,
+                padding: "24px 28px",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "space-between",
               }}
             >
-              "Bagaimana arsitektur Transformer merevolusi pemrosesan bahasa alami?"
-            </div>
-
-            <div
-              style={{
-                backgroundColor: "rgba(41, 121, 255, 0.15)",
-                border: `1px solid ${COLORS.blue}`,
-                borderRadius: 18,
-                padding: 24,
-                fontFamily: FONT_CODE,
-                fontSize: 24,
-                color: COLORS.cyan,
-              }}
-            >
-              &gt; Generating response using Python backend...
-            </div>
-          </div>
-        )}
-
-        {/* PHASE 2: RECOMMENDATION SYSTEM */}
-        {phase === 2 && (
-          <div
-            style={{
-              width: 800,
-              backgroundColor: COLORS.bgCard,
-              borderRadius: 28,
-              border: `1.5px solid ${COLORS.borderCard}`,
-              padding: 40,
-              boxShadow: "0 20px 50px rgba(0,0,0,0.5)",
-              display: "flex",
-              flexDirection: "column",
-              gap: 24,
-            }}
-          >
-            <div style={{display: "flex", alignItems: "center", justifyContent: "space-between"}}>
-              <span style={{fontFamily: FONT_HEADLINE, fontSize: 30, color: COLORS.white}}>
-                RECOMMENDER SYSTEM
-              </span>
-              <span
-                style={{
-                  fontFamily: FONT_CODE,
-                  fontSize: 20,
-                  backgroundColor: COLORS.orange,
-                  color: COLORS.white,
-                  padding: "4px 14px",
-                  borderRadius: 12,
-                }}
-              >
-                COLLABORATIVE FILTERING
-              </span>
-            </div>
-
-            <div style={{display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16}}>
-              {[
-                {label: "User Preferences", match: "98.5%", color: COLORS.cyan},
-                {label: "Vector Similarity", match: "Cosine: 0.94", color: COLORS.blue},
-                {label: "Content Features", match: "Extracted", color: COLORS.yellow},
-                {label: "Ranked Prediction", match: "Top 5 Item", color: COLORS.green},
-              ].map((item, idx) => (
+              <div style={{display: "flex", alignItems: "center", gap: 20}}>
                 <div
-                  key={idx}
                   style={{
-                    backgroundColor: "rgba(0,0,0,0.35)",
-                    padding: 20,
-                    borderRadius: 16,
-                    borderLeft: `4px solid ${item.color}`,
+                    width: 64,
+                    height: 64,
+                    borderRadius: 18,
+                    backgroundColor: COLORS.card2,
+                    border: `2px solid ${COLORS.cyan}`,
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    fontSize: 32,
                   }}
                 >
-                  <div style={{fontFamily: FONT_BODY, fontSize: 20, color: COLORS.textMuted}}>
-                    {item.label}
+                  💬
+                </div>
+                <div>
+                  <div style={{fontFamily: FONT_HEADLINE, fontSize: 30, color: COLORS.white}}>
+                    1. ChatGPT & LLM
                   </div>
-                  <div style={{fontFamily: FONT_CODE, fontSize: 24, color: item.color, fontWeight: 700}}>
-                    {item.match}
+                  <div style={{fontFamily: FONT_CODE, fontSize: 18, color: COLORS.muted}}>
+                    Natural Language Processing
                   </div>
                 </div>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {/* PHASE 3: COMPUTER VISION BOUNDING BOX */}
-        {phase === 3 && (
-          <div
-            style={{
-              width: 780,
-              height: 520,
-              backgroundColor: COLORS.bgCard,
-              borderRadius: 28,
-              border: `1.5px solid ${COLORS.borderCard}`,
-              position: "relative",
-              overflow: "hidden",
-              display: "flex",
-              flexDirection: "column",
-              alignItems: "center",
-              justifyContent: "center",
-            }}
-          >
-            {/* Camera Scanline */}
-            <div
-              style={{
-                position: "absolute",
-                top: `${(frame * 6) % 520}px`,
-                left: 0,
-                right: 0,
-                height: 4,
-                backgroundColor: COLORS.cyan,
-                boxShadow: `0 0 16px ${COLORS.cyan}`,
-              }}
-            />
-
-            {/* Target Bounding Box */}
-            <div
-              style={{
-                width: 440,
-                height: 280,
-                border: `3px solid ${COLORS.yellow}`,
-                borderRadius: 12,
-                position: "relative",
-                display: "flex",
-                flexDirection: "column",
-                justifyContent: "space-between",
-                padding: 16,
-                boxShadow: "0 0 30px rgba(255, 214, 0, 0.3)",
-              }}
-            >
-              <div
-                style={{
-                  alignSelf: "flex-start",
-                  backgroundColor: COLORS.yellow,
-                  color: COLORS.bg,
-                  fontFamily: FONT_CODE,
-                  fontWeight: 700,
-                  fontSize: 20,
-                  padding: "4px 10px",
-                  borderRadius: 6,
-                }}
-              >
-                OBJECT: AI DETECTED (99.4%)
               </div>
-
               <div
                 style={{
-                  alignSelf: "flex-end",
-                  fontFamily: FONT_CODE,
+                  backgroundColor: COLORS.card2,
                   color: COLORS.cyan,
-                  fontSize: 18,
-                  backgroundColor: "rgba(0,0,0,0.6)",
-                  padding: "4px 8px",
-                  borderRadius: 6,
+                  fontFamily: FONT_CODE,
+                  fontSize: 16,
+                  padding: "6px 14px",
+                  borderRadius: 10,
+                  fontWeight: 700,
                 }}
               >
-                FPS: 60 • YOLO / OpenCV
+                GENERATIVE AI
               </div>
             </div>
+
+            {/* Card 2: Recommender System */}
+            {frame >= 45 && (
+              <div
+                style={{
+                  transform: `scale(${card2Spring})`,
+                  backgroundColor: COLORS.card,
+                  border: `2px solid ${COLORS.stroke}`,
+                  borderRadius: 24,
+                  padding: "24px 28px",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "space-between",
+                }}
+              >
+                <div style={{display: "flex", alignItems: "center", gap: 20}}>
+                  <div
+                    style={{
+                      width: 64,
+                      height: 64,
+                      borderRadius: 18,
+                      backgroundColor: COLORS.card2,
+                      border: `2px solid ${COLORS.yellow}`,
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      fontSize: 32,
+                    }}
+                  >
+                    🎯
+                  </div>
+                  <div>
+                    <div style={{fontFamily: FONT_HEADLINE, fontSize: 30, color: COLORS.white}}>
+                      2. SISTEM REKOMENDASI
+                    </div>
+                    <div style={{fontFamily: FONT_CODE, fontSize: 18, color: COLORS.muted}}>
+                      Algoritma Spotify, TikTok, Netflix
+                    </div>
+                  </div>
+                </div>
+                <div
+                  style={{
+                    backgroundColor: COLORS.card2,
+                    color: COLORS.yellow,
+                    fontFamily: FONT_CODE,
+                    fontSize: 16,
+                    padding: "6px 14px",
+                    borderRadius: 10,
+                    fontWeight: 700,
+                  }}
+                >
+                  PREDICTIVE
+                </div>
+              </div>
+            )}
+
+            {/* Card 3: Computer Vision */}
+            {frame >= 90 && (
+              <div
+                style={{
+                  transform: `scale(${card3Spring})`,
+                  backgroundColor: COLORS.card,
+                  border: `2px solid ${COLORS.lime}`,
+                  borderRadius: 24,
+                  padding: "24px 28px",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "space-between",
+                }}
+              >
+                <div style={{display: "flex", alignItems: "center", gap: 20}}>
+                  <div
+                    style={{
+                      width: 64,
+                      height: 64,
+                      borderRadius: 18,
+                      backgroundColor: COLORS.card2,
+                      border: `2px solid ${COLORS.lime}`,
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      fontSize: 32,
+                    }}
+                  >
+                    👁️
+                  </div>
+                  <div>
+                    <div style={{fontFamily: FONT_HEADLINE, fontSize: 30, color: COLORS.lime}}>
+                      3. COMPUTER VISION
+                    </div>
+                    <div style={{fontFamily: FONT_CODE, fontSize: 18, color: COLORS.white}}>
+                      Deteksi Objek & Face Recognition
+                    </div>
+                  </div>
+                </div>
+                <div
+                  style={{
+                    backgroundColor: COLORS.lime,
+                    color: COLORS.ink,
+                    fontFamily: FONT_CODE,
+                    fontSize: 16,
+                    padding: "6px 14px",
+                    borderRadius: 10,
+                    fontWeight: 800,
+                  }}
+                >
+                  ACCURACY 99%
+                </div>
+              </div>
+            )}
           </div>
         )}
 
-        {/* PHASE 4: CONVERGENCE & BIG TITLE */}
-        {phase === 4 && (
+        {/* PHASE 2: CONVERGENCE INTO PYTHON */}
+        {frame >= 150 && frame < 340 && (
           <div
             style={{
+              transform: `scale(${pyEmblemSpring}) translateY(${floatPy}px)`,
               display: "flex",
               flexDirection: "column",
               alignItems: "center",
-              justifyContent: "center",
-              transform: `scale(${titleSpring})`,
+              width: "100%",
+              backgroundColor: COLORS.card,
+              border: `3px solid ${COLORS.yellow}`,
+              borderRadius: 36,
+              padding: "50px 30px",
+              gap: 24,
             }}
           >
-            <div style={{marginBottom: 40}}>
-              <PythonIcon size={180} />
-            </div>
-
-            <h2
+            <div
               style={{
+                backgroundColor: COLORS.yellow,
+                color: COLORS.ink,
                 fontFamily: FONT_CODE,
-                fontSize: 32,
-                color: COLORS.cyan,
-                letterSpacing: "0.2em",
-                margin: "0 0 16px 0",
-                textTransform: "uppercase",
+                fontSize: 20,
+                fontWeight: 800,
+                padding: "8px 24px",
+                borderRadius: 12,
               }}
             >
-              THE CORE QUESTION
-            </h2>
+              SATU BAHASA UTAMA
+            </div>
+
+            <PythonIcon size={140} />
 
             <h1
               style={{
                 fontFamily: FONT_HEADLINE,
-                fontSize: 76,
-                lineHeight: 1.1,
+                fontSize: 58,
                 color: COLORS.white,
-                textAlign: "center",
                 margin: 0,
-                textShadow: `0 0 40px rgba(0, 229, 255, 0.5)`,
+                textAlign: "center",
               }}
             >
-              WHY <span style={{color: COLORS.yellow}}>PYTHON</span>
-              <br />
-              FOR <span style={{color: COLORS.cyan}}>AI?</span>
+              PYTHON
             </h1>
+
+            <div
+              style={{
+                fontFamily: FONT_CODE,
+                fontSize: 24,
+                color: COLORS.muted,
+                textAlign: "center",
+                maxWidth: 680,
+                lineHeight: 1.4,
+              }}
+            >
+              Bahasa #1 paling banyak digunakan oleh ilmuwan data & insinyur AI di seluruh dunia.
+            </div>
+          </div>
+        )}
+
+        {/* PHASE 3: THE PUNCHY QUESTION */}
+        {frame >= 340 && (
+          <div
+            style={{
+              transform: `scale(${questionSpring})`,
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+              width: "100%",
+              textAlign: "center",
+              backgroundColor: COLORS.card,
+              border: `4px solid ${COLORS.lime}`,
+              borderRadius: 36,
+              padding: "60px 40px",
+              gap: 20,
+            }}
+          >
+            <div
+              style={{
+                fontFamily: FONT_CODE,
+                fontSize: 26,
+                color: COLORS.lime,
+                fontWeight: 800,
+                letterSpacing: "0.15em",
+              }}
+            >
+              TETAPI MENGAPA?
+            </div>
+
+            <h1
+              style={{
+                fontFamily: FONT_HEADLINE,
+                fontSize: 68,
+                lineHeight: 1.1,
+                color: COLORS.white,
+                margin: 0,
+              }}
+            >
+              KENAPA HARUS
+              <br />
+              <span style={{color: COLORS.yellow}}>PYTHON?</span>
+            </h1>
+
+            <div
+              style={{
+                marginTop: 10,
+                width: 80,
+                height: 6,
+                backgroundColor: COLORS.lime,
+                borderRadius: 3,
+              }}
+            />
           </div>
         )}
       </div>
 
       <SubtitleBar
-        text={sub.text}
-        highlightWords={sub.words}
-        subText="01 • PENDAHULUAN & HOOK"
+        text={currentSub.text}
+        highlightWords={currentSub.words}
+        subLabel={currentSub.sub}
       />
     </div>
   );

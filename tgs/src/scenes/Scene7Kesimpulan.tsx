@@ -2,8 +2,7 @@ import React from "react";
 import {useCurrentFrame, interpolate, spring, useVideoConfig} from "remotion";
 import {Background} from "../components/Background";
 import {SubtitleBar} from "../components/SubtitleBar";
-import {TechHeader} from "../components/TechHeader";
-import {PythonIcon} from "../components/PythonIcon";
+import {Header} from "../components/Header";
 import {COLORS} from "../theme";
 import {FONT_HEADLINE, FONT_BODY, FONT_CODE} from "../fonts";
 
@@ -11,22 +10,57 @@ export const Scene7Kesimpulan: React.FC = () => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
 
-  const badge1Spring = spring({frame: frame - 15, fps, config: {damping: 12}});
-  const badge2Spring = spring({frame: frame - 60, fps, config: {damping: 12}});
-  const badge3Spring = spring({frame: frame - 105, fps, config: {damping: 12}});
+  // VO Timestamps:
+  // Phase 1 (0 - 152f): "Jadi, Python populer dalam pengembangan AI bukan karena selalu paling cepat,"
+  // Phase 2 (152 - 268f): "melayankan karena sintaksnya mudah dipahami, librarynya lengkap"
+  // Phase 3 (268 - 393f): "dan ekosistemnya mendukung eksperimen serta pengembangan model AI."
 
-  const finalSpring = spring({frame: frame - 160, fps, config: {damping: 10, mass: 0.8}});
+  const phase = frame < 152 ? 1 : frame < 268 ? 2 : 3;
+
+  // Staggered entrances for the 3 pillars
+  const pillar1Spring = spring({
+    frame: frame - 15,
+    fps,
+    config: {damping: 11, mass: 0.6},
+  });
+
+  const pillar2Spring = spring({
+    frame: frame - 50,
+    fps,
+    config: {damping: 11, mass: 0.6},
+  });
+
+  const pillar3Spring = spring({
+    frame: frame - 85,
+    fps,
+    config: {damping: 11, mass: 0.6},
+  });
+
+  // Climax Grand Badge entrance
+  const grandSpring = spring({
+    frame: frame - 250,
+    fps,
+    config: {damping: 10, mass: 0.8},
+  });
 
   const getSub = () => {
-    if (frame < 150) {
+    if (phase === 1) {
       return {
-        text: "Jadi, Python populer bukan karena paling cepat, melainkan sintaksnya mudah dipahami...",
-        words: ["populer", "mudah dipahami"],
+        text: "Jadi, Python populer dalam pengembangan AI bukan karena selalu paling cepat,",
+        words: ["bukan karena selalu paling cepat", "populer"],
+        label: "KESIMPULAN UTAMA",
+      };
+    } else if (phase === 2) {
+      return {
+        text: "melainkan karena sintaksnya mudah dipahami, library-nya lengkap,",
+        words: ["sintaksnya mudah dipahami", "library-nya lengkap"],
+        label: "KEMUDAHAN & KELENGKAPAN",
       };
     } else {
       return {
-        text: "Library-nya lengkap, serta ekosistemnya mendukung eksperimen model AI secara maksimal.",
-        words: ["Library-nya lengkap", "eksperimen model AI"],
+        text: "dan ekosistemnya mendukung eksperimen serta pengembangan model AI.",
+        words: ["mendukung eksperimen", "pengembangan model AI"],
+        label: "EKOSISTEM MODERN",
       };
     }
   };
@@ -43,175 +77,276 @@ export const Scene7Kesimpulan: React.FC = () => {
         flexDirection: "column",
         alignItems: "center",
         justifyContent: "center",
+        overflow: "hidden",
       }}
     >
-      <Background />
-      <TechHeader stepText="07 • KESIMPULAN" />
+      <Background decorSeed={7} />
+
+      <Header
+        category="RINGKASAN & KESIMPULAN"
+        line1="MENGAPA PYTHON MENANG?"
+        line2="3 PILAR UTAMA SUKSES AI"
+        tag="SUMMARY"
+      />
 
       <div
         style={{
-          width: 920,
+          width: 960,
           display: "flex",
           flexDirection: "column",
           alignItems: "center",
-          gap: 24,
-          marginTop: -60,
+          gap: 16,
+          marginTop: 20,
         }}
       >
-        <div style={{textAlign: "center"}}>
-          <div
-            style={{
-              display: "inline-block",
-              backgroundColor: "rgba(0, 229, 255, 0.15)",
-              border: `1px solid ${COLORS.cyan}`,
-              color: COLORS.cyan,
-              fontFamily: FONT_CODE,
-              fontSize: 20,
-              padding: "6px 16px",
-              borderRadius: 20,
-              marginBottom: 8,
-              fontWeight: 700,
-            }}
-          >
-            RANGKUMAN UTAMA
-          </div>
-          <h1
-            style={{
-              fontFamily: FONT_HEADLINE,
-              fontSize: 48,
-              color: COLORS.white,
-              margin: 0,
-            }}
-          >
-            TIGA FAKTOR KUNCI
-          </h1>
-        </div>
-
-        {/* Center Python Symbol */}
-        <div style={{position: "relative", margin: "6px 0"}}>
-          <PythonIcon size={120} />
-        </div>
-
-        {/* 3 Pillar Cards */}
+        {/* Pillar 1: Easy to Read */}
         <div
           style={{
             width: "100%",
+            backgroundColor: "rgba(10, 15, 38, 0.95)",
+            border: `2px solid ${phase >= 2 ? COLORS.cyan : COLORS.stroke}`,
+            borderRadius: 16,
+            padding: "20px 24px",
             display: "flex",
-            flexDirection: "column",
-            gap: 16,
+            alignItems: "center",
+            justifyContent: "space-between",
+            transform: `scale(${pillar1Spring})`,
           }}
         >
-          {/* Pillar 1 */}
-          <div
-            style={{
-              transform: `scale(${badge1Spring})`,
-              width: "100%",
-              backgroundColor: COLORS.bgCard,
-              border: `1.5px solid ${COLORS.yellow}`,
-              borderRadius: 20,
-              padding: "18px 26px",
-              display: "flex",
-              alignItems: "center",
-              gap: 20,
-              boxShadow: "0 8px 24px rgba(255, 214, 0, 0.15)",
-            }}
-          >
-            <span style={{fontSize: 30}}>✨</span>
-            <div>
-              <div style={{fontFamily: FONT_HEADLINE, fontSize: 24, color: COLORS.yellow}}>
-                1. EASY TO READ & EXPERIMENT
-              </div>
-              <div style={{fontFamily: FONT_BODY, fontSize: 17, color: COLORS.textMuted}}>
-                Sintaks ekspresif yang ramah logika dan mempercepat prototipe.
-              </div>
+          <div style={{display: "flex", alignItems: "center", gap: 20}}>
+            <div
+              style={{
+                width: 52,
+                height: 52,
+                borderRadius: 12,
+                backgroundColor: COLORS.cyan,
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                fontFamily: FONT_HEADLINE,
+                fontSize: 24,
+                color: COLORS.ink,
+                fontWeight: 900,
+              }}
+            >
+              01
+            </div>
+            <div style={{display: "flex", flexDirection: "column", gap: 3}}>
+              <span style={{fontFamily: FONT_HEADLINE, fontSize: 22, color: COLORS.white}}>
+                EASY TO READ & WRITE
+              </span>
+              <span style={{fontFamily: FONT_BODY, fontSize: 14, color: COLORS.muted}}>
+                Sintaks intuitif & ekspresif — Pengembang fokus 100% pada logika program
+              </span>
             </div>
           </div>
 
-          {/* Pillar 2 */}
           <div
             style={{
-              transform: `scale(${badge2Spring})`,
-              width: "100%",
-              backgroundColor: COLORS.bgCard,
-              border: `1.5px solid ${COLORS.cyan}`,
-              borderRadius: 20,
-              padding: "18px 26px",
-              display: "flex",
-              alignItems: "center",
-              gap: 20,
-              boxShadow: "0 8px 24px rgba(0, 229, 255, 0.15)",
+              backgroundColor: "rgba(0, 229, 255, 0.15)",
+              border: `1px solid ${COLORS.cyan}`,
+              padding: "4px 12px",
+              borderRadius: 6,
+              fontFamily: FONT_CODE,
+              fontSize: 12,
+              color: COLORS.cyan,
+              fontWeight: 700,
             }}
           >
-            <span style={{fontSize: 30}}>🌐</span>
-            <div>
-              <div style={{fontFamily: FONT_HEADLINE, fontSize: 24, color: COLORS.cyan}}>
-                2. RICH & MATURE ECOSYSTEM
-              </div>
-              <div style={{fontFamily: FONT_BODY, fontSize: 17, color: COLORS.textMuted}}>
-                Dukungan pustaka standar emas industri (TensorFlow, PyTorch, Scikit-learn).
-              </div>
-            </div>
-          </div>
-
-          {/* Pillar 3 */}
-          <div
-            style={{
-              transform: `scale(${badge3Spring})`,
-              width: "100%",
-              backgroundColor: COLORS.bgCard,
-              border: `1.5px solid ${COLORS.blue}`,
-              borderRadius: 20,
-              padding: "18px 26px",
-              display: "flex",
-              alignItems: "center",
-              gap: 20,
-              boxShadow: "0 8px 24px rgba(41, 121, 255, 0.15)",
-            }}
-          >
-            <span style={{fontSize: 30}}>📊</span>
-            <div>
-              <div style={{fontFamily: FONT_HEADLINE, fontSize: 24, color: COLORS.blue}}>
-                3. POWERFUL DATA & AI TOOLS
-              </div>
-              <div style={{fontFamily: FONT_BODY, fontSize: 17, color: COLORS.textMuted}}>
-                Pemrosesan data mulus lewat Pandas, NumPy, dan akselerasi GPU.
-              </div>
-            </div>
+            Sintaks Bersih
           </div>
         </div>
 
-        {/* Final Conclusion Title */}
-        {frame >= 160 && (
+        {/* Pillar 2: Rich Ecosystem */}
+        <div
+          style={{
+            width: "100%",
+            backgroundColor: "rgba(10, 15, 38, 0.95)",
+            border: `2px solid ${phase >= 2 ? COLORS.orange : COLORS.stroke}`,
+            borderRadius: 16,
+            padding: "20px 24px",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            transform: `scale(${pillar2Spring})`,
+          }}
+        >
+          <div style={{display: "flex", alignItems: "center", gap: 20}}>
+            <div
+              style={{
+                width: 52,
+                height: 52,
+                borderRadius: 12,
+                backgroundColor: COLORS.orange,
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                fontFamily: FONT_HEADLINE,
+                fontSize: 24,
+                color: COLORS.ink,
+                fontWeight: 900,
+              }}
+            >
+              02
+            </div>
+            <div style={{display: "flex", flexDirection: "column", gap: 3}}>
+              <span style={{fontFamily: FONT_HEADLINE, fontSize: 22, color: COLORS.white}}>
+                RICH AI ECOSYSTEM
+              </span>
+              <span style={{fontFamily: FONT_BODY, fontSize: 14, color: COLORS.muted}}>
+                TensorFlow, PyTorch, & Scikit-learn — Ribuan model pre-trained siap pakai
+              </span>
+            </div>
+          </div>
+
           <div
             style={{
-              transform: `scale(${finalSpring})`,
-              marginTop: 6,
-              textAlign: "center",
-              backgroundColor: "rgba(10, 20, 50, 0.9)",
-              border: `2px solid ${COLORS.borderBright}`,
-              borderRadius: 24,
-              padding: "14px 32px",
-              boxShadow: `0 0 35px rgba(0, 229, 255, 0.35)`,
+              backgroundColor: "rgba(255, 109, 0, 0.15)",
+              border: `1px solid ${COLORS.orange}`,
+              padding: "4px 12px",
+              borderRadius: 6,
+              fontFamily: FONT_CODE,
+              fontSize: 12,
+              color: COLORS.orange,
+              fontWeight: 700,
             }}
           >
-            <span
+            Library Lengkap
+          </div>
+        </div>
+
+        {/* Pillar 3: Data & Hardware Bridge */}
+        <div
+          style={{
+            width: "100%",
+            backgroundColor: "rgba(10, 15, 38, 0.95)",
+            border: `2px solid ${phase >= 3 ? COLORS.lime : COLORS.stroke}`,
+            borderRadius: 16,
+            padding: "20px 24px",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            transform: `scale(${pillar3Spring})`,
+          }}
+        >
+          <div style={{display: "flex", alignItems: "center", gap: 20}}>
+            <div
+              style={{
+                width: 52,
+                height: 52,
+                borderRadius: 12,
+                backgroundColor: COLORS.lime,
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                fontFamily: FONT_HEADLINE,
+                fontSize: 24,
+                color: COLORS.ink,
+                fontWeight: 900,
+              }}
+            >
+              03
+            </div>
+            <div style={{display: "flex", flexDirection: "column", gap: 3}}>
+              <span style={{fontFamily: FONT_HEADLINE, fontSize: 22, color: COLORS.white}}>
+                DATA & HARDWARE BRIDGE
+              </span>
+              <span style={{fontFamily: FONT_BODY, fontSize: 14, color: COLORS.muted}}>
+                NumPy & Pandas untuk data mentah, C++ & GPU CUDA untuk komputasi cepat
+              </span>
+            </div>
+          </div>
+
+          <div
+            style={{
+              backgroundColor: "rgba(215, 255, 62, 0.15)",
+              border: `1px solid ${COLORS.lime}`,
+              padding: "4px 12px",
+              borderRadius: 6,
+              fontFamily: FONT_CODE,
+              fontSize: 12,
+              color: COLORS.lime,
+              fontWeight: 700,
+            }}
+          >
+            Glue Code
+          </div>
+        </div>
+
+        {/* Grand Climax Banner: PYTHON × ARTIFICIAL INTELLIGENCE */}
+        <div
+          style={{
+            width: "100%",
+            backgroundColor: "#0B102B",
+            border: `2px solid ${COLORS.lime}`,
+            borderRadius: 20,
+            padding: "26px 30px",
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            justifyContent: "center",
+            textAlign: "center",
+            gap: 12,
+            marginTop: 10,
+            transform: `scale(${grandSpring})`,
+          }}
+        >
+          <div
+            style={{
+              display: "flex",
+              alignItems: "center",
+              gap: 14,
+            }}
+          >
+            <div
               style={{
                 fontFamily: FONT_HEADLINE,
                 fontSize: 32,
-                color: COLORS.white,
-                letterSpacing: "0.05em",
+                color: COLORS.yellow,
+                letterSpacing: "-0.01em",
               }}
             >
-              PYTHON <span style={{color: COLORS.cyan}}>×</span> ARTIFICIAL INTELLIGENCE
-            </span>
+              PYTHON
+            </div>
+            <div
+              style={{
+                fontFamily: FONT_HEADLINE,
+                fontSize: 28,
+                color: COLORS.lime,
+              }}
+            >
+              ×
+            </div>
+            <div
+              style={{
+                fontFamily: FONT_HEADLINE,
+                fontSize: 32,
+                color: COLORS.cyan,
+                letterSpacing: "-0.01em",
+              }}
+            >
+              ARTIFICIAL INTELLIGENCE
+            </div>
           </div>
-        )}
+
+          <div
+            style={{
+              fontFamily: FONT_CODE,
+              fontSize: 14,
+              color: COLORS.muted,
+              fontWeight: 600,
+              letterSpacing: "0.08em",
+            }}
+          >
+            STANDAR EMAS INDUSTRI & RISET GLOBAL
+          </div>
+        </div>
       </div>
 
       <SubtitleBar
         text={sub.text}
         highlightWords={sub.words}
-        subText="07 • RANGKUMAN MATERI"
+        subLabel={sub.label}
       />
     </div>
   );

@@ -2,11 +2,35 @@ import React from "react";
 import {useCurrentFrame} from "remotion";
 import {CANVAS, COLORS} from "../theme";
 
-export const Background: React.FC = () => {
+interface BackgroundProps {
+  decorIndex?: number;
+  decorSeed?: number;
+}
+
+export const Background: React.FC<BackgroundProps> = ({
+  decorIndex = 0,
+  decorSeed,
+}) => {
   const frame = useCurrentFrame();
 
-  // Floating cyber grid drift
-  const gridOffsetY = (frame * 0.8) % 60;
+  // Grid subtle drift (physical motion without blur)
+  const gridOffsetY = (frame * 0.6) % 48;
+
+  // Decor position variants (indeks scene mod 4 from AGENT-GUIDE)
+  const decorVariants = [
+    {star: {x: 80, y: 120}, circle: {x: 960, y: 180}, pill: {x: 880, y: 1780}},
+    {star: {x: 960, y: 140}, circle: {x: 80, y: 1780}, pill: {x: 220, y: 1800}},
+    {star: {x: 120, y: 1780}, circle: {x: 920, y: 1760}, pill: {x: 70, y: 160}},
+    {star: {x: 900, y: 120}, circle: {x: 120, y: 200}, pill: {x: 960, y: 1780}},
+  ];
+
+  const activeIdx = decorSeed !== undefined ? decorSeed : decorIndex;
+  const pos = decorVariants[activeIdx % 4];
+
+  // Idle floating physics: sine wave
+  const float1 = Math.sin(frame * 0.08) * 12;
+  const float2 = Math.cos(frame * 0.07) * 10;
+  const starAlpha = 0.4 + 0.6 * Math.abs(Math.sin(frame * 0.05));
 
   return (
     <div
@@ -21,76 +45,80 @@ export const Background: React.FC = () => {
         zIndex: 0,
       }}
     >
-      {/* Radial Gradient Glows */}
+      {/* 48px Clean Tech Grid */}
       <div
         style={{
           position: "absolute",
-          top: "-10%",
-          left: "20%",
-          width: 800,
-          height: 800,
-          borderRadius: "50%",
-          background: `radial-gradient(circle, rgba(41, 121, 255, 0.18) 0%, rgba(6, 9, 25, 0) 70%)`,
-          filter: "blur(40px)",
-        }}
-      />
-      <div
-        style={{
-          position: "absolute",
-          bottom: "15%",
-          right: "-10%",
-          width: 700,
-          height: 700,
-          borderRadius: "50%",
-          background: `radial-gradient(circle, rgba(0, 229, 255, 0.12) 0%, rgba(6, 9, 25, 0) 70%)`,
-          filter: "blur(50px)",
-        }}
-      />
-
-      {/* Cyber Grid Pattern */}
-      <div
-        style={{
-          position: "absolute",
-          top: -60,
+          top: -48,
           left: 0,
           width: "100%",
-          height: CANVAS.height + 120,
-          backgroundImage: `linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-                            linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px)`,
-          backgroundSize: "60px 60px",
+          height: CANVAS.height + 96,
+          backgroundImage: `linear-gradient(to right, rgba(255, 255, 255, 0.05) 1.5px, transparent 1.5px),
+                            linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1.5px, transparent 1.5px)`,
+          backgroundSize: "48px 48px",
           transform: `translateY(${gridOffsetY}px)`,
-          maskImage: "radial-gradient(ellipse at center, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.1) 90%)",
-          WebkitMaskImage: "radial-gradient(ellipse at center, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.1) 90%)",
         }}
       />
 
-      {/* Floating Ambient Tech Particles */}
-      {[...Array(12)].map((_, i) => {
-        const seed = (i * 97) % 100;
-        const x = ((seed * 11) % CANVAS.width);
-        const baseY = ((seed * 19) % CANVAS.height);
-        const y = (baseY - (frame * (0.6 + (i % 3) * 0.4))) % CANVAS.height;
-        const normalizedY = y < 0 ? y + CANVAS.height : y;
-        const size = 3 + (i % 4) * 2;
-        const opacity = 0.2 + 0.3 * Math.sin((frame + i * 20) * 0.05);
+      {/* Radial Vignette (Contrast depth without blur) */}
+      <div
+        style={{
+          position: "absolute",
+          top: 0,
+          left: 0,
+          width: "100%",
+          height: "100%",
+          background: "radial-gradient(ellipse at center, rgba(7, 11, 36, 0) 50%, rgba(3, 5, 18, 0.85) 100%)",
+          pointerEvents: "none",
+        }}
+      />
 
-        return (
-          <div
-            key={i}
-            style={{
-              position: "absolute",
-              left: x,
-              top: normalizedY,
-              width: size,
-              height: size,
-              borderRadius: "50%",
-              backgroundColor: i % 2 === 0 ? COLORS.cyan : COLORS.blue,
-              opacity,
-              boxShadow: `0 0 10px ${i % 2 === 0 ? COLORS.cyan : COLORS.blue}`,
-            }}
+      {/* Decor 1: 4-Point Star (White) */}
+      <div
+        style={{
+          position: "absolute",
+          left: pos.star.x,
+          top: pos.star.y + float1,
+          opacity: starAlpha,
+          pointerEvents: "none",
+        }}
+      >
+        <svg width="32" height="32" viewBox="0 0 32 32">
+          <path
+            d="M16 0 L19 13 L32 16 L19 19 L16 32 L13 19 L0 16 L13 13 Z"
+            fill={COLORS.white}
           />
-        );
-      })}
+        </svg>
+      </div>
+
+      {/* Decor 2: Solid Lime Circle */}
+      <div
+        style={{
+          position: "absolute",
+          left: pos.circle.x,
+          top: pos.circle.y + float2,
+          width: 22,
+          height: 22,
+          borderRadius: "50%",
+          backgroundColor: COLORS.lime,
+          pointerEvents: "none",
+        }}
+      />
+
+      {/* Decor 3: Pixel Pill (Blue + White Border) */}
+      <div
+        style={{
+          position: "absolute",
+          left: pos.pill.x,
+          top: pos.pill.y - float1,
+          width: 44,
+          height: 18,
+          borderRadius: 4,
+          backgroundColor: COLORS.blue,
+          border: `2px solid ${COLORS.white}`,
+          pointerEvents: "none",
+        }}
+      />
     </div>
   );
 };

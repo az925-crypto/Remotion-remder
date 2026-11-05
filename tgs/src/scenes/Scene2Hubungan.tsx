@@ -1,116 +1,100 @@
 import React from "react";
 import {useCurrentFrame, interpolate, spring, useVideoConfig} from "remotion";
 import {Background} from "../components/Background";
+import {Header} from "../components/Header";
 import {SubtitleBar} from "../components/SubtitleBar";
-import {TechHeader} from "../components/TechHeader";
 import {PythonIcon} from "../components/PythonIcon";
 import {COLORS} from "../theme";
-import {FONT_HEADLINE, FONT_BODY, FONT_CODE} from "../fonts";
+import {FONT_HEADLINE, FONT_CODE, FONT_BODY} from "../fonts";
 
 export const Scene2Hubungan: React.FC = () => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
 
-  // Animation progress for the pipeline
-  const step1Spring = spring({frame, fps, config: {damping: 12}});
-  const step2Spring = spring({frame: frame - 80, fps, config: {damping: 12}});
-  const step3Spring = spring({frame: frame - 180, fps, config: {damping: 12}});
-  const step4Spring = spring({frame: frame - 280, fps, config: {damping: 12}});
+  // Phase 1 (0-165f): Python & Fondasi AI
+  // Phase 2 (165-270f): Olah Data & Training ML Model
+  // Phase 3 (270-375f): Aplikasi Berbasis Kecerdasan Buatan (Output Prediksi)
 
-  // Subtitle timing aligned with ElevenLabs VO
+  const s1Spring = spring({frame, fps, config: {damping: 10, mass: 0.6}});
+  const s2Spring = spring({frame: frame - 60, fps, config: {damping: 10, mass: 0.6}});
+  const s3Spring = spring({frame: frame - 165, fps, config: {damping: 10, mass: 0.6}});
+  const s4Spring = spring({frame: frame - 270, fps, config: {damping: 10, mass: 0.6}});
+
+  // Animated data flow dots (flowing along Y)
+  const flowDot = (frame * 10) % 90;
+
   const getSub = () => {
-    if (frame < 140) {
+    if (frame < 165) {
       return {
         text: "Python adalah bahasa pemrograman yang banyak digunakan untuk membangun berbagai sistem AI...",
         words: ["Python", "bahasa pemrograman", "sistem AI"],
+        sub: "HUBUNGAN PYTHON & ARTIFICIAL INTELLIGENCE",
       };
-    } else if (frame < 280) {
+    } else if (frame < 270) {
       return {
-        text: "Mulai dari mengolah data, melatih model Machine Learning, hingga aplikasi kecerdasan buatan.",
-        words: ["mengolah data", "Machine Learning", "kecerdasan buatan"],
+        text: "Mulai dari mengolah data, melatih model Machine Learning...",
+        words: ["mengolah data", "Machine Learning"],
+        sub: "PROSES PELATIHAN MODEL",
       };
     } else {
       return {
-        text: "Diagram alur: Data mentah diproses menjadi prediksi akurat melalui ekosistem Python.",
-        words: ["Data mentah", "prediksi akurat", "Python"],
+        text: "Hingga mengembangkan aplikasi berbasis kecerdasan buatan.",
+        words: ["kecerdasan buatan", "aplikasi"],
+        sub: "DEPLOYMENT & PREDIKSI AKHIR",
       };
     }
   };
 
-  const sub = getSub();
+  const currentSub = getSub();
 
   return (
-    <div
-      style={{
-        position: "relative",
-        width: "100%",
-        height: "100%",
-        display: "flex",
-        flexDirection: "column",
-        alignItems: "center",
-        justifyContent: "center",
-      }}
-    >
-      <Background />
-      <TechHeader stepText="02 • PIPELINE AI & ML" />
+    <div style={{position: "relative", width: "100%", height: "100%", overflow: "hidden"}}>
+      <Background decorIndex={2} />
 
-      {/* Main Flow Diagram */}
+      <Header
+        category="02 • HUBUNGAN PYTHON & AI"
+        line1="ARSITEKTUR KERJA AI"
+        line2="Dari Data Mentah Jadi Keputusan"
+        tag="PIPELINE SYSTEM"
+      />
+
+      {/* Main Pipeline Display */}
       <div
         style={{
-          width: 900,
+          position: "absolute",
+          top: 320,
+          left: 60,
+          right: 60,
+          height: 1020,
           display: "flex",
           flexDirection: "column",
           alignItems: "center",
-          gap: 24,
-          marginTop: -60,
+          justifyContent: "center",
+          gap: 16,
         }}
       >
-        <div style={{textAlign: "center", marginBottom: 8}}>
-          <h2
-            style={{
-              fontFamily: FONT_CODE,
-              fontSize: 24,
-              color: COLORS.cyan,
-              letterSpacing: "0.15em",
-              margin: 0,
-            }}
-          >
-            END-TO-END WORKFLOW
-          </h2>
-          <h1
-            style={{
-              fontFamily: FONT_HEADLINE,
-              fontSize: 48,
-              color: COLORS.white,
-              margin: "6px 0 0 0",
-            }}
-          >
-            BAGAIMANA AI DIBANGUN?
-          </h1>
-        </div>
-
         {/* STEP 1: RAW DATA */}
         <div
           style={{
-            transform: `scale(${step1Spring})`,
+            transform: `scale(${s1Spring})`,
             width: "100%",
-            backgroundColor: COLORS.bgCard,
-            border: `1.5px solid ${frame >= 80 ? COLORS.borderCard : COLORS.cyan}`,
-            borderRadius: 24,
-            padding: "20px 32px",
+            backgroundColor: COLORS.card,
+            border: `2px solid ${COLORS.stroke}`,
+            borderRadius: 22,
+            padding: "20px 28px",
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
-            boxShadow: "0 10px 30px rgba(0,0,0,0.4)",
           }}
         >
-          <div style={{display: "flex", alignItems: "center", gap: 20}}>
+          <div style={{display: "flex", alignItems: "center", gap: 18}}>
             <div
               style={{
                 width: 56,
                 height: 56,
                 borderRadius: 16,
-                backgroundColor: "rgba(0, 229, 255, 0.15)",
+                backgroundColor: COLORS.card2,
+                border: `2px solid ${COLORS.cyan}`,
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
@@ -121,106 +105,124 @@ export const Scene2Hubungan: React.FC = () => {
             </div>
             <div>
               <div style={{fontFamily: FONT_HEADLINE, fontSize: 28, color: COLORS.white}}>
-                1. RAW DATA
+                1. INPUT DATASET
               </div>
-              <div style={{fontFamily: FONT_BODY, fontSize: 18, color: COLORS.textMuted}}>
-                Dataset mentah: Gambar, Teks, & Angka
+              <div style={{fontFamily: FONT_BODY, fontSize: 18, color: COLORS.muted}}>
+                Data tabel, gambar, teks, suara
               </div>
             </div>
           </div>
           <div
             style={{
-              fontFamily: FONT_CODE,
-              fontSize: 18,
+              backgroundColor: COLORS.card2,
               color: COLORS.cyan,
-              backgroundColor: "rgba(0, 229, 255, 0.1)",
+              fontFamily: FONT_CODE,
+              fontSize: 16,
               padding: "6px 14px",
-              borderRadius: 12,
+              borderRadius: 10,
+              fontWeight: 700,
             }}
           >
-            INPUT
+            RAW DATA
           </div>
         </div>
 
-        {/* CONNECTOR 1 */}
-        <div style={{display: "flex", alignItems: "center", gap: 8, height: 20}}>
-          <span style={{color: COLORS.cyan, fontSize: 22}}>↓</span>
-          <span style={{fontFamily: FONT_CODE, fontSize: 15, color: COLORS.cyan}}>
-            Data Ingestion
-          </span>
+        {/* Animated Connector 1 */}
+        <div style={{display: "flex", alignItems: "center", gap: 8, height: 28}}>
+          <div style={{width: 3, height: 28, backgroundColor: COLORS.stroke, position: "relative"}}>
+            <div
+              style={{
+                position: "absolute",
+                top: `${flowDot % 28}px`,
+                left: -3,
+                width: 9,
+                height: 9,
+                borderRadius: "50%",
+                backgroundColor: COLORS.cyan,
+              }}
+            />
+          </div>
         </div>
 
-        {/* STEP 2: PYTHON ENVIRONMENT */}
+        {/* STEP 2: PYTHON ENGINE */}
         <div
           style={{
-            transform: `scale(${step2Spring})`,
+            transform: `scale(${s2Spring})`,
             width: "100%",
-            backgroundColor: "rgba(30, 45, 90, 0.85)",
-            border: `2px solid ${COLORS.yellow}`,
-            borderRadius: 24,
-            padding: "20px 32px",
+            backgroundColor: COLORS.card,
+            border: `3px solid ${COLORS.yellow}`,
+            borderRadius: 22,
+            padding: "20px 28px",
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
-            boxShadow: `0 0 30px rgba(255, 214, 0, 0.25)`,
           }}
         >
-          <div style={{display: "flex", alignItems: "center", gap: 20}}>
+          <div style={{display: "flex", alignItems: "center", gap: 18}}>
             <PythonIcon size={56} />
             <div>
               <div style={{fontFamily: FONT_HEADLINE, fontSize: 28, color: COLORS.yellow}}>
                 2. PYTHON ENGINE
               </div>
               <div style={{fontFamily: FONT_BODY, fontSize: 18, color: COLORS.white}}>
-                Pembersihan, transformasi, & rekayasa fitur
+                Preprocessing & rekayasa fitur
               </div>
             </div>
           </div>
           <div
             style={{
+              backgroundColor: COLORS.yellow,
+              color: COLORS.ink,
               fontFamily: FONT_CODE,
-              fontSize: 18,
-              color: COLORS.yellow,
-              backgroundColor: "rgba(255, 214, 0, 0.15)",
+              fontSize: 16,
               padding: "6px 14px",
-              borderRadius: 12,
-              fontWeight: 700,
+              borderRadius: 10,
+              fontWeight: 800,
             }}
           >
-            CORE
+            CORE SYSTEM
           </div>
         </div>
 
-        {/* CONNECTOR 2 */}
-        <div style={{display: "flex", alignItems: "center", gap: 8, height: 20}}>
-          <span style={{color: COLORS.yellow, fontSize: 22}}>↓</span>
-          <span style={{fontFamily: FONT_CODE, fontSize: 15, color: COLORS.yellow}}>
-            Training Model
-          </span>
+        {/* Animated Connector 2 */}
+        <div style={{display: "flex", alignItems: "center", gap: 8, height: 28}}>
+          <div style={{width: 3, height: 28, backgroundColor: COLORS.stroke, position: "relative"}}>
+            <div
+              style={{
+                position: "absolute",
+                top: `${flowDot % 28}px`,
+                left: -3,
+                width: 9,
+                height: 9,
+                borderRadius: "50%",
+                backgroundColor: COLORS.yellow,
+              }}
+            />
+          </div>
         </div>
 
-        {/* STEP 3: MACHINE LEARNING MODEL */}
+        {/* STEP 3: ML NEURAL NETWORK */}
         <div
           style={{
-            transform: `scale(${step3Spring})`,
+            transform: `scale(${s3Spring})`,
             width: "100%",
-            backgroundColor: COLORS.bgCard,
-            border: `1.5px solid ${COLORS.borderCard}`,
-            borderRadius: 24,
-            padding: "20px 32px",
+            backgroundColor: COLORS.card,
+            border: `2px solid ${frame >= 165 ? COLORS.purple : COLORS.stroke}`,
+            borderRadius: 22,
+            padding: "20px 28px",
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
-            boxShadow: "0 10px 30px rgba(0,0,0,0.4)",
           }}
         >
-          <div style={{display: "flex", alignItems: "center", gap: 20}}>
+          <div style={{display: "flex", alignItems: "center", gap: 18}}>
             <div
               style={{
                 width: 56,
                 height: 56,
                 borderRadius: 16,
-                backgroundColor: "rgba(124, 77, 255, 0.2)",
+                backgroundColor: COLORS.card2,
+                border: `2px solid ${COLORS.purple}`,
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
@@ -231,57 +233,67 @@ export const Scene2Hubungan: React.FC = () => {
             </div>
             <div>
               <div style={{fontFamily: FONT_HEADLINE, fontSize: 28, color: COLORS.white}}>
-                3. NEURAL NETWORK / ML
+                3. MODEL TRAINING (ML)
               </div>
-              <div style={{fontFamily: FONT_BODY, fontSize: 18, color: COLORS.textMuted}}>
-                Penyesuaian bobot (weights) & optimasi model
+              <div style={{fontFamily: FONT_BODY, fontSize: 18, color: COLORS.muted}}>
+                Neural network belajar dari pola data
               </div>
             </div>
           </div>
           <div
             style={{
-              fontFamily: FONT_CODE,
-              fontSize: 18,
+              backgroundColor: COLORS.card2,
               color: COLORS.purple,
-              backgroundColor: "rgba(124, 77, 255, 0.15)",
+              fontFamily: FONT_CODE,
+              fontSize: 16,
               padding: "6px 14px",
-              borderRadius: 12,
+              borderRadius: 10,
+              fontWeight: 700,
             }}
           >
             LEARNING
           </div>
         </div>
 
-        {/* CONNECTOR 3 */}
-        <div style={{display: "flex", alignItems: "center", gap: 8, height: 20}}>
-          <span style={{color: COLORS.green, fontSize: 22}}>↓</span>
-          <span style={{fontFamily: FONT_CODE, fontSize: 15, color: COLORS.green}}>
-            Inference
-          </span>
+        {/* Animated Connector 3 */}
+        <div style={{display: "flex", alignItems: "center", gap: 8, height: 28}}>
+          <div style={{width: 3, height: 28, backgroundColor: COLORS.stroke, position: "relative"}}>
+            <div
+              style={{
+                position: "absolute",
+                top: `${flowDot % 28}px`,
+                left: -3,
+                width: 9,
+                height: 9,
+                borderRadius: "50%",
+                backgroundColor: COLORS.lime,
+              }}
+            />
+          </div>
         </div>
 
-        {/* STEP 4: PREDICTION / OUTPUT */}
+        {/* STEP 4: PREDICTION OUTPUT */}
         <div
           style={{
-            transform: `scale(${step4Spring})`,
+            transform: `scale(${s4Spring})`,
             width: "100%",
-            backgroundColor: "rgba(0, 230, 118, 0.12)",
-            border: `1.5px solid ${COLORS.green}`,
-            borderRadius: 24,
-            padding: "20px 32px",
+            backgroundColor: COLORS.card,
+            border: `3px solid ${frame >= 270 ? COLORS.lime : COLORS.stroke}`,
+            borderRadius: 22,
+            padding: "20px 28px",
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
-            boxShadow: "0 10px 30px rgba(0, 230, 118, 0.2)",
           }}
         >
-          <div style={{display: "flex", alignItems: "center", gap: 20}}>
+          <div style={{display: "flex", alignItems: "center", gap: 18}}>
             <div
               style={{
                 width: 56,
                 height: 56,
                 borderRadius: 16,
-                backgroundColor: "rgba(0, 230, 118, 0.2)",
+                backgroundColor: COLORS.card2,
+                border: `2px solid ${COLORS.lime}`,
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
@@ -291,34 +303,34 @@ export const Scene2Hubungan: React.FC = () => {
               🎯
             </div>
             <div>
-              <div style={{fontFamily: FONT_HEADLINE, fontSize: 28, color: COLORS.green}}>
-                4. PREDICTION OUTPUT
+              <div style={{fontFamily: FONT_HEADLINE, fontSize: 28, color: COLORS.lime}}>
+                4. PREDIKSI AKHIR (AI)
               </div>
               <div style={{fontFamily: FONT_BODY, fontSize: 18, color: COLORS.white}}>
-                Hasil analisis cerdas & keputusan model AI
+                Keputusan cerdas & aksi otomatis
               </div>
             </div>
           </div>
           <div
             style={{
+              backgroundColor: COLORS.lime,
+              color: COLORS.ink,
               fontFamily: FONT_CODE,
-              fontSize: 18,
-              color: COLORS.green,
-              fontWeight: 700,
-              backgroundColor: "rgba(0, 230, 118, 0.2)",
+              fontSize: 16,
               padding: "6px 14px",
-              borderRadius: 12,
+              borderRadius: 10,
+              fontWeight: 800,
             }}
           >
-            RESULT
+            OUTPUT
           </div>
         </div>
       </div>
 
       <SubtitleBar
-        text={sub.text}
-        highlightWords={sub.words}
-        subText="02 • HUBUNGAN PYTHON & SISTEM AI"
+        text={currentSub.text}
+        highlightWords={currentSub.words}
+        subLabel={currentSub.sub}
       />
     </div>
   );
