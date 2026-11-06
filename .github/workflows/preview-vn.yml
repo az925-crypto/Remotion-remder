@@ -1,0 +1,57 @@
+name: Preview Stills vn
+
+on:
+  workflow_dispatch:
+    inputs:
+      frames:
+        description: "Daftar frame dipisah koma"
+        required: false
+        default: "120,900,1700,2500,3200,4600,5600,7000,8200,9000,9800,10600,11240,11340"
+
+permissions:
+  contents: read
+
+jobs:
+  stills:
+    name: Lint & render stills
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: vn/package-lock.json
+
+      - name: Install dependensi
+        working-directory: vn
+        run: npm ci
+
+      - name: Validasi TypeScript
+        working-directory: vn
+        run: npm run lint
+
+      - name: Render stills
+        working-directory: vn
+        shell: bash
+        run: |
+          mkdir -p out/stills
+          IFS=',' read -ra FRAMES <<< "${{ github.event.inputs.frames }}"
+          for f in "${FRAMES[@]}"; do
+            f="$(echo "$f" | tr -d ' ')"
+            npx remotion still Main "out/stills/frame-$(printf '%06d' "$f").png" \
+              --frame="$f" \
+              --scale=0.5
+          done
+
+      - name: Unggah masih
+        uses: actions/upload-artifact@v4
+        with:
+          name: vn-stills-${{ github.run_number }}
+          path: vn/out/stills
+          retention-days: 14

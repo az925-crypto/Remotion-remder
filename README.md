@@ -9,7 +9,7 @@ Repositori ini khusus digunakan untuk proses rendering video **Remotion** menggu
 
 ## Direktori Proyek
 
-- `vn/` — Proyek video *"Tutorial Membuat Kalkulator Python di Termux"* (Tugas Informatika — Muhammad Azzam Alfarisy Kelas 12P1B, 9:16 Portrait 1080x1920, ~379s). Dilengkapi dynamic subtitles, ilustrasi icon & kartu edukasi, chapter tracking bar, dan frame terminal modern.
+- `vn/` — Proyek video *"Tutorial Membuat Kalkulator Python di Termux"* (Tugas Informatika — Muhammad Azzam Alfarisy Kelas 12P1B, 9:16 Portrait 1080x1920, ~379s). Versi default (`Main`) memakai gaya editorial **full-bleed tanpa bezel HP**: rekaman mengisi kanvas, ilustrasi kinetik + subtitle menempel langsung di video, dan source code ditautkan ke <https://zamfarisy.my.id/>. Versi lama dengan mockup smartphone tetap tersedia sebagai `MainClassic`.
 - `tgs/` — Proyek video *"Kenapa Python Menjadi Bahasa Favorit dalam Pengembangan AI?"* (Tugas Informatika — Azzam Alfarisy Kelas 12P1B, 9:16 Portrait 1080x1920, ~175s).
 - `inf/` — Proyek video *"Behind the Scenes: Membuat Aplikasi dari Nol"* (Materi Pembelajaran Produk Digital — Informatika Kelas XII, 16:9 1080p, 117s).
 - `kalku/` — Proyek video tutorial kalkulator.

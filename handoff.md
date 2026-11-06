@@ -20,6 +20,19 @@ Dokumen ini disusun untuk AI Agent selanjutnya yang akan melanjutkan atau memodi
 > **Aturan Lingkungan Kerja:** 
 > - Seluruh pekerjaan **wajib** dilakukan di dalam direktori kerja: `/data/data/com.termux/files/home/edit`.
 > - **DILARANG** mengubah, memindahkan, atau menghapus file milik pengguna di luar folder `edit/`.
+> - **Jangan menjalankan proses berat (npm ci, render, encode video) di Termux.** Semua install, lint, render still, dan render final dijalankan lewat GitHub Actions. Di Termux hanya boleh pekerjaan ringan seperti menulis kode, membaca file, dan validasi JSON.
+
+### Versi terbaru: editorial full-bleed (`Main`)
+
+Mulai revisi editorial, komposisi **`Main`** adalah versi tanpa bingkai HP:
+rekaman layar memenuhi seluruh kanvas 1080×1920 (`OffthreadVideo` + `objectFit: cover`),
+lalu header, ilustrasi kinetik, subtitle, dan kartu penutup ditempel langsung di atas video.
+Komposisi lama tetap ada sebagai **`MainClassic`**.
+
+- Kode baru ada di `vn/src/editorial/` (`EditorialVideo.tsx`, `Header.tsx`, `ConceptStage.tsx`, `Subtitles.tsx`, `FinalCard.tsx`, `Overlay.tsx`, `theme.ts`).
+- Transkrip yang sudah dirapikan ada di `vn/src/data/subtitles-clean.json`.
+- Workflow cek desain: `.github/workflows/preview-vn.yml` (render still setengah resolusi).
+- **Source code kalkulator:** <https://zamfarisy.my.id/> — ditampilkan di header sepanjang video dan sebagai kartu penutup besar.
 
 ### Lokasi File:
 | Item | Lokasi Path | Keterangan |
@@ -62,7 +75,16 @@ edit/
 │       ├── theme.ts                # Token warna, Chapter timing, animasi interpolasi
 │       ├── fonts.ts                # Font ArchivoBlack, SpaceMono, Inter
 │       ├── data/
-│       │   └── subtitles.json      # 61 entri subtitle terkalibrasi waktu
+│       │   ├── subtitles.json      # 61 entri subtitle versi lama
+│       │   └── subtitles-clean.json # transkrip rapi untuk versi editorial
+│       ├── editorial/              # VERSI BARU: full-bleed tanpa bezel
+│       │   ├── EditorialVideo.tsx  # komposisi Main
+│       │   ├── Header.tsx          # identitas, bab, progress, tautan source
+│       │   ├── ConceptStage.tsx    # ilustrasi kinetik di area bawah
+│       │   ├── Subtitles.tsx       # subtitle langsung di video
+│       │   ├── FinalCard.tsx       # penutup + https://zamfarisy.my.id/
+│       │   ├── Overlay.tsx         # gradasi & garis rambut
+│       │   └── theme.ts            # palet, bab, helper animasi
 │       └── components/
 │           ├── Background.tsx      # Ambient cyber grid & mesh gradient glow
 │           ├── PythonIcon.tsx      # Logo Python vector SVG resolusi tinggi

@@ -1,0 +1,307 @@
+[
+  {
+    "start": 0.0,
+    "end": 8.0,
+    "text": "Assalamualaikum warahmatullahi wabarakatuh. Saya Muhammad Azzam Alfarisy dari 12 P 1 B."
+  },
+  {
+    "start": 8.0,
+    "end": 13.89,
+    "text": "Saya akan membuat kalkulator sederhana menggunakan Python."
+  },
+  {
+    "start": 13.89,
+    "end": 23.03,
+    "text": "Di sini langsung saja. Pertama-tama kita buat file untuk tugasnya."
+  },
+  {
+    "start": 23.03,
+    "end": 30.03,
+    "text": "Kita pakai perintah mkdir Informatika, lalu masuk ke direktori yang sudah kita buat."
+  },
+  {
+    "start": 32.63,
+    "end": 37.47,
+    "text": "Ada typo, kita ganti dulu. Oke, sudah."
+  },
+  {
+    "start": 37.47,
+    "end": 40.62,
+    "text": "Langsung saja, di sini kita buat..."
+  },
+  {
+    "start": 40.62,
+    "end": 43.65,
+    "text": "Kita buat..."
+  },
+  {
+    "start": 43.65,
+    "end": 49.44,
+    "text": "File-nya berupa kalkulator.py."
+  },
+  {
+    "start": 49.44,
+    "end": 55.25,
+    "text": "Di sini kita sudah masuk ke dalam..."
+  },
+  {
+    "start": 55.25,
+    "end": 63.25,
+    "text": "Teks editor nano. Langsung saja kita mulai buat fungsinya dengan menggunakan float."
+  },
+  {
+    "start": 63.25,
+    "end": 69.19,
+    "text": "input, dan kita tulis apa yang mau ditampilkan nanti di terminal."
+  },
+  {
+    "start": 73.62,
+    "end": 81.62,
+    "text": "Lalu kita buat operasinya: tambah..."
+  },
+  {
+    "start": 81.62,
+    "end": 83.74,
+    "text": "...bagi, dan seterusnya."
+  },
+  {
+    "start": 83.74,
+    "end": 91.74,
+    "text": "Di sini kita langsung pakai input saja, karena dia dihitung sebagai teks, bukan simbol, bukan angka."
+  },
+  {
+    "start": 91.74,
+    "end": 94.81,
+    "text": "Tidak perlu pakai integer sama float ya."
+  },
+  {
+    "start": 94.81,
+    "end": 102.81,
+    "text": "Karena float dan integer itu dipakai untuk angka koma-komaan."
+  },
+  {
+    "start": 102.81,
+    "end": 108.75,
+    "text": "Biasanya di sini kita tulis dulu instruksi tambah, kurang, kali, dan bagi."
+  },
+  {
+    "start": 108.75,
+    "end": 118.62,
+    "text": "Simbolnya dipakai seperti yang ada di layar. Di sini kita tulis lagi untuk angka keduanya."
+  },
+  {
+    "start": 118.62,
+    "end": 122.65,
+    "text": "Kita copy saja yang angka pertama."
+  },
+  {
+    "start": 122.65,
+    "end": 126.42,
+    "text": "Paste, terus kita ganti tulisannya jadi..."
+  },
+  {
+    "start": 126.42,
+    "end": 131.99,
+    "text": "...angka kedua. Dan juga ini kita ganti saja..."
+  },
+  {
+    "start": 131.99,
+    "end": 139.92,
+    "text": "...jadi angka 2. Oke, lanjut kita buat logika if-else untuk operasinya."
+  },
+  {
+    "start": 139.92,
+    "end": 149.87,
+    "text": "Di sini kita pakai if operator ==, yang kita pakai dua kali karena di Python sama dengan itu harus dua kali."
+  },
+  {
+    "start": 149.87,
+    "end": 155.95,
+    "text": "Kalau cuma sekali, dia tidak dihitung sebagai perbandingan."
+  },
+  {
+    "start": 155.95,
+    "end": 161.41,
+    "text": "Spasi 4 kali, lalu print. Nah, ini kalau..."
+  },
+  {
+    "start": 161.41,
+    "end": 167.77,
+    "text": "...operatornya itu simbolnya sama seperti yang ada di situ."
+  },
+  {
+    "start": 167.77,
+    "end": 174.12,
+    "text": "Kita menjalankan fungsi print. Di sini kita tulis hasil..."
+  },
+  {
+    "start": 174.12,
+    "end": 180.01,
+    "text": "...angka 1 + angka 2..."
+  },
+  {
+    "start": 180.01,
+    "end": 183.64,
+    "text": "...tutup kurung."
+  },
+  {
+    "start": 183.64,
+    "end": 190.99,
+    "text": "Lanjut, kita pakai elif. Karena ini if, kita pakai elif di Python."
+  },
+  {
+    "start": 190.99,
+    "end": 194.88,
+    "text": "Buat operator selanjutnya, yaitu kurang."
+  },
+  {
+    "start": 194.88,
+    "end": 197.56,
+    "text": "Masukkan operator..."
+  },
+  {
+    "start": 197.56,
+    "end": 200.63,
+    "text": "...kurang."
+  },
+  {
+    "start": 200.63,
+    "end": 206.63,
+    "text": "Kita pakai print lagi, sama seperti tadi."
+  },
+  {
+    "start": 206.63,
+    "end": 212.76,
+    "text": "Print hasil..."
+  },
+  {
+    "start": 212.76,
+    "end": 219.9,
+    "text": "...angka 1 kurang angka 2."
+  },
+  {
+    "start": 222.89,
+    "end": 225.44,
+    "text": "Oke, tahan."
+  },
+  {
+    "start": 225.44,
+    "end": 233.44,
+    "text": "Nah, di sini karena sudah, kita pakai elif untuk beberapa operator lainnya, seperti kurang..."
+  },
+  {
+    "start": 233.44,
+    "end": 241.44,
+    "text": "...bagi. Cuma kita ganti simbolnya saja. Oke, di sini kita ganti kurangnya jadi tanda..."
+  },
+  {
+    "start": 241.44,
+    "end": 246.55,
+    "text": "...karena di Python kali pakai bintang. Di sini juga kita tulis."
+  },
+  {
+    "start": 246.55,
+    "end": 251.93,
+    "text": "Oh ya, ini angka 1 * angka 2. Itu dari..."
+  },
+  {
+    "start": 251.93,
+    "end": 255.09,
+    "text": "...hasil yang diinput pertama kali, yaitu..."
+  },
+  {
+    "start": 255.09,
+    "end": 263.65,
+    "text": "...angka satu. Terus operator, untuk memasukkan operatornya, dan angka 2 yang kedua di situ."
+  },
+  {
+    "start": 263.65,
+    "end": 271.65,
+    "text": "Kita tulis saja di situ. Terus kita tulis else, kalau semisal operatornya tidak valid. Jadi kita ada..."
+  },
+  {
+    "start": 271.65,
+    "end": 274.66,
+    "text": "...pesan error."
+  },
+  {
+    "start": 274.66,
+    "end": 278.45,
+    "text": "Oke, begini."
+  },
+  {
+    "start": 278.45,
+    "end": 286.45,
+    "text": "Kita tutup, kita save, enter. Oke, sudah. Di sini kita coba..."
+  },
+  {
+    "start": 286.45,
+    "end": 291.41,
+    "text": "...jalankan, menggunakan perintah python kalkulator.py."
+  },
+  {
+    "start": 291.41,
+    "end": 299.41,
+    "text": "Oke, di sini kita masukkan angka pertama 2, terus operatornya kita pakai tambah."
+  },
+  {
+    "start": 299.41,
+    "end": 303.87,
+    "text": "Angka kedua kita pakai 5, dan hasilnya adalah 7."
+  },
+  {
+    "start": 303.87,
+    "end": 309.6,
+    "text": "Di sini kita coba lagi. Hasilnya benar, 7. Kita coba lagi."
+  },
+  {
+    "start": 309.6,
+    "end": 317.6,
+    "text": "Ya, jalankan lagi python kalkulator.py. Masukkan angka 3, kita coba perkalian, * 4."
+  },
+  {
+    "start": 317.6,
+    "end": 319.62,
+    "text": "Sudah masuk saja."
+  },
+  {
+    "start": 319.62,
+    "end": 327.62,
+    "text": "Dari sini, hasilnya benar. Ada pesan errornya. Kita coba lagi, 3 * 4."
+  },
+  {
+    "start": 327.62,
+    "end": 335.62,
+    "text": "Di sini hasilnya sudah benar. Kita tambahin detail, kita skip saja. Oke, di sini..."
+  },
+  {
+    "start": 335.62,
+    "end": 343.62,
+    "text": "Lanjut, finish kalkulator. Oke, sudah."
+  },
+  {
+    "start": 343.62,
+    "end": 350.43,
+    "text": "Kita tambahkan detail, kita save. Karena..."
+  },
+  {
+    "start": 350.43,
+    "end": 357.26,
+    "text": "Oke, kita jalankan lagi python kalkulator."
+  },
+  {
+    "start": 357.26,
+    "end": 365.26,
+    "text": "Dan bisa kita lihat di sini hasilnya. Ini adalah kalkulator yang kita..."
+  },
+  {
+    "start": 365.26,
+    "end": 370.18,
+    "text": "...sebelumnya, tapi dengan lebih banyak detail dan GUI / Textual."
+  },
+  {
+    "start": 370.18,
+    "end": 379.57,
+    "text": "Bisa kita lihat di sini, semua tombolnya bisa dipakai, karena ini pakai import textual. Sekian dari saya."
+  }
+]

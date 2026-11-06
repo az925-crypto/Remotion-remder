@@ -6,7 +6,12 @@ import {TechHeader} from "./components/TechHeader";
 import {PhoneTerminalFrame} from "./components/PhoneTerminalFrame";
 import {SubtitleBar} from "./components/SubtitleBar";
 import {Illustrations} from "./components/Illustrations";
+import {EditorialVideo} from "./editorial/EditorialVideo";
 
+/**
+ * Versi lama: rekaman ditempatkan di dalam mockup smartphone.
+ * Tetap disimpan sebagai komposisi "MainClassic" agar bisa dibandingkan / dirender ulang.
+ */
 export const MainVideo: React.FC = () => {
   return (
     <div
@@ -18,19 +23,10 @@ export const MainVideo: React.FC = () => {
         overflow: "hidden",
       }}
     >
-      {/* 1. Cyber Ambient Background & Grid */}
       <Background />
-
-      {/* 2. Top Header, Progress Bar & Chapter Indicator */}
       <TechHeader />
-
-      {/* 3. Smartphone / Terminal Bezel Frame playing Screen Video */}
       <PhoneTerminalFrame />
-
-      {/* 4. Animated Educational Illustrations & Concept Badges */}
       <Illustrations />
-
-      {/* 5. Subtitle Caption Bar with Keyword Highlighting */}
       <SubtitleBar />
     </div>
   );
@@ -39,8 +35,19 @@ export const MainVideo: React.FC = () => {
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      {/* Versi editorial (default): full-bleed, tanpa bingkai. */}
       <Composition
         id="Main"
+        component={EditorialVideo}
+        durationInFrames={CANVAS.totalFrames}
+        fps={CANVAS.fps}
+        width={CANVAS.width}
+        height={CANVAS.height}
+      />
+
+      {/* Versi lama dengan bezel smartphone. */}
+      <Composition
+        id="MainClassic"
         component={MainVideo}
         durationInFrames={CANVAS.totalFrames}
         fps={CANVAS.fps}
