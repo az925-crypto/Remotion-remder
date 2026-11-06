@@ -1,193 +1,402 @@
 import React from "react";
 import {useCurrentFrame, interpolate, spring, useVideoConfig} from "remotion";
 import {Background} from "../components/Background";
-import {Header} from "../components/Header";
 import {SubtitleBar} from "../components/SubtitleBar";
-import {PythonIcon} from "../components/PythonIcon";
-import {COLORS, backOut} from "../theme";
-import {FONT_HEADLINE, FONT_CODE, FONT_BODY} from "../fonts";
+import {COLORS} from "../theme";
+import {FONT_HEADLINE, FONT_BODY, FONT_CODE} from "../fonts";
 
 export const Scene0Intro: React.FC = () => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
 
-  // Phase 1 (0-95f): Salam Pembuka
-  // Phase 2 (95-215f): Identitas Siswa Azzam Alfarisy Kelas 12P1B
-  // Phase 3 (215-354f): Pengenalan Topik Besar Python & AI
+  // VO Timestamps:
+  // 0.00s - 2.74s (0 - 95f): "Assalamualaikum warahmatullahi wabarakatuh."
+  // 3.15s - 6.34s (95 - 210f): "Ini tugas Angga Dwi Arjuna, kelas 12P 1B."
+  // 7.00s - 9.79s (210 - 310f): "Apa yang sebenarnya terjadi saat kamu membuka website?"
 
-  // Spring physics for Phase 1
-  const salamScale = spring({frame, fps, config: {damping: 10, mass: 0.7}});
+  const phase = frame < 95 ? 1 : frame < 210 ? 2 : 3;
 
-  // Spring physics for Phase 2
-  const idScale = spring({frame: frame - 95, fps, config: {damping: 10, mass: 0.7}});
-  const idTiltX = interpolate(frame, [95, 140, 215], [15, 0, -5], {extrapolateRight: "clamp"});
-  const idTiltY = interpolate(frame, [95, 140, 215], [-12, 0, 8], {extrapolateRight: "clamp"});
+  // Springs for smooth transitions
+  const salamSpring = spring({
+    frame,
+    fps,
+    config: {damping: 12, mass: 0.6},
+  });
 
-  // Spring physics for Phase 3
-  const topicScale = spring({frame: frame - 215, fps, config: {damping: 11, mass: 0.8}});
-  const iconOrbit = frame * 2.5;
+  const cardSpring = spring({
+    frame: frame - 95,
+    fps,
+    config: {damping: 10, mass: 0.7},
+  });
 
-  // Subtitle synchronization
+  const titleSpring = spring({
+    frame: frame - 210,
+    fps,
+    config: {damping: 10, mass: 0.8},
+  });
+
+  // 3D Card tilt physics
+  const tiltProgress = interpolate(frame, [95, 140, 205], [12, -4, 0], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
+
+  // Idle floating
+  const idleY = Math.sin(frame * 0.08) * 8;
+
   const getSub = () => {
-    if (frame < 95) {
+    if (phase === 1) {
       return {
         text: "Assalamualaikum warahmatullahi wabarakatuh.",
         words: ["Assalamualaikum"],
-        sub: "SALAM PEMBUKA",
+        label: "PEMBUKAAN",
       };
-    } else if (frame < 215) {
+    } else if (phase === 2) {
       return {
-        text: "Ini tugas Azzam Alfarisy, kelas 12P1B.",
-        words: ["Azzam Alfarisy", "12P1B"],
-        sub: "IDENTITAS SISWA • TUGAS MANDIRI",
+        text: "Ini tugas Angga Dwi Arjuna, kelas 12P 1B.",
+        words: ["Angga Dwi Arjuna", "12P 1B"],
+        label: "IDENTITAS SISWA",
       };
     } else {
       return {
-        text: "Kenapa Python menjadi bahasa favorit dalam pengembangan Artificial Intelligence?",
-        words: ["Python", "Artificial Intelligence"],
-        sub: "TOPIK PEMBELAJARAN INFORMATIKA",
+        text: "Apa yang sebenarnya terjadi saat kamu membuka website?",
+        words: ["apa yang sebenarnya terjadi", "membuka website"],
+        label: "TOPIK PEMBELAJARAN",
       };
     }
   };
 
-  const currentSub = getSub();
+  const sub = getSub();
 
   return (
-    <div style={{position: "relative", width: "100%", height: "100%", overflow: "hidden"}}>
-      <Background decorIndex={0} />
+    <div
+      style={{
+        position: "relative",
+        width: "100%",
+        height: "100%",
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        justifyContent: "center",
+        overflow: "hidden",
+      }}
+    >
+      <Background decorSeed={0} />
 
-      <Header
-        category="INFORMATIKA KELAS XII • PEMBELAJARAN AI"
-        line1="TUGAS MANDIRI SISWA"
-        line2="Kurikulum Merdeka 2026"
-        tag="INTRO IDENTITAS"
-      />
-
-      {/* Main Center Stage */}
+      {/* Top Meta Bar */}
       <div
         style={{
           position: "absolute",
-          top: 340,
+          top: 90,
           left: 60,
           right: 60,
-          height: 1000,
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+          zIndex: 50,
+        }}
+      >
+        <div style={{display: "flex", alignItems: "center", gap: 10}}>
+          <div
+            style={{
+              width: 12,
+              height: 12,
+              borderRadius: "50%",
+              backgroundColor: COLORS.lime,
+            }}
+          />
+          <span
+            style={{
+              fontFamily: FONT_CODE,
+              fontSize: 18,
+              color: COLORS.white,
+              fontWeight: 700,
+              letterSpacing: "0.08em",
+            }}
+          >
+            TECHLEARN • INFORMATIKA
+          </span>
+        </div>
+
+        <div
+          style={{
+            backgroundColor: "rgba(215, 255, 62, 0.15)",
+            border: `1.5px solid ${COLORS.lime}`,
+            borderRadius: 20,
+            padding: "6px 16px",
+            fontFamily: FONT_CODE,
+            fontSize: 14,
+            fontWeight: 800,
+            color: COLORS.lime,
+          }}
+        >
+          WEB ARCHITECTURE
+        </div>
+      </div>
+
+      {/* Center Stage Container */}
+      <div
+        style={{
+          width: 960,
           display: "flex",
           flexDirection: "column",
           alignItems: "center",
           justifyContent: "center",
-          perspective: 1200,
+          marginTop: -40,
         }}
       >
-        {/* PHASE 1: SALAM GREETING */}
-        {frame < 95 && (
+        {/* PHASE 1: SALAM */}
+        {phase === 1 && (
           <div
             style={{
-              transform: `scale(${salamScale})`,
-              backgroundColor: COLORS.card,
-              border: `3px solid ${COLORS.stroke}`,
-              borderRadius: 32,
-              padding: "60px 40px",
-              textAlign: "center",
+              transform: `scale(${salamSpring}) translateY(${idleY}px)`,
               display: "flex",
               flexDirection: "column",
               alignItems: "center",
-              gap: 24,
-              width: "100%",
+              textAlign: "center",
+              gap: 20,
             }}
           >
             <div
               style={{
-                width: 90,
-                height: 90,
-                borderRadius: 24,
-                backgroundColor: COLORS.card2,
-                border: `2px solid ${COLORS.lime}`,
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                fontSize: 44,
-              }}
-            >
-              👋
-            </div>
-
-            <div
-              style={{
                 fontFamily: FONT_CODE,
-                fontSize: 24,
-                color: COLORS.lime,
+                fontSize: 16,
+                letterSpacing: "0.15em",
+                color: COLORS.cyan,
+                backgroundColor: "rgba(0, 229, 255, 0.1)",
+                border: `1px solid ${COLORS.cyan}`,
+                padding: "8px 24px",
+                borderRadius: 30,
                 fontWeight: 700,
-                letterSpacing: "0.1em",
               }}
             >
-              PEMBUKAAN VIDEO
+              TAHAP PEMBUKAAN
             </div>
-
             <h1
               style={{
                 fontFamily: FONT_HEADLINE,
-                fontSize: 44,
+                fontSize: 52,
                 color: COLORS.white,
-                lineHeight: 1.3,
+                lineHeight: 1.25,
                 margin: 0,
+                textTransform: "uppercase",
               }}
             >
-              Assalamualaikum
+              ASSALAMU'ALAIKUM
               <br />
-              <span style={{color: COLORS.lime}}>Warahmatullahi Wabarakatuh</span>
+              <span style={{color: COLORS.lime}}>WARAHMATULLAHI</span>
+              <br />
+              WABARAKATUH
             </h1>
           </div>
         )}
 
-        {/* PHASE 2: STUDENT ID CARD AZZAM ALFARISY 12P1B */}
-        {frame >= 95 && frame < 215 && (
+        {/* PHASE 2: STUDENT ID CARD (Angga Dwi Arjuna - 12P1B) */}
+        {phase === 2 && (
           <div
             style={{
-              transform: `scale(${idScale}) rotateX(${idTiltX}deg) rotateY(${idTiltY}deg)`,
-              backgroundColor: COLORS.card,
-              border: `3px solid ${COLORS.lime}`,
-              borderRadius: 36,
-              padding: "50px 40px",
+              transform: `scale(${cardSpring}) rotateX(${tiltProgress}deg) translateY(${idleY}px)`,
+              perspective: 1000,
+              width: 860,
+              backgroundColor: "rgba(18, 26, 68, 0.95)",
+              border: `2px solid ${COLORS.strokeActive}`,
+              borderRadius: 24,
+              padding: "40px 48px",
+              display: "flex",
+              flexDirection: "column",
+              gap: 28,
+            }}
+          >
+            {/* Header of Student Card */}
+            <div
+              style={{
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
+                borderBottom: `1px solid ${COLORS.stroke}`,
+                paddingBottom: 20,
+              }}
+            >
+              <div style={{display: "flex", alignItems: "center", gap: 14}}>
+                <div
+                  style={{
+                    width: 48,
+                    height: 48,
+                    borderRadius: 12,
+                    backgroundColor: COLORS.lime,
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    fontFamily: FONT_HEADLINE,
+                    fontSize: 24,
+                    color: COLORS.ink,
+                  }}
+                >
+                  TL
+                </div>
+                <div>
+                  <div
+                    style={{
+                      fontFamily: FONT_HEADLINE,
+                      fontSize: 20,
+                      color: COLORS.white,
+                    }}
+                  >
+                    KARTU TUGAS SISWA
+                  </div>
+                  <div
+                    style={{
+                      fontFamily: FONT_CODE,
+                      fontSize: 12,
+                      color: COLORS.muted,
+                    }}
+                  >
+                    Kurikulum Merdeka — Informatika
+                  </div>
+                </div>
+              </div>
+
+              <div
+                style={{
+                  fontFamily: FONT_CODE,
+                  fontSize: 13,
+                  fontWeight: 800,
+                  color: COLORS.lime,
+                  backgroundColor: "rgba(215, 255, 62, 0.15)",
+                  padding: "4px 12px",
+                  borderRadius: 6,
+                }}
+              >
+                12P1B VERIFIED
+              </div>
+            </div>
+
+            {/* Profile Info Row */}
+            <div style={{display: "flex", alignItems: "center", gap: 32}}>
+              <div
+                style={{
+                  width: 110,
+                  height: 110,
+                  borderRadius: 20,
+                  backgroundColor: COLORS.card2,
+                  border: `2px solid ${COLORS.cyan}`,
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  fontFamily: FONT_HEADLINE,
+                  fontSize: 48,
+                  color: COLORS.cyan,
+                }}
+              >
+                AD
+              </div>
+
+              <div style={{display: "flex", flexDirection: "column", gap: 6}}>
+                <span
+                  style={{
+                    fontFamily: FONT_CODE,
+                    fontSize: 14,
+                    color: COLORS.muted,
+                    letterSpacing: "0.08em",
+                  }}
+                >
+                  NAMA LENGKAP SISWA
+                </span>
+                <span
+                  style={{
+                    fontFamily: FONT_HEADLINE,
+                    fontSize: 38,
+                    color: COLORS.white,
+                    letterSpacing: "-0.01em",
+                  }}
+                >
+                  ANGGA DWI ARJUNA
+                </span>
+                <div style={{display: "flex", gap: 14, marginTop: 4}}>
+                  <span
+                    style={{
+                      fontFamily: FONT_CODE,
+                      fontSize: 14,
+                      color: COLORS.lime,
+                      fontWeight: 700,
+                    }}
+                  >
+                    KELAS 12P 1B
+                  </span>
+                  <span style={{color: COLORS.stroke}}>•</span>
+                  <span
+                    style={{
+                      fontFamily: FONT_CODE,
+                      fontSize: 14,
+                      color: COLORS.cyan,
+                    }}
+                  >
+                    TUGAS VIDEO EDUKASI
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            {/* Footer Tag */}
+            <div
+              style={{
+                backgroundColor: "rgba(255, 255, 255, 0.04)",
+                borderRadius: 12,
+                padding: "12px 20px",
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
+              }}
+            >
+              <span
+                style={{
+                  fontFamily: FONT_CODE,
+                  fontSize: 13,
+                  color: COLORS.muted,
+                }}
+              >
+                Topik: Arsitektur Internet & Perjalanan Request Web
+              </span>
+              <span
+                style={{
+                  fontFamily: FONT_CODE,
+                  fontSize: 13,
+                  color: COLORS.white,
+                  fontWeight: 700,
+                }}
+              >
+                2026 EDITION
+              </span>
+            </div>
+          </div>
+        )}
+
+        {/* PHASE 3: BIG TOPIC TITLE */}
+        {phase === 3 && (
+          <div
+            style={{
+              transform: `scale(${titleSpring}) translateY(${idleY}px)`,
               display: "flex",
               flexDirection: "column",
               alignItems: "center",
-              width: "100%",
-              position: "relative",
+              textAlign: "center",
+              gap: 24,
             }}
           >
-            {/* Top Badge */}
             <div
               style={{
-                backgroundColor: COLORS.lime,
-                color: COLORS.ink,
+                backgroundColor: "rgba(215, 255, 62, 0.15)",
+                border: `1.5px solid ${COLORS.lime}`,
+                color: COLORS.lime,
                 fontFamily: FONT_CODE,
-                fontSize: 20,
+                fontSize: 16,
                 fontWeight: 800,
                 padding: "8px 24px",
-                borderRadius: 14,
-                letterSpacing: "0.1em",
-                marginBottom: 32,
+                borderRadius: 30,
+                letterSpacing: "0.08em",
               }}
             >
-              KARTU IDENTITAS TUGAS
-            </div>
-
-            {/* Student Avatar Icon */}
-            <div
-              style={{
-                width: 130,
-                height: 130,
-                borderRadius: "50%",
-                backgroundColor: COLORS.blue,
-                border: `4px solid ${COLORS.white}`,
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                fontSize: 64,
-                marginBottom: 24,
-              }}
-            >
-              👨‍💻
+              EXPLORASI TEKNOLOGI WEB
             </div>
 
             <h1
@@ -195,125 +404,36 @@ export const Scene0Intro: React.FC = () => {
                 fontFamily: FONT_HEADLINE,
                 fontSize: 54,
                 color: COLORS.white,
-                margin: "0 0 10px 0",
-                textAlign: "center",
-                textTransform: "uppercase",
+                lineHeight: 1.2,
+                margin: 0,
+                letterSpacing: "-0.02em",
               }}
             >
-              Azzam Alfarisy
+              APA YANG SEBENARNYA TERJADI
+              <br />
+              <span style={{color: COLORS.lime}}>SAAT KAMU MEMBUKA</span>
+              <br />
+              <span style={{color: COLORS.cyan}}>WEBSITE?</span>
             </h1>
 
             <div
               style={{
                 fontFamily: FONT_CODE,
-                fontSize: 34,
-                color: COLORS.lime,
-                fontWeight: 700,
-                letterSpacing: "0.12em",
-                backgroundColor: COLORS.card2,
-                border: `2px solid ${COLORS.stroke}`,
-                padding: "10px 30px",
-                borderRadius: 18,
-                marginBottom: 28,
+                fontSize: 16,
+                color: COLORS.muted,
+                fontWeight: 600,
               }}
             >
-              KELAS 12P1B
-            </div>
-
-            {/* Metadata Grid */}
-            <div
-              style={{
-                width: "100%",
-                display: "grid",
-                gridTemplateColumns: "1fr 1fr",
-                gap: 16,
-                borderTop: `2px solid ${COLORS.stroke}`,
-                paddingTop: 24,
-              }}
-            >
-              <div style={{backgroundColor: COLORS.card2, padding: "16px", borderRadius: 16, textAlign: "center"}}>
-                <div style={{fontFamily: FONT_CODE, fontSize: 16, color: COLORS.muted}}>MAPEL</div>
-                <div style={{fontFamily: FONT_HEADLINE, fontSize: 24, color: COLORS.white}}>INFORMATIKA</div>
-              </div>
-              <div style={{backgroundColor: COLORS.card2, padding: "16px", borderRadius: 16, textAlign: "center"}}>
-                <div style={{fontFamily: FONT_CODE, fontSize: 16, color: COLORS.muted}}>STATUS</div>
-                <div style={{fontFamily: FONT_HEADLINE, fontSize: 24, color: COLORS.green}}>TERVERIFIKASI ✓</div>
-              </div>
-            </div>
-          </div>
-        )}
-
-        {/* PHASE 3: MAIN TOPIC INTRODUCTION */}
-        {frame >= 215 && (
-          <div
-            style={{
-              transform: `scale(${topicScale})`,
-              display: "flex",
-              flexDirection: "column",
-              alignItems: "center",
-              width: "100%",
-              gap: 28,
-            }}
-          >
-            {/* Rotating Orbit Icon */}
-            <div style={{position: "relative", width: 160, height: 160, display: "flex", alignItems: "center", justifyContent: "center"}}>
-              <div
-                style={{
-                  position: "absolute",
-                  width: 180,
-                  height: 180,
-                  borderRadius: "50%",
-                  border: `3px dashed ${COLORS.lime}`,
-                  transform: `rotate(${iconOrbit}deg)`,
-                }}
-              />
-              <PythonIcon size={120} />
-            </div>
-
-            <div
-              style={{
-                backgroundColor: COLORS.card2,
-                border: `2px solid ${COLORS.stroke}`,
-                padding: "8px 24px",
-                borderRadius: 16,
-                fontFamily: FONT_CODE,
-                fontSize: 22,
-                color: COLORS.yellow,
-                fontWeight: 700,
-              }}
-            >
-              PERTANYAAN UTAMA VIDEO
-            </div>
-
-            <div
-              style={{
-                backgroundColor: COLORS.card,
-                border: `3px solid ${COLORS.stroke}`,
-                borderRadius: 32,
-                padding: "40px 32px",
-                textAlign: "center",
-              }}
-            >
-              <h1
-                style={{
-                  fontFamily: FONT_HEADLINE,
-                  fontSize: 44,
-                  lineHeight: 1.25,
-                  color: COLORS.white,
-                  margin: 0,
-                }}
-              >
-                KENAPA <span style={{color: COLORS.yellow}}>PYTHON</span> MENJADI BAHASA FAVORIT DALAM PENGEMBANGAN <span style={{color: COLORS.lime}}>AI?</span>
-              </h1>
+              Perjalanan Request dari Smartphone ke Server & Kembali Lagi
             </div>
           </div>
         )}
       </div>
 
       <SubtitleBar
-        text={currentSub.text}
-        highlightWords={currentSub.words}
-        subLabel={currentSub.sub}
+        text={sub.text}
+        highlightWords={sub.words}
+        subLabel={sub.label}
       />
     </div>
   );

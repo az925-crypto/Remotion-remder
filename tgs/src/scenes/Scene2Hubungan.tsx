@@ -1,336 +1,330 @@
 import React from "react";
 import {useCurrentFrame, interpolate, spring, useVideoConfig} from "remotion";
 import {Background} from "../components/Background";
-import {Header} from "../components/Header";
 import {SubtitleBar} from "../components/SubtitleBar";
-import {PythonIcon} from "../components/PythonIcon";
+import {Header} from "../components/Header";
 import {COLORS} from "../theme";
-import {FONT_HEADLINE, FONT_CODE, FONT_BODY} from "../fonts";
+import {FONT_HEADLINE, FONT_BODY, FONT_CODE} from "../fonts";
 
 export const Scene2Hubungan: React.FC = () => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
 
-  // Phase 1 (0-165f): Python & Fondasi AI
-  // Phase 2 (165-270f): Olah Data & Training ML Model
-  // Phase 3 (270-375f): Aplikasi Berbasis Kecerdasan Buatan (Output Prediksi)
+  // VO Timestamps:
+  // Phase 1 (0 - 110f): "Pertama, browser perlu mengetahui alamat server tujuan."
+  // Phase 2 (110 - 170f): "Di sinilah DNS bekerja."
+  // Phase 3 (170 - 427f): "DNS bertindak seperti buku telepon internet, menerjemahkan nama domain yang kita ketik menjadi alamat IP unik untuk menemukan lokasi server."
 
-  const s1Spring = spring({frame, fps, config: {damping: 10, mass: 0.6}});
-  const s2Spring = spring({frame: frame - 60, fps, config: {damping: 10, mass: 0.6}});
-  const s3Spring = spring({frame: frame - 165, fps, config: {damping: 10, mass: 0.6}});
-  const s4Spring = spring({frame: frame - 270, fps, config: {damping: 10, mass: 0.6}});
+  const phase = frame < 110 ? 1 : frame < 170 ? 2 : 3;
 
-  // Animated data flow dots (flowing along Y)
-  const flowDot = (frame * 10) % 90;
+  // Spring entrance for Domain Card
+  const domainSpring = spring({
+    frame,
+    fps,
+    config: {damping: 12, mass: 0.6},
+  });
+
+  // Spring entrance for DNS Resolver
+  const dnsSpring = spring({
+    frame: frame - 110,
+    fps,
+    config: {damping: 11, mass: 0.6},
+  });
+
+  // Spring entrance for IP Result
+  const ipSpring = spring({
+    frame: frame - 230,
+    fps,
+    config: {damping: 10, mass: 0.7},
+  });
+
+  // Moving query particle from Domain to DNS to IP
+  const packetProgress = interpolate(frame, [140, 220], [0, 1], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
+  const packetY = interpolate(packetProgress, [0, 1], [0, 120]);
+
+  // Idle float
+  const floatA = Math.sin(frame * 0.08) * 5;
+  const floatB = Math.sin(frame * 0.08 + 2) * 5;
 
   const getSub = () => {
-    if (frame < 165) {
+    if (phase === 1) {
       return {
-        text: "Python adalah bahasa pemrograman yang banyak digunakan untuk membangun berbagai sistem AI...",
-        words: ["Python", "bahasa pemrograman", "sistem AI"],
-        sub: "HUBUNGAN PYTHON & ARTIFICIAL INTELLIGENCE",
+        text: "Pertama, browser perlu mengetahui alamat server tujuan.",
+        words: ["browser", "mengetahui", "alamat server tujuan"],
+        label: "TAHAP 1 • PENCARIAN ALAMAT",
       };
-    } else if (frame < 270) {
+    } else if (phase === 2) {
       return {
-        text: "Mulai dari mengolah data, melatih model Machine Learning...",
-        words: ["mengolah data", "Machine Learning"],
-        sub: "PROSES PELATIHAN MODEL",
+        text: "Di sinilah DNS bekerja.",
+        words: ["DNS bekerja"],
+        label: "DOMAIN NAME SYSTEM",
       };
     } else {
       return {
-        text: "Hingga mengembangkan aplikasi berbasis kecerdasan buatan.",
-        words: ["kecerdasan buatan", "aplikasi"],
-        sub: "DEPLOYMENT & PREDIKSI AKHIR",
+        text: "DNS bertindak seperti buku telepon internet, menerjemahkan nama domain yang kita ketik menjadi alamat IP unik untuk menemukan lokasi server.",
+        words: ["buku telepon internet", "menerjemahkan nama domain", "alamat IP unik", "lokasi server"],
+        label: "RESOLUSI DOMAIN KE IP",
       };
     }
   };
 
-  const currentSub = getSub();
+  const sub = getSub();
 
   return (
-    <div style={{position: "relative", width: "100%", height: "100%", overflow: "hidden"}}>
-      <Background decorIndex={2} />
+    <div
+      style={{
+        position: "relative",
+        width: "100%",
+        height: "100%",
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        justifyContent: "center",
+        overflow: "hidden",
+      }}
+    >
+      <Background decorSeed={2} />
 
       <Header
-        category="02 • HUBUNGAN PYTHON & AI"
-        line1="ARSITEKTUR KERJA AI"
-        line2="Dari Data Mentah Jadi Keputusan"
-        tag="PIPELINE SYSTEM"
+        category="SCENE 02 • RESOLUSI DNS"
+        line1="BUKU TELEPON INTERNET"
+        line2="DARI DOMAIN KE ALAMAT IP"
+        tag="DNS LOOKUP"
       />
 
-      {/* Main Pipeline Display */}
       <div
         style={{
-          position: "absolute",
-          top: 320,
-          left: 60,
-          right: 60,
-          height: 1020,
+          width: 960,
           display: "flex",
           flexDirection: "column",
           alignItems: "center",
-          justifyContent: "center",
-          gap: 16,
+          gap: 24,
+          marginTop: 20,
         }}
       >
-        {/* STEP 1: RAW DATA */}
+        {/* Step 1: Human-readable Domain Card */}
         <div
           style={{
-            transform: `scale(${s1Spring})`,
+            transform: `scale(${domainSpring}) translateY(${floatA}px)`,
             width: "100%",
-            backgroundColor: COLORS.card,
-            border: `2px solid ${COLORS.stroke}`,
-            borderRadius: 22,
+            backgroundColor: "rgba(10, 15, 38, 0.95)",
+            border: `2px solid ${phase >= 2 ? COLORS.cyan : COLORS.stroke}`,
+            borderRadius: 18,
             padding: "20px 28px",
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
           }}
         >
-          <div style={{display: "flex", alignItems: "center", gap: 18}}>
+          <div style={{display: "flex", alignItems: "center", gap: 16}}>
             <div
               style={{
-                width: 56,
-                height: 56,
-                borderRadius: 16,
-                backgroundColor: COLORS.card2,
-                border: `2px solid ${COLORS.cyan}`,
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                fontSize: 28,
-              }}
-            >
-              📊
-            </div>
-            <div>
-              <div style={{fontFamily: FONT_HEADLINE, fontSize: 28, color: COLORS.white}}>
-                1. INPUT DATASET
-              </div>
-              <div style={{fontFamily: FONT_BODY, fontSize: 18, color: COLORS.muted}}>
-                Data tabel, gambar, teks, suara
-              </div>
-            </div>
-          </div>
-          <div
-            style={{
-              backgroundColor: COLORS.card2,
-              color: COLORS.cyan,
-              fontFamily: FONT_CODE,
-              fontSize: 16,
-              padding: "6px 14px",
-              borderRadius: 10,
-              fontWeight: 700,
-            }}
-          >
-            RAW DATA
-          </div>
-        </div>
-
-        {/* Animated Connector 1 */}
-        <div style={{display: "flex", alignItems: "center", gap: 8, height: 28}}>
-          <div style={{width: 3, height: 28, backgroundColor: COLORS.stroke, position: "relative"}}>
-            <div
-              style={{
-                position: "absolute",
-                top: `${flowDot % 28}px`,
-                left: -3,
-                width: 9,
-                height: 9,
-                borderRadius: "50%",
+                width: 52,
+                height: 52,
+                borderRadius: 12,
                 backgroundColor: COLORS.cyan,
-              }}
-            />
-          </div>
-        </div>
-
-        {/* STEP 2: PYTHON ENGINE */}
-        <div
-          style={{
-            transform: `scale(${s2Spring})`,
-            width: "100%",
-            backgroundColor: COLORS.card,
-            border: `3px solid ${COLORS.yellow}`,
-            borderRadius: 22,
-            padding: "20px 28px",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-          }}
-        >
-          <div style={{display: "flex", alignItems: "center", gap: 18}}>
-            <PythonIcon size={56} />
-            <div>
-              <div style={{fontFamily: FONT_HEADLINE, fontSize: 28, color: COLORS.yellow}}>
-                2. PYTHON ENGINE
-              </div>
-              <div style={{fontFamily: FONT_BODY, fontSize: 18, color: COLORS.white}}>
-                Preprocessing & rekayasa fitur
-              </div>
-            </div>
-          </div>
-          <div
-            style={{
-              backgroundColor: COLORS.yellow,
-              color: COLORS.ink,
-              fontFamily: FONT_CODE,
-              fontSize: 16,
-              padding: "6px 14px",
-              borderRadius: 10,
-              fontWeight: 800,
-            }}
-          >
-            CORE SYSTEM
-          </div>
-        </div>
-
-        {/* Animated Connector 2 */}
-        <div style={{display: "flex", alignItems: "center", gap: 8, height: 28}}>
-          <div style={{width: 3, height: 28, backgroundColor: COLORS.stroke, position: "relative"}}>
-            <div
-              style={{
-                position: "absolute",
-                top: `${flowDot % 28}px`,
-                left: -3,
-                width: 9,
-                height: 9,
-                borderRadius: "50%",
-                backgroundColor: COLORS.yellow,
-              }}
-            />
-          </div>
-        </div>
-
-        {/* STEP 3: ML NEURAL NETWORK */}
-        <div
-          style={{
-            transform: `scale(${s3Spring})`,
-            width: "100%",
-            backgroundColor: COLORS.card,
-            border: `2px solid ${frame >= 165 ? COLORS.purple : COLORS.stroke}`,
-            borderRadius: 22,
-            padding: "20px 28px",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-          }}
-        >
-          <div style={{display: "flex", alignItems: "center", gap: 18}}>
-            <div
-              style={{
-                width: 56,
-                height: 56,
-                borderRadius: 16,
-                backgroundColor: COLORS.card2,
-                border: `2px solid ${COLORS.purple}`,
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                fontSize: 28,
+                fontFamily: FONT_HEADLINE,
+                fontSize: 22,
+                color: COLORS.ink,
+                fontWeight: 900,
               }}
             >
-              🧠
+              URL
             </div>
-            <div>
-              <div style={{fontFamily: FONT_HEADLINE, fontSize: 28, color: COLORS.white}}>
-                3. MODEL TRAINING (ML)
-              </div>
-              <div style={{fontFamily: FONT_BODY, fontSize: 18, color: COLORS.muted}}>
-                Neural network belajar dari pola data
-              </div>
+            <div style={{display: "flex", flexDirection: "column", gap: 4}}>
+              <span style={{fontFamily: FONT_CODE, fontSize: 12, color: COLORS.cyan, fontWeight: 700}}>
+                INPUT PENGGUNA (HUMAN-READABLE)
+              </span>
+              <span style={{fontFamily: FONT_HEADLINE, fontSize: 26, color: COLORS.white}}>
+                techlearn.id
+              </span>
             </div>
           </div>
+
           <div
             style={{
-              backgroundColor: COLORS.card2,
-              color: COLORS.purple,
-              fontFamily: FONT_CODE,
-              fontSize: 16,
+              backgroundColor: "rgba(0, 229, 255, 0.12)",
+              border: `1px solid ${COLORS.cyan}`,
               padding: "6px 14px",
-              borderRadius: 10,
+              borderRadius: 8,
+              fontFamily: FONT_CODE,
+              fontSize: 13,
+              color: COLORS.cyan,
               fontWeight: 700,
             }}
           >
-            LEARNING
+            Nama Domain
           </div>
         </div>
 
-        {/* Animated Connector 3 */}
-        <div style={{display: "flex", alignItems: "center", gap: 8, height: 28}}>
-          <div style={{width: 3, height: 28, backgroundColor: COLORS.stroke, position: "relative"}}>
-            <div
-              style={{
-                position: "absolute",
-                top: `${flowDot % 28}px`,
-                left: -3,
-                width: 9,
-                height: 9,
-                borderRadius: "50%",
-                backgroundColor: COLORS.lime,
-              }}
-            />
-          </div>
-        </div>
-
-        {/* STEP 4: PREDICTION OUTPUT */}
+        {/* Animated Connector with Moving Query Packet */}
         <div
           style={{
-            transform: `scale(${s4Spring})`,
-            width: "100%",
-            backgroundColor: COLORS.card,
-            border: `3px solid ${frame >= 270 ? COLORS.lime : COLORS.stroke}`,
-            borderRadius: 22,
-            padding: "20px 28px",
+            height: 50,
             display: "flex",
+            flexDirection: "column",
             alignItems: "center",
-            justifyContent: "space-between",
+            position: "relative",
           }}
         >
-          <div style={{display: "flex", alignItems: "center", gap: 18}}>
+          <svg width="24" height="50" viewBox="0 0 24 50">
+            <line x1="12" y1="0" x2="12" y2="50" stroke={COLORS.stroke} strokeWidth="2" strokeDasharray="3 3" />
+            {frame >= 140 && (
+              <circle cx="12" cy={packetY} r="5" fill={COLORS.lime} />
+            )}
+          </svg>
+        </div>
+
+        {/* Step 2: DNS Resolver Node (The Phonebook) */}
+        <div
+          style={{
+            transform: `scale(${dnsSpring}) translateY(${floatB}px)`,
+            width: "100%",
+            backgroundColor: "#0B102B",
+            border: `2px solid ${phase === 3 ? COLORS.lime : COLORS.stroke}`,
+            borderRadius: 20,
+            padding: "24px 28px",
+            display: "flex",
+            flexDirection: "column",
+            gap: 16,
+          }}
+        >
+          <div style={{display: "flex", justifyContent: "space-between", alignItems: "center"}}>
+            <div style={{display: "flex", alignItems: "center", gap: 14}}>
+              <div
+                style={{
+                  width: 48,
+                  height: 48,
+                  borderRadius: 12,
+                  backgroundColor: COLORS.lime,
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  fontFamily: FONT_HEADLINE,
+                  fontSize: 20,
+                  color: COLORS.ink,
+                  fontWeight: 900,
+                }}
+              >
+                DNS
+              </div>
+              <div style={{display: "flex", flexDirection: "column", gap: 2}}>
+                <span style={{fontFamily: FONT_HEADLINE, fontSize: 22, color: COLORS.white}}>
+                  DNS RESOLVER
+                </span>
+                <span style={{fontFamily: FONT_CODE, fontSize: 13, color: COLORS.muted}}>
+                  Domain Name System • Root → TLD (.id) → Authoritative Name Server
+                </span>
+              </div>
+            </div>
+
             <div
               style={{
-                width: 56,
-                height: 56,
-                borderRadius: 16,
-                backgroundColor: COLORS.card2,
-                border: `2px solid ${COLORS.lime}`,
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                fontSize: 28,
+                backgroundColor: "rgba(215, 255, 62, 0.15)",
+                border: `1px solid ${COLORS.lime}`,
+                borderRadius: 20,
+                padding: "6px 16px",
+                fontFamily: FONT_CODE,
+                fontSize: 12,
+                fontWeight: 800,
+                color: COLORS.lime,
               }}
             >
-              🎯
-            </div>
-            <div>
-              <div style={{fontFamily: FONT_HEADLINE, fontSize: 28, color: COLORS.lime}}>
-                4. PREDIKSI AKHIR (AI)
-              </div>
-              <div style={{fontFamily: FONT_BODY, fontSize: 18, color: COLORS.white}}>
-                Keputusan cerdas & aksi otomatis
-              </div>
+              📖 Phonebook Internet
             </div>
           </div>
+
+          {/* Lookup process simulator */}
           <div
             style={{
-              backgroundColor: COLORS.lime,
-              color: COLORS.ink,
+              backgroundColor: "rgba(0, 0, 0, 0.4)",
+              borderRadius: 12,
+              padding: "14px 20px",
+              display: "flex",
+              justifyContent: "space-between",
+              alignItems: "center",
               fontFamily: FONT_CODE,
-              fontSize: 16,
-              padding: "6px 14px",
-              borderRadius: 10,
-              fontWeight: 800,
+              fontSize: 13,
             }}
           >
-            OUTPUT
+            <span style={{color: COLORS.muted}}>Query: "Where is server for techlearn.id?"</span>
+            <span style={{color: COLORS.lime, fontWeight: 700}}>
+              {frame >= 230 ? "✓ Record Found (A Record)" : "Looking up..."}
+            </span>
           </div>
         </div>
+
+        {/* Step 3: Resolved IP Address Result */}
+        {frame >= 230 && (
+          <div
+            style={{
+              transform: `scale(${ipSpring})`,
+              width: "100%",
+              backgroundColor: "rgba(10, 15, 38, 0.95)",
+              border: `2px solid ${COLORS.yellow}`,
+              borderRadius: 18,
+              padding: "20px 28px",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+            }}
+          >
+            <div style={{display: "flex", alignItems: "center", gap: 16}}>
+              <div
+                style={{
+                  width: 52,
+                  height: 52,
+                  borderRadius: 12,
+                  backgroundColor: COLORS.yellow,
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  fontFamily: FONT_HEADLINE,
+                  fontSize: 20,
+                  color: COLORS.ink,
+                  fontWeight: 900,
+                }}
+              >
+                IP
+              </div>
+              <div style={{display: "flex", flexDirection: "column", gap: 4}}>
+                <span style={{fontFamily: FONT_CODE, fontSize: 12, color: COLORS.yellow, fontWeight: 700}}>
+                  HASIL ALAMAT KOMPUTER (MACHINE-READABLE)
+                </span>
+                <span style={{fontFamily: FONT_HEADLINE, fontSize: 26, color: COLORS.white}}>
+                  172.67.182.94
+                </span>
+              </div>
+            </div>
+
+            <div
+              style={{
+                backgroundColor: "rgba(255, 214, 0, 0.15)",
+                border: `1px solid ${COLORS.yellow}`,
+                padding: "6px 14px",
+                borderRadius: 8,
+                fontFamily: FONT_CODE,
+                fontSize: 13,
+                color: COLORS.yellow,
+                fontWeight: 700,
+              }}
+            >
+              IPv4 Address
+            </div>
+          </div>
+        )}
       </div>
 
       <SubtitleBar
-        text={currentSub.text}
-        highlightWords={currentSub.words}
-        subLabel={currentSub.sub}
+        text={sub.text}
+        highlightWords={sub.words}
+        subLabel={sub.label}
       />
     </div>
   );
