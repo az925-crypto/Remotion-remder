@@ -131,14 +131,14 @@ export const Header: React.FC = () => {
             style={{
               fontFamily: FONT_MONO,
               fontWeight: 500,
-              fontSize: 11,
-              letterSpacing: 0.6,
+              fontSize: 12,
+              letterSpacing: 0.4,
               color: E.acid,
             }}
           >
             {SOURCE_HOST}
           </span>
-          <span style={{fontFamily: FONT_MONO, fontSize: 11, color: E.acid}}>↗</span>
+          <span style={{fontFamily: FONT_MONO, fontSize: 12, color: E.acid}}>↗</span>
         </div>
       </div>
 

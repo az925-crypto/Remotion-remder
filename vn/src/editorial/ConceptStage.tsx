@@ -59,8 +59,8 @@ const MicroLabel: React.FC<{children: React.ReactNode; style?: React.CSSProperti
   <div
     style={{
       fontFamily: FONT_MONO,
-      fontSize: 9,
-      letterSpacing: 2.4,
+      fontSize: 10,
+      letterSpacing: 2.2,
       color: E.dim,
       ...style,
     }}
@@ -120,8 +120,8 @@ const IntroConcept: React.FC<{frame: number; opacity: number}> = ({frame, opacit
             style={{
               marginTop: 7,
               fontFamily: FONT_MONO,
-              fontSize: 9,
-              letterSpacing: 1.6,
+              fontSize: 10,
+              letterSpacing: 1.4,
               color: E.muted,
             }}
           >
@@ -220,7 +220,7 @@ const InputConcept: React.FC<{frame: number; opacity: number}> = ({frame, opacit
     return (
       <div style={{opacity: opacity * fade}}>
         <CodeLine
-          size={18}
+          size={19}
           tokens={[
             {t: "angka1", c: E.ink},
             {t: " = ", c: E.dim},
@@ -247,7 +247,7 @@ const InputConcept: React.FC<{frame: number; opacity: number}> = ({frame, opacit
               paddingBottom: 3,
               marginLeft: 8,
               fontFamily: FONT_MONO,
-              fontSize: 10,
+              fontSize: 11,
               color: E.dim,
               maxWidth: 380,
               lineHeight: 1.4,
@@ -264,7 +264,7 @@ const InputConcept: React.FC<{frame: number; opacity: number}> = ({frame, opacit
     return (
       <div style={{opacity: opacity * fade}}>
         <CodeLine
-          size={18}
+          size={19}
           tokens={[
             {t: "operator", c: E.ink},
             {t: " = ", c: E.dim},
@@ -287,7 +287,7 @@ const InputConcept: React.FC<{frame: number; opacity: number}> = ({frame, opacit
   return (
     <div style={{opacity: opacity * fade}}>
       <CodeLine
-        size={18}
+        size={19}
         tokens={[
           {t: "angka2", c: E.ink},
           {t: " = ", c: E.dim},
@@ -305,7 +305,7 @@ const InputConcept: React.FC<{frame: number; opacity: number}> = ({frame, opacit
         <span style={{fontFamily: FONT_MONO, fontSize: 25, color: E.acid}}>operator</span>
         <span style={{fontFamily: FONT_MONO, fontSize: 15, color: E.dim}}>]</span>
         <span style={{fontFamily: FONT_MONO, fontSize: 25, color: E.ink}}>angka2</span>
-        <span style={{fontFamily: FONT_MONO, fontSize: 10, color: E.muted, marginLeft: 8}}>
+        <span style={{fontFamily: FONT_MONO, fontSize: 11, color: E.muted, marginLeft: 8}}>
           tiga nilai siap dihitung
         </span>
       </div>
@@ -345,7 +345,8 @@ const LogicConcept: React.FC<{frame: number; opacity: number}> = ({frame, opacit
               alignItems: "baseline",
               gap: 12,
               opacity: reveal * (isActive ? 1 : 0.33),
-              marginBottom: 3,
+              marginBottom: 1,
+              lineHeight: 1.2,
             }}
           >
             <span
@@ -361,10 +362,10 @@ const LogicConcept: React.FC<{frame: number; opacity: number}> = ({frame, opacit
             <span
               style={{
                 fontFamily: FONT_MONO,
-                fontSize: 16,
+                fontSize: 18,
                 fontWeight: 700,
                 color: isActive ? E.acid : E.muted,
-                width: 42,
+                width: 46,
               }}
             >
               {row.kw}
@@ -372,18 +373,18 @@ const LogicConcept: React.FC<{frame: number; opacity: number}> = ({frame, opacit
             <span
               style={{
                 fontFamily: FONT_MONO,
-                fontSize: 16,
+                fontSize: 18,
                 color: isActive ? E.ink : E.muted,
-                width: 220,
+                width: 232,
               }}
             >
               {row.cond}
             </span>
-            <span style={{fontFamily: FONT_MONO, fontSize: 14, color: E.dim, width: 18}}>→</span>
+            <span style={{fontFamily: FONT_MONO, fontSize: 15, color: E.dim, width: 18}}>→</span>
             <span
               style={{
                 fontFamily: FONT_MONO,
-                fontSize: 16,
+                fontSize: 18,
                 color: isActive ? E.ink : E.muted,
               }}
             >
@@ -440,8 +441,8 @@ const OperatorConcept: React.FC<{frame: number; opacity: number}> = ({frame, opa
                 style={{
                   marginTop: 7,
                   fontFamily: FONT_MONO,
-                  fontSize: 10,
-                  letterSpacing: 2.2,
+                  fontSize: 11,
+                  letterSpacing: 2,
                   color: isActive ? E.ink : E.dim,
                 }}
               >
@@ -451,7 +452,7 @@ const OperatorConcept: React.FC<{frame: number; opacity: number}> = ({frame, opa
           );
         })}
       </div>
-      <div style={{marginTop: 7, fontFamily: FONT_MONO, fontSize: 10, color: E.muted}}>
+      <div style={{marginTop: 7, fontFamily: FONT_MONO, fontSize: 11, color: E.muted}}>
         di Python: <span style={{color: E.acid}}>*</span> untuk kali, <span style={{color: E.acid}}>/</span> untuk bagi
       </div>
     </div>
@@ -560,10 +561,10 @@ const TuiConcept: React.FC<{frame: number; opacity: number}> = ({frame, opacity}
       </div>
 
       <div style={{marginTop: 7, display: "flex", justifyContent: "space-between"}}>
-        <span style={{fontFamily: FONT_MONO, fontSize: 9, letterSpacing: 2, color: E.dim}}>
+        <span style={{fontFamily: FONT_MONO, fontSize: 10, letterSpacing: 1.8, color: E.dim}}>
           KEYPAD · TEXTUAL
         </span>
-        <span style={{fontFamily: FONT_MONO, fontSize: 9, color: E.muted}}>
+        <span style={{fontFamily: FONT_MONO, fontSize: 10, color: E.muted}}>
           import textual — semua tombol aktif
         </span>
       </div>

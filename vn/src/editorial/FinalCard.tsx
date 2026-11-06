@@ -8,7 +8,7 @@ export const FinalVeil: React.FC = () => {
 
   if (frame < FINAL_START) return null;
 
-  const opacity = interpolate(frame, [FINAL_START, FINAL_START + 26], [0, 0.86], {
+  const opacity = interpolate(frame, [FINAL_START, FINAL_START + 26], [0, 0.93], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
