@@ -8,16 +8,17 @@ on:
         required: true
         type: choice
         options:
+          - vn
           - tgs
           - inf
           - kalku
-        default: tgs
+        default: vn
       composition:
         description: "ID Komposisi Remotion"
         required: true
         default: "Main"
       scale:
-        description: "Skala render (1 = 1080p, 1080x1920 untuk tgs)"
+        description: "Skala render (1 = 1080p, 1080x1920 untuk vn/tgs)"
         required: true
         default: "1"
 
@@ -25,13 +26,64 @@ permissions:
   contents: read
 
 concurrency:
-  group: render-${{ github.event.inputs.project || 'tgs' }}-${{ github.ref }}
+  group: render-${{ github.event.inputs.project || 'vn' }}-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
+  render-vn:
+    name: Render Video vn (Kalkulator Python Termux)
+    if: ${{ github.event.inputs.project == 'vn' || github.event.inputs.project == '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Pasang ffmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg fonts-noto-color-emoji
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: vn/package-lock.json
+
+      - name: Install dependensi
+        working-directory: vn
+        run: |
+          npm ci
+
+      - name: Validasi TypeScript
+        working-directory: vn
+        run: |
+          npm run lint
+
+      - name: Render Video Portrait 9:16 (MP4, H.264)
+        working-directory: vn
+        run: |
+          mkdir -p out
+          npx remotion render "${{ github.event.inputs.composition || 'Main' }}" "out/kalkulator-termux.mp4" \
+            --scale="${{ github.event.inputs.scale || '1' }}" \
+            --codec=h264 \
+            --crf=18 \
+            --pixel-format=yuv420p \
+            --color-space=bt709 \
+            --concurrency=2
+
+      - name: Unggah Artefak Video
+        uses: actions/upload-artifact@v4
+        with:
+          name: kalkulator-termux-1080x1920-${{ github.run_number }}
+          path: vn/out/kalkulator-termux.mp4
+          retention-days: 14
+
   render-tgs:
     name: Render Video tgs (Kenapa Python AI)
-    if: ${{ github.event.inputs.project == 'tgs' || github.event.inputs.project == '' }}
+    if: ${{ github.event.inputs.project == 'tgs' }}
     runs-on: ubuntu-latest
     timeout-minutes: 180
 
@@ -130,13 +182,6 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-
-      - name: Setup Node.js 22
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-          cache-dependency-path: kalku/package-lock.json
 
       - name: Pasang ffmpeg
         run: |
