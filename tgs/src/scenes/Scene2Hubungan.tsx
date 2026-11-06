@@ -15,48 +15,52 @@ export const Scene2Hubungan: React.FC = () => {
   // Phase 2 (110 - 170f): "Di sinilah DNS bekerja."
   // Phase 3 (170 - 427f): "DNS bertindak seperti buku telepon internet, menerjemahkan nama domain yang kita ketik menjadi alamat IP unik untuk menemukan lokasi server."
 
-  const phase = frame < 110 ? 1 : frame < 170 ? 2 : 3;
-
-  // Spring entrance for Domain Card
-  const domainSpring = spring({
+  // Stage entrance spring
+  const stageSpring = spring({
     frame,
     fps,
-    config: {damping: 12, mass: 0.6},
+    config: {damping: 14, mass: 0.7},
   });
 
-  // Spring entrance for DNS Resolver
-  const dnsSpring = spring({
-    frame: frame - 110,
-    fps,
-    config: {damping: 11, mass: 0.6},
-  });
-
-  // Spring entrance for IP Result
-  const ipSpring = spring({
-    frame: frame - 230,
-    fps,
-    config: {damping: 10, mass: 0.7},
-  });
-
-  // Moving query particle from Domain to DNS to IP
-  const packetProgress = interpolate(frame, [140, 220], [0, 1], {
+  // Query Packet Traveling Animation from Client to DNS (frame 30 to 140)
+  const queryProgress = interpolate(frame, [30, 140], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
-  const packetY = interpolate(packetProgress, [0, 1], [0, 120]);
+  const queryX = interpolate(queryProgress, [0, 1], [160, 480]);
 
-  // Idle float
-  const floatA = Math.sin(frame * 0.08) * 5;
-  const floatB = Math.sin(frame * 0.08 + 2) * 5;
+  // DNS Lookup hierarchy traversal (frame 140 to 240)
+  const lookupStep = frame < 140 ? 0 : frame < 175 ? 1 : frame < 210 ? 2 : 3;
+
+  // IP Resolved Card Spring (frame 220+)
+  const ipSpring = spring({
+    frame: frame - 220,
+    fps,
+    config: {damping: 12, mass: 0.7},
+  });
+  const ipOpacity = interpolate(frame, [220, 240], [0, 1], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
+
+  // Return packet from DNS back to Client with IP address (frame 250 to 380)
+  const returnProgress = interpolate(frame, [250, 380], [0, 1], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
+  const returnX = interpolate(returnProgress, [0, 1], [480, 800]);
+
+  // Subtle floating
+  const idleY = Math.sin(frame * 0.04) * 4;
 
   const getSub = () => {
-    if (phase === 1) {
+    if (frame < 110) {
       return {
         text: "Pertama, browser perlu mengetahui alamat server tujuan.",
         words: ["browser", "mengetahui", "alamat server tujuan"],
         label: "TAHAP 1 • PENCARIAN ALAMAT",
       };
-    } else if (phase === 2) {
+    } else if (frame < 170) {
       return {
         text: "Di sinilah DNS bekerja.",
         words: ["DNS bekerja"],
@@ -101,224 +105,244 @@ export const Scene2Hubungan: React.FC = () => {
           display: "flex",
           flexDirection: "column",
           alignItems: "center",
-          gap: 24,
-          marginTop: 20,
+          gap: 20,
+          marginTop: 10,
+          transform: `scale(${stageSpring}) translateY(${idleY}px)`,
         }}
       >
-        {/* Step 1: Human-readable Domain Card */}
+        {/* Main Network Diagram Canvas */}
         <div
           style={{
-            transform: `scale(${domainSpring}) translateY(${floatA}px)`,
             width: "100%",
+            height: 480,
             backgroundColor: "rgba(10, 15, 38, 0.95)",
-            border: `2px solid ${phase >= 2 ? COLORS.cyan : COLORS.stroke}`,
-            borderRadius: 18,
-            padding: "20px 28px",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-          }}
-        >
-          <div style={{display: "flex", alignItems: "center", gap: 16}}>
-            <div
-              style={{
-                width: 52,
-                height: 52,
-                borderRadius: 12,
-                backgroundColor: COLORS.cyan,
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                fontFamily: FONT_HEADLINE,
-                fontSize: 22,
-                color: COLORS.ink,
-                fontWeight: 900,
-              }}
-            >
-              URL
-            </div>
-            <div style={{display: "flex", flexDirection: "column", gap: 4}}>
-              <span style={{fontFamily: FONT_CODE, fontSize: 12, color: COLORS.cyan, fontWeight: 700}}>
-                INPUT PENGGUNA (HUMAN-READABLE)
-              </span>
-              <span style={{fontFamily: FONT_HEADLINE, fontSize: 26, color: COLORS.white}}>
-                techlearn.id
-              </span>
-            </div>
-          </div>
-
-          <div
-            style={{
-              backgroundColor: "rgba(0, 229, 255, 0.12)",
-              border: `1px solid ${COLORS.cyan}`,
-              padding: "6px 14px",
-              borderRadius: 8,
-              fontFamily: FONT_CODE,
-              fontSize: 13,
-              color: COLORS.cyan,
-              fontWeight: 700,
-            }}
-          >
-            Nama Domain
-          </div>
-        </div>
-
-        {/* Animated Connector with Moving Query Packet */}
-        <div
-          style={{
-            height: 50,
+            border: `2px solid ${frame >= 220 ? COLORS.lime : COLORS.strokeActive}`,
+            borderRadius: 24,
+            padding: "24px 30px",
             display: "flex",
             flexDirection: "column",
-            alignItems: "center",
+            justifyContent: "space-between",
             position: "relative",
           }}
         >
-          <svg width="24" height="50" viewBox="0 0 24 50">
-            <line x1="12" y1="0" x2="12" y2="50" stroke={COLORS.stroke} strokeWidth="2" strokeDasharray="3 3" />
-            {frame >= 140 && (
-              <circle cx="12" cy={packetY} r="5" fill={COLORS.lime} />
-            )}
-          </svg>
-        </div>
-
-        {/* Step 2: DNS Resolver Node (The Phonebook) */}
-        <div
-          style={{
-            transform: `scale(${dnsSpring}) translateY(${floatB}px)`,
-            width: "100%",
-            backgroundColor: "#0B102B",
-            border: `2px solid ${phase === 3 ? COLORS.lime : COLORS.stroke}`,
-            borderRadius: 20,
-            padding: "24px 28px",
-            display: "flex",
-            flexDirection: "column",
-            gap: 16,
-          }}
-        >
-          <div style={{display: "flex", justifyContent: "space-between", alignItems: "center"}}>
-            <div style={{display: "flex", alignItems: "center", gap: 14}}>
+          {/* Stage Top Status Bar */}
+          <div
+            style={{
+              display: "flex",
+              justifyContent: "space-between",
+              alignItems: "center",
+              borderBottom: `1px solid ${COLORS.stroke}`,
+              paddingBottom: 14,
+            }}
+          >
+            <div style={{display: "flex", alignItems: "center", gap: 10}}>
               <div
                 style={{
-                  width: 48,
-                  height: 48,
-                  borderRadius: 12,
-                  backgroundColor: COLORS.lime,
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  fontFamily: FONT_HEADLINE,
-                  fontSize: 20,
-                  color: COLORS.ink,
-                  fontWeight: 900,
+                  width: 10,
+                  height: 10,
+                  borderRadius: "50%",
+                  backgroundColor: frame >= 220 ? COLORS.lime : COLORS.yellow,
                 }}
-              >
-                DNS
-              </div>
-              <div style={{display: "flex", flexDirection: "column", gap: 2}}>
-                <span style={{fontFamily: FONT_HEADLINE, fontSize: 22, color: COLORS.white}}>
-                  DNS RESOLVER
-                </span>
-                <span style={{fontFamily: FONT_CODE, fontSize: 13, color: COLORS.muted}}>
-                  Domain Name System • Root → TLD (.id) → Authoritative Name Server
-                </span>
-              </div>
+              />
+              <span style={{fontFamily: FONT_CODE, fontSize: 13, color: COLORS.white, fontWeight: 700}}>
+                DNS RESOLUTION PIPELINE (UDP PORT 53)
+              </span>
             </div>
 
             <div
               style={{
-                backgroundColor: "rgba(215, 255, 62, 0.15)",
-                border: `1px solid ${COLORS.lime}`,
-                borderRadius: 20,
-                padding: "6px 16px",
                 fontFamily: FONT_CODE,
                 fontSize: 12,
-                fontWeight: 800,
                 color: COLORS.lime,
-              }}
-            >
-              📖 Phonebook Internet
-            </div>
-          </div>
-
-          {/* Lookup process simulator */}
-          <div
-            style={{
-              backgroundColor: "rgba(0, 0, 0, 0.4)",
-              borderRadius: 12,
-              padding: "14px 20px",
-              display: "flex",
-              justifyContent: "space-between",
-              alignItems: "center",
-              fontFamily: FONT_CODE,
-              fontSize: 13,
-            }}
-          >
-            <span style={{color: COLORS.muted}}>Query: "Where is server for techlearn.id?"</span>
-            <span style={{color: COLORS.lime, fontWeight: 700}}>
-              {frame >= 230 ? "✓ Record Found (A Record)" : "Looking up..."}
-            </span>
-          </div>
-        </div>
-
-        {/* Step 3: Resolved IP Address Result */}
-        {frame >= 230 && (
-          <div
-            style={{
-              transform: `scale(${ipSpring})`,
-              width: "100%",
-              backgroundColor: "rgba(10, 15, 38, 0.95)",
-              border: `2px solid ${COLORS.yellow}`,
-              borderRadius: 18,
-              padding: "20px 28px",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "space-between",
-            }}
-          >
-            <div style={{display: "flex", alignItems: "center", gap: 16}}>
-              <div
-                style={{
-                  width: 52,
-                  height: 52,
-                  borderRadius: 12,
-                  backgroundColor: COLORS.yellow,
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  fontFamily: FONT_HEADLINE,
-                  fontSize: 20,
-                  color: COLORS.ink,
-                  fontWeight: 900,
-                }}
-              >
-                IP
-              </div>
-              <div style={{display: "flex", flexDirection: "column", gap: 4}}>
-                <span style={{fontFamily: FONT_CODE, fontSize: 12, color: COLORS.yellow, fontWeight: 700}}>
-                  HASIL ALAMAT KOMPUTER (MACHINE-READABLE)
-                </span>
-                <span style={{fontFamily: FONT_HEADLINE, fontSize: 26, color: COLORS.white}}>
-                  172.67.182.94
-                </span>
-              </div>
-            </div>
-
-            <div
-              style={{
-                backgroundColor: "rgba(255, 214, 0, 0.15)",
-                border: `1px solid ${COLORS.yellow}`,
-                padding: "6px 14px",
-                borderRadius: 8,
-                fontFamily: FONT_CODE,
-                fontSize: 13,
-                color: COLORS.yellow,
+                backgroundColor: "rgba(215, 255, 62, 0.12)",
+                padding: "4px 12px",
+                borderRadius: 6,
                 fontWeight: 700,
               }}
             >
-              IPv4 Address
+              {frame < 140 ? "Sending Query..." : frame < 220 ? "Hierarchical Lookup..." : "✓ A-Record Resolved"}
             </div>
           </div>
-        )}
+
+          {/* SVG Animated Diagram Arena */}
+          <div
+            style={{
+              flex: 1,
+              position: "relative",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+              padding: "20px 10px",
+            }}
+          >
+            {/* Node 1: Browser Client (Left) */}
+            <div
+              style={{
+                width: 220,
+                backgroundColor: "#121A44",
+                border: `2px solid ${COLORS.cyan}`,
+                borderRadius: 16,
+                padding: "16px 18px",
+                display: "flex",
+                flexDirection: "column",
+                gap: 8,
+                zIndex: 10,
+              }}
+            >
+              <div style={{display: "flex", alignItems: "center", gap: 10}}>
+                <span style={{fontSize: 22}}>💻</span>
+                <span style={{fontFamily: FONT_HEADLINE, fontSize: 16, color: COLORS.white}}>
+                  Klien Browser
+                </span>
+              </div>
+              <div
+                style={{
+                  backgroundColor: COLORS.codeBg,
+                  borderRadius: 8,
+                  padding: "8px 10px",
+                  fontFamily: FONT_CODE,
+                  fontSize: 12,
+                  color: COLORS.yellow,
+                }}
+              >
+                techlearn.id?
+              </div>
+            </div>
+
+            {/* Connecting Track Line */}
+            <div
+              style={{
+                position: "absolute",
+                left: 230,
+                right: 230,
+                height: 4,
+                backgroundColor: COLORS.track,
+                zIndex: 1,
+              }}
+            />
+
+            {/* Moving Packet Dot */}
+            <div
+              style={{
+                position: "absolute",
+                left: frame < 250 ? queryX : returnX,
+                width: 24,
+                height: 24,
+                borderRadius: "50%",
+                backgroundColor: frame < 250 ? COLORS.yellow : COLORS.lime,
+                border: `2px solid ${COLORS.white}`,
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                fontSize: 10,
+                zIndex: 20,
+              }}
+            >
+              {frame < 250 ? "❓" : "IP"}
+            </div>
+
+            {/* Node 2: DNS Recursive Resolver (Center) */}
+            <div
+              style={{
+                width: 260,
+                backgroundColor: "#0B102B",
+                border: `2px solid ${lookupStep > 0 ? COLORS.lime : COLORS.stroke}`,
+                borderRadius: 16,
+                padding: "16px 18px",
+                display: "flex",
+                flexDirection: "column",
+                gap: 10,
+                zIndex: 10,
+              }}
+            >
+              <div style={{display: "flex", alignItems: "center", gap: 10}}>
+                <span style={{fontSize: 22}}>📖</span>
+                <div style={{display: "flex", flexDirection: "column"}}>
+                  <span style={{fontFamily: FONT_HEADLINE, fontSize: 16, color: COLORS.white}}>
+                    DNS Resolver
+                  </span>
+                  <span style={{fontFamily: FONT_CODE, fontSize: 10, color: COLORS.muted}}>
+                    Buku Telepon Internet
+                  </span>
+                </div>
+              </div>
+
+              {/* 3 Step Mini Hierarchy Checklist */}
+              <div style={{display: "flex", flexDirection: "column", gap: 4}}>
+                <div style={{display: "flex", justifyContent: "space-between", fontFamily: FONT_CODE, fontSize: 11, color: lookupStep >= 1 ? COLORS.lime : COLORS.muted}}>
+                  <span>1. Root DNS (.)</span>
+                  <span>{lookupStep >= 1 ? "✓" : "..."}</span>
+                </div>
+                <div style={{display: "flex", justifyContent: "space-between", fontFamily: FONT_CODE, fontSize: 11, color: lookupStep >= 2 ? COLORS.lime : COLORS.muted}}>
+                  <span>2. TLD Server (.id)</span>
+                  <span>{lookupStep >= 2 ? "✓" : "..."}</span>
+                </div>
+                <div style={{display: "flex", justifyContent: "space-between", fontFamily: FONT_CODE, fontSize: 11, color: lookupStep >= 3 ? COLORS.lime : COLORS.muted}}>
+                  <span>3. Authoritative DNS</span>
+                  <span>{lookupStep >= 3 ? "✓" : "..."}</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Node 3: Target Server IP (Right) */}
+            <div
+              style={{
+                width: 220,
+                backgroundColor: "#121A44",
+                border: `2px solid ${COLORS.yellow}`,
+                borderRadius: 16,
+                padding: "16px 18px",
+                display: "flex",
+                flexDirection: "column",
+                gap: 8,
+                zIndex: 10,
+                transform: `scale(${ipSpring})`,
+                opacity: ipOpacity,
+              }}
+            >
+              <div style={{display: "flex", alignItems: "center", gap: 10}}>
+                <span style={{fontSize: 22}}>🎯</span>
+                <span style={{fontFamily: FONT_HEADLINE, fontSize: 16, color: COLORS.white}}>
+                  Alamat IP Server
+                </span>
+              </div>
+              <div
+                style={{
+                  backgroundColor: COLORS.codeBg,
+                  borderRadius: 8,
+                  padding: "8px 10px",
+                  fontFamily: FONT_CODE,
+                  fontSize: 14,
+                  fontWeight: 700,
+                  color: COLORS.lime,
+                  textAlign: "center",
+                }}
+              >
+                172.67.182.94
+              </div>
+            </div>
+          </div>
+
+          {/* Bottom Descriptive Caption */}
+          <div
+            style={{
+              backgroundColor: "rgba(255, 255, 255, 0.03)",
+              borderRadius: 12,
+              padding: "12px 18px",
+              display: "flex",
+              justifyContent: "space-between",
+              alignItems: "center",
+              borderTop: `1px solid ${COLORS.stroke}`,
+            }}
+          >
+            <span style={{fontFamily: FONT_CODE, fontSize: 12, color: COLORS.muted}}>
+              Manusia mengingat nama domain • Komputer membutuhkan alamat IP unik
+            </span>
+            <span style={{fontFamily: FONT_CODE, fontSize: 12, color: COLORS.lime, fontWeight: 700}}>
+              Resolusi Selesai (~12ms)
+            </span>
+          </div>
+        </div>
       </div>
 
       <SubtitleBar

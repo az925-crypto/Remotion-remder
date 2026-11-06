@@ -14,44 +14,58 @@ export const Scene0Intro: React.FC = () => {
   // 3.15s - 6.34s (95 - 210f): "Ini tugas Angga Dwi Arjuna, kelas 12P 1B."
   // 7.00s - 9.79s (210 - 310f): "Apa yang sebenarnya terjadi saat kamu membuka website?"
 
-  const phase = frame < 95 ? 1 : frame < 210 ? 2 : 3;
-
-  // Springs for smooth transitions
+  // Smooth entrance springs
   const salamSpring = spring({
     frame,
     fps,
-    config: {damping: 12, mass: 0.6},
+    config: {damping: 14, mass: 0.6},
   });
 
   const cardSpring = spring({
-    frame: frame - 95,
+    frame: frame - 85,
     fps,
-    config: {damping: 10, mass: 0.7},
+    config: {damping: 12, mass: 0.7},
   });
 
   const titleSpring = spring({
-    frame: frame - 210,
+    frame: frame - 200,
     fps,
-    config: {damping: 10, mass: 0.8},
+    config: {damping: 12, mass: 0.7},
   });
 
-  // 3D Card tilt physics
-  const tiltProgress = interpolate(frame, [95, 140, 205], [12, -4, 0], {
+  // Smooth crossfade transitions without pop/blink
+  const salamOpacity = interpolate(frame, [80, 95], [1, 0], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
 
-  // Idle floating
-  const idleY = Math.sin(frame * 0.08) * 8;
+  const cardOpacity = interpolate(frame, [85, 100], [0, 1], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
+
+  const titleOpacity = interpolate(frame, [200, 215], [0, 1], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
+
+  // Physical 3D Tilt
+  const tiltProgress = interpolate(frame, [95, 140, 205], [8, -3, 0], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
+
+  // Calm organic idle float
+  const idleY = Math.sin(frame * 0.05) * 6;
 
   const getSub = () => {
-    if (phase === 1) {
+    if (frame < 95) {
       return {
         text: "Assalamualaikum warahmatullahi wabarakatuh.",
         words: ["Assalamualaikum"],
         label: "PEMBUKAAN",
       };
-    } else if (phase === 2) {
+    } else if (frame < 210) {
       return {
         text: "Ini tugas Angga Dwi Arjuna, kelas 12P 1B.",
         words: ["Angga Dwi Arjuna", "12P 1B"],
@@ -138,18 +152,22 @@ export const Scene0Intro: React.FC = () => {
       <div
         style={{
           width: 960,
+          height: 700,
           display: "flex",
           flexDirection: "column",
           alignItems: "center",
           justifyContent: "center",
-          marginTop: -40,
+          position: "relative",
+          marginTop: -30,
         }}
       >
-        {/* PHASE 1: SALAM */}
-        {phase === 1 && (
+        {/* PHASE 1: SALAM CARD */}
+        {frame < 105 && (
           <div
             style={{
+              position: "absolute",
               transform: `scale(${salamSpring}) translateY(${idleY}px)`,
+              opacity: salamOpacity,
               display: "flex",
               flexDirection: "column",
               alignItems: "center",
@@ -191,11 +209,13 @@ export const Scene0Intro: React.FC = () => {
           </div>
         )}
 
-        {/* PHASE 2: STUDENT ID CARD (Angga Dwi Arjuna - 12P1B) */}
-        {phase === 2 && (
+        {/* PHASE 2: STUDENT ID CARD (Angga Dwi Arjuna) */}
+        {frame >= 80 && (
           <div
             style={{
+              position: "absolute",
               transform: `scale(${cardSpring}) rotateX(${tiltProgress}deg) translateY(${idleY}px)`,
+              opacity: cardOpacity,
               perspective: 1000,
               width: 860,
               backgroundColor: "rgba(18, 26, 68, 0.95)",
@@ -204,7 +224,7 @@ export const Scene0Intro: React.FC = () => {
               padding: "40px 48px",
               display: "flex",
               flexDirection: "column",
-              gap: 28,
+              gap: 24,
             }}
           >
             {/* Header of Student Card */}
@@ -337,95 +357,29 @@ export const Scene0Intro: React.FC = () => {
               </div>
             </div>
 
-            {/* Footer Tag */}
-            <div
-              style={{
-                backgroundColor: "rgba(255, 255, 255, 0.04)",
-                borderRadius: 12,
-                padding: "12px 20px",
-                display: "flex",
-                justifyContent: "space-between",
-                alignItems: "center",
-              }}
-            >
-              <span
+            {/* Question Reveal overlay in Phase 3 */}
+            {frame >= 200 && (
+              <div
                 style={{
-                  fontFamily: FONT_CODE,
-                  fontSize: 13,
-                  color: COLORS.muted,
+                  transform: `scale(${titleSpring})`,
+                  opacity: titleOpacity,
+                  backgroundColor: "rgba(215, 255, 62, 0.1)",
+                  border: `1.5px solid ${COLORS.lime}`,
+                  borderRadius: 14,
+                  padding: "16px 20px",
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: 4,
                 }}
               >
-                Topik: Arsitektur Internet & Perjalanan Request Web
-              </span>
-              <span
-                style={{
-                  fontFamily: FONT_CODE,
-                  fontSize: 13,
-                  color: COLORS.white,
-                  fontWeight: 700,
-                }}
-              >
-                2026 EDITION
-              </span>
-            </div>
-          </div>
-        )}
-
-        {/* PHASE 3: BIG TOPIC TITLE */}
-        {phase === 3 && (
-          <div
-            style={{
-              transform: `scale(${titleSpring}) translateY(${idleY}px)`,
-              display: "flex",
-              flexDirection: "column",
-              alignItems: "center",
-              textAlign: "center",
-              gap: 24,
-            }}
-          >
-            <div
-              style={{
-                backgroundColor: "rgba(215, 255, 62, 0.15)",
-                border: `1.5px solid ${COLORS.lime}`,
-                color: COLORS.lime,
-                fontFamily: FONT_CODE,
-                fontSize: 16,
-                fontWeight: 800,
-                padding: "8px 24px",
-                borderRadius: 30,
-                letterSpacing: "0.08em",
-              }}
-            >
-              EXPLORASI TEKNOLOGI WEB
-            </div>
-
-            <h1
-              style={{
-                fontFamily: FONT_HEADLINE,
-                fontSize: 54,
-                color: COLORS.white,
-                lineHeight: 1.2,
-                margin: 0,
-                letterSpacing: "-0.02em",
-              }}
-            >
-              APA YANG SEBENARNYA TERJADI
-              <br />
-              <span style={{color: COLORS.lime}}>SAAT KAMU MEMBUKA</span>
-              <br />
-              <span style={{color: COLORS.cyan}}>WEBSITE?</span>
-            </h1>
-
-            <div
-              style={{
-                fontFamily: FONT_CODE,
-                fontSize: 16,
-                color: COLORS.muted,
-                fontWeight: 600,
-              }}
-            >
-              Perjalanan Request dari Smartphone ke Server & Kembali Lagi
-            </div>
+                <span style={{fontFamily: FONT_CODE, fontSize: 12, color: COLORS.lime, fontWeight: 700}}>
+                  PERTANYAAN UTAMA:
+                </span>
+                <span style={{fontFamily: FONT_HEADLINE, fontSize: 20, color: COLORS.white}}>
+                  "Apa yang Sebenarnya Terjadi Saat Kamu Membuka Website?"
+                </span>
+              </div>
+            )}
           </div>
         )}
       </div>

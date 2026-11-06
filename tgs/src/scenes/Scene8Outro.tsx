@@ -20,11 +20,11 @@ export const Scene8Outro: React.FC = () => {
   const brandSpring = spring({
     frame,
     fps,
-    config: {damping: 10, mass: 0.8},
+    config: {damping: 14, mass: 0.7},
   });
 
   // Floating idle
-  const idleY = Math.sin(frame * 0.08) * 6;
+  const idleY = Math.sin(frame * 0.04) * 4;
 
   const getSub = () => {
     if (phase === 1) {

@@ -14,16 +14,14 @@ export const Scene1Hook: React.FC = () => {
   // Phase 1 (0 - 175f): "Kamu mengetik sebuah alamat website, menekan Enter, lalu dalam hitungan detik halaman langsung muncul."
   // Phase 2 (175 - 337f): "Tapi, pernahkah kamu berpikir: apa yang sebenarnya terjadi di balik layar?"
 
-  const phase = frame < 175 ? 1 : 2;
-
-  // Phone Mockup Entrance
+  // Phone entrance spring
   const phoneSpring = spring({
     frame,
     fps,
-    config: {damping: 12, mass: 0.7},
+    config: {damping: 14, mass: 0.7},
   });
 
-  // URL typing simulation
+  // URL typing simulation (smooth)
   const fullUrl = "https://techlearn.id";
   const typeProgress = interpolate(frame, [15, 75], [0, 1], {
     extrapolateLeft: "clamp",
@@ -31,32 +29,33 @@ export const Scene1Hook: React.FC = () => {
   });
   const typedText = fullUrl.slice(0, Math.floor(typeProgress * fullUrl.length));
 
-  // Enter button press effect at frame 85-110
-  const isEnterPressed = frame >= 85 && frame < 105;
-  const enterScale = isEnterPressed ? 0.9 : 1;
+  // Enter button press
+  const isEnterPressed = frame >= 85;
+  const enterScale = frame >= 85 && frame < 105 ? 0.92 : 1;
 
-  // Zoom-in effect into the screen from frame 120 to 175
-  const zoomScale = interpolate(frame, [120, 175], [1, 2.4], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-  });
-  const zoomOpacity = interpolate(frame, [145, 175], [1, 0], {
+  // Signal beam pulse flowing out of the phone after Enter
+  const beamY = interpolate(frame, [85, 160], [0, 180], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
 
-  // Phase 2 Network Visual entrance
-  const networkSpring = spring({
-    frame: frame - 175,
+  // Phase 2 Card Entrance (smooth slide up)
+  const phase2Spring = spring({
+    frame: frame - 165,
     fps,
-    config: {damping: 10, mass: 0.8},
+    config: {damping: 12, mass: 0.7},
   });
 
-  // Blinking cursor
-  const cursorBlink = Math.floor(frame / 12) % 2 === 0;
+  const phase2Opacity = interpolate(frame, [165, 180], [0, 1], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
+
+  // Subtle floating
+  const idleY = Math.sin(frame * 0.04) * 4;
 
   const getSub = () => {
-    if (phase === 1) {
+    if (frame < 175) {
       return {
         text: "Kamu mengetik sebuah alamat website, menekan Enter, lalu dalam hitungan detik halaman langsung muncul.",
         words: ["mengetik", "alamat website", "menekan Enter", "dalam hitungan detik"],
@@ -101,269 +100,200 @@ export const Scene1Hook: React.FC = () => {
           display: "flex",
           flexDirection: "column",
           alignItems: "center",
-          justifyContent: "center",
-          marginTop: 20,
+          gap: 20,
+          marginTop: 10,
         }}
       >
-        {/* PHASE 1: SMARTPHONE BROWSER INTERFACE */}
-        {phase === 1 && (
+        {/* Phone Mockup (Top Half) */}
+        <div
+          style={{
+            transform: `scale(${phoneSpring}) translateY(${idleY}px)`,
+            width: 720,
+            backgroundColor: "#0B102B",
+            border: `2px solid ${COLORS.strokeActive}`,
+            borderRadius: 28,
+            padding: "20px 24px",
+            display: "flex",
+            flexDirection: "column",
+            gap: 16,
+            position: "relative",
+          }}
+        >
+          {/* Top Notch & Status */}
           <div
             style={{
-              transform: `scale(${phoneSpring * zoomScale})`,
-              opacity: zoomOpacity,
-              width: 580,
-              backgroundColor: "#0B102B",
-              border: `3px solid ${COLORS.strokeActive}`,
-              borderRadius: 36,
-              padding: "24px 28px",
               display: "flex",
-              flexDirection: "column",
-              gap: 20,
-              position: "relative",
+              justifyContent: "space-between",
+              alignItems: "center",
+              paddingBottom: 6,
+              borderBottom: `1px solid ${COLORS.stroke}`,
             }}
           >
-            {/* Phone Speaker & Camera Notch */}
+            <span style={{fontFamily: FONT_CODE, fontSize: 12, color: COLORS.muted}}>
+              09:41 • 5G Network
+            </span>
+            <div style={{width: 80, height: 10, backgroundColor: COLORS.card, borderRadius: 5}} />
+            <span style={{fontFamily: FONT_CODE, fontSize: 12, color: COLORS.lime}}>
+              100% ⚡
+            </span>
+          </div>
+
+          {/* Browser Address Bar */}
+          <div
+            style={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+              backgroundColor: "rgba(255, 255, 255, 0.05)",
+              border: `1.5px solid ${isEnterPressed ? COLORS.lime : COLORS.stroke}`,
+              borderRadius: 14,
+              padding: "12px 18px",
+              gap: 12,
+            }}
+          >
             <div
               style={{
-                width: 140,
-                height: 18,
-                backgroundColor: COLORS.card,
-                borderRadius: 12,
-                alignSelf: "center",
+                width: 26,
+                height: 26,
+                borderRadius: 6,
+                backgroundColor: "rgba(0, 229, 255, 0.2)",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                gap: 8,
+                fontFamily: FONT_CODE,
+                fontSize: 13,
+                color: COLORS.cyan,
               }}
             >
-              <div style={{width: 6, height: 6, borderRadius: "50%", backgroundColor: COLORS.muted}} />
-              <div style={{width: 40, height: 4, borderRadius: 2, backgroundColor: COLORS.muted}} />
+              🔒
             </div>
 
-            {/* Browser Address Bar */}
             <div
               style={{
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "space-between",
-                backgroundColor: "rgba(255, 255, 255, 0.06)",
-                border: `1.5px solid ${frame >= 85 ? COLORS.lime : COLORS.stroke}`,
-                borderRadius: 16,
-                padding: "14px 18px",
-                gap: 12,
+                flex: 1,
+                fontFamily: FONT_CODE,
+                fontSize: 20,
+                color: COLORS.white,
+                letterSpacing: "0.02em",
               }}
             >
-              {/* Lock Icon */}
-              <div
-                style={{
-                  width: 28,
-                  height: 28,
-                  borderRadius: 6,
-                  backgroundColor: "rgba(0, 229, 255, 0.2)",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  fontFamily: FONT_CODE,
-                  fontSize: 14,
-                  color: COLORS.cyan,
-                }}
-              >
-                🔒
-              </div>
-
-              {/* Typed URL */}
-              <div
-                style={{
-                  flex: 1,
-                  fontFamily: FONT_CODE,
-                  fontSize: 20,
-                  color: COLORS.white,
-                  letterSpacing: "0.02em",
-                }}
-              >
-                {typedText}
-                {frame < 85 && cursorBlink && (
-                  <span style={{color: COLORS.lime, fontWeight: 900}}>_</span>
-                )}
-              </div>
-
-              {/* Enter Button */}
-              <div
-                style={{
-                  transform: `scale(${enterScale})`,
-                  backgroundColor: isEnterPressed ? COLORS.lime : COLORS.card2,
-                  border: `1.5px solid ${isEnterPressed ? COLORS.white : COLORS.cyan}`,
-                  borderRadius: 8,
-                  padding: "6px 14px",
-                  fontFamily: FONT_CODE,
-                  fontSize: 12,
-                  fontWeight: 900,
-                  color: isEnterPressed ? COLORS.ink : COLORS.cyan,
-                  letterSpacing: "0.05em",
-                }}
-              >
-                {isEnterPressed ? "SENT ↵" : "ENTER ↵"}
-              </div>
-            </div>
-
-            {/* Simulated Webpage Canvas */}
-            <div
-              style={{
-                height: 400,
-                backgroundColor: "rgba(10, 15, 38, 0.8)",
-                borderRadius: 20,
-                border: `1px solid ${COLORS.stroke}`,
-                padding: "24px",
-                display: "flex",
-                flexDirection: "column",
-                gap: 16,
-                alignItems: "center",
-                justifyContent: "center",
-              }}
-            >
-              {frame >= 85 ? (
-                <div style={{display: "flex", flexDirection: "column", alignItems: "center", gap: 14}}>
-                  <div
-                    style={{
-                      width: 50,
-                      height: 50,
-                      borderRadius: "50%",
-                      border: `3px solid ${COLORS.lime}`,
-                      borderTopColor: "transparent",
-                      animation: "spin 1s linear infinite",
-                    }}
-                  />
-                  <span
-                    style={{
-                      fontFamily: FONT_CODE,
-                      fontSize: 15,
-                      color: COLORS.lime,
-                      fontWeight: 700,
-                    }}
-                  >
-                    Sending Request to Network...
-                  </span>
-                </div>
-              ) : (
-                <div style={{display: "flex", flexDirection: "column", alignItems: "center", gap: 12}}>
-                  <div
-                    style={{
-                      width: 60,
-                      height: 60,
-                      borderRadius: 14,
-                      backgroundColor: COLORS.card,
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      fontFamily: FONT_HEADLINE,
-                      fontSize: 26,
-                      color: COLORS.cyan,
-                    }}
-                  >
-                    🌐
-                  </div>
-                  <span style={{fontFamily: FONT_CODE, fontSize: 14, color: COLORS.muted}}>
-                    Ketik domain & tekan Enter
-                  </span>
-                </div>
+              {typedText}
+              {frame < 85 && (
+                <span style={{color: COLORS.lime, fontWeight: 900}}>|</span>
               )}
             </div>
-          </div>
-        )}
 
-        {/* PHASE 2: BEHIND THE SCENES QUESTION & NETWORK VISUALIZATION */}
-        {phase === 2 && (
-          <div
-            style={{
-              transform: `scale(${networkSpring})`,
-              display: "flex",
-              flexDirection: "column",
-              alignItems: "center",
-              gap: 28,
-              textAlign: "center",
-            }}
-          >
-            {/* Mystery Question Card */}
             <div
               style={{
-                backgroundColor: "rgba(18, 26, 68, 0.95)",
-                border: `2px solid ${COLORS.lime}`,
-                borderRadius: 24,
-                padding: "36px 48px",
-                display: "flex",
-                flexDirection: "column",
-                alignItems: "center",
-                gap: 16,
+                transform: `scale(${enterScale})`,
+                backgroundColor: isEnterPressed ? COLORS.lime : COLORS.card2,
+                border: `1px solid ${isEnterPressed ? COLORS.white : COLORS.cyan}`,
+                borderRadius: 8,
+                padding: "6px 14px",
+                fontFamily: FONT_CODE,
+                fontSize: 12,
+                fontWeight: 800,
+                color: isEnterPressed ? COLORS.ink : COLORS.cyan,
               }}
             >
-              <div
-                style={{
-                  fontFamily: FONT_CODE,
-                  fontSize: 14,
-                  fontWeight: 800,
-                  color: COLORS.lime,
-                  backgroundColor: "rgba(215, 255, 62, 0.15)",
-                  padding: "6px 18px",
-                  borderRadius: 20,
-                  letterSpacing: "0.1em",
-                }}
-              >
-                DI BALIK LAYAR
-              </div>
-
-              <h2
-                style={{
-                  fontFamily: FONT_HEADLINE,
-                  fontSize: 44,
-                  color: COLORS.white,
-                  margin: 0,
-                  lineHeight: 1.25,
-                }}
-              >
-                APA YANG SEBENARNYA TERJADI
-                <br />
-                <span style={{color: COLORS.cyan}}>DALAM 0.5 DETIK TERSEBUT?</span>
-              </h2>
-
-              <p
-                style={{
-                  fontFamily: FONT_BODY,
-                  fontSize: 18,
-                  color: COLORS.muted,
-                  margin: 0,
-                  maxWidth: 680,
-                }}
-              >
-                Bukan sihir — melainkan kerja sama sistematis antara Browser, DNS, Jaringan Global, Server, dan Database.
-              </p>
-            </div>
-
-            {/* 3 Step Micro-Teaser Pills */}
-            <div style={{display: "flex", gap: 16}}>
-              {[
-                {label: "1. Resolusi DNS", color: COLORS.yellow},
-                {label: "2. HTTPS Handshake", color: COLORS.cyan},
-                {label: "3. Server & Render", color: COLORS.lime},
-              ].map((pill, i) => (
-                <div
-                  key={i}
-                  style={{
-                    backgroundColor: "rgba(10, 15, 38, 0.9)",
-                    border: `1.5px solid ${pill.color}`,
-                    borderRadius: 14,
-                    padding: "12px 24px",
-                    fontFamily: FONT_CODE,
-                    fontSize: 14,
-                    fontWeight: 700,
-                    color: pill.color,
-                  }}
-                >
-                  {pill.label}
-                </div>
-              ))}
+              {isEnterPressed ? "SENT ↵" : "ENTER ↵"}
             </div>
           </div>
-        )}
+
+          {/* Web Viewport Preview */}
+          <div
+            style={{
+              height: 180,
+              backgroundColor: "rgba(10, 15, 38, 0.8)",
+              borderRadius: 16,
+              border: `1px solid ${COLORS.stroke}`,
+              padding: "16px 20px",
+              display: "flex",
+              flexDirection: "column",
+              justifyContent: "space-between",
+            }}
+          >
+            <div style={{display: "flex", alignItems: "center", gap: 12}}>
+              <div style={{width: 36, height: 36, borderRadius: 8, backgroundColor: COLORS.cyan, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: FONT_HEADLINE, color: COLORS.ink}}>
+                TL
+              </div>
+              <div style={{display: "flex", flexDirection: "column", gap: 3}}>
+                <span style={{fontFamily: FONT_HEADLINE, fontSize: 16, color: COLORS.white}}>
+                  TechLearn Official Website
+                </span>
+                <span style={{fontFamily: FONT_CODE, fontSize: 11, color: COLORS.muted}}>
+                  Status: {isEnterPressed ? "Request Dispatched..." : "Ready to navigate"}
+                </span>
+              </div>
+            </div>
+
+            {/* Wireframe skeleton lines */}
+            <div style={{display: "flex", flexDirection: "column", gap: 8}}>
+              <div style={{width: "80%", height: 10, borderRadius: 5, backgroundColor: isEnterPressed ? "rgba(215, 255, 62, 0.3)" : "rgba(255, 255, 255, 0.08)"}} />
+              <div style={{width: "55%", height: 10, borderRadius: 5, backgroundColor: isEnterPressed ? "rgba(0, 229, 255, 0.3)" : "rgba(255, 255, 255, 0.05)"}} />
+            </div>
+          </div>
+        </div>
+
+        {/* Phase 2: Behind-the-Scenes Question Card (Smoothly slides in below, no jump) */}
+        <div
+          style={{
+            transform: `scale(${phase2Spring})`,
+            opacity: phase2Opacity,
+            width: 720,
+            backgroundColor: "rgba(18, 26, 68, 0.95)",
+            border: `2px solid ${COLORS.lime}`,
+            borderRadius: 24,
+            padding: "24px 32px",
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            gap: 16,
+            textAlign: "center",
+          }}
+        >
+          <div
+            style={{
+              fontFamily: FONT_CODE,
+              fontSize: 13,
+              fontWeight: 800,
+              color: COLORS.lime,
+              backgroundColor: "rgba(215, 255, 62, 0.15)",
+              padding: "4px 16px",
+              borderRadius: 20,
+              letterSpacing: "0.08em",
+            }}
+          >
+            PERTANYAAN PENTING
+          </div>
+
+          <h2
+            style={{
+              fontFamily: FONT_HEADLINE,
+              fontSize: 34,
+              color: COLORS.white,
+              margin: 0,
+              lineHeight: 1.25,
+            }}
+          >
+            APA YANG SEBENARNYA TERJADI
+            <br />
+            <span style={{color: COLORS.cyan}}>DALAM 0.5 DETIK TERSEBUT?</span>
+          </h2>
+
+          {/* 3 Step Micro-Teaser Pills */}
+          <div style={{display: "flex", gap: 12}}>
+            <div style={{backgroundColor: "rgba(10, 15, 38, 0.9)", border: `1.5px solid ${COLORS.yellow}`, borderRadius: 10, padding: "8px 16px", fontFamily: FONT_CODE, fontSize: 12, fontWeight: 700, color: COLORS.yellow}}>
+              1. DNS Lookup
+            </div>
+            <div style={{backgroundColor: "rgba(10, 15, 38, 0.9)", border: `1.5px solid ${COLORS.cyan}`, borderRadius: 10, padding: "8px 16px", fontFamily: FONT_CODE, fontSize: 12, fontWeight: 700, color: COLORS.cyan}}>
+              2. TLS Handshake
+            </div>
+            <div style={{backgroundColor: "rgba(10, 15, 38, 0.9)", border: `1.5px solid ${COLORS.lime}`, borderRadius: 10, padding: "8px 16px", fontFamily: FONT_CODE, fontSize: 12, fontWeight: 700, color: COLORS.lime}}>
+              3. Server Processing
+            </div>
+          </div>
+        </div>
       </div>
 
       <SubtitleBar

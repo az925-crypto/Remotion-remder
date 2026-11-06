@@ -14,30 +14,31 @@ export const Scene7Kesimpulan: React.FC = () => {
   // Phase 1 (0 - 155f): "Jadi, membuka satu halaman website ternyata melibatkan rantai proses yang luar biasa:"
   // Phase 2 (155 - 382f): "mulai dari pencarian DNS, pengiriman request, pengolahan server dan database, pengembalian response, hingga browser rendering."
 
-  const phase = frame < 155 ? 1 : 2;
-
-  // Overview diagram entrance
-  const diagramSpring = spring({
+  // Stage entrance spring
+  const stageSpring = spring({
     frame,
     fps,
-    config: {damping: 11, mass: 0.7},
+    config: {damping: 14, mass: 0.7},
   });
 
-  // Highlight step traversal based on narration timing
-  // Steps: 1:DNS (155-195f), 2:Request (195-235f), 3:Server & DB (235-290f), 4:Response (290-335f), 5:Render (335-382f)
+  // Step highlight tracking without blinking
+  // 1:DNS (155-195f), 2:Request (195-240f), 3:Server & DB (240-290f), 4:Response (290-335f), 5:Render (335-382f)
   const activeStep =
-    frame < 155 ? 0 : frame < 195 ? 1 : frame < 235 ? 2 : frame < 290 ? 3 : frame < 335 ? 4 : 5;
+    frame < 155 ? 0 : frame < 195 ? 1 : frame < 240 ? 2 : frame < 290 ? 3 : frame < 335 ? 4 : 5;
 
   const steps = [
-    {num: "01", title: "Pencarian DNS", desc: "Domain → IP Address", color: COLORS.yellow},
-    {num: "02", title: "HTTPS Request", desc: "GET / Enkripsi TLS 1.3", color: COLORS.cyan},
-    {num: "03", title: "Server & Database", desc: "Logika Backend & SQL Query", color: COLORS.orange},
-    {num: "04", title: "HTTP Response", desc: "HTML, CSS, JS, & Media", color: COLORS.lime},
-    {num: "05", title: "Browser Rendering", desc: "DOM, CSSOM, & Interaksi", color: COLORS.white},
+    {num: "01", title: "Pencarian DNS", desc: "Domain → Alamat IP Unik (Buku Telepon Web)", color: COLORS.yellow},
+    {num: "02", title: "HTTPS Request", desc: "GET / Payload Aman Terenkripsi TLS 1.3", color: COLORS.cyan},
+    {num: "03", title: "Server & Database", desc: "Eksekusi Logika Backend & Query SQL Relasional", color: COLORS.orange},
+    {num: "04", title: "HTTP Response", desc: "Paket Bundel 200 OK: HTML, CSS, JS, & Media Assets", color: COLORS.lime},
+    {num: "05", title: "Browser Rendering", desc: "DOM Tree, CSSOM Box Model, & Interaksi JavaScript", color: COLORS.white},
   ];
 
+  // Calm organic idle float
+  const idleY = Math.sin(frame * 0.04) * 4;
+
   const getSub = () => {
-    if (phase === 1) {
+    if (frame < 155) {
       return {
         text: "Jadi, membuka satu halaman website ternyata melibatkan rantai proses yang luar biasa:",
         words: ["membuka satu halaman", "rantai proses", "luar biasa"],
@@ -82,18 +83,18 @@ export const Scene7Kesimpulan: React.FC = () => {
           display: "flex",
           flexDirection: "column",
           alignItems: "center",
-          gap: 16,
-          marginTop: 20,
+          gap: 14,
+          marginTop: 10,
+          transform: `scale(${stageSpring}) translateY(${idleY}px)`,
         }}
       >
-        {/* 5 Sequential Architectural Steps */}
+        {/* 5 Sequential Architecture Cards */}
         <div
           style={{
-            transform: `scale(${diagramSpring})`,
             width: "100%",
             display: "flex",
             flexDirection: "column",
-            gap: 12,
+            gap: 10,
           }}
         >
           {steps.map((st, idx) => {
@@ -111,11 +112,11 @@ export const Scene7Kesimpulan: React.FC = () => {
                     : "rgba(10, 15, 38, 0.8)",
                   border: `2px solid ${isStepActive ? COLORS.lime : isPassed ? COLORS.strokeActive : COLORS.stroke}`,
                   borderRadius: 14,
-                  padding: "14px 20px",
+                  padding: "12px 20px",
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "space-between",
-                  transition: "background-color 0.2s, border 0.2s",
+                  transition: "background-color 0.25s, border 0.25s",
                 }}
               >
                 <div style={{display: "flex", alignItems: "center", gap: 16}}>
@@ -141,13 +142,13 @@ export const Scene7Kesimpulan: React.FC = () => {
                     <span
                       style={{
                         fontFamily: FONT_HEADLINE,
-                        fontSize: 19,
+                        fontSize: 18,
                         color: isStepActive ? COLORS.lime : COLORS.white,
                       }}
                     >
                       {st.title}
                     </span>
-                    <span style={{fontFamily: FONT_CODE, fontSize: 13, color: COLORS.muted}}>
+                    <span style={{fontFamily: FONT_CODE, fontSize: 12, color: COLORS.muted}}>
                       {st.desc}
                     </span>
                   </div>
@@ -158,28 +159,28 @@ export const Scene7Kesimpulan: React.FC = () => {
                     backgroundColor: isStepActive ? "rgba(215, 255, 62, 0.2)" : "rgba(255, 255, 255, 0.05)",
                     border: `1px solid ${isStepActive ? COLORS.lime : COLORS.stroke}`,
                     borderRadius: 6,
-                    padding: "4px 10px",
+                    padding: "3px 10px",
                     fontFamily: FONT_CODE,
                     fontSize: 11,
                     fontWeight: 700,
                     color: isStepActive ? COLORS.lime : COLORS.muted,
                   }}
                 >
-                  {isStepActive ? "⚡ ACTIVE" : isPassed ? "✓ COMPLETED" : "READY"}
+                  {isStepActive ? "● ACTIVE" : isPassed ? "✓ COMPLETED" : "READY"}
                 </div>
               </div>
             );
           })}
         </div>
 
-        {/* Grand Synthesis Banner */}
+        {/* Grand Summary Synthesis Card */}
         <div
           style={{
             width: "100%",
             backgroundColor: "#0B102B",
             border: `2px solid ${COLORS.strokeActive}`,
             borderRadius: 18,
-            padding: "18px 24px",
+            padding: "16px 24px",
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
@@ -200,12 +201,12 @@ export const Scene7Kesimpulan: React.FC = () => {
               SUMMARY
             </span>
             <span style={{fontFamily: FONT_HEADLINE, fontSize: 18, color: COLORS.white}}>
-              Bekerja sama secara simultan dalam pecahan detik!
+              Rantai proses otomatis selesai dalam hitungan milidetik!
             </span>
           </div>
 
           <span style={{fontFamily: FONT_CODE, fontSize: 13, color: COLORS.lime, fontWeight: 700}}>
-            Latency: &lt;500ms Global
+            Global Web Ecosystem
           </span>
         </div>
       </div>

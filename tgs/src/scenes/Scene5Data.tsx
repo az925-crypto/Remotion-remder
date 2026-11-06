@@ -14,26 +14,31 @@ export const Scene5Data: React.FC = () => {
   // Phase 1 (0 - 160f): "Setelah data selesai diproses, server mengirimkan kembali HTTP response ke perangkatmu."
   // Phase 2 (160 - 357f): "Paket balasan ini berisi file HTML, styling CSS, logika JavaScript, hingga aset gambar."
 
-  const phase = frame < 160 ? 1 : 2;
-
-  // Header response banner spring
-  const responseBannerSpring = spring({
+  // Stage entrance spring
+  const stageSpring = spring({
     frame,
     fps,
-    config: {damping: 11, mass: 0.6},
+    config: {damping: 14, mass: 0.7},
   });
 
   // Staggered springs for the 4 resource cards
-  const htmlSpring = spring({frame: frame - 160, fps, config: {damping: 11, mass: 0.6}});
-  const cssSpring = spring({frame: frame - 180, fps, config: {damping: 11, mass: 0.6}});
-  const jsSpring = spring({frame: frame - 200, fps, config: {damping: 11, mass: 0.6}});
-  const imgSpring = spring({frame: frame - 220, fps, config: {damping: 11, mass: 0.6}});
+  const htmlSpring = spring({frame: frame - 150, fps, config: {damping: 12, mass: 0.6}});
+  const cssSpring = spring({frame: frame - 170, fps, config: {damping: 12, mass: 0.6}});
+  const jsSpring = spring({frame: frame - 190, fps, config: {damping: 12, mass: 0.6}});
+  const imgSpring = spring({frame: frame - 210, fps, config: {damping: 12, mass: 0.6}});
 
-  // Idle float
-  const idleY = Math.sin(frame * 0.08) * 4;
+  // Packets travel animation from Server toward Browser (frame 220 to 350)
+  const travelProgress = interpolate(frame, [220, 350], [0, 1], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
+  const packetPos = interpolate(travelProgress, [0, 1], [40, 780]);
+
+  // Calm organic idle float
+  const idleY = Math.sin(frame * 0.04) * 4;
 
   const getSub = () => {
-    if (phase === 1) {
+    if (frame < 160) {
       return {
         text: "Setelah data selesai diproses, server mengirimkan kembali HTTP response ke perangkatmu.",
         words: ["selesai diproses", "server mengirimkan kembali", "HTTP response"],
@@ -79,16 +84,16 @@ export const Scene5Data: React.FC = () => {
           flexDirection: "column",
           alignItems: "center",
           gap: 20,
-          marginTop: 20,
+          marginTop: 10,
+          transform: `scale(${stageSpring}) translateY(${idleY}px)`,
         }}
       >
         {/* Response Status Header Card */}
         <div
           style={{
-            transform: `scale(${responseBannerSpring}) translateY(${idleY}px)`,
             width: "100%",
             backgroundColor: "rgba(10, 15, 38, 0.95)",
-            border: `2px solid ${phase === 2 ? COLORS.lime : COLORS.cyan}`,
+            border: `2px solid ${COLORS.lime}`,
             borderRadius: 20,
             padding: "20px 28px",
             display: "flex",
@@ -116,10 +121,10 @@ export const Scene5Data: React.FC = () => {
             </div>
             <div style={{display: "flex", flexDirection: "column", gap: 2}}>
               <span style={{fontFamily: FONT_HEADLINE, fontSize: 22, color: COLORS.white}}>
-                HTTP/2 200 OK — RESPONSE
+                HTTP/2 200 OK — RESPONSE PAYLOAD
               </span>
               <span style={{fontFamily: FONT_CODE, fontSize: 13, color: COLORS.muted}}>
-                Content-Type: multipart/bundle • Transfer-Encoding: chunked
+                Server → Fiber Backbone → Browser Klien (Gzip / Brotli Compressed)
               </span>
             </div>
           </div>
@@ -136,7 +141,7 @@ export const Scene5Data: React.FC = () => {
               color: COLORS.lime,
             }}
           >
-            ✓ Payload Siap Kirim
+            ✓ Dispatched
           </div>
         </div>
 
@@ -156,31 +161,21 @@ export const Scene5Data: React.FC = () => {
               backgroundColor: "rgba(10, 15, 38, 0.95)",
               border: `2px solid ${COLORS.orange}`,
               borderRadius: 16,
-              padding: "18px 20px",
+              padding: "16px 20px",
               display: "flex",
               flexDirection: "column",
-              gap: 8,
+              gap: 6,
             }}
           >
             <div style={{display: "flex", justifyContent: "space-between", alignItems: "center"}}>
               <span style={{fontFamily: FONT_CODE, fontSize: 12, color: COLORS.orange, fontWeight: 700}}>
                 STRUCTURE
               </span>
-              <span
-                style={{
-                  backgroundColor: "rgba(255, 109, 0, 0.15)",
-                  color: COLORS.orange,
-                  fontFamily: FONT_CODE,
-                  fontSize: 11,
-                  padding: "2px 8px",
-                  borderRadius: 4,
-                  fontWeight: 700,
-                }}
-              >
-                .html
+              <span style={{backgroundColor: "rgba(255, 109, 0, 0.15)", color: COLORS.orange, fontFamily: FONT_CODE, fontSize: 11, padding: "2px 8px", borderRadius: 4, fontWeight: 700}}>
+                index.html
               </span>
             </div>
-            <span style={{fontFamily: FONT_HEADLINE, fontSize: 20, color: COLORS.white}}>
+            <span style={{fontFamily: FONT_HEADLINE, fontSize: 19, color: COLORS.white}}>
               HTML Document
             </span>
             <span style={{fontFamily: FONT_BODY, fontSize: 13, color: COLORS.muted}}>
@@ -195,35 +190,25 @@ export const Scene5Data: React.FC = () => {
               backgroundColor: "rgba(10, 15, 38, 0.95)",
               border: `2px solid ${COLORS.cyan}`,
               borderRadius: 16,
-              padding: "18px 20px",
+              padding: "16px 20px",
               display: "flex",
               flexDirection: "column",
-              gap: 8,
+              gap: 6,
             }}
           >
             <div style={{display: "flex", justifyContent: "space-between", alignItems: "center"}}>
               <span style={{fontFamily: FONT_CODE, fontSize: 12, color: COLORS.cyan, fontWeight: 700}}>
                 STYLING & LAYOUT
               </span>
-              <span
-                style={{
-                  backgroundColor: "rgba(0, 229, 255, 0.15)",
-                  color: COLORS.cyan,
-                  fontFamily: FONT_CODE,
-                  fontSize: 11,
-                  padding: "2px 8px",
-                  borderRadius: 4,
-                  fontWeight: 700,
-                }}
-              >
-                .css
+              <span style={{backgroundColor: "rgba(0, 229, 255, 0.15)", color: COLORS.cyan, fontFamily: FONT_CODE, fontSize: 11, padding: "2px 8px", borderRadius: 4, fontWeight: 700}}>
+                style.css
               </span>
             </div>
-            <span style={{fontFamily: FONT_HEADLINE, fontSize: 20, color: COLORS.white}}>
+            <span style={{fontFamily: FONT_HEADLINE, fontSize: 19, color: COLORS.white}}>
               CSS Stylesheet
             </span>
             <span style={{fontFamily: FONT_BODY, fontSize: 13, color: COLORS.muted}}>
-              Mengatur warna palet, tipografi, grid responsif, animasi, & dekorasi.
+              Mengatur warna tema, tipografi, flexbox, grid responsif, & estetika.
             </span>
           </div>
 
@@ -234,35 +219,25 @@ export const Scene5Data: React.FC = () => {
               backgroundColor: "rgba(10, 15, 38, 0.95)",
               border: `2px solid ${COLORS.yellow}`,
               borderRadius: 16,
-              padding: "18px 20px",
+              padding: "16px 20px",
               display: "flex",
               flexDirection: "column",
-              gap: 8,
+              gap: 6,
             }}
           >
             <div style={{display: "flex", justifyContent: "space-between", alignItems: "center"}}>
               <span style={{fontFamily: FONT_CODE, fontSize: 12, color: COLORS.yellow, fontWeight: 700}}>
                 INTERACTIVITY
               </span>
-              <span
-                style={{
-                  backgroundColor: "rgba(255, 214, 0, 0.15)",
-                  color: COLORS.yellow,
-                  fontFamily: FONT_CODE,
-                  fontSize: 11,
-                  padding: "2px 8px",
-                  borderRadius: 4,
-                  fontWeight: 700,
-                }}
-              >
-                .js
+              <span style={{backgroundColor: "rgba(255, 214, 0, 0.15)", color: COLORS.yellow, fontFamily: FONT_CODE, fontSize: 11, padding: "2px 8px", borderRadius: 4, fontWeight: 700}}>
+                main.js
               </span>
             </div>
-            <span style={{fontFamily: FONT_HEADLINE, fontSize: 20, color: COLORS.white}}>
+            <span style={{fontFamily: FONT_HEADLINE, fontSize: 19, color: COLORS.white}}>
               JavaScript Logic
             </span>
             <span style={{fontFamily: FONT_BODY, fontSize: 13, color: COLORS.muted}}>
-              Menangani klik tombol, event interaktif, validasi form, & fetch data API.
+              Menangani klik tombol, event interaktif, validasi formulir, & fetch data.
             </span>
           </div>
 
@@ -273,40 +248,30 @@ export const Scene5Data: React.FC = () => {
               backgroundColor: "rgba(10, 15, 38, 0.95)",
               border: `2px solid ${COLORS.lime}`,
               borderRadius: 16,
-              padding: "18px 20px",
+              padding: "16px 20px",
               display: "flex",
               flexDirection: "column",
-              gap: 8,
+              gap: 6,
             }}
           >
             <div style={{display: "flex", justifyContent: "space-between", alignItems: "center"}}>
               <span style={{fontFamily: FONT_CODE, fontSize: 12, color: COLORS.lime, fontWeight: 700}}>
                 MEDIA & ASSETS
               </span>
-              <span
-                style={{
-                  backgroundColor: "rgba(215, 255, 62, 0.15)",
-                  color: COLORS.lime,
-                  fontFamily: FONT_CODE,
-                  fontSize: 11,
-                  padding: "2px 8px",
-                  borderRadius: 4,
-                  fontWeight: 700,
-                }}
-              >
-                .webp / .svg
+              <span style={{backgroundColor: "rgba(215, 255, 62, 0.15)", color: COLORS.lime, fontFamily: FONT_CODE, fontSize: 11, padding: "2px 8px", borderRadius: 4, fontWeight: 700}}>
+                assets.webp
               </span>
             </div>
-            <span style={{fontFamily: FONT_HEADLINE, fontSize: 20, color: COLORS.white}}>
-              Images & Fonts
+            <span style={{fontFamily: FONT_HEADLINE, fontSize: 19, color: COLORS.white}}>
+              Images & Web Fonts
             </span>
             <span style={{fontFamily: FONT_BODY, fontSize: 13, color: COLORS.muted}}>
-              Gambar grafis, icon SVG, dan file font web untuk pengalaman visual utuh.
+              Foto grafis, ikon SVG, dan tipografi web untuk melengkapi tampilan.
             </span>
           </div>
         </div>
 
-        {/* Bottom Direction Card: Returning to Client Browser */}
+        {/* Travel Highway Conduit */}
         <div
           style={{
             width: "100%",
@@ -315,32 +280,40 @@ export const Scene5Data: React.FC = () => {
             borderRadius: 16,
             padding: "16px 24px",
             display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
+            flexDirection: "column",
+            gap: 10,
           }}
         >
-          <div style={{display: "flex", alignItems: "center", gap: 12}}>
-            <span
-              style={{
-                backgroundColor: COLORS.lime,
-                color: COLORS.ink,
-                fontFamily: FONT_CODE,
-                fontSize: 12,
-                fontWeight: 900,
-                padding: "3px 8px",
-                borderRadius: 4,
-              }}
-            >
-              NEXT
+          <div style={{display: "flex", justifyContent: "space-between", alignItems: "center"}}>
+            <span style={{fontFamily: FONT_CODE, fontSize: 12, color: COLORS.cyan, fontWeight: 700}}>
+              JARINGAN INTERNET: PAKET MENGALIR KE PERANGKAT PENGGUNA
             </span>
-            <span style={{fontFamily: FONT_HEADLINE, fontSize: 17, color: COLORS.white}}>
-              Semua file tiba di browser client — Memulai tahap rendering!
+            <span style={{fontFamily: FONT_CODE, fontSize: 11, color: COLORS.lime}}>
+              Kecepatan Cahaya (~200,000 km/s di fiber)
             </span>
           </div>
 
-          <span style={{fontFamily: FONT_CODE, fontSize: 12, color: COLORS.lime, fontWeight: 700}}>
-            Traveling ← Server to Browser
-          </span>
+          <div style={{height: 32, position: "relative", display: "flex", alignItems: "center"}}>
+            <div style={{width: "100%", height: 3, backgroundColor: COLORS.track}} />
+
+            {/* Moving Resource Bundle */}
+            <div
+              style={{
+                position: "absolute",
+                left: packetPos,
+                display: "flex",
+                gap: 4,
+                backgroundColor: COLORS.card,
+                border: `1.5px solid ${COLORS.lime}`,
+                borderRadius: 8,
+                padding: "4px 8px",
+              }}
+            >
+              <span style={{fontFamily: FONT_CODE, fontSize: 10, color: COLORS.orange, fontWeight: 700}}>HTML</span>
+              <span style={{fontFamily: FONT_CODE, fontSize: 10, color: COLORS.cyan, fontWeight: 700}}>CSS</span>
+              <span style={{fontFamily: FONT_CODE, fontSize: 10, color: COLORS.yellow, fontWeight: 700}}>JS</span>
+            </div>
+          </div>
         </div>
       </div>
 
