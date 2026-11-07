@@ -1,0 +1,71 @@
+name: CI
+
+# Cek otomatis tiap push dan pull request (agent-guide.md Section 13).
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    name: Aturan keras + typecheck
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Catchphrase terkunci (hash)
+        run: |
+          sha256sum -c src/catchphrase/Catchphrase.tsx.sha256
+          cd ai && sha256sum -c src/catchphrase/Catchphrase.tsx.sha256
+
+      - name: Aturan keras (tanpa blur, glow, Math.random, CSS transition/animation)
+        run: |
+          hits=$(grep -RnE 'blur\(|backdrop-filter|text-shadow|drop-shadow|Math\.random\(|transition *:|animation *:' src ai/src --include='*.ts' --include='*.tsx' | grep -vE '^[^:]+:[0-9]+:[[:space:]]*(\*|//|/\*)' || true)
+          if [ -n "$hits" ]; then
+            echo "$hits"
+            echo "::error::Melanggar aturan keras agent-guide Section 0 dan 8"
+            exit 1
+          fi
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependensi ai
+        working-directory: ai
+        run: npm ci
+
+      - name: Typecheck ai
+        working-directory: ai
+        run: npm run lint
+
+  stills:
+    name: Still acuan catchphrase
+    needs: quality
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install dependensi ai
+        working-directory: ai
+        run: npm ci
+      - name: Render still (frame acuan 22, 61, 95)
+        working-directory: ai
+        run: |
+          mkdir -p out/stills
+          npx remotion still Catchphrase out/stills/cp-impact.png --frame=22
+          npx remotion still Catchphrase out/stills/cp-closeup.png --frame=61
+          npx remotion still Catchphrase out/stills/cp-open.png --frame=95
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stills
+          path: ai/out/stills
+          retention-days: 14

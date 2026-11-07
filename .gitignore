@@ -1,1 +1,7 @@
+node_modules
+node_modules/
 out/
+.remotion/
+.DS_Store
+*.log
+explainer-docs-v2.zip

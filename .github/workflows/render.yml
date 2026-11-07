@@ -8,31 +8,82 @@ on:
         required: true
         type: choice
         options:
+          - ai
           - vn
           - tgs
           - inf
           - kalku
-        default: vn
+        default: ai
       composition:
         description: "ID Komposisi Remotion"
         required: true
         default: "Main"
       scale:
-        description: "Skala render (1 = 1080p, 1080x1920 untuk vn/tgs)"
+        description: "Skala render (default: 1.875 untuk ai -> 1080x1920, 1 untuk vn/tgs/inf)"
         required: true
-        default: "1"
+        default: "1.875"
 
 permissions:
   contents: read
 
 concurrency:
-  group: render-${{ github.event.inputs.project || 'vn' }}-${{ github.ref }}
+  group: render-${{ github.event.inputs.project || 'ai' }}-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
+  render-ai:
+    name: Render Video ai (AI Hallucination)
+    if: ${{ github.event.inputs.project == 'ai' || github.event.inputs.project == '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: ai/package-lock.json
+
+      - name: Install dependensi
+        working-directory: ai
+        run: |
+          npm ci
+
+      - name: Validasi TypeScript
+        working-directory: ai
+        run: |
+          npm run lint
+
+      - name: Render Video Portrait 9:16 (MP4, H.264, 1080x1920)
+        working-directory: ai
+        run: |
+          mkdir -p out
+          SCALE="${{ github.event.inputs.scale }}"
+          if [ -z "$SCALE" ] || [ "$SCALE" = "1" ]; then
+            SCALE="1.875"
+          fi
+          npx remotion render "${{ github.event.inputs.composition || 'Main' }}" "out/ai-hallucination.mp4" \
+            --scale="$SCALE" \
+            --codec=h264 \
+            --crf=18 \
+            --pixel-format=yuv420p \
+            --color-space=bt709 \
+            --concurrency=2
+
+      - name: Unggah Artefak Video
+        uses: actions/upload-artifact@v4
+        with:
+          name: ai-hallucination-1080x1920-${{ github.run_number }}
+          path: ai/out/ai-hallucination.mp4
+          retention-days: 14
+
   render-vn:
     name: Render Video vn (Kalkulator Python Termux)
-    if: ${{ github.event.inputs.project == 'vn' || github.event.inputs.project == '' }}
+    if: ${{ github.event.inputs.project == 'vn' }}
     runs-on: ubuntu-latest
     timeout-minutes: 180
 

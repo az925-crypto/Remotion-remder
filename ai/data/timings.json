@@ -1,0 +1,360 @@
+{
+  "source": "vo",
+  "model": "faster-whisper small int8",
+  "language": "id",
+  "full_text": "AI bisa berbohong kepadamu. Bahkan, terkadang kamu tidak akan menyadarinya. MUSTAHIL? Kita coba dulu. Kita bongkar halusinasi AI: jawaban meyakinkan tanpa dasar fakta. AI memprediksi token berikutnya dari pola dan konteks, bukan otomatis mengecek fakta. AI pintar, tapi tidak selalu benar, jadi jangan langsung percaya.",
+  "audio_file": "public/audio/vo/id/full.mp3",
+  "total_duration": 25.548,
+  "sentences": [
+    {
+      "id": "s01",
+      "text": "AI bisa berbohong kepadamu.",
+      "audio_start": 0.0,
+      "audio_end": 2.16,
+      "vo_seconds": 2.16,
+      "lead_in": 0.3,
+      "lead_out": 0.4,
+      "calculated_duration": 2.86,
+      "words": [
+        {
+          "word": "AI",
+          "start": 0.0,
+          "end": 0.42,
+          "prob": 0.911
+        },
+        {
+          "word": "bisa",
+          "start": 0.42,
+          "end": 0.86,
+          "prob": 0.98
+        },
+        {
+          "word": "berbohong",
+          "start": 0.86,
+          "end": 1.54,
+          "prob": 0.957
+        },
+        {
+          "word": "kepadamu.",
+          "start": 1.54,
+          "end": 2.16,
+          "prob": 0.75
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "text": "Bahkan, terkadang kamu tidak akan menyadarinya.",
+      "audio_start": 2.5,
+      "audio_end": 5.54,
+      "vo_seconds": 3.04,
+      "lead_in": 0.3,
+      "lead_out": 0.4,
+      "calculated_duration": 3.74,
+      "words": [
+        {
+          "word": "Bahkan,",
+          "start": 2.5,
+          "end": 3.3,
+          "prob": 0.99
+        },
+        {
+          "word": "terkadang",
+          "start": 3.66,
+          "end": 4.14,
+          "prob": 0.977
+        },
+        {
+          "word": "kamu",
+          "start": 4.14,
+          "end": 4.4,
+          "prob": 0.949
+        },
+        {
+          "word": "tidak",
+          "start": 4.4,
+          "end": 4.62,
+          "prob": 0.996
+        },
+        {
+          "word": "akan",
+          "start": 4.62,
+          "end": 4.86,
+          "prob": 0.999
+        },
+        {
+          "word": "menyadarinya.",
+          "start": 4.86,
+          "end": 5.54,
+          "prob": 0.811
+        }
+      ]
+    },
+    {
+      "id": "cp1",
+      "text": "MUSTAHIL?",
+      "audio_start": 5.94,
+      "audio_end": 6.74,
+      "vo_seconds": 0.8,
+      "cue_in_block": 0.7,
+      "words": [
+        {
+          "word": "MUSTAHIL?",
+          "start": 5.94,
+          "end": 6.74,
+          "prob": 0.853
+        }
+      ]
+    },
+    {
+      "id": "cp2",
+      "text": "Kita coba dulu.",
+      "audio_start": 7.68,
+      "audio_end": 8.34,
+      "vo_seconds": 0.66,
+      "cue_in_block": 2.62,
+      "words": [
+        {
+          "word": "Kita",
+          "start": 7.68,
+          "end": 7.88,
+          "prob": 0.352
+        },
+        {
+          "word": "coba",
+          "start": 7.88,
+          "end": 8.16,
+          "prob": 0.991
+        },
+        {
+          "word": "dulu.",
+          "start": 8.16,
+          "end": 8.34,
+          "prob": 0.997
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "text": "Kita bongkar halusinasi AI: jawaban meyakinkan tanpa dasar fakta.",
+      "audio_start": 8.72,
+      "audio_end": 13.18,
+      "vo_seconds": 4.46,
+      "lead_in": 0.3,
+      "lead_out": 0.4,
+      "calculated_duration": 5.16,
+      "words": [
+        {
+          "word": "Kita",
+          "start": 8.72,
+          "end": 8.94,
+          "prob": 0.997
+        },
+        {
+          "word": "bongkar",
+          "start": 8.94,
+          "end": 9.46,
+          "prob": 0.893
+        },
+        {
+          "word": "halusinasi",
+          "start": 9.46,
+          "end": 10.0,
+          "prob": 0.903
+        },
+        {
+          "word": "AI.",
+          "start": 10.0,
+          "end": 10.36,
+          "prob": 0.998
+        },
+        {
+          "word": "Jawaban",
+          "start": 10.82,
+          "end": 11.22,
+          "prob": 0.757
+        },
+        {
+          "word": "meyakinkan",
+          "start": 11.22,
+          "end": 11.94,
+          "prob": 0.96
+        },
+        {
+          "word": "tanpa",
+          "start": 11.94,
+          "end": 12.5,
+          "prob": 0.927
+        },
+        {
+          "word": "dasar",
+          "start": 12.5,
+          "end": 12.8,
+          "prob": 0.947
+        },
+        {
+          "word": "fakta.",
+          "start": 12.8,
+          "end": 13.18,
+          "prob": 0.984
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "text": "AI memprediksi token berikutnya dari pola dan konteks, bukan otomatis mengecek fakta.",
+      "audio_start": 14.04,
+      "audio_end": 19.74,
+      "vo_seconds": 5.7,
+      "lead_in": 0.3,
+      "lead_out": 0.4,
+      "calculated_duration": 6.4,
+      "words": [
+        {
+          "word": "AI",
+          "start": 14.04,
+          "end": 14.84,
+          "prob": 0.939
+        },
+        {
+          "word": "memprediksi",
+          "start": 14.84,
+          "end": 15.42,
+          "prob": 0.949
+        },
+        {
+          "word": "token",
+          "start": 15.42,
+          "end": 15.72,
+          "prob": 0.657
+        },
+        {
+          "word": "berikutnya",
+          "start": 15.72,
+          "end": 16.38,
+          "prob": 0.997
+        },
+        {
+          "word": "dari",
+          "start": 16.38,
+          "end": 16.62,
+          "prob": 0.984
+        },
+        {
+          "word": "pola",
+          "start": 16.62,
+          "end": 17.06,
+          "prob": 0.894
+        },
+        {
+          "word": "dan",
+          "start": 17.06,
+          "end": 17.22,
+          "prob": 0.993
+        },
+        {
+          "word": "konteks.",
+          "start": 17.22,
+          "end": 17.78,
+          "prob": 0.984
+        },
+        {
+          "word": "Bukan",
+          "start": 18.0,
+          "end": 18.42,
+          "prob": 0.988
+        },
+        {
+          "word": "otomatis",
+          "start": 18.42,
+          "end": 19.0,
+          "prob": 0.983
+        },
+        {
+          "word": "mengecek",
+          "start": 19.0,
+          "end": 19.3,
+          "prob": 0.956
+        },
+        {
+          "word": "fakta.",
+          "start": 19.3,
+          "end": 19.74,
+          "prob": 0.995
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "text": "AI pintar, tapi tidak selalu benar, jadi jangan langsung percaya.",
+      "audio_start": 20.8,
+      "audio_end": 25.18,
+      "vo_seconds": 4.38,
+      "lead_in": 0.3,
+      "lead_out": 0.4,
+      "calculated_duration": 5.08,
+      "words": [
+        {
+          "word": "AI",
+          "start": 20.8,
+          "end": 21.12,
+          "prob": 0.99
+        },
+        {
+          "word": "pintar.",
+          "start": 21.12,
+          "end": 21.82,
+          "prob": 0.944
+        },
+        {
+          "word": "Tapi",
+          "start": 22.14,
+          "end": 22.48,
+          "prob": 0.987
+        },
+        {
+          "word": "tidak",
+          "start": 22.48,
+          "end": 22.78,
+          "prob": 0.953
+        },
+        {
+          "word": "selalu",
+          "start": 22.78,
+          "end": 23.08,
+          "prob": 0.992
+        },
+        {
+          "word": "benar.",
+          "start": 23.08,
+          "end": 23.52,
+          "prob": 0.995
+        },
+        {
+          "word": "Jadi",
+          "start": 23.8,
+          "end": 24.02,
+          "prob": 0.911
+        },
+        {
+          "word": "jangan",
+          "start": 24.02,
+          "end": 24.5,
+          "prob": 0.843
+        },
+        {
+          "word": "langsung",
+          "start": 24.5,
+          "end": 24.78,
+          "prob": 0.916
+        },
+        {
+          "word": "percaya.",
+          "start": 24.78,
+          "end": 25.18,
+          "prob": 0.996
+        }
+      ]
+    }
+  ]
+}
