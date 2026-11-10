@@ -46,12 +46,12 @@ export const Backdrop: React.FC = () => {
           opacity: 0.16,
         }}
       />
-      {/* Titik amber */}
+      {/* Titik amber (kanan atas, jauh dari teks) */}
       <div
         style={{
           position: "absolute",
-          left: 946 + drift2,
-          top: 300 + drift,
+          left: 998 + drift2,
+          top: 62 + drift,
           width: 26,
           height: 26,
           borderRadius: "50%",

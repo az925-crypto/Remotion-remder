@@ -34,7 +34,7 @@ const LINES: EqLine[] = [
   {
     at: 166,
     text: "x² + y² − 8x + 6y − 39 = 0",
-    size: 46,
+    size: 42,
     color: C.green,
     highlight: true,
   },
@@ -106,12 +106,12 @@ export const Scene5: React.FC = () => {
               <span
                 style={{
                   position: "absolute",
-                  right: 6,
+                  right: 8,
                   background: C.green,
                   color: C.white,
                   fontFamily: "inherit",
-                  fontSize: 26,
-                  padding: "6px 16px",
+                  fontSize: 22,
+                  padding: "5px 14px",
                   borderRadius: 999,
                 }}
               >
