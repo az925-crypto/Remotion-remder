@@ -22,11 +22,9 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-        working-directory: lingkaran-no15
 
       - name: Setup Node.js 22
         uses: actions/setup-node@v4
-        working-directory: lingkaran-no15
         with:
           node-version: 22
           cache: npm
@@ -67,7 +65,6 @@ jobs:
 
       - name: Unggah artefak video
         uses: actions/upload-artifact@v4
-        working-directory: lingkaran-no15
         with:
           name: lingkaran-no15-video
           path: lingkaran-no15/out/lingkaran-no15.mp4
