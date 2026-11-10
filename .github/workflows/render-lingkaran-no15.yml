@@ -1,0 +1,74 @@
+name: Render Lingkaran No15
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "lingkaran-no15/**"
+      - ".github/workflows/render-lingkaran-no15.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: render-lingkaran-no15-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  render:
+    name: Render video lingkaran no15
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        working-directory: lingkaran-no15
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        working-directory: lingkaran-no15
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: lingkaran-no15/package-lock.json
+
+      - name: Install library sistem
+        working-directory: lingkaran-no15
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends \
+            fonts-liberation libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 \
+            libdrm2 libgbm1 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 \
+            libxrandr2 libasound2 libpango-1.0-0 libcairo2 || true
+
+      - name: Install dependensi
+        working-directory: lingkaran-no15
+        run: npm ci
+
+      - name: Siapkan Chrome headless Remotion
+        working-directory: lingkaran-no15
+        run: npx remotion browser ensure
+
+      - name: Validasi TypeScript
+        working-directory: lingkaran-no15
+        run: npm run lint
+
+      - name: Render video (WebGL software / swangle)
+        working-directory: lingkaran-no15
+        run: |
+          mkdir -p out
+          npx remotion render LingkaranNo15 out/lingkaran-no15.mp4 \
+            --gl=swangle \
+            --codec=h264 \
+            --crf=18 \
+            --pixel-format=yuv420p \
+            --color-space=bt709 \
+            --concurrency=2
+
+      - name: Unggah artefak video
+        uses: actions/upload-artifact@v4
+        working-directory: lingkaran-no15
+        with:
+          name: lingkaran-no15-video
+          path: lingkaran-no15/out/lingkaran-no15.mp4
+          retention-days: 14

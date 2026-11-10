@@ -1,0 +1,29 @@
+{
+  "name": "lingkaran-no15",
+  "version": "1.0.0",
+  "description": "Video penjelasan soal lingkaran_no15 (Remotion + three.js, 1080x1920)",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "postinstall": "node -e \"const fs=require('fs');const p='./node_modules/@remotion/google-fonts/package.json';if(fs.existsSync(p)){const j=JSON.parse(fs.readFileSync(p));j.exports['./*']={types:'./dist/cjs/*.d.ts',default:'./dist/cjs/*.js'};fs.writeFileSync(p,JSON.stringify(j,null,2));}\"",
+    "dev": "remotion studio",
+    "build": "remotion render LingkaranNo15 out/lingkaran-no15.mp4 --gl=swangle",
+    "lint": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@react-three/fiber": "9.8.2",
+    "@remotion/cli": "4.0.542",
+    "@remotion/google-fonts": "4.0.542",
+    "@remotion/three": "4.0.542",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "remotion": "4.0.542",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.7",
+    "@types/react-dom": "19.2.7",
+    "@types/three": "0.187.0",
+    "typescript": "5.9.3"
+  }
+}
