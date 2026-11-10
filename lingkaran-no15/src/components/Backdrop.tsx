@@ -50,8 +50,8 @@ export const Backdrop: React.FC = () => {
       <div
         style={{
           position: "absolute",
-          left: 120 + drift2,
-          top: 250 + drift,
+          left: 946 + drift2,
+          top: 300 + drift,
           width: 26,
           height: 26,
           borderRadius: "50%",

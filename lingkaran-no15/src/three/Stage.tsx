@@ -70,26 +70,28 @@ const Grid: React.FC<{opacity: number}> = ({opacity}) => {
 const Axes: React.FC<{opacity: number}> = ({opacity}) => {
   const lenX = PLANE.axisXEnd - PLANE.minX;
   const lenY = PLANE.axisYEnd - PLANE.minY;
+  // Sumbu diangkat sedikit di atas bidang agar tidak z-fighting dengan grid.
+  const z = 0.08;
   return (
     <group>
-      <mesh position={[PLANE.minX + lenX / 2, 0, 0]}>
-        <boxGeometry args={[lenX, 0.09, 0.09]} />
+      <mesh position={[PLANE.minX + lenX / 2, 0, z]}>
+        <boxGeometry args={[lenX, 0.1, 0.1]} />
         <meshBasicMaterial color={C.blue} transparent opacity={opacity} />
       </mesh>
-      <mesh position={[PLANE.axisXEnd + 0.45, 0, 0]} rotation={[0, 0, -Math.PI / 2]}>
+      <mesh position={[PLANE.axisXEnd + 0.45, 0, z]} rotation={[0, 0, -Math.PI / 2]}>
         <coneGeometry args={[0.34, 0.9, 24]} />
         <meshBasicMaterial color={C.blue} transparent opacity={opacity} />
       </mesh>
-      <mesh position={[0, PLANE.minY + lenY / 2, 0]}>
-        <boxGeometry args={[0.09, lenY, 0.09]} />
+      <mesh position={[0, PLANE.minY + lenY / 2, z]}>
+        <boxGeometry args={[0.1, lenY, 0.1]} />
         <meshBasicMaterial color={C.teal} transparent opacity={opacity} />
       </mesh>
-      <mesh position={[0, PLANE.axisYEnd + 0.45, 0]}>
+      <mesh position={[0, PLANE.axisYEnd + 0.45, z]}>
         <coneGeometry args={[0.34, 0.9, 24]} />
         <meshBasicMaterial color={C.teal} transparent opacity={opacity} />
       </mesh>
-      <mesh position={[0, 0, 0]}>
-        <sphereGeometry args={[0.16, 20, 20]} />
+      <mesh position={[0, 0, z]}>
+        <sphereGeometry args={[0.17, 20, 20]} />
         <meshBasicMaterial color={C.ink} transparent opacity={opacity} />
       </mesh>
     </group>
@@ -98,9 +100,9 @@ const Axes: React.FC<{opacity: number}> = ({opacity}) => {
 
 /** Garis bantu: P(4,-3) ke sumbu X. */
 const HelperLine: React.FC<{opacity: number}> = ({opacity}) => (
-  <mesh position={[MATH.center.x, MATH.center.y / 2, 0]}>
-    <boxGeometry args={[0.07, Math.abs(MATH.center.y), 0.07]} />
-    <meshBasicMaterial color={C.amber} transparent opacity={opacity * 0.9} />
+  <mesh position={[MATH.center.x, MATH.center.y / 2, 0.07]}>
+    <boxGeometry args={[0.11, Math.abs(MATH.center.y), 0.09]} />
+    <meshBasicMaterial color={C.amber} transparent opacity={opacity * 0.95} />
   </mesh>
 );
 
@@ -112,13 +114,13 @@ const RadiusLine: React.FC<{
   opacity: number;
   color: string;
 }> = ({fromX, toX, y, opacity, color}) => (
-  <group>
+  <group position={[0, 0, 0.08]}>
     <mesh position={[(fromX + toX) / 2, y, 0]}>
-      <boxGeometry args={[Math.abs(toX - fromX), 0.08, 0.08]} />
+      <boxGeometry args={[Math.abs(toX - fromX), 0.12, 0.09]} />
       <meshBasicMaterial color={color} transparent opacity={opacity} />
     </mesh>
     <mesh position={[toX, y, 0]}>
-      <boxGeometry args={[0.08, 0.5, 0.08]} />
+      <boxGeometry args={[0.1, 0.55, 0.09]} />
       <meshBasicMaterial color={color} transparent opacity={opacity} />
     </mesh>
   </group>
@@ -133,7 +135,7 @@ const Circle: React.FC<{
 }> = ({radius, opacity, color, discOpacity = 0}) => {
   const r = Math.max(radius, 0.0001);
   return (
-    <group>
+    <group position={[0, 0, 0.26]}>
       <mesh scale={r}>
         <torusGeometry args={[1, 0.021, 10, 180]} />
         <meshStandardMaterial
@@ -145,7 +147,7 @@ const Circle: React.FC<{
         />
       </mesh>
       {discOpacity > 0 ? (
-        <mesh scale={r} position={[0, 0, -0.01]}>
+        <mesh scale={r} position={[0, 0, -0.02]}>
           <circleGeometry args={[1, 128]} />
           <meshBasicMaterial
             color={color}
@@ -167,7 +169,7 @@ const PulseRings: React.FC<{
   active: number;
   color: string;
 }> = ({radius, wave, active, color}) => (
-  <group>
+  <group position={[0, 0, 0.26]}>
     {[0, 1, 2].map((i) => {
       const phase = (((wave / 46 + i / 3) % 1) + 1) % 1;
       const r = Math.max(radius + phase * 2.8, 0.0001);
@@ -195,19 +197,19 @@ const PointMarker: React.FC<{
   scale?: number;
   halo?: boolean;
 }> = ({x, y, color, opacity, scale = 1, halo = false}) => (
-  <group position={[x, y, 0.05]} scale={scale}>
+  <group position={[x, y, 0.3]} scale={scale}>
     {halo ? (
-      <mesh>
+      <mesh position={[0, 0, -0.14]}>
         <torusGeometry args={[0.62, 0.07, 8, 48]} />
         <meshBasicMaterial color={color} transparent opacity={opacity * 0.55} />
       </mesh>
     ) : null}
-    <mesh position={[0, 0, -0.02]}>
-      <sphereGeometry args={[0.44, 24, 24]} />
+    <mesh position={[0, 0, -0.1]}>
+      <sphereGeometry args={[0.42, 24, 24]} />
       <meshBasicMaterial color={C.white} transparent opacity={opacity} />
     </mesh>
-    <mesh>
-      <sphereGeometry args={[0.31, 24, 24]} />
+    <mesh position={[0, 0, 0.06]}>
+      <sphereGeometry args={[0.3, 24, 24]} />
       <meshStandardMaterial
         color={color}
         roughness={0.3}

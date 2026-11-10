@@ -50,8 +50,8 @@ export const Scene3: React.FC = () => {
       <Tag
         frame={g}
         point={[MATH.tangent.x, MATH.tangent.y]}
-        dx={-86}
-        dy={66}
+        dx={-124}
+        dy={-4}
         opacity={tangentOpacity}
         color={C.amber}
         border={C.amber}

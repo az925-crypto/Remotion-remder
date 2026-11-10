@@ -152,7 +152,11 @@ export const Scene6: React.FC = () => {
         style={{
           position: "absolute",
           left: 84,
-          top: 1084,
+          top: 1076,
+          padding: "18px 34px",
+          background: C.panel,
+          border: `3px solid ${C.green}`,
+          borderRadius: 22,
           fontSize: 50,
           fontWeight: 800,
           color: C.green,

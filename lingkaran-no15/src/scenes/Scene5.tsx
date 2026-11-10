@@ -1,8 +1,8 @@
 import React from "react";
 import {interpolate, useCurrentFrame} from "remotion";
-import {FONT_MONO} from "../fonts";
+import {FONT_MONO, FONT_SANS} from "../fonts";
 import {C, SCENES} from "../theme";
-import {Chip, Subtitle, Title, enterStyle} from "../components/ui";
+import {Chip, Title, enterStyle} from "../components/ui";
 
 type EqLine = {
   at: number;
@@ -91,8 +91,8 @@ export const Scene5: React.FC = () => {
               <div
                 style={{
                   position: "absolute",
-                  left: -34,
-                  right: -34,
+                  left: -18,
+                  right: -18,
                   top: 12,
                   bottom: 12,
                   background: C.greenSoft,
@@ -106,7 +106,7 @@ export const Scene5: React.FC = () => {
               <span
                 style={{
                   position: "absolute",
-                  right: -18,
+                  right: 6,
                   background: C.green,
                   color: C.white,
                   fontFamily: "inherit",
@@ -118,26 +118,22 @@ export const Scene5: React.FC = () => {
                 ✓ BENAR
               </span>
             ) : null}
-            {i === 0 ? (
-              <span
-                style={{
-                  position: "absolute",
-                  right: -10,
-                  fontSize: 24,
-                  color: C.inkMute,
-                  fontWeight: 500,
-                }}
-              >
-                rumus lingkaran
-              </span>
-            ) : null}
           </div>
         ))}
-      </div>
 
-      <Subtitle frame={frame} delay={186} top={790} size={36}>
-        8² = 64 &nbsp;•&nbsp; 16 + 9 = 25 &nbsp;•&nbsp; 25 − 64 = −39
-      </Subtitle>
+        <div
+          style={{
+            marginTop: 10,
+            fontFamily: FONT_SANS,
+            fontWeight: 500,
+            fontSize: 32,
+            color: C.inkMute,
+            ...enterStyle(frame, 186, 20),
+          }}
+        >
+          8² = 64 &nbsp;•&nbsp; 16 + 9 = 25 &nbsp;•&nbsp; 25 − 64 = −39
+        </div>
+      </div>
     </div>
   );
 };
