@@ -350,7 +350,7 @@ jobs:
             --crf=18 \
             --pixel-format=yuv420p \
             --color-space=bt709 \
-            --concurrency=4
+            --concurrency=2
 
       - name: Unggah Video ke GitHub Releases (Bebas Kuota Artifact)
         env:
