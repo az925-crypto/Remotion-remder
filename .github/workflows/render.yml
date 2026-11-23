@@ -14,12 +14,7 @@ on:
           - inf
           - kalku
           - unreel
-<<<<<<< Updated upstream
         default: ai
-=======
-          - tugas-kalkulator
-        default: tgs
->>>>>>> Stashed changes
       composition:
         description: "ID Komposisi Remotion"
         required: true
