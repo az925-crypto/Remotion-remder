@@ -335,7 +335,7 @@ jobs:
           mkdir -p out
           npx remotion render src/index.ts "${{ github.event.inputs.composition || 'Main' }}" "out/unreel-pisanh-promo.mp4" \
             --scale="${{ github.event.inputs.scale || '1' }}" \
-            --gl=angle \
+            --gl=swangle \
             --codec=h264 \
             --crf=18 \
             --pixel-format=yuv420p \
