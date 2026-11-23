@@ -87,6 +87,8 @@ jobs:
     if: ${{ github.event.inputs.project == 'vn' }}
     runs-on: ubuntu-latest
     timeout-minutes: 180
+    permissions:
+      contents: write
 
     steps:
       - name: Checkout repository
@@ -138,6 +140,8 @@ jobs:
     if: ${{ github.event.inputs.project == 'tgs' }}
     runs-on: ubuntu-latest
     timeout-minutes: 180
+    permissions:
+      contents: write
 
     steps:
       - name: Checkout repository
@@ -230,6 +234,8 @@ jobs:
     if: ${{ github.event.inputs.project == 'kalku' }}
     runs-on: ubuntu-latest
     timeout-minutes: 180
+    permissions:
+      contents: write
 
     steps:
       - name: Checkout repository
@@ -268,6 +274,8 @@ jobs:
     if: ${{ github.event.inputs.project == 'tugas-kalkulator' }}
     runs-on: ubuntu-latest
     timeout-minutes: 180
+    permissions:
+      contents: write
 
     steps:
       - name: Checkout repository
@@ -314,6 +322,8 @@ jobs:
     if: ${{ github.event.inputs.project == 'unreel' }}
     runs-on: ubuntu-latest
     timeout-minutes: 180
+    permissions:
+      contents: write
 
     steps:
       - name: Checkout repository
@@ -340,11 +350,13 @@ jobs:
             --crf=18 \
             --pixel-format=yuv420p \
             --color-space=bt709 \
-            --concurrency=2
+            --concurrency=4
 
-      - name: Unggah Artefak Video
-        uses: actions/upload-artifact@v4
-        with:
-          name: unreel-pisanh-1080x1920-${{ github.run_number }}
-          path: unreel/out/unreel-pisanh-promo.mp4
-          retention-days: 14
+      - name: Unggah Video ke GitHub Releases (Bebas Kuota Artifact)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="unreel-render-${{ github.run_number }}"
+          gh release create "$TAG" unreel/out/unreel-pisanh-promo.mp4 \
+            --title "UNREEL x Pisanh 3D Promo (Run #${{ github.run_number }})" \
+            --notes "Rendered 1080x1920 30fps via Remotion + Three.js" 
