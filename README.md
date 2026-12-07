@@ -9,6 +9,7 @@ Repositori ini khusus digunakan untuk proses rendering video **Remotion** menggu
 
 ## Direktori Proyek
 
+- `tersenyum/` — Proyek video lirik *"Tersenyum, Untuk Siapa?"* (Kinetic typography + flat-vector camera-connected motion graphics, 9:16 Portrait 1080x1920 @ 30fps, 40s synced 130 BPM, output diunggah ke GitHub Releases).
 - `ai/` — Proyek video *"TECHLEARN — AI HALLUCINATION: AI Bisa Berbohong Kepadamu"* (Shorts/Reels 9:16 Portrait 1080x1920, durasi ~25s dengan Catchphrase terkunci dan sinkronisasi audio ElevenLabs).
 - `vn/` — Proyek video *"Tutorial Membuat Kalkulator Python di Termux"* (Tugas Informatika — Muhammad Azzam Alfarisy Kelas 12P1B, 9:16 Portrait 1080x1920, ~379s). Versi default (`Main`) memakai gaya editorial **full-bleed tanpa bezel HP**: rekaman mengisi kanvas, ilustrasi kinetik + subtitle menempel langsung di video, dan source code ditautkan ke <https://zamfarisy.my.id/>. Versi lama dengan mockup smartphone tetap tersedia sebagai `MainClassic`.
 - `tgs/` — Proyek video *"Kenapa Python Menjadi Bahasa Favorit dalam Pengembangan AI?"* (Tugas Informatika — Azzam Alfarisy Kelas 12P1B, 9:16 Portrait 1080x1920, ~175s).

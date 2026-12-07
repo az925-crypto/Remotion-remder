@@ -14,6 +14,7 @@ on:
           - inf
           - kalku
           - unreel
+          - tersenyum
         default: ai
       composition:
         description: "ID Komposisi Remotion"
@@ -359,4 +360,58 @@ jobs:
           TAG="unreel-render-${{ github.run_number }}"
           gh release create "$TAG" unreel/out/unreel-pisanh-promo.mp4 \
             --title "UNREEL x Pisanh 3D Promo (Run #${{ github.run_number }})" \
-            --notes "Rendered 1080x1920 30fps via Remotion + Three.js" 
+            --notes "Rendered 1080x1920 30fps via Remotion + Three.js"
+
+  render-tersenyum:
+    name: Render Video tersenyum (Tersenyum, Untuk Siapa?)
+    if: ${{ github.event.inputs.project == 'tersenyum' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: tersenyum/package-lock.json
+
+      - name: Install dependensi
+        working-directory: tersenyum
+        run: |
+          npm ci
+
+      - name: Validasi TypeScript
+        working-directory: tersenyum
+        run: |
+          npm run lint
+
+      - name: Render Video Portrait 9:16 (MP4, H.264, 1080x1920)
+        working-directory: tersenyum
+        run: |
+          mkdir -p out
+          SCALE="${{ github.event.inputs.scale }}"
+          if [ -z "$SCALE" ] || [ "$SCALE" = "1.875" ]; then
+            SCALE="1"
+          fi
+          npx remotion render src/index.ts "${{ github.event.inputs.composition || 'Main' }}" "out/tersenyum-untuk-siapa.mp4" \
+            --scale="$SCALE" \
+            --codec=h264 \
+            --crf=18 \
+            --pixel-format=yuv420p \
+            --color-space=bt709 \
+            --concurrency=2
+
+      - name: Unggah Video ke GitHub Releases (Bebas Kuota Artifact)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="tersenyum-render-${{ github.run_number }}"
+          gh release create "$TAG" tersenyum/out/tersenyum-untuk-siapa.mp4 \
+            --title "Tersenyum, Untuk Siapa? Lyric Video (Run #${{ github.run_number }})" \
+            --notes "Rendered 1080x1920 30fps (40s, 130 BPM) kinetic typography & flat-vector lyric animation via Remotion"
