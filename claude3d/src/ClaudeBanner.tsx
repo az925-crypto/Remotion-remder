@@ -173,7 +173,7 @@ const BugRageParticles: React.FC<{rage: number; frame: number}> = ({rage, frame}
   return (
     <group>
       {/* Pulsing pixel anger vein 💢 above top-right of Clawd's head */}
-      <PixelAngerVein p={[0.72, 1.38, 0.35]} scale={1.15 * rage * pulse} />
+      <PixelAngerVein p={[0.55, 1.52, 0.35]} scale={1.15 * rage * pulse} />
 
       {/* Pixel "!" exclamation mark popping on top-left */}
       <group position={[-0.78, 1.32 + Math.sin(frame * 0.5) * 0.08, 0.3]} scale={rage * pulse}>
@@ -317,20 +317,20 @@ const PixelClawdCoding: React.FC<{frame: number; duration: number}> = ({frame, d
           })
         )}
 
-        {/* Laptop lid / screen (tilted back, facing Clawd & viewer) */}
-        <group position={[0, 0.42, 0.42]} rotation={[0.24, 0, 0]}>
+        {/* Laptop lid / screen (slightly compact so Clawd's angry face & slamming arms stay 100% clear) */}
+        <group position={[0, 0.34, 0.42]} rotation={[0.24, 0, 0]}>
           {/* Outer silver-grey shell */}
-          <mesh geometry={boxGeo} material={mats.laptop} scale={[1.22, 0.82, 0.06]} />
+          <mesh geometry={boxGeo} material={mats.laptop} scale={[1.18, 0.66, 0.06]} />
           {/* Inner dark bezel */}
-          <mesh geometry={boxGeo} material={mats.laptopDark} position={[0, 0, -0.025]} scale={[1.14, 0.74, 0.03]} />
-          {/* Glowing pixel screen (facing -z toward Clawd, PLUS mirrored on +z? No, let's face +z or angle laptop so screen is clearly readable by viewer!) */}
+          <mesh geometry={boxGeo} material={mats.laptopDark} position={[0, 0, -0.025]} scale={[1.1, 0.58, 0.03]} />
+          {/* Glowing pixel screen */}
           <mesh position={[0, 0, -0.044]} rotation={[0, Math.PI, 0]}>
-            <planeGeometry args={[1.04, 0.65]} />
+            <planeGeometry args={[1.0, 0.52]} />
             <meshBasicMaterial map={screenTex} />
           </mesh>
           {/* Cute glowing Claude mini-dot on the back of the laptop lid */}
           <mesh position={[0, 0, 0.038]}>
-            <boxGeometry args={[0.16, 0.16, 0.015]} />
+            <boxGeometry args={[0.15, 0.15, 0.015]} />
             <meshBasicMaterial color={isBug ? '#ff3b3b' : CLAUDE_ORANGE} />
           </mesh>
         </group>
@@ -344,9 +344,9 @@ const PixelClawdCoding: React.FC<{frame: number; duration: number}> = ({frame, d
         />
       </group>
 
-      {/* Secondary floating pixel error monitor above-right during bug so viewer clearly sees the red ERR: BUG! screen */}
+      {/* Secondary floating pixel error monitor floating cleanly top-right above Clawd (zero face overlap!) */}
       {rage > 0.15 && (
-        <group position={[0.92, 1.18, 0.45]} rotation={[0, 0.25, 0]} scale={0.68 * rage}>
+        <group position={[1.38, 1.55, 0.25]} rotation={[0, 0.22, 0]} scale={0.65 * rage}>
           <mesh geometry={boxGeo} material={mats.laptopDark} scale={[1.38, 0.9, 0.06]} />
           <mesh position={[0, 0, 0.036]}>
             <planeGeometry args={[1.28, 0.8]} />
