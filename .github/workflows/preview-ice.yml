@@ -19,6 +19,10 @@ on:
           - Preview
           - Video
         default: Preview
+      frames:
+        description: "Optional comma-separated frames to override the 16 representative beats"
+        required: false
+        default: ""
 
 permissions:
   contents: read
@@ -66,6 +70,7 @@ jobs:
         env:
           VIDEO: "06_ice"
           REMOTION_LOOK: ${{ github.event.inputs.look || 'full' }}
+          FRAMES_INPUT: ${{ github.event.inputs.frames || '' }}
         run: |
           mkdir -p out/stills
           npx remotion bundle src/index.ts --out-dir=out/bundle
@@ -88,6 +93,15 @@ jobs:
             "15_king:2400"
             "16_end:2580"
           )
+          if [ -n "$FRAMES_INPUT" ]; then
+            if [[ ! "$FRAMES_INPUT" =~ ^[0-9,]+$ ]]; then
+              echo "::error::frames must be comma-separated digits"
+              exit 1
+            fi
+            FRAMES=()
+            IFS=',' read -ra CUSTOM <<< "$FRAMES_INPUT"
+            for fr in "${CUSTOM[@]}"; do FRAMES+=("custom_f${fr}:${fr}"); done
+          fi
           COMP="${{ github.event.inputs.composition || 'Preview' }}"
           for item in "${FRAMES[@]}"; do
             NAME="${item%%:*}"
