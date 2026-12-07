@@ -4,136 +4,97 @@ export interface StationPoint {
   id: string;
   x: number;
   y: number;
-  cue: number; // Frame when this lyric station enters
+  cue: number;
 }
 
 /**
- * Exact 2D World Coordinates for every lyric beat in one continuous canvas.
- * The camera glides organically from station to station without ever stopping (V != 0).
+ * 9 Cohesive Phrase/Sentence Stations in ONE continuous 2D World.
+ * Words stay naturally grouped inside each sentence (using PhraseRow auto re-center),
+ * while the camera glides calmly during reading and arcs organically between sentences!
  */
 export const STATIONS = {
-  danKu: {id: "danKu", x: 180, y: -10, cue: 4},
-  tersenyum: {id: "tersenyum", x: 700, y: -40, cue: 34},
-  entah1: {id: "entah1", x: 1080, y: 420, cue: 96},
-  untuk: {id: "untuk", x: 1380, y: 840, cue: 124},
-  siapa1: {id: "siapa1", x: 1620, y: 1300, cue: 150},
-
-  menebak: {id: "menebak", x: 1620, y: 2560, cue: 222},
-  nebak: {id: "nebak", x: 2140, y: 2630, cue: 248},
-  siapa2: {id: "siapa2", x: 2480, y: 3060, cue: 282},
-  dalangnya: {id: "dalangnya", x: 2900, y: 3480, cue: 306},
-
-  aku: {id: "aku", x: 1820, y: 4320, cue: 366},
-  atau: {id: "atau", x: 2360, y: 4380, cue: 392},
-  dirimu: {id: "dirimu", x: 2920, y: 4320, cue: 414},
-
-  entah2: {id: "entah2", x: 3820, y: 3560, cue: 468},
-  karena: {id: "karena", x: 4220, y: 3160, cue: 492},
-  apa: {id: "apa", x: 4660, y: 2740, cue: 516},
-
-  menanti: {id: "menanti", x: 5720, y: 2740, cue: 570},
-  nanti: {id: "nanti", x: 6260, y: 2800, cue: 604},
-  akhir: {id: "akhir", x: 6780, y: 2740, cue: 648},
-  cerita1: {id: "cerita1", x: 7300, y: 2740, cue: 678},
-
-  cerita2: {id: "cerita2", x: 7300, y: 1620, cue: 748},
-  asmara1: {id: "asmara1", x: 7760, y: 1180, cue: 782},
-
-  asmara2: {id: "asmara2", x: 8740, y: 1120, cue: 856},
-  kita: {id: "kita", x: 9160, y: 1100, cue: 882},
-  berdua: {id: "berdua", x: 9660, y: 1060, cue: 904},
-  echoBerdua: {id: "echoBerdua", x: 10040, y: 720, cue: 942},
-
-  yang: {id: "yang", x: 10040, y: -340, cue: 1014},
-  seharusnya: {id: "seharusnya", x: 10480, y: -740, cue: 1036},
-  berakhir: {id: "berakhir", x: 10920, y: -1140, cue: 1064},
-  bahagia: {id: "bahagia", x: 11360, y: -1560, cue: 1092},
+  s1Tersenyum: {id: "s1Tersenyum", x: 0, y: 0, cue: 4},
+  s2Siapa: {id: "s2Siapa", x: 1020, y: 820, cue: 100},
+  s3Dalangnya: {id: "s3Dalangnya", x: 1020, y: 2480, cue: 222},
+  s4AkuDirimu: {id: "s4AkuDirimu", x: -380, y: 3320, cue: 366},
+  s5EntahApa: {id: "s5EntahApa", x: 1120, y: 4160, cue: 468},
+  s6AkhirCerita: {id: "s6AkhirCerita", x: 2780, y: 4160, cue: 570},
+  s7CeritaAsmara: {id: "s7CeritaAsmara", x: 2780, y: 2480, cue: 748},
+  s8KitaBerdua: {id: "s8KitaBerdua", x: 4440, y: 2240, cue: 856},
+  s9Bahagia: {id: "s9Bahagia", x: 4440, y: 520, cue: 1012},
 } as const;
 
 export const STATION_LIST: StationPoint[] = Object.values(STATIONS);
 
 /**
- * Base camera origin at frame 0 — slightly left of "Dan ku" so the camera
- * enters ALREADY in motion (0 static frames even at frame 0!).
+ * Base camera starts gently offset left of Station 1 so motion begins alive at frame 0.
  */
 export const CAM_BASE = {
-  x: -80,
-  y: 30,
-  s: 1.12,
-  r: -2.2,
+  x: -70,
+  y: 24,
+  s: 1.03,
+  r: -1.4,
 };
 
 /**
- * Additive Keyframe Overlapping Camera Chain (Alight Motion Ping-Pong Null Physics).
- * Every move starts at 65%–78% of the previous move -> continuous momentum,
- * curved inertia arcs at every directional turn, and near_static -> ~0%.
+ * Additive Keyframe Overlapping Camera Chain (Alight Motion Ping-Pong Null Rig).
+ * Pattern per phrase:
+ *   (A) Smooth, readable micro-drift & gentle push-in while sentence is read
+ *   (B) Overlapping curved travel arc (starts at 66%-76% of drift!) to next phrase
+ * Every single move lands accurately on its station with zero V = 0 dead frames.
  */
 export const CAM_MOVES: CamMove[] = [
-  // 0: Entry glide -> "Dan ku" (180, -10)
-  {s: 0, e: 44, dx: 260, dy: -40, ds: -0.08, dr: 2.8, ez: EZ.amTail},
-  // 1: Glide right -> "tersenyum" (700, -40) [starts at 68% of move 0]
-  {s: 30, e: 86, dx: 520, dy: -30, ds: 0.14, dr: -2.6, ez: EZ.amMid},
-  // 2: Arc down-right -> "entah" (1080, 420) [starts at 68% of move 1]
-  {s: 68, e: 128, dx: 380, dy: 460, ds: -0.18, dr: 4.2, ez: EZ.amSym},
-  // 3: Continue diagonal -> "untuk" (1380, 840) [starts at 67% of move 2]
-  {s: 108, e: 160, dx: 300, dy: 420, ds: 0.08, dr: -3.2, ez: EZ.amMid},
-  // 4: Dive onto -> "siapa?" (1620, 1300) [starts at 65% of move 3]
-  {s: 142, e: 208, dx: 240, dy: 460, ds: 0.12, dr: 2.8, ez: EZ.amTail},
+  // S1 ("Dan ku tersenyum") — calm rightward reading glide + subtle push-in around (0, 0)
+  // Lands at (+50, -16, s=1.11, r=+0.8)
+  {s: 0, e: 98, dx: 120, dy: -40, ds: 0.08, dr: 2.2, ez: EZ.amSmooth},
 
-  // 5: Dramatic downward dive into Dusk Indigo -> "Menebak-" (1620, 2560) [70% of move 4]
-  {s: 188, e: 248, dx: 0, dy: 1260, ds: -0.22, dr: -4.8, ez: EZ.whip},
-  // 6: Playful tilt right -> "nebak" (2140, 2630) [70% of move 5]
-  {s: 230, e: 284, dx: 520, dy: 70, ds: 0.12, dr: 6.0, ez: EZ.amMid},
-  // 7: Diagonal down-right -> "siapa" (2480, 3060) [67% of move 6]
-  {s: 266, e: 316, dx: 340, dy: 430, ds: -0.06, dr: -4.2, ez: EZ.amSym},
-  // 8: Focus push-in -> "dalangnya" (2900, 3480) [64% of move 7]
-  {s: 298, e: 364, dx: 420, dy: 420, ds: 0.14, dr: 2.4, ez: EZ.amTail},
+  // Travel S1 -> S2 ("entah untuk siapa?") [starts at 73% of S1 drift!]
+  // Lands at (960, 790, s=0.99, r=-1.4)
+  {s: 72, e: 124, dx: 910, dy: 806, ds: -0.12, dr: -2.2, ez: EZ.amMid},
+  // S2 reading drift across (960, 790) -> (1070, 845) [starts at 69% of travel]
+  {s: 108, e: 214, dx: 110, dy: 55, ds: 0.11, dr: 2.0, ez: EZ.amSmooth},
 
-  // 9: Expressive swing LEFT -> "Aku" (1820, 4320) [70% of move 8]
-  {s: 344, e: 402, dx: -1080, dy: 840, ds: -0.08, dr: -4.2, ez: EZ.amMid},
-  // 10: Glide center -> "atau" (2360, 4380) [69% of move 9]
-  {s: 384, e: 426, dx: 540, dy: 60, ds: -0.10, dr: 3.0, ez: EZ.amSym},
-  // 11: Swing RIGHT -> "dirimu" (2920, 4320) [67% of move 10]
-  {s: 412, e: 468, dx: 560, dy: -60, ds: 0.14, dr: 3.0, ez: EZ.amMid},
+  // Travel S2 -> S3 ("Menebak-nebak / siapa dalangnya") — Whip-dive into Dusk Indigo [78% of S2]
+  // Lands at (970, 2445, s=0.97, r=-2.0)
+  {s: 190, e: 244, dx: -100, dy: 1600, ds: -0.13, dr: -2.6, ez: EZ.whip},
+  // S3 reading drift across (970, 2445) -> (1070, 2515) [starts at 70% of travel]
+  {s: 228, e: 360, dx: 100, dy: 70, ds: 0.13, dr: 2.4, ez: EZ.amSmooth},
 
-  // 12: Spiral UP-RIGHT into Twilight -> "Entah" (3820, 3560) [68% of move 11]
-  {s: 450, e: 504, dx: 900, dy: -760, ds: -0.12, dr: -4.6, ez: EZ.amTail},
-  // 13: Ascend right -> "karena" (4220, 3160) [67% of move 12]
-  {s: 486, e: 534, dx: 400, dy: -400, ds: 0.08, dr: 3.2, ez: EZ.amMid},
-  // 14: Push-in -> "apa" (4660, 2740) [67% of move 13]
-  {s: 518, e: 576, dx: 440, dy: -420, ds: 0.12, dr: -3.2, ez: EZ.amSym},
+  // Travel S3 -> S4 ("Aku atau dirimu") — Swing DOWN-LEFT [77% of S3]
+  // Lands at (-460, 3310, s=1.00, r=-1.8)
+  {s: 330, e: 382, dx: -1530, dy: 795, ds: -0.10, dr: -2.2, ez: EZ.amMid},
+  // S4 reading glide left-to-right across "Aku atau dirimu": (-460, 3310) -> (-300, 3330) [73% of travel]
+  {s: 368, e: 462, dx: 160, dy: 20, ds: 0.08, dr: 2.8, ez: EZ.amSmooth},
 
-  // 15: Sweep RIGHT into Slate Midnight -> "Menanti-" (5720, 2740) [66% of move 14]
-  {s: 556, e: 614, dx: 1060, dy: 0, ds: -0.16, dr: 3.4, ez: EZ.whip},
-  // 16: Track timeline -> "nanti" (6260, 2800) [69% of move 15]
-  {s: 596, e: 654, dx: 540, dy: 60, ds: 0.08, dr: -3.0, ez: EZ.amMid},
-  // 17: Accelerate along timeline -> "akhir" (6780, 2740) [69% of move 16]
-  {s: 636, e: 690, dx: 520, dy: -60, ds: -0.04, dr: 2.8, ez: EZ.amSym},
-  // 18: Push into -> "cerita" + Blush sunrise portal (7300, 2740) [67% of move 17]
-  {s: 672, e: 748, dx: 520, dy: 0, ds: 0.20, dr: -2.4, ez: EZ.amTail},
+  // Travel S4 -> S5 ("Entah karena / apa") — Arc DOWN-RIGHT into Twilight [76% of S4]
+  // Lands at (1070, 4185, s=0.99, r=-1.4)
+  {s: 439, e: 492, dx: 1370, dy: 855, ds: -0.09, dr: -2.4, ez: EZ.amMid},
+  // S5 floating upward-right drift: (1070, 4185) -> (1165, 4135) [70% of travel]
+  {s: 476, e: 566, dx: 95, dy: -50, ds: 0.11, dr: 2.0, ez: EZ.amSmooth},
 
-  // 19: Rise UP into Warm Blush Dawn -> "Cerita" (7300, 1620) [71% of move 18]
-  {s: 726, e: 788, dx: 0, dy: -1120, ds: -0.24, dr: 3.0, ez: EZ.whip},
-  // 20: Arc up-right -> "asmara" (7760, 1180) [68% of move 19]
-  {s: 768, e: 848, dx: 460, dy: -440, ds: 0.16, dr: -4.0, ez: EZ.amMid},
+  // Travel S5 -> S6 ("Menanti-nanti / akhir cerita") — Sweep RIGHT into Slate [76% of S5]
+  // Lands at (2710, 4155, s=0.97, r=-1.6)
+  {s: 544, e: 598, dx: 1545, dy: 20, ds: -0.13, dr: -2.2, ez: EZ.whip},
+  // S6 steady glide + push into blooming dawn portal: (2710, 4155) -> (2830, 4165) [70% of travel]
+  {s: 582, e: 742, dx: 120, dy: 10, ds: 0.19, dr: 2.2, ez: EZ.amTail},
 
-  // 21: Sweep RIGHT -> "Asmara" (8740, 1120) [70% of move 20]
-  {s: 824, e: 892, dx: 980, dy: -60, ds: -0.14, dr: 3.8, ez: EZ.amSym},
-  // 22: Track right -> "kita" (9160, 1100) [71% of move 21]
-  {s: 872, e: 918, dx: 420, dy: -20, ds: 0.06, dr: -2.6, ez: EZ.amMid},
-  // 23: Focus push -> "berdua" (9660, 1060) [65% of move 22]
-  {s: 902, e: 952, dx: 500, dy: -40, ds: 0.10, dr: 1.6, ez: EZ.amTail},
-  // 24: Float up-right -> "(kita berdua)" echo (10040, 720) [68% of move 23]
-  {s: 936, e: 1004, dx: 380, dy: -340, ds: -0.08, dr: 2.2, ez: EZ.amSmooth},
+  // Travel S6 -> S7 ("Cerita / asmara") — Rise UP out of dawn portal into Warm Blush [80% of S6]
+  // Lands at (2740, 2515, s=0.98, r=+1.4)
+  {s: 710, e: 766, dx: -90, dy: -1650, ds: -0.18, dr: 0.8, ez: EZ.whip},
+  // S7 romantic float: (2740, 2515) -> (2820, 2450) [71% of travel]
+  {s: 750, e: 850, dx: 80, dy: -65, ds: 0.11, dr: -2.0, ez: EZ.amSmooth},
 
-  // 25: Lift UP into Radiant Morning Cream -> "Yang" (10040, -340) [68% of move 24]
-  {s: 982, e: 1044, dx: 0, dy: -1060, ds: -0.08, dr: -4.2, ez: EZ.whip},
-  // 26: Diagonal rise -> "seharusnya" (10480, -740) [68% of move 25]
-  {s: 1024, e: 1080, dx: 440, dy: -400, ds: 0.06, dr: 3.2, ez: EZ.amMid},
-  // 27: Diagonal rise -> "berakhir" (10920, -1140) [68% of move 26]
-  {s: 1062, e: 1116, dx: 440, dy: -400, ds: 0.08, dr: -2.4, ez: EZ.amMid},
-  // 28: Grand bloom onto -> "bahagia" (11360, -1560) [67% of move 27]
-  {s: 1098, e: 1164, dx: 440, dy: -420, ds: 0.10, dr: 1.4, ez: EZ.amTail},
-  // 29: Continuous graceful pull-back & upward sunrise drift through frame 1200 [68% of move 28]
-  {s: 1143, e: 1200, dx: 120, dy: -210, ds: -0.18, dr: -1.2, ez: EZ.amSmooth},
+  // Travel S7 -> S8 ("Asmara kita / berdua / (kita berdua)") — Glide RIGHT [74% of S7]
+  // Lands at (4380, 2270, s=0.98, r=+1.2)
+  {s: 824, e: 878, dx: 1560, dy: -180, ds: -0.11, dr: 1.8, ez: EZ.amMid},
+  // S8 intimate drift across berdua + echo: (4380, 2270) -> (4490, 2220) [70% of travel]
+  {s: 862, e: 1004, dx: 110, dy: -50, ds: 0.10, dr: -1.8, ez: EZ.amSmooth},
+
+  // Travel S8 -> S9 ("Yang seharusnya / berakhir / bahagia") — Lift UP into Morning [79% of S8]
+  // Lands at (4400, 555, s=0.97, r=-1.4)
+  {s: 974, e: 1030, dx: -90, dy: -1665, ds: -0.11, dr: -0.8, ez: EZ.whip},
+  // S9 gradual push-in onto hero "bahagia": (4400, 555) -> (4460, 500) [71% of travel]
+  {s: 1014, e: 1146, dx: 60, dy: -55, ds: 0.15, dr: 1.6, ez: EZ.amTail},
+  // Final graceful sunrise pull-back & upward drift through frame 1200 [73% of S9]
+  {s: 1110, e: 1200, dx: 40, dy: -185, ds: -0.14, dr: -0.2, ez: EZ.amSmooth},
 ];

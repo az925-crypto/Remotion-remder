@@ -30,9 +30,9 @@ export const WorldThread: React.FC<Props> = ({
         const midY = (a.y + b.y) / 2;
         if (Math.hypot(midX - camX, midY - camY) > 2600) return null;
 
-        // Progressive draw starts slightly before the camera departs station A
-        const drawStart = Math.max(0, a.cue + 8);
-        const drawEnd = Math.max(drawStart + 18, b.cue + 10);
+        // Progressive draw starts right as camera prepares to travel from station A to B
+        const drawStart = Math.max(0, b.cue - 42);
+        const drawEnd = Math.max(drawStart + 24, b.cue + 12);
         const p = prog(frame, drawStart, drawEnd, EZ.amMid);
         if (p <= 0.005) return null;
 

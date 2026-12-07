@@ -49,17 +49,17 @@ export interface MoodState {
  * Continuous atmospheric color morphing synchronized with camera zones (0 hard cuts)
  */
 export function evalMood(frame: number): MoodState {
-  // Transitions synced to camera zone dives:
-  // 1) Cream -> Dusk Indigo (f188..f228)
-  const tIndigo = prog(frame, 188, 228, EZ.amSym);
-  // 2) Dusk Indigo -> Twilight Periwinkle (f448..f488)
-  const tTwilight = prog(frame, 448, 488, EZ.amSym);
-  // 3) Twilight -> Slate Midnight (f556..f594)
-  const tSlate = prog(frame, 556, 594, EZ.amSym);
-  // 4) Slate Midnight -> Warm Blush Dawn (f716..f752)
-  const tBlush = prog(frame, 716, 752, EZ.amSym);
-  // 5) Warm Blush Dawn -> Radiant Morning Cream (f980..f1022)
-  const tMorning = prog(frame, 980, 1022, EZ.amSym);
+  // Transitions synced cleanly to the 9-station travel arcs:
+  // 1) Cream -> Dusk Indigo (f190..f238)
+  const tIndigo = prog(frame, 190, 238, EZ.amSym);
+  // 2) Dusk Indigo -> Twilight Periwinkle (f439..f486)
+  const tTwilight = prog(frame, 439, 486, EZ.amSym);
+  // 3) Twilight -> Slate Midnight (f544..f592)
+  const tSlate = prog(frame, 544, 592, EZ.amSym);
+  // 4) Slate Midnight -> Warm Blush Dawn (f708..f752)
+  const tBlush = prog(frame, 708, 752, EZ.amSym);
+  // 5) Warm Blush Dawn -> Radiant Morning Cream (f974..f1022)
+  const tMorning = prog(frame, 974, 1022, EZ.amSym);
 
   let bgTop: string = PALETTE.creamTop;
   let bgBot: string = PALETTE.creamBot;
