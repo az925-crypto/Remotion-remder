@@ -40,13 +40,14 @@ jobs:
           cache: npm
           cache-dependency-path: popcorn/package-lock.json
 
-      - name: Install system libraries for Chrome + WebGL
+      - name: Install system libraries for Chrome + WebGL + ffmpeg
         run: |
           sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg
           sudo apt-get install -y --no-install-recommends \
             fonts-liberation libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 \
             libdrm2 libgbm1 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 \
-            libxrandr2 libasound2 libpango-1.0-0 libcairo2 ffmpeg || true
+            libxrandr2 libpango-1.0-0 libcairo2 || true
 
       - name: Install dependencies
         working-directory: popcorn
@@ -67,6 +68,7 @@ jobs:
           REMOTION_LOOK: ${{ github.event.inputs.look || 'full' }}
         run: |
           mkdir -p out/stills
+          npx remotion bundle src/index.ts --out-dir=out/bundle
           # One representative frame per shot (16 beats)
           FRAMES=(
             "01_hook:90"
@@ -91,7 +93,7 @@ jobs:
             NAME="${item%%:*}"
             FR="${item##*:}"
             echo "=== Rendering $NAME (frame $FR) ==="
-            npx remotion still src/index.ts "$COMP" "out/stills/${NAME}_f${FR}.png" \
+            npx remotion still out/bundle "$COMP" "out/stills/${NAME}_f${FR}.png" \
               --frame="$FR" \
               --gl=swangle \
               --props='{"voice":false}'
