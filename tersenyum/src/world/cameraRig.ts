@@ -13,7 +13,7 @@ export interface StationPoint {
  */
 export const STATIONS = {
   danKu: {id: "danKu", x: 180, y: -10, cue: 4},
-  tersenyum: {id: "tersenyum", x: 640, y: -40, cue: 34},
+  tersenyum: {id: "tersenyum", x: 700, y: -40, cue: 34},
   entah1: {id: "entah1", x: 1080, y: 420, cue: 96},
   untuk: {id: "untuk", x: 1380, y: 840, cue: 124},
   siapa1: {id: "siapa1", x: 1620, y: 1300, cue: 150},
@@ -23,9 +23,9 @@ export const STATIONS = {
   siapa2: {id: "siapa2", x: 2480, y: 3060, cue: 282},
   dalangnya: {id: "dalangnya", x: 2900, y: 3480, cue: 306},
 
-  aku: {id: "aku", x: 1820, y: 4160, cue: 366},
-  atau: {id: "atau", x: 2360, y: 4220, cue: 392},
-  dirimu: {id: "dirimu", x: 2920, y: 4160, cue: 414},
+  aku: {id: "aku", x: 1820, y: 4320, cue: 366},
+  atau: {id: "atau", x: 2360, y: 4380, cue: 392},
+  dirimu: {id: "dirimu", x: 2920, y: 4320, cue: 414},
 
   entah2: {id: "entah2", x: 3820, y: 3560, cue: 468},
   karena: {id: "karena", x: 4220, y: 3160, cue: 492},
@@ -71,10 +71,10 @@ export const CAM_BASE = {
 export const CAM_MOVES: CamMove[] = [
   // 0: Entry glide -> "Dan ku" (180, -10)
   {s: 0, e: 44, dx: 260, dy: -40, ds: -0.08, dr: 2.8, ez: EZ.amTail},
-  // 1: Glide right -> "tersenyum" (640, -40) [starts at 68% of move 0]
-  {s: 30, e: 86, dx: 460, dy: -30, ds: 0.14, dr: -2.6, ez: EZ.amMid},
+  // 1: Glide right -> "tersenyum" (700, -40) [starts at 68% of move 0]
+  {s: 30, e: 86, dx: 520, dy: -30, ds: 0.14, dr: -2.6, ez: EZ.amMid},
   // 2: Arc down-right -> "entah" (1080, 420) [starts at 68% of move 1]
-  {s: 68, e: 128, dx: 440, dy: 460, ds: -0.18, dr: 4.2, ez: EZ.amSym},
+  {s: 68, e: 128, dx: 380, dy: 460, ds: -0.18, dr: 4.2, ez: EZ.amSym},
   // 3: Continue diagonal -> "untuk" (1380, 840) [starts at 67% of move 2]
   {s: 108, e: 160, dx: 300, dy: 420, ds: 0.08, dr: -3.2, ez: EZ.amMid},
   // 4: Dive onto -> "siapa?" (1620, 1300) [starts at 65% of move 3]
@@ -89,15 +89,15 @@ export const CAM_MOVES: CamMove[] = [
   // 8: Focus push-in -> "dalangnya" (2900, 3480) [64% of move 7]
   {s: 298, e: 364, dx: 420, dy: 420, ds: 0.14, dr: 2.4, ez: EZ.amTail},
 
-  // 9: Expressive swing LEFT -> "Aku" (1820, 4160) [70% of move 8]
-  {s: 344, e: 402, dx: -1080, dy: 680, ds: -0.08, dr: -4.2, ez: EZ.amMid},
-  // 10: Glide center -> "atau" (2360, 4220) [69% of move 9]
+  // 9: Expressive swing LEFT -> "Aku" (1820, 4320) [70% of move 8]
+  {s: 344, e: 402, dx: -1080, dy: 840, ds: -0.08, dr: -4.2, ez: EZ.amMid},
+  // 10: Glide center -> "atau" (2360, 4380) [69% of move 9]
   {s: 384, e: 426, dx: 540, dy: 60, ds: -0.10, dr: 3.0, ez: EZ.amSym},
-  // 11: Swing RIGHT -> "dirimu" (2920, 4160) [67% of move 10]
+  // 11: Swing RIGHT -> "dirimu" (2920, 4320) [67% of move 10]
   {s: 412, e: 468, dx: 560, dy: -60, ds: 0.14, dr: 3.0, ez: EZ.amMid},
 
   // 12: Spiral UP-RIGHT into Twilight -> "Entah" (3820, 3560) [68% of move 11]
-  {s: 450, e: 504, dx: 900, dy: -600, ds: -0.12, dr: -4.6, ez: EZ.amTail},
+  {s: 450, e: 504, dx: 900, dy: -760, ds: -0.12, dr: -4.6, ez: EZ.amTail},
   // 13: Ascend right -> "karena" (4220, 3160) [67% of move 12]
   {s: 486, e: 534, dx: 400, dy: -400, ds: 0.08, dr: 3.2, ez: EZ.amMid},
   // 14: Push-in -> "apa" (4660, 2740) [67% of move 13]

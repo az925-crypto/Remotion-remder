@@ -92,19 +92,25 @@ export const prog = (
   easing: (t: number) => number = EZ.amOut
 ): number => interpolate(f, [start, end], [0, 1], {easing, ...CLAMP});
 
-/** Smooth hex color interpolation */
+/** Smooth hex color interpolation (always returns valid #rrggbb so chaining mixHex works cleanly!) */
 function hexToRgb(hex: string): [number, number, number] {
-  const clean = hex.replace("#", "");
+  const clean = hex.replace("#", "").trim();
   const n = parseInt(clean, 16);
   return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+}
+
+function toHexByte(v: number): string {
+  return Math.max(0, Math.min(255, Math.round(v)))
+    .toString(16)
+    .padStart(2, "0");
 }
 
 export function mixHex(a: string, b: string, t: number): string {
   const clamped = Math.max(0, Math.min(1, t));
   const [r1, g1, b1] = hexToRgb(a);
   const [r2, g2, b2] = hexToRgb(b);
-  const r = Math.round(r1 + (r2 - r1) * clamped);
-  const g = Math.round(g1 + (g2 - g1) * clamped);
-  const bl = Math.round(b1 + (b2 - b1) * clamped);
-  return `rgb(${r}, ${g}, ${bl})`;
+  const r = r1 + (r2 - r1) * clamped;
+  const g = g1 + (g2 - g1) * clamped;
+  const bl = b1 + (b2 - b1) * clamped;
+  return `#${toHexByte(r)}${toHexByte(g)}${toHexByte(bl)}`;
 }
