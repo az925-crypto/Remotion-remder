@@ -164,27 +164,30 @@ export const Beat2Dalangnya: React.FC<Props> = ({frame}) => {
         />
 
         <div style={{position: "relative", display: "inline-block"}}>
-          <KineticWord
-            text="dalangnya"
-            frame={frame}
-            startFrame={306}
-            fontSize={114}
-            fontWeight={800}
-            color={COLORS.moonWhite}
-            bouncy
-          />
-
-          {/* Flat-vector magnifying glass scanning over "dalangnya" */}
+          {/* Flat-vector magnifying glass gliding cleanly behind/around "dalangnya" */}
           <MagnifyingGlass
             size={215}
             style={{
               position: "absolute",
-              left: 210 + glassSweep,
-              top: -45 + glassBob,
-              opacity: glassIn * 0.92,
+              left: 200 + glassSweep,
+              top: -92 + glassBob,
+              opacity: glassIn * 0.72,
               transform: `scale(${0.7 + 0.3 * glassIn}) rotate(${-10 + glassSweep * 0.04}deg)`,
+              zIndex: 0,
             }}
           />
+
+          <div style={{position: "relative", zIndex: 2}}>
+            <KineticWord
+              text="dalangnya"
+              frame={frame}
+              startFrame={306}
+              fontSize={114}
+              fontWeight={800}
+              color={COLORS.moonWhite}
+              bouncy
+            />
+          </div>
         </div>
       </div>
     </AbsoluteFill>

@@ -136,33 +136,40 @@ export const StageSpotlight: React.FC<{
   style?: React.CSSProperties;
 }> = ({side, beamOpacity, angleDeg = 0, style}) => {
   const isLeft = side === "left";
+  const gradId = isLeft ? "spotBeamLeft" : "spotBeamRight";
   return (
     <svg
       width={640}
-      height={1200}
-      viewBox="0 0 640 1200"
+      height={1450}
+      viewBox="0 0 640 1450"
       fill="none"
       style={{
         overflow: "visible",
         transform: `rotate(${angleDeg}deg)`,
-        transformOrigin: isLeft ? "130px 40px" : "510px 40px",
+        transformOrigin: isLeft ? "170px 40px" : "470px 40px",
         pointerEvents: "none",
         ...style,
       }}
     >
-      {/* Light cone */}
+      <defs>
+        <linearGradient id={gradId} x1="0" y1="115" x2="0" y2="1420" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor={COLORS.beamAqua} stopOpacity={0.34 * beamOpacity} />
+          <stop offset="68%" stopColor={COLORS.beamAqua} stopOpacity={0.22 * beamOpacity} />
+          <stop offset="100%" stopColor={COLORS.beamAqua} stopOpacity={0} />
+        </linearGradient>
+      </defs>
+      {/* Soft fading light cone */}
       <polygon
         points={
           isLeft
-            ? "130,115 20,1160 540,1160"
-            : "510,115 100,1160 620,1160"
+            ? "170,115 -40,1420 500,1420"
+            : "470,115 140,1420 680,1420"
         }
-        fill={COLORS.beamAqua}
-        opacity={beamOpacity * 0.28}
+        fill={`url(#${gradId})`}
       />
       {/* Mounting cord */}
       <rect
-        x={isLeft ? 124 : 504}
+        x={isLeft ? 164 : 464}
         y={-80}
         width={12}
         height={130}
@@ -172,14 +179,14 @@ export const StageSpotlight: React.FC<{
       <path
         d={
           isLeft
-            ? "M 92 108 L 112 46 L 148 46 L 168 108 Z"
-            : "M 472 108 L 492 46 L 528 46 L 548 108 Z"
+            ? "M 132 108 L 152 46 L 188 46 L 208 108 Z"
+            : "M 432 108 L 452 46 L 488 46 L 508 108 Z"
         }
         fill={COLORS.moonWhite}
       />
       {/* Bulb glow rim */}
       <ellipse
-        cx={isLeft ? 130 : 510}
+        cx={isLeft ? 170 : 470}
         cy={112}
         rx={34}
         ry={10}
