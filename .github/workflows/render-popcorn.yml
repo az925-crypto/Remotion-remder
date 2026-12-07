@@ -142,7 +142,7 @@ jobs:
           LOOK="${{ github.event.inputs.look || 'full' }}"
           COMP="${{ github.event.inputs.composition || 'Video' }}"
           OUT="out/popcorn-bioskop-1930s-${LOOK}-${COMP}.mp4"
-          ffmpeg -y -f concat -safe 0 -i concat.txt -i popcorn/public/popcorn/voice.wav \
+          ffmpeg -y -f concat -safe 0 -i concat.txt -i popcorn/public/popcorn/master.mp3 \
             -map 0:v:0 -map 1:a:0 \
             -c:v copy -c:a aac -b:a 192k -movflags +faststart -shortest \
             "$OUT"

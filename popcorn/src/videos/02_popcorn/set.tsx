@@ -8,7 +8,7 @@ import {usePopMats, RialtoDressing, PopcornCart, PopcornBag, StreetSign, CrashPa
 import type {Stage} from './stage';
 
 export const AUDIO: {voice: string | null; bed: string | null} = {
-  voice: 'popcorn/voice.wav',
+  voice: 'popcorn/master.mp3',
   bed: null,
 };
 
