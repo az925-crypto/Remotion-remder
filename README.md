@@ -9,6 +9,7 @@ Repositori ini khusus digunakan untuk proses rendering video **Remotion** menggu
 
 ## Direktori Proyek
 
+- `popcorn/` — Proyek animasi 3D *"Popcorn yang Dilarang Masuk Bioskop (1930-an)"* berbasis `animated-shorts-kit` (Three.js + `@react-three/fiber` + Remotion, 9:16 Portrait 1080x1920 @ 30fps, 85s, 16 beat di depan bioskop RIALTO + prop popcorn cart/marquee/karpet merah/signboard). Preview 16-shot stills lewat workflow `Preview Stills Popcorn (3D Shorts)` dan render HD paralel 8-shard lewat `Render Popcorn 3D Short (Parallel Shards)`.
 - `tersenyum/` — Proyek video lirik *"Tersenyum, Untuk Siapa?"* (Kinetic typography + flat-vector camera-connected motion graphics, 9:16 Portrait 1080x1920 @ 30fps, 40s synced 130 BPM, output diunggah ke GitHub Releases).
 - `ai/` — Proyek video *"TECHLEARN — AI HALLUCINATION: AI Bisa Berbohong Kepadamu"* (Shorts/Reels 9:16 Portrait 1080x1920, durasi ~25s dengan Catchphrase terkunci dan sinkronisasi audio ElevenLabs).
 - `vn/` — Proyek video *"Tutorial Membuat Kalkulator Python di Termux"* (Tugas Informatika — Muhammad Azzam Alfarisy Kelas 12P1B, 9:16 Portrait 1080x1920, ~379s). Versi default (`Main`) memakai gaya editorial **full-bleed tanpa bezel HP**: rekaman mengisi kanvas, ilustrasi kinetik + subtitle menempel langsung di video, dan source code ditautkan ke <https://zamfarisy.my.id/>. Versi lama dengan mockup smartphone tetap tersedia sebagai `MainClassic`.
