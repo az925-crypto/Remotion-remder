@@ -1,56 +1,82 @@
 import React from "react";
 import {AbsoluteFill, useCurrentFrame} from "remotion";
-import {Beat1Tersenyum} from "./scenes/Beat1Tersenyum";
-import {Beat2Dalangnya} from "./scenes/Beat2Dalangnya";
-import {Beat3AkuDirimu} from "./scenes/Beat3AkuDirimu";
-import {Beat4EntahApa} from "./scenes/Beat4EntahApa";
-import {Beat5AkhirCerita} from "./scenes/Beat5AkhirCerita";
-import {Beat6CeritaAsmara} from "./scenes/Beat6CeritaAsmara";
-import {Beat7KitaBerdua} from "./scenes/Beat7KitaBerdua";
-import {Beat8Bahagia} from "./scenes/Beat8Bahagia";
-import {COLORS} from "./theme";
+import {evalCamWithVelocity, EZ, prog} from "./mograph_kit";
+import {CANVAS, evalMood, PALETTE} from "./theme";
+import {CAM_BASE, CAM_MOVES} from "./world/cameraRig";
+import {ForegroundParallax, ParallaxBackdrop} from "./world/ParallaxBackdrop";
+import {WorldStations} from "./world/WorldStations";
+import {WorldThread} from "./world/WorldThread";
 
 /**
- * Unified camera-connected lyric animation:
- * "Tersenyum, Untuk Siapa?" — HIVI! (130 BPM, 40.0s @ 30fps, 1080x1920)
+ * V2 — True Continuous Kinetic Mograph Camera World (Alight Motion Keyframe Overlapping Physics)
  *
- * Every beat hands off physical camera momentum to the next beat
- * (vertical sky pans, diagonal moon sweep, projector light-beam flood,
- * continuous aqua floor pan, downward sky-reveal & tumbling corner chairs).
+ * - Camera NEVER stops (V_total = sum(V_i) > 0 across all 1200 frames)
+ * - Every move overlaps the previous move at 64%-71% -> curved inertia arcs
+ * - Velocity-derived subtle motion blur during fast whip-sweeps
+ * - Multi-depth parallax (0.24x dot-grid backdrop, 1.0x ink thread + props + words, 1.36x foreground)
+ * - 100% original editorial palette & poetic props for "Tersenyum, Untuk Siapa?"
  */
 export const MainVideo: React.FC = () => {
   const frame = useCurrentFrame();
 
+  const cam = evalCamWithVelocity(frame, CAM_MOVES, CAM_BASE);
+  const mood = evalMood(frame);
+
+  // Velocity-driven subtle dynamic motion blur ONLY on fast camera sweeps (>24 px/frame)
+  const motionBlur = Math.min(4.2, Math.max(0, (cam.speed - 24) * 0.085));
+
+  // Gentle closing daylight fade on final 14 frames
+  const outWash = prog(frame, 1184, 1200, EZ.amSmooth);
+
   return (
     <AbsoluteFill
       style={{
-        backgroundColor: COLORS.ceruleanDeep,
+        backgroundColor: mood.bgBot,
         overflow: "hidden",
       }}
     >
-      {/* Beat 1: "Dan ku tersenyum entah untuk siapa" (daylight -> vertical sky pan up) */}
-      <Beat1Tersenyum frame={frame} />
+      {/* Layer 1: Continuous mood gradient + 0.24x parallax dot-grid */}
+      <ParallaxBackdrop frame={frame} cam={cam} mood={mood} />
 
-      {/* Beat 2: "Menebak-nebak siapa dalangnya" (deep cerulean night sky + moon + shooting star) */}
-      <Beat2Dalangnya frame={frame} />
+      {/* Layer 2: Unified 2D World Camera (translate center -> scale -> bank rotate -> -cam) */}
+      <AbsoluteFill
+        style={{
+          overflow: "visible",
+          filter: motionBlur > 0.25 ? `blur(${motionBlur.toFixed(1)}px)` : undefined,
+        }}
+      >
+        <div
+          style={{
+            position: "absolute",
+            left: 0,
+            top: 0,
+            transformOrigin: "0 0",
+            transform: `translate(${CANVAS.width / 2}px, ${CANVAS.height / 2}px) scale(${cam.s.toFixed(4)}) rotate(${cam.r.toFixed(2)}deg) translate(${-cam.x.toFixed(1)}px, ${-cam.y.toFixed(1)}px)`,
+          }}
+        >
+          <WorldThread
+            frame={frame}
+            camX={cam.x}
+            camY={cam.y}
+            threadColor={mood.threadColor}
+          />
+          <WorldStations frame={frame} camX={cam.x} camY={cam.y} />
+        </div>
+      </AbsoluteFill>
 
-      {/* Beat 3: "Aku atau dirimu" (deep cerulean + dual theatrical spotlights) */}
-      <Beat3AkuDirimu frame={frame} />
+      {/* Layer 3: Subtle 1.36x foreground parallax accents */}
+      <ForegroundParallax frame={frame} cam={cam} mood={mood} />
 
-      {/* Beat 4: "Entah karena apa" (dreamy mid-sky clouds + folded paper airplane) */}
-      <Beat4EntahApa frame={frame} />
-
-      {/* Beat 5: "Menanti-nanti akhir cerita" (vintage movie projector + expanding #a4dce8 beam) */}
-      <Beat5AkhirCerita frame={frame} />
-
-      {/* Beat 6: "Cerita asmara" (soft aqua room + open storybook + turning page + cursive heart) */}
-      <Beat6CeritaAsmara frame={frame} />
-
-      {/* Beat 7: "Asmara kita berdua (kita berdua)" (soft aqua + iconic bistro table & 2 chairs) */}
-      <Beat7KitaBerdua frame={frame} />
-
-      {/* Beat 8: "Yang seharusnya berakhir bahagia" (daylight mist + tumbling chairs + double underline) */}
-      <Beat8Bahagia frame={frame} />
+      {/* Clean radiant finish wash */}
+      {outWash > 0.005 && (
+        <AbsoluteFill
+          style={{
+            backgroundColor: PALETTE.morningBot,
+            opacity: outWash,
+            pointerEvents: "none",
+          }}
+        />
+      )}
     </AbsoluteFill>
   );
 };

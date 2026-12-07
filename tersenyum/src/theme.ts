@@ -1,108 +1,104 @@
-import {Easing, interpolate} from "remotion";
+import {EZ, mixHex, prog} from "./mograph_kit";
 
 export const CANVAS = {
   width: 1080,
   height: 1920,
   fps: 30,
-  totalFrames: 1200, // 40.0 seconds @ 30fps (synced to HIVI! 130 BPM chorus)
+  totalFrames: 1200, // 40.0s @ 30fps (130 BPM HIVI! chorus)
   bpm: 130,
 } as const;
 
-export const COLORS = {
-  // Monochrome cerulean / sky-blue palette matched to reference video
-  mist: "#f5f9fc",
-  skyLight: "#c4e6f5",
-  skySoft: "#d8eff9",
-  beamAqua: "#a4dce8",
-  skyMid: "#57a6cf",
-  cerulean: "#17749c",
-  ceruleanDeep: "#126b91",
-  inkNavy: "#1c4d6b",
-  inkDark: "#143c55",
-  inkMuted: "#6f9db3",
-  slateProp: "#53859d",
-  slateDark: "#38687f",
-  moonWhite: "#f2f8fb",
-  moonCrater: "#d8eaf2",
-  penStroke: "#4d9cb8",
-  penLight: "#9ad7e8",
+/**
+ * Original Editorial Romantic Palette — "Tersenyum, Untuk Siapa?"
+ * (Bukan tiruan warna biru-polos referensi: memadukan Morning Cream, Dusk Indigo, Twilight, dan Blush Dawn)
+ */
+export const PALETTE = {
+  creamTop: "#eef3f9",
+  creamBot: "#fbfaf6",
+  indigoTop: "#141f3a",
+  indigoBot: "#243760",
+  twilightTop: "#2b426b",
+  twilightBot: "#5c7ca8",
+  slateTop: "#1d3154",
+  slateBot: "#324f7c",
+  blushTop: "#f9ece7",
+  blushBot: "#f3dad4",
+  morningTop: "#f5efe9",
+  morningBot: "#fdfcf9",
+
+  ink: "#1a2740",
+  inkSoft: "#586d8a",
+  white: "#f8fafc",
+  whiteSoft: "#c5d6ec",
+  coral: "#e06d53",
+  coralSoft: "#f09d87",
+  amber: "#e5a654",
+  sky: "#6fa3d4",
+  mint: "#74b6ab",
 } as const;
+
+export interface MoodState {
+  bgTop: string;
+  bgBot: string;
+  dotColor: string;
+  threadColor: string;
+  accentGlow: string;
+}
 
 /**
- * Real LRC-aligned beat boundaries (in frames @ 30fps)
- * Chorus of HIVI! — "Tersenyum, Untuk Siapa?" (130 BPM)
- * t=0.00s corresponds to [00:58.74]
+ * Continuous atmospheric color morphing synchronized with camera zones (0 hard cuts)
  */
-export const TIMELINE = {
-  // Beat 1: "Dan ku tersenyum entah untuk siapa" (0.00s – 7.55s)
-  b1Start: 0,
-  b1TransStart: 208,
-  b1End: 234,
+export function evalMood(frame: number): MoodState {
+  // Transitions synced to camera zone dives:
+  // 1) Cream -> Dusk Indigo (f188..f228)
+  const tIndigo = prog(frame, 188, 228, EZ.amSym);
+  // 2) Dusk Indigo -> Twilight Periwinkle (f448..f488)
+  const tTwilight = prog(frame, 448, 488, EZ.amSym);
+  // 3) Twilight -> Slate Midnight (f556..f594)
+  const tSlate = prog(frame, 556, 594, EZ.amSym);
+  // 4) Slate Midnight -> Warm Blush Dawn (f716..f752)
+  const tBlush = prog(frame, 716, 752, EZ.amSym);
+  // 5) Warm Blush Dawn -> Radiant Morning Cream (f980..f1022)
+  const tMorning = prog(frame, 980, 1022, EZ.amSym);
 
-  // Beat 2: "Menebak-nebak siapa dalangnya" (7.55s – 12.20s)
-  b2Start: 208,
-  b2Settle: 234,
-  b2TransStart: 350,
-  b2End: 376,
+  let bgTop: string = PALETTE.creamTop;
+  let bgBot: string = PALETTE.creamBot;
+  let dotColor: string = "#b7c6d8";
+  let threadColor: string = "#d2a89e";
+  let accentGlow: string = "#f2c6b8";
 
-  // Beat 3: "Aku atau dirimu" (12.20s – 15.60s)
-  b3Start: 350,
-  b3Settle: 376,
-  b3TransStart: 452,
-  b3End: 478,
+  // Chain color blends seamlessly
+  bgTop = mixHex(bgTop, PALETTE.indigoTop, tIndigo);
+  bgBot = mixHex(bgBot, PALETTE.indigoBot, tIndigo);
+  dotColor = mixHex(dotColor, "#435d8f", tIndigo);
+  threadColor = mixHex(threadColor, "#7ea3d4", tIndigo);
+  accentGlow = mixHex(accentGlow, "#3a5a96", tIndigo);
 
-  // Beat 4: "Entah karena apa" (15.60s – 18.90s)
-  b4Start: 452,
-  b4Settle: 478,
-  b4TransStart: 552,
-  b4End: 578,
+  bgTop = mixHex(bgTop, PALETTE.twilightTop, tTwilight);
+  bgBot = mixHex(bgBot, PALETTE.twilightBot, tTwilight);
+  dotColor = mixHex(dotColor, "#7c99c4", tTwilight);
+  threadColor = mixHex(threadColor, "#b9d2f2", tTwilight);
+  accentGlow = mixHex(accentGlow, "#88aad8", tTwilight);
 
-  // Beat 5: "Menanti-nanti akhir cerita" (18.90s – 24.85s)
-  b5Start: 552,
-  b5Settle: 578,
-  b5BeamOn: 648,
-  b5TransStart: 726,
-  b5End: 754,
+  bgTop = mixHex(bgTop, PALETTE.slateTop, tSlate);
+  bgBot = mixHex(bgBot, PALETTE.slateBot, tSlate);
+  dotColor = mixHex(dotColor, "#5472a3", tSlate);
+  threadColor = mixHex(threadColor, "#e89882", tSlate);
+  accentGlow = mixHex(accentGlow, "#4a6ea3", tSlate);
 
-  // Beat 6: "Cerita asmara" (24.85s – 28.50s)
-  b6Start: 726,
-  b6Settle: 754,
-  b6TransStart: 838,
-  b6End: 864,
+  bgTop = mixHex(bgTop, PALETTE.blushTop, tBlush);
+  bgBot = mixHex(bgBot, PALETTE.blushBot, tBlush);
+  dotColor = mixHex(dotColor, "#dbb5ac", tBlush);
+  threadColor = mixHex(threadColor, "#e06d53", tBlush);
+  accentGlow = mixHex(accentGlow, "#f2b8a8", tBlush);
 
-  // Beat 7: "Asmara kita berdua (kita berdua)" (28.50s – 33.65s)
-  b7Start: 838,
-  b7Settle: 864,
-  b7TransStart: 992,
-  b7End: 1020,
+  bgTop = mixHex(bgTop, PALETTE.morningTop, tMorning);
+  bgBot = mixHex(bgBot, PALETTE.morningBot, tMorning);
+  dotColor = mixHex(dotColor, "#cfd8e3", tMorning);
+  threadColor = mixHex(threadColor, "#e06d53", tMorning);
+  accentGlow = mixHex(accentGlow, "#f6d2a4", tMorning);
 
-  // Beat 8: "Yang seharusnya berakhir bahagia" (33.65s – 40.00s)
-  b8Start: 992,
-  b8Settle: 1020,
-  b8ExitStart: 1168,
-  b8End: 1200,
-} as const;
-
-export const clamp = {
-  extrapolateLeft: "clamp" as const,
-  extrapolateRight: "clamp" as const,
-};
-
-export const EASE_CAM = Easing.bezier(0.65, 0, 0.35, 1);
-export const EASE_OUT = Easing.bezier(0.22, 1, 0.36, 1);
-export const EASE_POP = Easing.bezier(0.18, 1.25, 0.35, 1);
-export const EASE_DRAW = Easing.bezier(0.35, 0.05, 0.2, 1);
-
-export function prog(
-  frame: number,
-  start: number,
-  end: number,
-  easing: (t: number) => number = EASE_OUT
-): number {
-  return interpolate(frame, [start, end], [0, 1], {
-    ...clamp,
-    easing,
-  });
+  return {bgTop, bgBot, dotColor, threadColor, accentGlow};
 }
 
 /** Gentle 130 BPM musical pulse (0..1) */

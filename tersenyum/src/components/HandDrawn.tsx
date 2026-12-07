@@ -1,5 +1,6 @@
 import React from "react";
-import {COLORS, EASE_DRAW, prog} from "../theme";
+import {EZ, prog} from "../mograph_kit";
+import {PALETTE} from "../theme";
 
 interface StrokeProps {
   frame: number;
@@ -10,24 +11,20 @@ interface StrokeProps {
   style?: React.CSSProperties;
 }
 
-/**
- * Hand-drawn organic oval circle around a keyword — exact signature from reference ("mood")
- */
 export const HandDrawnCircle: React.FC<
   StrokeProps & {width?: number; height?: number}
 > = ({
   frame,
   startFrame,
   duration = 18,
-  color = COLORS.penStroke,
-  strokeWidth = 7,
-  width = 480,
-  height = 175,
+  color = PALETTE.coral,
+  strokeWidth = 7.5,
+  width = 500,
+  height = 178,
   style,
 }) => {
-  const p = prog(frame, startFrame, startFrame + duration, EASE_DRAW);
+  const p = prog(frame, startFrame, startFrame + duration, EZ.amOut);
   const pathLen = 1400;
-
   return (
     <svg
       width={width}
@@ -44,34 +41,30 @@ export const HandDrawnCircle: React.FC<
         strokeLinejoin="round"
         strokeDasharray={pathLen}
         strokeDashoffset={pathLen * (1 - p)}
-        opacity={p > 0.01 ? 0.92 : 0}
+        opacity={p > 0.01 ? 0.94 : 0}
       />
     </svg>
   );
 };
 
-/**
- * Hand-drawn double underline — exact signature from reference ("no need to be fed")
- */
 export const HandDrawnDoubleUnderline: React.FC<
   StrokeProps & {width?: number}
 > = ({
   frame,
   startFrame,
   duration = 20,
-  color = COLORS.penStroke,
-  strokeWidth = 7,
-  width = 520,
+  color = PALETTE.coral,
+  strokeWidth = 7.5,
+  width = 540,
   style,
 }) => {
-  const p1 = prog(frame, startFrame, startFrame + duration * 0.65, EASE_DRAW);
+  const p1 = prog(frame, startFrame, startFrame + duration * 0.65, EZ.amOut);
   const p2 = prog(
     frame,
-    startFrame + duration * 0.35,
+    startFrame + duration * 0.32,
     startFrame + duration,
-    EASE_DRAW
+    EZ.amOut
   );
-
   return (
     <svg
       width={width}
@@ -92,30 +85,26 @@ export const HandDrawnDoubleUnderline: React.FC<
       <path
         d="M 48 39 C 165 30, 352 29, 482 37"
         stroke={color}
-        strokeWidth={strokeWidth * 0.82}
+        strokeWidth={strokeWidth * 0.8}
         strokeLinecap="round"
         strokeDasharray={480}
         strokeDashoffset={480 * (1 - p2)}
-        opacity={p2 > 0.01 ? 0.78 : 0}
+        opacity={p2 > 0.01 ? 0.8 : 0}
       />
     </svg>
   );
 };
 
-/**
- * Single expressive curved underline swoosh
- */
 export const HandDrawnUnderline: React.FC<StrokeProps & {width?: number}> = ({
   frame,
   startFrame,
   duration = 16,
-  color = COLORS.inkNavy,
-  strokeWidth = 7,
-  width = 360,
+  color = PALETTE.coral,
+  strokeWidth = 7.5,
+  width = 400,
   style,
 }) => {
-  const p = prog(frame, startFrame, startFrame + duration, EASE_DRAW);
-
+  const p = prog(frame, startFrame, startFrame + duration, EZ.amOut);
   return (
     <svg
       width={width}
@@ -131,28 +120,24 @@ export const HandDrawnUnderline: React.FC<StrokeProps & {width?: number}> = ({
         strokeLinecap="round"
         strokeDasharray={380}
         strokeDashoffset={380 * (1 - p)}
-        opacity={p > 0.01 ? 0.9 : 0}
+        opacity={p > 0.01 ? 0.92 : 0}
       />
     </svg>
   );
 };
 
-/**
- * Playful hand-drawn smile curve under "tersenyum"
- */
 export const HandDrawnSmile: React.FC<StrokeProps> = ({
   frame,
   startFrame,
-  duration = 16,
-  color = COLORS.penStroke,
+  duration = 15,
+  color = PALETTE.coral,
   strokeWidth = 7,
   style,
 }) => {
-  const p = prog(frame, startFrame, startFrame + duration, EASE_DRAW);
-
+  const p = prog(frame, startFrame, startFrame + duration, EZ.amOut);
   return (
     <svg
-      width={150}
+      width={160}
       height={54}
       viewBox="0 0 150 54"
       fill="none"
@@ -165,35 +150,31 @@ export const HandDrawnSmile: React.FC<StrokeProps> = ({
         strokeLinecap="round"
         strokeDasharray={170}
         strokeDashoffset={170 * (1 - p)}
-        opacity={p > 0.01 ? 0.85 : 0}
+        opacity={p > 0.01 ? 0.88 : 0}
       />
     </svg>
   );
 };
 
-/**
- * Expressive hand-drawn question mark beside "siapa"
- */
 export const HandDrawnQuestionMark: React.FC<StrokeProps> = ({
   frame,
   startFrame,
   duration = 16,
-  color = COLORS.penStroke,
-  strokeWidth = 10,
+  color = PALETTE.coral,
+  strokeWidth = 11,
   style,
 }) => {
-  const p1 = prog(frame, startFrame, startFrame + duration * 0.78, EASE_DRAW);
+  const p1 = prog(frame, startFrame, startFrame + duration * 0.78, EZ.amOut);
   const pDot = prog(
     frame,
-    startFrame + duration * 0.72,
+    startFrame + duration * 0.7,
     startFrame + duration,
-    EASE_DRAW
+    EZ.amOut
   );
-
   return (
     <svg
-      width={90}
-      height={132}
+      width={94}
+      height={138}
       viewBox="0 0 90 132"
       fill="none"
       style={{overflow: "visible", pointerEvents: "none", ...style}}
@@ -208,55 +189,45 @@ export const HandDrawnQuestionMark: React.FC<StrokeProps> = ({
         strokeDashoffset={210 * (1 - p1)}
         opacity={p1 > 0.01 ? 1 : 0}
       />
-      <circle
-        cx={44}
-        cy={112}
-        r={7 * pDot}
-        fill={color}
-        opacity={pDot}
-      />
+      <circle cx={44} cy={112} r={7.5 * pDot} fill={color} opacity={pDot} />
     </svg>
   );
 };
 
-/**
- * Playful bidirectional hand-drawn arrow connecting "Aku" <-> "dirimu"
- */
 export const HandDrawnBiArrow: React.FC<StrokeProps> = ({
   frame,
   startFrame,
   duration = 16,
-  color = COLORS.penLight,
+  color = PALETTE.coralSoft,
   strokeWidth = 6,
   style,
 }) => {
-  const p = prog(frame, startFrame, startFrame + duration, EASE_DRAW);
+  const p = prog(frame, startFrame, startFrame + duration, EZ.amOut);
   const pHead = prog(
     frame,
     startFrame + duration * 0.55,
     startFrame + duration,
-    EASE_DRAW
+    EZ.amOut
   );
-
   return (
     <svg
-      width={300}
-      height={70}
+      width={340}
+      height={74}
       viewBox="0 0 300 70"
       fill="none"
       style={{overflow: "visible", pointerEvents: "none", ...style}}
     >
       <path
-        d="M 30 42 C 95 16, 205 16, 270 42"
+        d="M 26 42 C 95 14, 205 14, 274 42"
         stroke={color}
         strokeWidth={strokeWidth}
         strokeLinecap="round"
-        strokeDasharray={280}
-        strokeDashoffset={280 * (1 - p)}
-        opacity={p > 0.01 ? 0.9 : 0}
+        strokeDasharray={290}
+        strokeDashoffset={290 * (1 - p)}
+        opacity={p > 0.01 ? 0.92 : 0}
       />
       <path
-        d="M 48 26 L 26 43 L 52 52"
+        d="M 46 25 L 22 43 L 48 53"
         stroke={color}
         strokeWidth={strokeWidth}
         strokeLinecap="round"
@@ -264,7 +235,7 @@ export const HandDrawnBiArrow: React.FC<StrokeProps> = ({
         opacity={pHead}
       />
       <path
-        d="M 252 26 L 274 43 L 248 52"
+        d="M 254 25 L 278 43 L 252 53"
         stroke={color}
         strokeWidth={strokeWidth}
         strokeLinecap="round"
@@ -275,24 +246,20 @@ export const HandDrawnBiArrow: React.FC<StrokeProps> = ({
   );
 };
 
-/**
- * Continuous hand-drawn ribbon heart floating above the open storybook
- */
 export const HandDrawnHeartLoop: React.FC<StrokeProps> = ({
   frame,
   startFrame,
   duration = 24,
-  color = COLORS.inkNavy,
-  strokeWidth = 6,
+  color = PALETTE.coral,
+  strokeWidth = 6.5,
   style,
 }) => {
-  const p = prog(frame, startFrame, startFrame + duration, EASE_DRAW);
+  const p = prog(frame, startFrame, startFrame + duration, EZ.amOut);
   const len = 760;
-
   return (
     <svg
-      width={220}
-      height={170}
+      width={240}
+      height={180}
       viewBox="0 0 220 170"
       fill="none"
       style={{overflow: "visible", pointerEvents: "none", ...style}}
@@ -305,15 +272,12 @@ export const HandDrawnHeartLoop: React.FC<StrokeProps> = ({
         strokeLinejoin="round"
         strokeDasharray={len}
         strokeDashoffset={len * (1 - p)}
-        opacity={p > 0.01 ? 0.85 : 0}
+        opacity={p > 0.01 ? 0.9 : 0}
       />
     </svg>
   );
 };
 
-/**
- * Minimal crisp 4-point twinkling star / sparkle
- */
 export const Sparkle4: React.FC<{
   size?: number;
   color?: string;
@@ -322,7 +286,7 @@ export const Sparkle4: React.FC<{
   style?: React.CSSProperties;
 }> = ({
   size = 28,
-  color = COLORS.moonWhite,
+  color = PALETTE.coral,
   opacity = 1,
   rotation = 0,
   style,
