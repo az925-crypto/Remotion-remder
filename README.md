@@ -9,6 +9,7 @@ Repositori ini khusus digunakan untuk proses rendering video **Remotion** menggu
 
 ## Direktori Proyek
 
+- `ice/` — Proyek animasi 3D *"Frederic Tudor — Raja Es"* berbasis `animated-shorts-kit` (Three.js + R3F + Remotion, 9:16 Portrait 1080×1920 @ 30fps, ~89s, 16 beat: danau beku → kapal ke Karibia → kebangkrutan → rahasia serbuk gergaji → industri es). Sumber: `src/videos/06_ice/`. Hard gates lolos. Preview 16-shot: workflow `Preview Stills Ice (3D Shorts)`; render HD 8-shard: workflow `Render Ice 3D Short (Parallel Shards)`; audio master `-14 LUFS` di `public/ice/master.mp3`.
 - `claude3d/` — Animasi 3D *Claude Starburst Icon & Clawd Voxel Mascot* berputar 360° seamless loop dengan latar hitam pekat (Three.js + `@react-three/fiber` + Remotion, 1080×1080 / 9:16 @ 30fps, 8s, workflow `Render Claude 3D Spinning Icon & Mascot`).
 - `popcorn/` — Proyek animasi 3D *"Popcorn yang Dilarang Masuk Bioskop (1930-an)"* berbasis `animated-shorts-kit` (Three.js + `@react-three/fiber` + Remotion, 9:16 Portrait 1080x1920 @ 30fps, 85s, 16 beat di depan bioskop RIALTO + prop popcorn cart/marquee/karpet merah/signboard). Preview 16-shot stills lewat workflow `Preview Stills Popcorn (3D Shorts)` dan render HD paralel 8-shard lewat `Render Popcorn 3D Short (Parallel Shards)`.
 - `tersenyum/` — Proyek video lirik *"Tersenyum, Untuk Siapa?"* (Kinetic typography + flat-vector camera-connected motion graphics, 9:16 Portrait 1080x1920 @ 30fps, 40s synced 130 BPM, output diunggah ke GitHub Releases).
