@@ -10,7 +10,7 @@ export type PopCartP = {p: V3; ry?: number; sc?: number};
 export type PopBagP = {p: V3; sc?: number; ry?: number};
 export type SignP = {p: V3; l1: string; l2?: string; bg?: string; fg?: string; bd?: string; ry?: number; sc?: number};
 export type CoinBurstP = {p: V3; n: number; t: number};
-export type RialtoP = {carpet: boolean; velvetChair: boolean; noPopcornSign: boolean; dimMarquee: boolean};
+export type RialtoP = {carpet: boolean; ropes?: boolean; velvetChair: boolean; noPopcornSign: boolean; dimMarquee: boolean};
 
 export type Stage = {
   people: PersonP[];
@@ -42,7 +42,7 @@ export function stage(f: number): Stage {
   const signs: SignP[] = [];
   const goldCoins: CoinBurstP[] = [];
   let crashPaper: Stage['crashPaper'];
-  const rialto: RialtoP = {carpet: true, velvetChair: false, noPopcornSign: false, dimMarquee: false};
+  const rialto: RialtoP = {carpet: true, ropes: true, velvetChair: false, noPopcornSign: false, dimMarquee: false};
 
   // Classic 1930s parked cars kept outside the RIALTO camera corridor (-31..-20) so cameras never clip them
   K.push(
@@ -131,6 +131,7 @@ export function stage(f: number): Stage {
 
     case 'braden': {
       rialto.noPopcornSign = true;
+      rialto.ropes = false;
       const u = ease(cl(lf / 55));
       const wx = CX + 2.6 - u * 1.6;
       P.push(
@@ -142,6 +143,7 @@ export function stage(f: number): Stage {
 
     case 'pitch': {
       rialto.noPopcornSign = true;
+      rialto.ropes = false;
       P.push(
         {who: 'woman', p: [CX + 0.9, 0, 5.6], ...seq(lf, [[0, 'talk', 'happy'], [W('pitch', 'popcorn'), 'present', 'proud']]), talk: true, gaze: [CX - 0.5, 1.2, 5.4]},
         {who: 'banker', p: [CX - 0.5, 0, 5.4], ...seq(lf, [[0, 'cross', 'smug'], [W('pitch', 'lobi'), 'think', 'surprised']]), gaze: [CX + 0.9, 1.2, 5.6]},
@@ -217,6 +219,7 @@ export function stage(f: number): Stage {
     }
 
     case 'turn': {
+      rialto.ropes = false;
       popCarts.push({p: [CX, 0, 5.7], ry: 0, sc: 1.08});
       P.push(
         {who: 'woman', p: [CX - 1.25, 0, 5.8], ...seq(lf, [[0, 'present', 'happy'], [W('turn', 'popcorn'), 'eureka', 'grin']]), gaze: [CX, 1.2, 5.7]},
@@ -233,6 +236,7 @@ export function stage(f: number): Stage {
     }
 
     case 'dallas': {
+      rialto.ropes = false;
       // Left side (RIALTO, CX): 80 theaters with popcorn -> lively!
       // Right side (CX + 6.4): 5 luxury theaters without popcorn -> stern banker alone!
       popCarts.push(
@@ -253,6 +257,7 @@ export function stage(f: number): Stage {
     }
 
     case 'karma': {
+      rialto.ropes = false;
       // Continuous staging with [dallas]! Left side booms with gold, right side crashes into shock!
       popCarts.push(
         {p: [CX - 0.8, 0, 5.6], ry: 0.1, sc: 1.05},
@@ -276,6 +281,7 @@ export function stage(f: number): Stage {
     }
 
     case 'end': {
+      rialto.ropes = false;
       // Triumphant finale: Hero Popcorn Cart center-stage on RIALTO's red carpet!
       popCarts.push({p: [CX, 0, 5.75], ry: 0, sc: 1.12});
       signs.push({p: [CX + 1.75, 0, 5.25], l1: 'POPCORN', l2: '5¢ · LARIS!', bg: '#b82a24', fg: '#fbf3e0', bd: '#f2c23a', ry: -0.25});

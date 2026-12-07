@@ -23,6 +23,7 @@ export const SetBefore: React.FC<P> = ({d, f, st, tod}) => (
     <RialtoDressing
       m={d}
       carpet={st.rialto.carpet}
+      ropes={st.rialto.ropes}
       velvetChair={st.rialto.velvetChair}
       noPopcornSign={st.rialto.noPopcornSign}
       dimMarquee={st.rialto.dimMarquee}

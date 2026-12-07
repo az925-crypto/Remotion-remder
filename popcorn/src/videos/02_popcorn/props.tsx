@@ -157,15 +157,15 @@ const crashPaperTex = () => {
   g.strokeRect(8, 8, 496, 624);
   g.fillStyle = INK;
   g.textAlign = 'center';
-  g.font = `900 42px ${FONT}`;
+  g.font = `900 32px ${FONT}`;
   g.fillText('THE DAILY CHRONICLE', 256, 62);
   g.fillRect(24, 82, 464, 6);
   g.fillStyle = '#b2391f';
-  g.font = `900 84px ${FONT}`;
+  g.font = `900 80px ${FONT}`;
   g.fillText('KRISIS', 256, 178);
   g.fillText('EKONOMI!', 256, 266);
   g.fillStyle = INK;
-  g.font = `900 44px ${FONT}`;
+  g.font = `900 32px ${FONT}`;
   g.fillText('BIOSKOP SEPI PENONTON', 256, 344);
   // red downward chart line
   g.fillStyle = '#e4dac0';
@@ -255,10 +255,11 @@ export {usePopMats};
 export const RialtoDressing: React.FC<{
   m: PopMats;
   carpet?: boolean;
+  ropes?: boolean;
   velvetChair?: boolean;
   noPopcornSign?: boolean;
   dimMarquee?: boolean;
-}> = ({m, carpet = true, velvetChair = false, noPopcornSign = false, dimMarquee = false}) => {
+}> = ({m, carpet = true, ropes = true, velvetChair = false, noPopcornSign = false, dimMarquee = false}) => {
   const cx = -28.2; // center of RIALTO (-31..-25.4)
   return (
     <group>
@@ -290,7 +291,7 @@ export const RialtoDressing: React.FC<{
           <mesh geometry={box} material={m.gold} scale={[1.95, 0.015, 2.85]} receiveShadow />
           <mesh geometry={box} material={m.velvet} position={[0, 0.006, 0]} scale={[1.68, 0.016, 2.82]} receiveShadow />
           {/* Brass Stanchions + Velvet Ropes flanking the carpet */}
-          {[-1.08, 1.08].map((sx) => (
+          {ropes && [-1.32, 1.32].map((sx) => (
             <group key={sx}>
               {[-1.1, 0.0, 1.1].map((sz, j) => (
                 <group key={j} position={[sx, 0, sz]}>
@@ -359,18 +360,18 @@ export const PopcornCart: React.FC<{m: PopMats; p: V3; ry?: number; sc?: number;
       <mesh geometry={box} material={m.gold} position={[0, 0.88, 0]} scale={[0.98, 0.05, 0.64]} castShadow />
       <mesh geometry={box} material={m.gold} position={[0, 0.26, 0]} scale={[0.96, 0.04, 0.62]} />
       {/* Front & back POPCORN 5¢ sign */}
-      <mesh geometry={plane} material={m.cartSign} position={[0, 0.56, 0.295]} scale={[0.78, 0.44, 1]} />
-      <mesh geometry={plane} material={m.cartSign} position={[0, 0.56, -0.295]} rotation={[0, Math.PI, 0]} scale={[0.78, 0.44, 1]} />
-      {/* Spoked wheels (left) + support legs (right) */}
-      {[-0.31, 0.31].map((z) => (
-        <group key={z} position={[-0.24, 0.3, z]}>
-          <mesh geometry={cyl} material={m.dark} rotation={[Math.PI / 2, 0, 0]} scale={[0.29, 0.05, 0.29]} castShadow />
-          <mesh geometry={cyl} material={m.gold} rotation={[Math.PI / 2, 0, 0]} scale={[0.22, 0.055, 0.22]} />
-          <mesh geometry={cyl} material={m.red} rotation={[Math.PI / 2, 0, 0]} scale={[0.07, 0.07, 0.07]} />
+      <mesh geometry={plane} material={m.cartSign} position={[0, 0.59, 0.295]} scale={[0.78, 0.44, 1]} />
+      <mesh geometry={plane} material={m.cartSign} position={[0, 0.59, -0.295]} rotation={[0, Math.PI, 0]} scale={[0.78, 0.44, 1]} />
+      {/* Spoked wheels mounted on the sides so front sign stays 100% readable */}
+      {[-0.48, 0.48].map((x) => (
+        <group key={x} position={[x, 0.28, 0]}>
+          <mesh geometry={cyl} material={m.dark} rotation={[0, 0, Math.PI / 2]} scale={[0.27, 0.05, 0.27]} castShadow />
+          <mesh geometry={cyl} material={m.gold} rotation={[0, 0, Math.PI / 2]} scale={[0.2, 0.055, 0.2]} />
+          <mesh geometry={cyl} material={m.red} rotation={[0, 0, Math.PI / 2]} scale={[0.065, 0.07, 0.065]} />
         </group>
       ))}
       {[-0.22, 0.22].map((z) => (
-        <mesh key={'leg' + z} geometry={cyl} material={m.dark} position={[0.36, 0.14, z]} scale={[0.03, 0.28, 0.03]} castShadow />
+        <mesh key={'leg' + z} geometry={cyl} material={m.dark} position={[0.36, 0.13, z]} scale={[0.025, 0.26, 0.025]} castShadow />
       ))}
       {/* Push handle */}
       <mesh geometry={cyl} material={m.brass} position={[0.56, 0.88, 0]} rotation={[Math.PI / 2, 0, 0]} scale={[0.022, 0.52, 0.022]} />

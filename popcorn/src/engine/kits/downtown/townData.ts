@@ -20,7 +20,7 @@ export const UNITS: Unit[] = [
   U(-14.6, -9.6, 1, 2, 'brickR', '#f2e3c0', 'HARDWARE', '#2e5a4a', '#f6e7b4', {awn: ['#2e5a4a', '#f2e3c0'], disp: 5, blade: 'TOOLS'}),
   U(-20, -14.6, 1, 1, '#a8d0b8', '#f8efe0', 'BARBER SHOP', '#b2391f', '#fbf3e0', {awn: ['#c8432a', '#fbf3e0'], disp: 3}),
   U(-25.4, -20, 1, 3, 'brickY', '#f2e3c0', 'FIVE & DIME', '#c8432a', '#f6e7b4', {awn: ['#c8432a', '#f6e7b4'], disp: 1, blade: '5¢ 10¢'}),
-  U(-31, -25.4, 1, 3, 'brickD', '#e8d8b0', 'RIALTO', '#5a3a5a', '#f2c23a', {disp: 4, blade: 'RIALTO', tank: true}),
+  U(-31, -25.4, 1, 3, 'brickD', '#e8d8b0', 'RIALTO', '#5a3a5a', '#f2c23a', {disp: 7, blade: 'RIALTO', tank: true}),
   U(-36, -31, 1, 2, '#efe0c0', '#2f6f73', 'TAILOR', '#2f6f73', '#fbf3e0', {awn: ['#2f6f73', '#fbf3e0'], disp: 2}),
   U(-42, -36, 1, 4, 'brickR', '#f2e3c0', 'HOTEL KINGKADE', '#241726', '#e9b64a', {disp: 7, blade: 'HOTEL'}),
   // far side (facades face -z)
@@ -54,7 +54,7 @@ export const LAMPS_F: number[] = [-38.25, -29.25, -20.25, -11.25, -2.25, 6.75, 1
 export const CLOCK: V3 = [10.6, 0, 7.75];
 export const HYDRANTS: V3[] = [[-11.6, 0, 7.6], [-18.6, 0, 7.6], [20.5, 0, 7.6], [-8.6, 0, 18.75], [12.4, 0, 18.75]];
 export const MAILBOX: V3 = [-12.5, 0, 7.55];
-export const BINS: V3[] = [[13.1, 0, 7.6], [-27.6, 0, 7.6], [2.6, 0, 18.75], [-23.5, 0, 18.75]];
+export const BINS: V3[] = [[13.1, 0, 7.6], [-34.6, 0, 7.6], [2.6, 0, 18.75], [-23.5, 0, 18.75]];
 /** far-side parked cars (static) */
 export const FAR_CARS: {x: number; col: string}[] = [-36, -30.5, -19.5, -14, -3, 2.5, 8, 19, 24.5, 35.5].map((x, i) => ({x, col: ['#5a3a5a', '#2f4f6a', '#c9a24a', '#3f6a4a', '#7a2f2a', '#2b2a33', '#a8443a', '#2f4f6a', '#3f6a4a', '#c9a24a'][i]}));
 /** near-side parked cars outside the four story spaces (x of space centres) */
