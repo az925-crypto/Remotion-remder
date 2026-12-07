@@ -126,6 +126,11 @@ jobs:
           path: shards
           merge-multiple: true
 
+      - name: Install ffmpeg
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg
+
       - name: Concat video shards and mux voiceover audio
         run: |
           mkdir -p out
