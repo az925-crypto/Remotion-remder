@@ -1,0 +1,121 @@
+name: Render Claude 3D Spinning Icon & Mascot
+
+on:
+  workflow_dispatch:
+    inputs:
+      composition:
+        description: "Komposisi (ClaudeCombo = Icon+Maskot, ClaudeIcon = Starburst saja, ClawdMascot = Maskot saja, ClaudeComboPortrait = 9:16)"
+        required: true
+        type: choice
+        options:
+          - ClaudeCombo
+          - ClaudeIcon
+          - ClawdMascot
+          - ClaudeComboPortrait
+        default: ClaudeCombo
+      stills_only:
+        description: "Render preview stills saja dulu (true/false)"
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: render-claude3d-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  render:
+    name: Render ${{ github.event.inputs.composition || 'ClaudeCombo' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: claude3d/package-lock.json
+
+      - name: Install ffmpeg & Chrome WebGL libraries
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg
+          sudo apt-get install -y --no-install-recommends \
+            fonts-liberation libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 \
+            libdrm2 libgbm1 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 \
+            libxrandr2 libpango-1.0-0 libcairo2 || true
+
+      - name: Install dependencies
+        working-directory: claude3d
+        run: npm ci
+
+      - name: Ensure Remotion headless Chrome
+        working-directory: claude3d
+        run: npx remotion browser ensure
+
+      - name: Bundle Remotion project once
+        working-directory: claude3d
+        run: npx remotion bundle src/index.ts --out-dir=out/bundle
+
+      - name: Render 4-angle preview stills + contact sheet
+        working-directory: claude3d
+        run: |
+          mkdir -p out/stills
+          COMP="${{ github.event.inputs.composition || 'ClaudeCombo' }}"
+          for FR in 0 60 120 180; do
+            npx remotion still out/bundle "$COMP" "out/stills/frame_$(printf '%03d' $FR).png" \
+              --frame="$FR" \
+              --gl=swangle
+          done
+          ffmpeg -y -pattern_type glob -i "out/stills/*.png" \
+            -filter_complex "scale=540:-1,tile=2x2:padding=8:margin=8:color=0x111116" \
+            out/stills/contact_sheet.jpg
+
+      - name: Upload preview stills
+        uses: actions/upload-artifact@v4
+        with:
+          name: claude3d-stills-${{ github.event.inputs.composition || 'ClaudeCombo' }}-${{ github.run_number }}
+          path: claude3d/out/stills
+          retention-days: 14
+
+      - name: Render full seamless loop MP4 (1080p, 30fps, 8s)
+        if: ${{ github.event.inputs.stills_only != true }}
+        working-directory: claude3d
+        run: |
+          COMP="${{ github.event.inputs.composition || 'ClaudeCombo' }}"
+          OUT="out/${COMP}_3d_spin.mp4"
+          npx remotion render out/bundle "$COMP" "$OUT" \
+            --gl=swangle \
+            --codec=h264 \
+            --crf=16 \
+            --pixel-format=yuv420p \
+            --color-space=bt709 \
+            --concurrency=2
+          ls -lh "$OUT"
+          echo "OUT_FILE=claude3d/$OUT" >> $GITHUB_ENV
+
+      - name: Upload MP4 artifact
+        if: ${{ github.event.inputs.stills_only != true }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: claude3d-${{ github.event.inputs.composition || 'ClaudeCombo' }}-${{ github.run_number }}
+          path: ${{ env.OUT_FILE }}
+          retention-days: 14
+
+      - name: Publish MP4 to GitHub Releases
+        if: ${{ github.event.inputs.stills_only != true }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          COMP="${{ github.event.inputs.composition || 'ClaudeCombo' }}"
+          TAG="claude3d-${COMP}-run-${{ github.run_number }}"
+          gh release create "$TAG" "$OUT_FILE" \
+            --title "Claude 3D Spinning (${COMP}, Run #${{ github.run_number }})" \
+            --notes "3D spinning Claude starburst icon & Clawd voxel mascot on pure black background (Three.js + Remotion, 1080p @ 30fps, 8s seamless loop)."
