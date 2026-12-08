@@ -119,7 +119,7 @@ export function stage(f: number): Stage {
 
     case 'worse': {
       ground = 'stone';
-      prison = {p: [0, 0, 7.4]};
+      prison = {p: [0, 1.8, 6.3]};
       P.push(
         {who: TUDOR, p: [-1.3, 0, 7.0], ...seq(lf, [[0, 'slump', 'sad'], [60, 'slump', 'tired']]), gaze: 'cam'},
         {who: 'banker', p: [2.2, 0, 8.6], act: 'point', expr: 'smug', gaze: [-1.3, 1.2, 8.5]},
@@ -129,7 +129,7 @@ export function stage(f: number): Stage {
 
     case 'turn': {
       ground = 'wood';
-      mill = {p: [0, 0, 7.4]};
+      mill = {p: [0, 1.8, 5.3]};
       P.push(
         {who: TUDOR, p: [-1.5, 0, 6.0], ...seq(lf, [[0, 'slump', 'worried'], [60, 'think', 'neutral'], [105, 'eureka', 'grin']]), gaze: [0, 0.7, 7.4]},
         {who: 'man', p: [1.9, 0, 6.2], ...seq(lf, [[0, 'pull', 'tired'], [70, 'present', 'happy']]), gaze: [-1.5, 1.2, 6.0]},
@@ -139,7 +139,7 @@ export function stage(f: number): Stage {
 
     case 'sawdust': {
       ground = 'wood';
-      mill = {p: [-0.4, 0, 7.5]};
+      mill = {p: [-0.4, 1.8, 5.4]};
       const wrap = ease(cl(lf / 80));
       P.push(
         {who: TUDOR, p: [-1.9, 0, 6.0], ...seq(lf, [[0, 'present', 'happy'], [65, 'eureka', 'grin']]), gaze: [0.8, 0.7, 5.8]},

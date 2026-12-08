@@ -78,7 +78,9 @@ const circ = new THREE.CircleGeometry(1, 24);
 const cone = new THREE.ConeGeometry(1, 1, 12);
 
 function useIceMats() {
-  return useMemo(() => ({
+  return useMemo(() => {
+    const cardCache = new Map<string, THREE.Material>();
+    return {
     ice: new THREE.MeshToonMaterial({gradientMap: ramp, map: iceTex(), transparent: true, opacity: 0.94, side: THREE.DoubleSide}),
     iceCore: lookToon({color: '#9fd4ee', emissive: '#123a52'}),
     iceLight: lookToon({color: '#effbff', emissive: '#183a4a'}),
@@ -95,10 +97,15 @@ function useIceMats() {
     gold: lookToon({color: '#e5b23a', emissive: '#3a2406'}),
     sail: new THREE.MeshToonMaterial({gradientMap: ramp, map: sailTex(), side: THREE.DoubleSide}),
     news: new THREE.MeshToonMaterial({gradientMap: ramp, map: newsTex(), side: THREE.DoubleSide}),
+    sceneCard: (kind: 'prison' | 'sawmill') => {
+      if (!cardCache.has(kind)) cardCache.set(kind, new THREE.MeshToonMaterial({gradientMap: ramp, map: sceneCardTex(kind), side: THREE.DoubleSide}));
+      return cardCache.get(kind)!;
+    },
     coin: new THREE.MeshBasicMaterial({map: coinTex(), transparent: true, alphaTest: 0.5, side: THREE.DoubleSide}),
     glass: new THREE.MeshBasicMaterial({color: '#dff4ff', transparent: true, opacity: 0.4, depthWrite: false, side: THREE.DoubleSide}),
     blob: new THREE.MeshBasicMaterial({color: '#000', transparent: true, opacity: 0.26, depthWrite: false}),
-  }), []);
+    };
+  }, []);
 }
 export type IceMats = ReturnType<typeof useIceMats>;
 export {useIceMats};
@@ -223,7 +230,44 @@ export const ColdDrink: React.FC<{m: IceMats; p: V3; f: number}> = ({m, p, f}) =
   </group>
 );
 
-// ---------- 5. Story props: newspaper, prison, sawmill, coins ----------
+// ---------- 5. Story cards: newspaper, prison, sawmill, coins ----------
+// Canvas-backed scene cards are guaranteed to show in the headless software renderer
+// (same path as the newspaper), unlike bare meshes that can disappear in the post chain.
+const sceneCardTex = (kind: 'prison' | 'sawmill') => {
+  const c = cv(640, 400), g = c.getContext('2d')!;
+  if (kind === 'prison') {
+    g.fillStyle = '#2a222c'; g.fillRect(0, 0, 640, 400);
+    g.fillStyle = '#3d4a66';
+    for (let row = 0; row < 4; row++) for (let col = 0; col < 8; col++) {
+      if ((row + col) % 2) g.fillRect(col * 80 + 4, row * 100 + 4, 72, 92);
+    }
+    g.strokeStyle = '#e8dfc8'; g.lineWidth = 14;
+    for (let x = 24; x < 640; x += 92) { g.beginPath(); g.moveTo(x, 40); g.lineTo(x, 360); g.stroke(); }
+    g.fillStyle = '#f2c23a'; g.textAlign = 'center'; g.font = `900 62px ${FONT}`;
+    g.fillText('PENJARA UTANG', 320, 210);
+    g.fillStyle = '#efe6d0'; g.font = `900 32px ${FONT}`;
+    g.fillText('BANGKRUT · 1820', 320, 268);
+  } else {
+    g.fillStyle = '#7a3b22'; g.fillRect(0, 0, 640, 400);
+    g.strokeStyle = INK; g.lineWidth = 8; g.strokeRect(10, 10, 620, 380);
+    for (let i = 0; i < 7; i++) {
+      g.fillStyle = i % 2 ? '#8a5a32' : '#6b5240';
+      g.beginPath(); g.arc(60 + i * 86, 250, 46, 0, Math.PI * 2); g.fill(); g.stroke();
+      g.fillStyle = '#b98a56'; g.beginPath(); g.arc(60 + i * 86, 250, 14, 0, Math.PI * 2); g.fill();
+    }
+    g.fillStyle = '#f2c23a'; g.textAlign = 'center'; g.font = `900 58px ${FONT}`;
+    g.fillText('PABRIK KAYU', 320, 88);
+    g.fillStyle = '#f8efda'; g.font = `900 34px ${FONT}`;
+    g.fillText('LIMBAH SERBUK GERGAJI → GRATIS', 320, 142);
+  }
+  return tex(c);
+};
+export const SceneCard: React.FC<{m: IceMats; kind: 'prison' | 'sawmill'; p: V3; sc?: number}> = ({m, kind, p, sc = 1}) => (
+  <group position={p} scale={sc}>
+    <mesh geometry={plane} material={m.sceneCard(kind)} scale={[5.4, 3.4, 1]} />
+  </group>
+);
+
 export const Newspaper: React.FC<{m: IceMats; p: V3; ry?: number; sc?: number}> = ({m, p, ry = 0, sc = 1}) => (
   <group position={p} rotation={[0, ry, 0]} scale={sc}>
     <mesh geometry={plane} material={m.news} scale={[1.1, 1.38, 1]} castShadow />
