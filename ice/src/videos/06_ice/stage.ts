@@ -161,12 +161,12 @@ export function stage(f: number): Stage {
 
     case 'taste': {
       env = 'island';
-      // ColdDrinks sit cleanly on the wooden beach table (z=6.35, top y=0.78); cast stands behind table at z=5.55 (y=0, zero sinking!)
-      drinks.push([-1.5, 0.78, 6.35], [0.0, 0.78, 6.35], [1.5, 0.78, 6.35]);
+      // ColdDrinks sit cleanly on the lowered Tiki bar counter (y=0.60), offset slightly so all 3 smiling faces stay 100% clear!
+      drinks.push([-0.92, 0.60, 6.35], [0.58, 0.60, 6.35], [1.95, 0.60, 6.35]);
       P.push(
-        {who: 'woman', p: [-1.5, 0, 5.55], ...seq(lf, [[0, 'idle', 'surprised'], [48, 'cheer', 'grin']]), gaze: 'cam'},
-        {who: 'shopper', p: [0.0, 0, 5.55], ...seq(lf, [[0, 'idle', 'happy'], [55, 'cheer', 'grin']]), gaze: 'cam'},
-        {who: 'kid', p: [1.5, 0, 5.55], act: 'cheer', expr: 'grin', gaze: 'cam'},
+        {who: 'woman', p: [-1.45, 0, 5.6], ...seq(lf, [[0, 'idle', 'surprised'], [48, 'cheer', 'grin']]), gaze: 'cam'},
+        {who: 'shopper', p: [0.0, 0, 5.6], ...seq(lf, [[0, 'idle', 'happy'], [55, 'cheer', 'grin']]), gaze: 'cam'},
+        {who: 'kid', p: [1.35, 0, 5.65], act: 'cheer', expr: 'grin', gaze: 'cam'},
       );
       break;
     }

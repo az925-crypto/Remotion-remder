@@ -570,11 +570,11 @@ export const Ship: React.FC<{m: IceMats; p: V3; ry?: number; f: number; cargo?: 
       <mesh geometry={topSailGeo} material={m.sailPlain} position={[0, 4.16, -0.38]} castShadow />
       <mesh geometry={jibSailGeo} material={m.sailPlain} position={[2.25, 1.2, -0.2]} rotation={[0, 0.12, 0]} castShadow />
 
-      {/* Rigging shrouds & forestay cables */}
+      {/* Rigging shrouds & forestay cables (kept at mast plane so they frame the sail without crossing the text) */}
       {tubeBetween([0, 5.1, -0.52], [4.95, 0.94, 0], 0.02, m.dark)}
       {tubeBetween([0, 4.7, -0.52], [-2.9, 0.68, 0], 0.02, m.dark)}
-      {tubeBetween([0, 3.6, -0.52], [-1.75, 0.44, 1.15], 0.018, m.dark)}
-      {tubeBetween([0, 3.6, -0.52], [1.75, 0.44, 1.15], 0.018, m.dark)}
+      {tubeBetween([0, 3.6, -0.52], [-1.95, 0.44, -0.55], 0.018, m.dark)}
+      {tubeBetween([0, 3.6, -0.52], [1.95, 0.44, -0.55], 0.018, m.dark)}
 
       {/* Fluttering red pennant flag at masthead */}
       <mesh geometry={plane} material={m.red} position={[0.55, 5.2, -0.52]} rotation={[0, Math.sin(f * 0.16) * 0.18, 0]} scale={[1.05, 0.34, 1]} />
@@ -666,12 +666,12 @@ export const Island: React.FC<{m: IceMats; f: number; showTable?: boolean}> = ({
     <CurvedPalm m={m} p={[5.4, 0, 2.8]} sc={1.22} bend={1} f={f} />
     <CurvedPalm m={m} p={[6.2, 0, 5.8]} sc={1.0} bend={-1} f={f} />
 
-    {/* Thatched-Roof Tiki Ice-Drink Bar for [taste] beat (counter top at y=0.78!) */}
+    {/* Thatched-Roof Tiki Ice-Drink Bar for [taste] beat (compact counter height y=0.58 so even kid's full face shows!) */}
     {showTable && (
       <group position={[0, 0, 6.35]}>
         {/* Wooden counter & bamboo front slats */}
-        <mesh geometry={box} material={m.woodFloor} position={[0, 0.74, 0]} scale={[4.8, 0.09, 0.78]} castShadow receiveShadow />
-        <mesh geometry={box} material={m.saw} position={[0, 0.36, 0.05]} scale={[4.5, 0.72, 0.62]} castShadow receiveShadow />
+        <mesh geometry={box} material={m.woodFloor} position={[0, 0.56, 0]} scale={[4.8, 0.08, 0.72]} castShadow receiveShadow />
+        <mesh geometry={box} material={m.saw} position={[0, 0.27, 0.05]} scale={[4.5, 0.54, 0.58]} castShadow receiveShadow />
         {/* 4 corner bamboo canopy posts */}
         {[-2.2, 2.2].map((x) =>
           [-0.32, 0.32].map((z) => (
