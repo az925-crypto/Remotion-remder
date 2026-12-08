@@ -837,8 +837,8 @@ export const Office: React.FC<{m: Mats; f: number; shot: string}> = ({m, f, shot
       <Bx m={m.iron} p={[1.15, 0.82, -0.2]} s={[0.26, 0.04, 0.2]} r={[0, 0.4, 0]} />
       <Bx m={m.iron} p={[1.15, 0.9, -0.2]} s={[0.2, 0.16, 0.02]} r={[0, 0.4, 0]} />
       <Bx m={m.gold} p={[0, 0.82, -0.52]} s={[0.8, 0.04, 0.2]} />
-      <Bx m={m.brass} p={[0, 1.05, -0.45]} s={[0.2, 0.3, 0.2]} />
-      <Bx m={m.lamp} g={coneG} p={[0, 1.2, -0.45]} s={[0.35, 0.25, 0.35]} noSh />
+      <Bx m={m.brass} p={[-1.2, 0.92, 0.34]} s={[0.2, 0.3, 0.2]} />
+      <Bx m={m.lamp} g={coneG} p={[-1.2, 1.07, 0.34]} s={[0.35, 0.25, 0.35]} noSh />
     </group>
     {/* executive chair */}
     <group position={[OFFICE.chair[0], 0, OFFICE.chair[2]]}>
