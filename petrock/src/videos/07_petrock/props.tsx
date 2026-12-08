@@ -403,9 +403,9 @@ export const Living: React.FC<{m: Mats; f: number; shot: string}> = ({m, f, shot
   <group>
     <Pl m={m.floorWood} p={[LIVING.cx, 0, 7.5]} s={[12.6, 17]} r={[-Math.PI / 2, 0, 0]} />
     <Pl m={m.shag} p={[LIVING.cx, 0.014, 4.9]} s={[8.6, 7.2]} r={[-Math.PI / 2, 0, 0]} />
-    <Bx m={m.panel} p={[LIVING.cx, 1.7, -0.62]} s={[12.2, 3.4, 0.22]} />
-    <Bx m={m.panel} p={[LIVING.cx - 6, 1.7, 3.4]} s={[0.22, 3.4, 8.2]} />
-    <Bx m={m.panel} p={[LIVING.cx + 6, 1.7, 3.4]} s={[0.22, 3.4, 8.2]} />
+    <Bx m={m.panel} p={[LIVING.cx, 3.0, -0.62]} s={[12.2, 6.0, 0.22]} />
+    <Bx m={m.panel} p={[LIVING.cx - 6, 3.0, 3.4]} s={[0.22, 6.0, 8.2]} />
+    <Bx m={m.panel} p={[LIVING.cx + 6, 3.0, 3.4]} s={[0.22, 6.0, 8.2]} />
     {/* fireplace */}
     <group position={[LIVING.fireplace[0], 0, LIVING.fireplace[2]]}>
       <Bx m={m.brick} p={[0, 1.55, 0]} s={[2.8, 3.1, 0.72]} />
@@ -482,7 +482,7 @@ export const Living: React.FC<{m: Mats; f: number; shot: string}> = ({m, f, shot
     {/* wall decor */}
     <Pl m={m.poster2} p={[LIVING.cx + 3.2, 2.0, -0.49]} s={[1.2, 1.6]} />
     <Bx m={m.orange} p={[LIVING.cx - 3.3, 2.0, -0.49]} s={[1.1, 0.75, 0.05]} noSh />
-    <Bx m={m.cream} p={[LIVING.cx - 3.3, 2.0, -0.45]} s={[0.95, 0.6, 0.02]} noSh />
+    <Pl m={m.poster1} p={[LIVING.cx - 3.3, 2.0, -0.44]} s={[0.95, 0.6]} />
     <mesh geometry={circG} material={m.mustard} position={[LIVING.cx + 5.4, 2.5, -0.48]} scale={0.32} />
   </group>
 );
@@ -514,9 +514,9 @@ const PetStation: React.FC<{m: Mats; p: V3; kind: 'bowl' | 'tub' | 'litter'}> = 
 export const Garage: React.FC<{m: Mats; f: number; shot: string}> = ({m, f, shot}) => (
   <group>
     <Pl m={m.concrete} p={[GARAGE.cx, 0, 7.5]} s={[12.4, 17]} r={[-Math.PI / 2, 0, 0]} />
-    <Bx m={m.panel} p={[GARAGE.cx, 1.7, -0.62]} s={[12.2, 3.4, 0.22]} />
-    <Bx m={m.wood} p={[GARAGE.cx - 6, 1.7, 3.4]} s={[0.22, 3.4, 8.2]} />
-    <Bx m={m.wood} p={[GARAGE.cx + 6, 1.7, 3.4]} s={[0.22, 3.4, 8.2]} />
+    <Bx m={m.panel} p={[GARAGE.cx, 3.0, -0.62]} s={[12.2, 6.0, 0.22]} />
+    <Bx m={m.wood} p={[GARAGE.cx - 6, 3.0, 3.4]} s={[0.22, 6.0, 8.2]} />
+    <Bx m={m.wood} p={[GARAGE.cx + 6, 3.0, 3.4]} s={[0.22, 6.0, 8.2]} />
     {/* pegboard + tool wall */}
     <Pl m={m.peg} p={[GARAGE.cx, 1.8, -0.49]} s={[4.2, 2.0]} />
     <Bx m={m.woodD} p={[GARAGE.cx, 2.82, -0.45]} s={[4.4, 0.1, 0.1]} />
@@ -590,9 +590,9 @@ const Shelf: React.FC<{m: Mats; p: V3; ry?: number}> = ({m, p, ry = 0}) => (
 export const Store: React.FC<{m: Mats; f: number; shot: string}> = ({m, f, shot}) => (
   <group>
     <Pl m={m.tile} p={[STORE.cx, 0, 7.5]} s={[12.4, 17]} r={[-Math.PI / 2, 0, 0]} />
-    <Bx m={m.wallCream} p={[STORE.cx, 1.7, -0.62]} s={[12.2, 3.4, 0.22]} />
-    <Bx m={m.wallTeal} p={[STORE.cx - 6, 1.7, 3.4]} s={[0.22, 3.4, 8.2]} />
-    <Bx m={m.wallTeal} p={[STORE.cx + 6, 1.7, 3.4]} s={[0.22, 3.4, 8.2]} />
+    <Bx m={m.wallCream} p={[STORE.cx, 3.0, -0.62]} s={[12.2, 6.0, 0.22]} />
+    <Bx m={m.wallTeal} p={[STORE.cx - 6, 3.0, 3.4]} s={[0.22, 6.0, 8.2]} />
+    <Bx m={m.wallTeal} p={[STORE.cx + 6, 3.0, 3.4]} s={[0.22, 6.0, 8.2]} />
     {/* back shelf wall, packed with product */}
     {[-4.2, -1.4, 1.4, 4.2].map((x, bay) => <group key={bay} position={[STORE.cx + x, 0, -0.44]}>
       <Bx m={m.wood} p={[0, 1.55, 0]} s={[2.55, 2.9, 0.16]} />
@@ -794,9 +794,9 @@ export const Office: React.FC<{m: Mats; f: number; shot: string}> = ({m, f, shot
   <group>
     <Pl m={m.shag} p={[OFFICE.cx, 0, 7.5]} s={[13.2, 17]} r={[-Math.PI / 2, 0, 0]} />
     <Pl m={m.wood} p={[OFFICE.cx, 0.02, -0.2]} s={[13.0, 2.2]} r={[-Math.PI / 2, -0.0, 0]} />
-    <Bx m={m.panel} p={[OFFICE.cx, 1.7, -0.62]} s={[13.2, 3.4, 0.22]} />
-    <Bx m={m.panel} p={[OFFICE.cx - 6.5, 1.7, 3.4]} s={[0.22, 3.4, 8.2]} />
-    <Bx m={m.panel} p={[OFFICE.cx + 6.5, 1.7, 3.4]} s={[0.22, 3.4, 8.2]} />
+    <Bx m={m.panel} p={[OFFICE.cx, 3.0, -0.62]} s={[13.2, 6.0, 0.22]} />
+    <Bx m={m.panel} p={[OFFICE.cx - 6.5, 3.0, 3.4]} s={[0.22, 6.0, 8.2]} />
+    <Bx m={m.panel} p={[OFFICE.cx + 6.5, 3.0, 3.4]} s={[0.22, 6.0, 8.2]} />
     {/* city window */}
     <group position={[OFFICE.window[0], 0, -0.55]}>
       <Bx m={m.woodD} p={[0, 2.3, 0]} s={[3.8, 2.6, 0.16]} />
