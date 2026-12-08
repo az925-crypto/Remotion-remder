@@ -54,7 +54,7 @@ export const LAMPS_F: number[] = [-38.25, -29.25, -20.25, -11.25, -2.25, 6.75, 1
 export const CLOCK: V3 = [10.6, 0, 7.75];
 export const HYDRANTS: V3[] = [[-11.6, 0, 7.6], [-18.6, 0, 7.6], [20.5, 0, 7.6], [-8.6, 0, 18.75], [12.4, 0, 18.75]];
 export const MAILBOX: V3 = [-12.5, 0, 7.55];
-export const BINS: V3[] = [[13.1, 0, 7.6], [-27.6, 0, 7.6], [2.6, 0, 18.75], [-23.5, 0, 18.75]];
+export const BINS: V3[] = [[16.6, 0, 7.6], [-27.6, 0, 7.6], [2.6, 0, 18.75], [-23.5, 0, 18.75]];
 /** far-side parked cars (static) */
 export const FAR_CARS: {x: number; col: string}[] = [-36, -30.5, -19.5, -14, -3, 2.5, 8, 19, 24.5, 35.5].map((x, i) => ({x, col: ['#5a3a5a', '#2f4f6a', '#c9a24a', '#3f6a4a', '#7a2f2a', '#2b2a33', '#a8443a', '#2f4f6a', '#3f6a4a', '#c9a24a'][i]}));
 /** near-side parked cars outside the four story spaces (x of space centres) */

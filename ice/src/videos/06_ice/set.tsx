@@ -1,10 +1,12 @@
-// Set for 06_ice: land / frozen lake / open sea / tropical island swap per beat + custom ice props.
+// Set for 06_ice: full 3D worlds per beat (Boston Town / Frozen Lake / Open Sea / Sawmill Yard / Tropical Island).
 import React from 'react';
 import * as THREE from 'three';
 import type {Tod} from '../../engine/look/look';
+import {Town, StreetClock} from '../../engine/kits/downtown/town';
+import {Car} from '../../engine/kits/downtown/street';
 import {
-  useIceMats, Ground, FrozenLake, Waves, Ship, Island, IceBlock,
-  Newspaper, SceneCard, Coins, ColdDrink, type IceMats,
+  useIceMats, FrozenLake, Waves, Ship, Island, IceBlock,
+  Newspaper, Prison, SawmillYard, Coins, ColdDrink, type IceMats,
 } from './props';
 import type {Stage} from './stage';
 
@@ -17,15 +19,21 @@ export const useSetData = () => useIceMats();
 
 type P = {d: IceMats; f: number; st: Stage; cam: THREE.Vector3; vel: (THREE.Vector3 | null)[]; tod: Tod};
 
-export const SetBefore: React.FC<P> = ({d, f, st}) => (
+export const SetBefore: React.FC<P> = ({d, f, st, tod}) => (
   <>
-    {!st.lake && !st.waves && !st.island && <Ground m={d} kind={st.ground} />}
-    {st.lake && <FrozenLake m={d} f={f} />}
-    {st.waves && <Waves m={d} f={f} />}
-    {st.island && <Island m={d} f={f} />}
+    {st.env === 'town' && (
+      <>
+        <Town tod={tod} />
+        <StreetClock hours={st.clock} />
+        {st.cars.map((c, i) => <Car key={i} c={c} />)}
+      </>
+    )}
+    {st.env === 'lake' && <FrozenLake m={d} f={f} tod={tod} />}
+    {st.env === 'sea' && <Waves m={d} f={f} tod={tod} />}
+    {st.env === 'sawmill' && <SawmillYard m={d} f={f} />}
+    {st.env === 'island' && <Island m={d} f={f} showTable={st.drinks.length > 0} />}
     {st.ships.map((s, i) => <Ship key={i} m={d} p={s.p} ry={s.ry} f={f} cargo={s.cargo} wrapped={s.wrapped} sc={s.sc} />)}
-    {st.mill && <SceneCard m={d} kind="sawmill" p={st.mill} />}
-    {st.prison && <SceneCard m={d} kind="prison" p={st.prison} />}
+    {st.prison && <Prison m={d} p={st.prison} />}
     {st.news && <Newspaper m={d} p={st.news.p} ry={st.news.ry} sc={st.news.sc} />}
   </>
 );
