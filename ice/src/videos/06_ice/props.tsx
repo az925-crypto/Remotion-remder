@@ -1,5 +1,7 @@
-// Upgraded full-3D environments & hero props for 06_ice (Frederic Tudor — Raja Es).
-// Every non-city beat includes a painted toon sky dome + 3D horizon/trees/structures so no scene is ever an empty floor.
+// Upgraded high-detail 3D worlds & hero props for 06_ice (Frederic Tudor — Raja Es).
+// Rich curved 1800s clipper ship (ExtrudeGeometry hull + billowing sails + rigging + barrels)
+// and vibrant Caribbean tropical harbor island (textured beach y=0, wooden pier, colonial cottages,
+// curved palm trees with arched fronds, lush jungle hills, thatched tiki ice bar).
 import React, {useMemo} from 'react';
 import * as THREE from 'three';
 import {LOOK_RAMP as ramp, LOOK_SKY, lookToon, type Tod} from '../../engine/look/look';
@@ -35,8 +37,8 @@ const skyTex = (tod: Tod) => {
   }
   let s = 17;
   const rnd = () => ((s = (s * 16807 + 11) % 2147483647) / 2147483647);
-  for (let i = 0; i < 18; i++) {
-    const x = rnd() * 2048, y = 45 + rnd() * 190, sc = 0.65 + rnd() * 1.1;
+  for (let i = 0; i < 20; i++) {
+    const x = rnd() * 2048, y = 45 + rnd() * 185, sc = 0.65 + rnd() * 1.15;
     g.fillStyle = SK.cloud;
     for (let k = 0; k < 5; k++) {
       g.beginPath();
@@ -46,6 +48,87 @@ const skyTex = (tod: Tod) => {
     g.fillStyle = SK.cloudShade;
     g.fillRect(x - 36 * sc, y + 8 * sc, 210 * sc, 9 * sc);
   }
+  return tex(c, true);
+};
+
+const waterTex = () => {
+  const c = cv(512, 512), g = c.getContext('2d')!;
+  const gr = g.createLinearGradient(0, 0, 0, 512);
+  gr.addColorStop(0, '#1e6c8c');
+  gr.addColorStop(0.5, '#2b86a8');
+  gr.addColorStop(1, '#1e6c8c');
+  g.fillStyle = gr;
+  g.fillRect(0, 0, 512, 512);
+  let s = 41;
+  const rnd = () => ((s = (s * 16807 + 13) % 2147483647) / 2147483647);
+  for (let i = 0; i < 65; i++) {
+    const x = rnd() * 512, y = rnd() * 512, w = 45 + rnd() * 95;
+    g.fillStyle = i % 3 === 0 ? 'rgba(220,248,255,0.22)' : 'rgba(14,68,94,0.25)';
+    g.beginPath();
+    g.ellipse(x, y, w * 0.5, 4 + rnd() * 5, 0, 0, Math.PI * 2);
+    g.fill();
+  }
+  const t = tex(c, true);
+  t.repeat.set(16, 16);
+  return t;
+};
+
+const sandTex = () => {
+  const c = cv(512, 512), g = c.getContext('2d')!;
+  g.fillStyle = '#ebd098';
+  g.fillRect(0, 0, 512, 512);
+  let s = 73;
+  const rnd = () => ((s = (s * 16807 + 17) % 2147483647) / 2147483647);
+  // Subtle wind-swept sand ripples
+  g.strokeStyle = 'rgba(186,142,84,0.26)';
+  g.lineWidth = 5;
+  for (let y = 16; y < 512; y += 32) {
+    g.beginPath();
+    g.moveTo(0, y);
+    for (let x = 0; x <= 512; x += 64) g.quadraticCurveTo(x + 32, y + ((x / 64) % 2 ? 7 : -7), x + 64, y);
+    g.stroke();
+  }
+  // Tiny warm pebbles & sand grain
+  for (let i = 0; i < 320; i++) {
+    g.fillStyle = i % 3 === 0 ? 'rgba(255,248,224,0.45)' : 'rgba(154,114,64,0.28)';
+    g.beginPath();
+    g.arc(rnd() * 512, rnd() * 512, 1.5 + rnd() * 3, 0, Math.PI * 2);
+    g.fill();
+  }
+  const t = tex(c, true);
+  t.repeat.set(4, 4);
+  return t;
+};
+
+const thatchTex = () => {
+  const c = cv(256, 256), g = c.getContext('2d')!;
+  g.fillStyle = '#c89b54';
+  g.fillRect(0, 0, 256, 256);
+  for (let y = 0; y < 256; y += 18) {
+    g.fillStyle = (y / 18) % 2 ? '#b3843e' : '#d6aa62';
+    g.fillRect(0, y, 256, 16);
+    g.strokeStyle = '#7a5222';
+    g.lineWidth = 2;
+    for (let x = 4; x < 256; x += 12) {
+      g.beginPath();
+      g.moveTo(x + ((y / 18) % 2) * 5, y);
+      g.lineTo(x + ((y / 18) % 2) * 5 + 3, y + 18);
+      g.stroke();
+    }
+  }
+  const t = tex(c, true);
+  t.repeat.set(3, 2);
+  return t;
+};
+
+const awningTex = () => {
+  const c = cv(256, 128), g = c.getContext('2d')!;
+  for (let i = 0; i < 8; i++) {
+    g.fillStyle = i % 2 ? '#fbf2dc' : '#2f7e7a';
+    g.fillRect(i * 32, 0, 32, 128);
+  }
+  g.fillStyle = 'rgba(0,0,0,0.14)';
+  g.fillRect(0, 108, 256, 20);
   return tex(c, true);
 };
 
@@ -88,13 +171,27 @@ const newsTex = () => {
   return tex(c);
 };
 
-const sailTex = () => {
+const sailTex = (withLogo: boolean) => {
   const c = cv(512, 512), g = c.getContext('2d')!;
-  g.fillStyle = '#f6efdb'; g.fillRect(0, 0, 512, 512);
-  g.strokeStyle = '#8a5a32'; g.lineWidth = 10; g.strokeRect(10, 10, 492, 492);
-  g.fillStyle = '#2f6f73'; g.textAlign = 'center'; g.font = `900 84px ${FONT}`; g.fillText('TUDOR', 256, 200);
-  g.fillStyle = '#b2391f'; g.font = `900 74px ${FONT}`; g.fillText('ICE CO.', 256, 290);
-  g.fillStyle = INK; g.font = `900 28px ${FONT}`; g.fillText('BOSTON — KARIBIA', 256, 365);
+  const gr = g.createLinearGradient(0, 0, 0, 512);
+  gr.addColorStop(0, '#fbf5e4');
+  gr.addColorStop(0.55, '#f2e6cb');
+  gr.addColorStop(1, '#dfd0b0');
+  g.fillStyle = gr;
+  g.fillRect(0, 0, 512, 512);
+  // Stitched canvas vertical seams & reefing bands
+  g.strokeStyle = 'rgba(138,104,68,0.28)';
+  g.lineWidth = 3;
+  for (let x = 64; x < 512; x += 64) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, 512); g.stroke(); }
+  for (const y of [130, 385]) { g.beginPath(); g.moveTo(0, y); g.lineTo(512, y); g.stroke(); }
+  // Rope-hemmed border
+  g.strokeStyle = '#8a5a32'; g.lineWidth = 12; g.strokeRect(8, 8, 496, 496);
+  g.strokeStyle = INK; g.lineWidth = 3; g.strokeRect(18, 18, 476, 476);
+  if (withLogo) {
+    g.fillStyle = '#245d66'; g.textAlign = 'center'; g.font = `900 84px ${FONT}`; g.fillText('TUDOR', 256, 200);
+    g.fillStyle = '#b2391f'; g.font = `900 72px ${FONT}`; g.fillText('ICE CO.', 256, 286);
+    g.fillStyle = INK; g.font = `900 28px ${FONT}`; g.fillText('BOSTON — KARIBIA', 256, 355);
+  }
   return tex(c);
 };
 
@@ -117,18 +214,101 @@ const coinTex = () => {
   return tex(c);
 };
 
-// ---------- shared geometry / materials ----------
+// ---------- custom curved 3D geometries (built once) ----------
 const box = new THREE.BoxGeometry(1, 1, 1);
 const cyl = new THREE.CylinderGeometry(1, 1, 1, 16);
-const sph = new THREE.SphereGeometry(1, 12, 9);
+const sph = new THREE.SphereGeometry(1, 14, 10);
 const plane = new THREE.PlaneGeometry(1, 1);
 const circ = new THREE.CircleGeometry(1, 24);
 const cone = new THREE.ConeGeometry(1, 1, 10);
+
+/** Curved 1800s clipper ship hull profile extruded across beam (deck top sits flat at y = 0.0) */
+const shipHullGeo = (() => {
+  const sh = new THREE.Shape();
+  // x = length (-3.3 stern .. +3.7 pointed prow), y = height (-1.05 keel .. +0.35 bulwark/quarterdeck)
+  sh.moveTo(-2.7, -1.02);
+  sh.lineTo(2.4, -1.02);
+  sh.quadraticCurveTo(3.35, -0.82, 3.85, 0.22); // sweeping clipper bow!
+  sh.lineTo(3.55, 0.26);
+  sh.lineTo(2.75, 0.02); // main deck level
+  sh.lineTo(-2.15, 0.02);
+  sh.lineTo(-2.3, 0.34); // raised quarterdeck stern!
+  sh.lineTo(-3.25, 0.38);
+  sh.quadraticCurveTo(-3.35, -0.45, -2.7, -1.02);
+  sh.closePath();
+  const g = new THREE.ExtrudeGeometry(sh, {
+    depth: 2.38,
+    bevelEnabled: true,
+    bevelThickness: 0.12,
+    bevelSize: 0.09,
+    bevelSegments: 3,
+    curveSegments: 10,
+  });
+  g.translate(0, 0, -1.19);
+  g.computeVertexNormals();
+  return g;
+})();
+
+/** Billowing wind-filled curved square sail (bulges gently toward +z) */
+const makeBillowSail = (w: number, h: number, bulge: number) => {
+  const g = new THREE.PlaneGeometry(w, h, 14, 10);
+  const pos = g.attributes.position;
+  for (let i = 0; i < pos.count; i++) {
+    const x = pos.getX(i), y = pos.getY(i);
+    const u = (x / w) + 0.5;
+    const v = (y / h) + 0.5;
+    const z = Math.sin(u * Math.PI) * Math.sin(v * Math.PI) * bulge;
+    pos.setZ(i, z);
+  }
+  g.computeVertexNormals();
+  return g;
+};
+const mainSailGeo = makeBillowSail(3.15, 2.35, 0.34);
+const topSailGeo = makeBillowSail(2.25, 1.25, 0.22);
+
+/** Curved triangular jib / headsail reaching to the bowsprit */
+const jibSailGeo = (() => {
+  const sh = new THREE.Shape();
+  sh.moveTo(0, 0);
+  sh.lineTo(2.45, -0.35);
+  sh.quadraticCurveTo(1.2, 1.25, 0, 2.75);
+  sh.closePath();
+  return new THREE.ShapeGeometry(sh, 10);
+})();
+
+/** Arched, drooping palm frond geometry (base at origin, curves outward along +x and droops down) */
+const palmFrondGeo = (() => {
+  const g = new THREE.PlaneGeometry(1.75, 0.46, 10, 2);
+  g.translate(0.875, 0, 0);
+  const pos = g.attributes.position;
+  for (let i = 0; i < pos.count; i++) {
+    const x = pos.getX(i), y = pos.getY(i);
+    const t = x / 1.75; // 0 at trunk .. 1 at tip
+    const taper = Math.sin(Math.pow(t, 0.72) * Math.PI) * 1.15;
+    const droop = Math.sin(t * Math.PI * 0.75) * 0.32 - t * t * 0.62;
+    pos.setY(i, y * taper);
+    pos.setZ(i, droop);
+  }
+  g.rotateX(-Math.PI / 2);
+  g.computeVertexNormals();
+  return g;
+})();
+
+const tubeBetween = (a: V3, b: V3, r: number, mat: THREE.Material) => {
+  const va = new THREE.Vector3(...a), vb = new THREE.Vector3(...b);
+  const d = vb.clone().sub(va), len = d.length();
+  const q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize());
+  return <mesh geometry={cyl} material={mat} position={va.clone().lerp(vb, 0.5)} quaternion={q} scale={[r, len, r]} />;
+};
 
 function useIceMats() {
   return useMemo(() => {
     const planks = drawWood('#9e6f40', {planks: 6, seed: 11});
     planks.repeat.set(10, 10);
+    const deckWood = drawWood('#b5844e', {planks: 8, seed: 33});
+    deckWood.repeat.set(3, 2);
+    const hullWood = drawWood('#5d2e18', {planks: 6, seed: 47});
+    hullWood.repeat.set(2, 1);
     const barnWall = drawWood('#7d4928', {planks: 8, vertical: true, seed: 23});
     barnWall.repeat.set(4, 1);
     const skyDay = skyTex('day'); skyDay.repeat.set(2, 1);
@@ -145,23 +325,42 @@ function useIceMats() {
       mtn: lookToon({color: '#7f9bb2'}),
       pine: lookToon({color: '#2b5944'}),
       pineLight: lookToon({color: '#3a7054'}),
-      water: lookToon({color: '#266d8c', emissive: '#062638'}),
-      waterLight: lookToon({color: '#4ea3c2', emissive: '#0a3348'}),
+      jungle: lookToon({color: '#2f6d46'}),
+      jungleLight: lookToon({color: '#478b56'}),
+      water: lookToon({map: waterTex()}),
+      waterLagoon: lookToon({color: '#34a2b5', emissive: '#083a48'}),
+      waterLight: lookToon({color: '#6ec4d8', emissive: '#0f3d4d'}),
+      foam: lookToon({color: '#edf9fc'}),
       saw: new THREE.MeshToonMaterial({gradientMap: ramp, map: sawTex(), side: THREE.DoubleSide}),
       wood: lookToon({color: '#7a4526'}),
+      hull: lookToon({map: hullWood}),
+      deck: lookToon({map: deckWood}),
       woodFloor: lookToon({map: planks}),
       barnWall: lookToon({map: barnWall}),
+      cream: lookToon({color: '#f5ebd2'}),
+      coral: lookToon({color: '#e59a74'}),
+      mint: lookToon({color: '#92c7b8'}),
+      terracotta: lookToon({color: '#b84b2e'}),
+      thatch: lookToon({map: thatchTex()}),
+      awning: lookToon({map: awningTex(), side: THREE.DoubleSide}),
       stone: lookToon({color: '#4b4e59'}),
       dark: lookToon({color: '#2a222c'}),
+      rope: lookToon({color: '#c8a670'}),
       metal: lookToon({color: '#6b7480'}),
-      sand: lookToon({color: '#e5c68a'}),
-      palm: lookToon({color: '#3a8652'}),
-      red: lookToon({color: '#b82a24'}),
+      sand: lookToon({map: sandTex()}),
+      palm: lookToon({color: '#3a8652', side: THREE.DoubleSide}),
+      palmLight: lookToon({color: '#52a360', side: THREE.DoubleSide}),
+      trunk: lookToon({color: '#8b5e38'}),
+      red: lookToon({color: '#c83424', side: THREE.DoubleSide}),
       gold: lookToon({color: '#e5b23a', emissive: '#3a2406'}),
-      sail: new THREE.MeshToonMaterial({gradientMap: ramp, map: sailTex(), side: THREE.DoubleSide}),
+      lantern: new THREE.MeshBasicMaterial({color: new THREE.Color(1.9, 1.5, 0.8)}),
+      sail: new THREE.MeshToonMaterial({gradientMap: ramp, map: sailTex(true), side: THREE.DoubleSide}),
+      sailPlain: new THREE.MeshToonMaterial({gradientMap: ramp, map: sailTex(false), side: THREE.DoubleSide}),
       news: new THREE.MeshToonMaterial({gradientMap: ramp, map: newsTex(), side: THREE.DoubleSide}),
       prisonSign: new THREE.MeshToonMaterial({gradientMap: ramp, map: bannerTex('PENJARA UTANG', 'BANGKRUT · 1820', '#2a222c', '#f6d86c', '#c83424'), side: THREE.DoubleSide}),
       millSign: new THREE.MeshToonMaterial({gradientMap: ramp, map: bannerTex('PABRIK KAYU', 'SERBUK GERGAJI GRATIS!', '#5a321a', '#fbf3e0', '#f2c23a'), side: THREE.DoubleSide}),
+      harborSign: new THREE.MeshToonMaterial({gradientMap: ramp, map: bannerTex('MARTINIQUE', 'PELABUHAN KARIBIA · 1806', '#265c5e', '#fbf3e0', '#f2c23a'), side: THREE.DoubleSide}),
+      barSign: new THREE.MeshToonMaterial({gradientMap: ramp, map: bannerTex('ES DINGIN!', 'SEGAR · PERTAMA DI KARIBIA', '#b83824', '#fbf3e0', '#f2c23a'), side: THREE.DoubleSide}),
       coin: new THREE.MeshBasicMaterial({map: coinTex(), transparent: true, alphaTest: 0.5, side: THREE.DoubleSide}),
       glass: new THREE.MeshBasicMaterial({color: '#dff4ff', transparent: true, opacity: 0.45, depthWrite: false, side: THREE.DoubleSide}),
       blob: new THREE.MeshBasicMaterial({color: '#000', transparent: true, opacity: 0.26, depthWrite: false}),
@@ -191,6 +390,35 @@ const PineTree: React.FC<{m: IceMats; p: V3; sc?: number}> = ({m, p, sc = 1}) =>
     <mesh geometry={cone} material={m.snow} position={[0, 3.25, 0]} scale={[0.42, 0.7, 0.42]} />
   </group>
 );
+
+/** Lush curved segmented Caribbean palm tree with coconuts & 7 swaying arched fronds */
+const CurvedPalm: React.FC<{m: IceMats; p: V3; sc?: number; bend?: number; f?: number}> = ({m, p, sc = 1, bend = 1, f = 0}) => {
+  const sway = Math.sin(f * 0.04 + p[0]) * 0.045;
+  return (
+    <group position={p} scale={sc}>
+      {/* 4 tapered angled trunk segments forming a graceful natural curve */}
+      <mesh geometry={cyl} material={m.trunk} position={[0.04 * bend, 0.42, 0]} rotation={[0, 0, -0.1 * bend]} scale={[0.17, 0.88, 0.17]} castShadow />
+      <mesh geometry={cyl} material={m.trunk} position={[0.15 * bend, 1.2, 0]} rotation={[0, 0, -0.2 * bend]} scale={[0.145, 0.88, 0.145]} castShadow />
+      <mesh geometry={cyl} material={m.trunk} position={[0.33 * bend, 1.96, 0]} rotation={[0, 0, -0.26 * bend]} scale={[0.12, 0.86, 0.12]} castShadow />
+      <mesh geometry={cyl} material={m.trunk} position={[0.53 * bend, 2.66, 0]} rotation={[0, 0, -0.18 * bend]} scale={[0.095, 0.76, 0.095]} castShadow />
+      {/* Crown: coconuts + 7 arched drooping palm fronds */}
+      <group position={[0.62 * bend, 3.02, 0]} rotation={[0, 0, sway]}>
+        {[[-0.12, -0.1, 0.08], [0.12, -0.12, 0.06], [0, -0.1, -0.12]].map(([cx, cy, cz], i) => (
+          <mesh key={'c' + i} geometry={sph} material={m.wood} position={[cx, cy, cz]} scale={0.11} castShadow />
+        ))}
+        {Array.from({length: 7}, (_, k) => (
+          <mesh
+            key={'fr' + k}
+            geometry={palmFrondGeo}
+            material={k % 2 === 0 ? m.palm : m.palmLight}
+            rotation={[0.08, (k / 7) * Math.PI * 2 + 0.25, 0.14]}
+            castShadow
+          />
+        ))}
+      </group>
+    </group>
+  );
+};
 
 // ---------- 1. HERO: cut ice block (wrapped in sawdust when cover > 0) ----------
 export const IceBlock: React.FC<{m: IceMats; p: V3; sc?: number; ry?: number; cover?: number; melt?: number; f?: number}> =
@@ -222,17 +450,14 @@ export const IceBlock: React.FC<{m: IceMats; p: V3; sc?: number; ry?: number; co
 export const FrozenLake: React.FC<{m: IceMats; f: number; tod?: Tod}> = ({m, f, tod = 'day'}) => (
   <group>
     <SkyBackdrop m={m} tod={tod} />
-    {/* Outer snowy shoreline & ice lake */}
     <mesh geometry={plane} material={m.snow} rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.05, 0]} scale={[180, 180, 1]} receiveShadow />
     <mesh geometry={plane} material={m.ice} rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.01, 6.2]} scale={[26, 14, 1]} receiveShadow />
-    {/* Distant snow-capped mountains */}
     {[[-14, -18, 9, 12], [-4, -22, 12, 15], [7, -20, 10, 13], [17, -17, 9, 11]].map(([x, z, r, h], i) => (
       <group key={'mt' + i} position={[x, 0, z]}>
         <mesh geometry={cone} material={m.mtn} position={[0, h * 0.5, 0]} scale={[r, h, r]} />
         <mesh geometry={cone} material={m.snow} position={[0, h * 0.82, 0]} scale={[r * 0.36, h * 0.36, r * 0.36]} />
       </group>
     ))}
-    {/* Ring of pine trees along the lake shore */}
     {[
       [-10, -2.5, 1.3], [-7.2, -1.8, 1.15], [-4.5, -2.8, 1.35], [-1.5, -2.2, 1.1],
       [1.8, -2.6, 1.25], [4.6, -1.6, 1.15], [7.5, -2.2, 1.3], [10.2, -1.5, 1.2],
@@ -240,96 +465,229 @@ export const FrozenLake: React.FC<{m: IceMats; f: number; tod?: Tod}> = ({m, f, 
     ].map(([x, z, s], i) => (
       <PineTree key={'pt' + i} m={m} p={[x, 0, z]} sc={s} />
     ))}
-    {/* Wooden ice-harvest shed on the far bank */}
     <group position={[-4.8, 0, 1.4]} rotation={[0, 0.25, 0]}>
       <mesh geometry={box} material={m.barnWall} position={[0, 1.3, 0]} scale={[3.4, 2.6, 2.4]} castShadow receiveShadow />
       <mesh geometry={cone} material={m.snow} position={[0, 3.15, 0]} rotation={[0, Math.PI / 4, 0]} scale={[2.9, 1.25, 2.2]} castShadow />
       <mesh geometry={box} material={m.dark} position={[0, 0.9, 1.22]} scale={[0.9, 1.8, 0.05]} />
     </group>
-    {/* Wooden pier reaching onto the lake */}
     <mesh geometry={box} material={m.wood} position={[3.8, 0.08, 3.2]} scale={[2.2, 0.16, 3.4]} castShadow receiveShadow />
-    {/* Cut ice blocks on the lake */}
     <IceBlock m={m} p={[-2.4, 0, 5.1]} sc={0.72} ry={0.2} f={f} />
     <IceBlock m={m} p={[2.6, 0, 5.0]} sc={0.72} ry={-0.18} f={f} />
   </group>
 );
 
-// ---------- 3. Full 3D Open Sea + 1800s Sailing Ship ----------
+// ---------- 3. Rich 3D Open Ocean & Detailed 1800s Clipper Sailing Ship ----------
 export const Waves: React.FC<{m: IceMats; f: number; tod?: Tod}> = ({m, f, tod = 'day'}) => (
   <group>
     <SkyBackdrop m={m} tod={tod} />
-    <mesh geometry={plane} material={m.water} rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.28, 6]} scale={[220, 220, 1]} receiveShadow />
-    {[-8, -4.5, -1.5, 1.5, 4.5, 8.5, 12].map((z, i) => (
-      <mesh key={i} geometry={box} material={i % 2 ? m.waterLight : m.water}
-        position={[Math.sin(f * 0.04 + i) * 1.4, -0.22 + (i % 2) * 0.03, z + 5]}
-        rotation={[0, 0.08 * Math.sin(f * 0.02 + i), 0]} scale={[14 + i * 2, 0.09, 0.65]} />
+    {/* Textured ocean plane */}
+    <mesh geometry={plane} material={m.water} rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.32, 6]} scale={[220, 220, 1]} receiveShadow />
+    {/* Distant hazy tropical island silhouettes on the horizon */}
+    {[[-24, -28, 12, 5.5], [22, -32, 15, 6.5]].map(([x, z, r, h], i) => (
+      <mesh key={'hi' + i} geometry={sph} material={m.mtn} position={[x, -0.4, z]} scale={[r, h, r * 0.6]} />
     ))}
+    {/* Rolling wave swells with white sea-foam crests */}
+    {[-10, -5.5, -1.8, 2.0, 5.2, 9.2, 13.5].map((z, i) => {
+      const wx = Math.sin(f * 0.045 + i * 1.1) * 1.6;
+      const wy = -0.24 + Math.cos(f * 0.05 + i) * 0.03;
+      return (
+        <group key={'wv' + i} position={[wx, wy, z + 4.5]} rotation={[0, 0.05 * Math.sin(f * 0.02 + i), 0]}>
+          <mesh geometry={cyl} material={i % 2 ? m.waterLagoon : m.waterLight} rotation={[0, 0, Math.PI / 2]} scale={[0.16, 16 + i * 2, 0.55]} />
+          <mesh geometry={box} material={m.foam} position={[0, 0.13, 0.1]} scale={[12 + i * 1.6, 0.035, 0.14]} />
+        </group>
+      );
+    })}
   </group>
 );
 
 export const Ship: React.FC<{m: IceMats; p: V3; ry?: number; f: number; cargo?: number; wrapped?: number; sc?: number}> =
   ({m, p, ry = 0, f, cargo = 1, wrapped = 0, sc = 1}) => {
   if (sc <= 0.005) return null;
-  const bob = Math.sin(f * 0.045) * 0.03;
+  const bob = Math.sin(f * 0.05 + p[0]) * 0.045;
+  const roll = Math.sin(f * 0.035 + p[0]) * 0.018;
   return (
-    <group position={[p[0], p[1] + bob, p[2]]} rotation={[0, ry, Math.sin(f * 0.03) * 0.01]} scale={sc}>
-      {/* Hull + deck at y=0 */}
-      <mesh geometry={box} material={m.wood} position={[0, -0.42, 0]} scale={[6.0, 0.9, 2.7]} castShadow />
-      <mesh geometry={box} material={m.dark} position={[0, -0.82, 0]} scale={[5.4, 0.22, 2.2]} />
-      <mesh geometry={box} material={m.woodFloor} position={[0, 0.01, 0]} scale={[6.1, 0.06, 2.8]} receiveShadow />
-      {/* Bowsprit */}
-      <mesh geometry={cyl} material={m.wood} position={[3.6, 0.45, 0]} rotation={[0, 0, -1.25]} scale={[0.06, 1.8, 0.06]} />
-      {/* Railing */}
-      {[-1.32, 1.32].map((z) => (
-        <mesh key={z} geometry={box} material={m.wood} position={[0, 0.48, z]} scale={[6.0, 0.08, 0.08]} />
+    <group position={[p[0], p[1] + bob, p[2]]} rotation={[0, ry, roll]} scale={sc}>
+      {/* Curved extruded clipper hull (planked mahogany + gold waterline trim) */}
+      <mesh geometry={shipHullGeo} material={m.hull} castShadow receiveShadow />
+      {/* Cream & gold hull trim stripe along front & back sides */}
+      {[-1.29, 1.29].map((z) => (
+        <group key={'tr' + z}>
+          <mesh geometry={box} material={m.gold} position={[0.15, -0.14, z]} scale={[5.6, 0.08, 0.05]} />
+          <mesh geometry={box} material={m.cream} position={[0.15, -0.48, z]} scale={[5.3, 0.07, 0.04]} />
+          {/* 5 brass-framed portholes along hull */}
+          {[-1.7, -0.85, 0, 0.85, 1.7].map((x, i) => (
+            <group key={'ph' + i} position={[x, -0.32, z + (z > 0 ? 0.025 : -0.025)]}>
+              <mesh geometry={circ} material={m.gold} rotation={[0, z > 0 ? 0 : Math.PI, 0]} scale={0.13} />
+              <mesh geometry={circ} material={m.lantern} position={[0, 0, z > 0 ? 0.01 : -0.01]} rotation={[0, z > 0 ? 0 : Math.PI, 0]} scale={0.08} />
+            </group>
+          ))}
+        </group>
       ))}
-      {[-2.8, -1.4, 0, 1.4, 2.8].map((x, i) => (
-        <mesh key={i} geometry={box} material={m.dark} position={[x, 0.25, 1.32]} scale={[0.07, 0.48, 0.07]} />
+      {/* Planked flat main deck (top at y = 0.00 so crew feet stand cleanly!) */}
+      <mesh geometry={box} material={m.deck} position={[0.25, -0.02, 0]} scale={[5.1, 0.06, 2.34]} receiveShadow />
+      {/* Raised stern captain's cabin & glowing stern lantern */}
+      <mesh geometry={box} material={m.hull} position={[-2.68, 0.42, 0]} scale={[1.1, 0.56, 2.1]} castShadow />
+      <mesh geometry={box} material={m.gold} position={[-2.68, 0.72, 0]} scale={[1.18, 0.06, 2.18]} />
+      <mesh geometry={box} material={m.lantern} position={[-3.25, 0.46, 0]} scale={[0.04, 0.28, 1.1]} />
+      <mesh geometry={sph} material={m.lantern} position={[-3.38, 0.92, 0]} scale={0.12} />
+      {/* Wooden ship steering wheel (helm) on quarterdeck */}
+      <group position={[-2.08, 0.55, 0]}>
+        <mesh geometry={cyl} material={m.wood} position={[0, -0.2, 0]} scale={[0.06, 0.45, 0.06]} />
+        <mesh geometry={cyl} material={m.gold} rotation={[0, 0, Math.PI / 2]} scale={[0.28, 0.05, 0.28]} />
+        <mesh geometry={cyl} material={m.dark} rotation={[0, 0, Math.PI / 2]} scale={[0.2, 0.06, 0.2]} />
+      </group>
+      {/* Deck wooden railings + rope lifelines */}
+      {[-1.18, 1.18].map((z) => (
+        <group key={'rl' + z}>
+          <mesh geometry={box} material={m.wood} position={[0.35, 0.44, z]} scale={[5.0, 0.07, 0.07]} />
+          <mesh geometry={box} material={m.rope} position={[0.35, 0.24, z]} scale={[5.0, 0.035, 0.035]} />
+          {[-2.0, -1.0, 0, 1.0, 2.0, 2.8].map((x, i) => (
+            <mesh key={i} geometry={box} material={m.dark} position={[x, 0.22, z]} scale={[0.07, 0.44, 0.07]} />
+          ))}
+        </group>
       ))}
-      {/* Mast + sail + red pennant */}
-      <mesh geometry={cyl} material={m.dark} position={[0, 2.4, -0.45]} scale={[0.08, 4.8, 0.08]} castShadow />
-      <mesh geometry={plane} material={m.sail} position={[0, 2.55, -0.35]} scale={[3.2, 3.1, 1]} />
-      <mesh geometry={cyl} material={m.wood} position={[0, 4.1, -0.45]} rotation={[0, 0, Math.PI / 2]} scale={[0.05, 3.4, 0.05]} />
-      <mesh geometry={plane} material={m.red} position={[0.45, 4.65, -0.45]} scale={[0.85, 0.35, 1]} />
-      {/* Ice cargo */}
-      {cargo > 0 && [[-1.15, 0.95], [0, 1.05], [1.15, 0.95]].map(([x, s], i) => (
-        <IceBlock key={i} m={m} p={[x, 0.05, -0.55]} sc={s * 0.65} ry={i * 0.15} cover={wrapped} f={f} />
+      {/* Angled bowsprit spar jutting past the pointed bow */}
+      {tubeBetween([2.7, 0.1, 0], [5.1, 0.98, 0], 0.065, m.wood)}
+      {/* Hanging iron anchor at bow */}
+      <mesh geometry={box} material={m.dark} position={[2.85, -0.25, 1.24]} scale={[0.08, 0.55, 0.08]} />
+      <mesh geometry={box} material={m.dark} position={[2.85, -0.48, 1.24]} scale={[0.42, 0.08, 0.08]} />
+      {/* White bow wake foam curling at waterline */}
+      <mesh geometry={circ} material={m.foam} rotation={[-Math.PI / 2, 0, 0]} position={[3.2, -0.28, 0]} scale={[1.25, 1.55, 1]} />
+      <mesh geometry={circ} material={m.foam} rotation={[-Math.PI / 2, 0, 0]} position={[-2.9, -0.28, 0]} scale={[1.4, 1.1, 1]} />
+
+      {/* Tall tapered main mast + crow's nest + yardarms */}
+      <mesh geometry={cyl} material={m.wood} position={[0, 2.65, -0.52]} scale={[0.1, 5.3, 0.1]} castShadow />
+      {/* Crow's nest lookout basket */}
+      <mesh geometry={cyl} material={m.hull} position={[0, 3.65, -0.52]} scale={[0.34, 0.34, 0.34]} castShadow />
+      <mesh geometry={cyl} material={m.gold} position={[0, 3.82, -0.52]} scale={[0.36, 0.05, 0.36]} />
+      {/* Yardarms (main + topsail) */}
+      <mesh geometry={cyl} material={m.wood} position={[0, 3.22, -0.44]} rotation={[0, 0, Math.PI / 2]} scale={[0.06, 3.55, 0.06]} castShadow />
+      <mesh geometry={cyl} material={m.wood} position={[0, 0.85, -0.44]} rotation={[0, 0, Math.PI / 2]} scale={[0.05, 3.35, 0.05]} />
+      <mesh geometry={cyl} material={m.wood} position={[0, 4.78, -0.44]} rotation={[0, 0, Math.PI / 2]} scale={[0.045, 2.55, 0.045]} castShadow />
+
+      {/* Billowing curved main sail ("TUDOR ICE CO.") + upper topsail + triangular jib */}
+      <mesh geometry={mainSailGeo} material={m.sail} position={[0, 2.04, -0.38]} castShadow />
+      <mesh geometry={topSailGeo} material={m.sailPlain} position={[0, 4.16, -0.38]} castShadow />
+      <mesh geometry={jibSailGeo} material={m.sailPlain} position={[2.25, 1.2, -0.2]} rotation={[0, 0.12, 0]} castShadow />
+
+      {/* Rigging shrouds & forestay cables */}
+      {tubeBetween([0, 5.1, -0.52], [4.95, 0.94, 0], 0.02, m.dark)}
+      {tubeBetween([0, 4.7, -0.52], [-2.9, 0.68, 0], 0.02, m.dark)}
+      {tubeBetween([0, 3.6, -0.52], [-1.75, 0.44, 1.15], 0.018, m.dark)}
+      {tubeBetween([0, 3.6, -0.52], [1.75, 0.44, 1.15], 0.018, m.dark)}
+
+      {/* Fluttering red pennant flag at masthead */}
+      <mesh geometry={plane} material={m.red} position={[0.55, 5.2, -0.52]} rotation={[0, Math.sin(f * 0.16) * 0.18, 0]} scale={[1.05, 0.34, 1]} />
+
+      {/* Cargo barrels + ice blocks strapped on deck */}
+      {[-2.35, 2.35].map((bx, i) => (
+        <group key={'br' + i} position={[bx, 0.28, -0.62]}>
+          <mesh geometry={cyl} material={m.wood} scale={[0.25, 0.55, 0.25]} castShadow />
+          <mesh geometry={cyl} material={m.dark} position={[0, 0.14, 0]} scale={[0.265, 0.04, 0.265]} />
+          <mesh geometry={cyl} material={m.dark} position={[0, -0.14, 0]} scale={[0.265, 0.04, 0.265]} />
+        </group>
+      ))}
+      {cargo > 0 && [[-1.05, 0.92], [0, 1.05], [1.05, 0.92]].map(([x, s], i) => (
+        <IceBlock key={i} m={m} p={[x, 0.03, -0.45]} sc={s * 0.64} ry={i * 0.15} cover={wrapped} f={f} />
       ))}
     </group>
   );
 };
 
-// ---------- 4. Full 3D Tropical Island (FLAT TOP at y=0 so characters NEVER sink!) ----------
+// ---------- 4. Rich 3D Tropical Caribbean Harbor Island (FLAT beach y = 0.00!) ----------
+const CaribbeanCottage: React.FC<{m: IceMats; p: V3; ry?: number; wall: THREE.Material; sc?: number}> = ({m, p, ry = 0, wall, sc = 1}) => (
+  <group position={p} rotation={[0, ry, 0]} scale={sc}>
+    <mesh geometry={box} material={wall} position={[0, 1.15, 0]} scale={[2.6, 2.3, 2.0]} castShadow receiveShadow />
+    <mesh geometry={box} material={m.cream} position={[0, 0.22, 0.04]} scale={[2.68, 0.44, 2.04]} />
+    {/* Pitched terracotta/thatch roof */}
+    <mesh geometry={cone} material={m.terracotta} position={[0, 2.85, 0]} rotation={[0, Math.PI / 4, 0]} scale={[2.3, 1.25, 1.85]} castShadow />
+    {/* Door + shuttered windows */}
+    <mesh geometry={box} material={m.wood} position={[0, 0.85, 1.02]} scale={[0.65, 1.55, 0.06]} />
+    {[-0.82, 0.82].map((wx) => (
+      <group key={wx} position={[wx, 1.35, 1.02]}>
+        <mesh geometry={box} material={m.lantern} scale={[0.42, 0.55, 0.04]} />
+        <mesh geometry={box} material={m.wood} position={[-0.26, 0, 0.02]} scale={[0.12, 0.58, 0.04]} />
+        <mesh geometry={box} material={m.wood} position={[0.26, 0, 0.02]} scale={[0.12, 0.58, 0.04]} />
+      </group>
+    ))}
+    {/* Striped colonial shade awning */}
+    <mesh geometry={plane} material={m.awning} position={[0, 1.88, 1.35]} rotation={[-0.95, 0, 0]} scale={[2.55, 0.95, 1]} castShadow />
+  </group>
+);
+
 export const Island: React.FC<{m: IceMats; f: number; showTable?: boolean}> = ({m, f, showTable = false}) => (
   <group>
     <SkyBackdrop m={m} tod="golden" />
-    <mesh geometry={plane} material={m.water} rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.26, 6]} scale={[220, 220, 1]} receiveShadow />
-    {/* Flat-topped sandy island cylinder: center y=-0.20, height=0.40 => TOP SURFACE IS EXACTLY y=0.00! */}
-    <mesh geometry={cyl} material={m.sand} position={[0, -0.2, 6.2]} scale={[7.2, 0.4, 5.2]} receiveShadow />
-    {/* Outer shallow water ring */}
-    <mesh geometry={circ} material={m.waterLight} rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.24, 6.2]} scale={[9.0, 6.6, 1]} />
-    {/* Lush 3D palm trees around the back of the beach */}
-    {[[-4.4, 3.6, 1.15], [-2.2, 2.8, 1.0], [2.4, 2.9, 1.1], [4.6, 3.8, 1.2], [5.4, 6.8, 0.95]].map(([x, z, s], i) => (
-      <group key={i} position={[x, 0, z]} scale={s}>
-        <mesh geometry={cyl} material={m.wood} position={[0, 1.3, 0]} rotation={[0, 0, i % 2 ? 0.14 : -0.14]} scale={[0.13, 2.6, 0.13]} castShadow />
-        {[0, 1, 2, 3, 4, 5].map((k) => (
-          <mesh key={k} geometry={cone} material={m.palm}
-            position={[Math.cos(k * 1.05) * 0.65, 2.6, Math.sin(k * 1.05) * 0.65]}
-            rotation={[Math.sin(k * 1.05) * 0.85, 0, -Math.cos(k * 1.05) * 0.85]}
-            scale={[0.32, 1.35, 0.12]} castShadow />
-        ))}
-      </group>
-    ))}
-    {/* Wooden beach table for ColdDrinks during [taste] */}
+    {/* Textured turquoise Caribbean sea */}
+    <mesh geometry={plane} material={m.water} rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.28, 6]} scale={[220, 220, 1]} receiveShadow />
+    {/* Translucent shallow turquoise lagoon + white animated surf foam ring */}
+    <mesh geometry={circ} material={m.waterLagoon} rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.24, 5.4]} scale={[12.5, 9.2, 1]} />
+    <mesh geometry={circ} material={m.foam} rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.22, 5.6]} scale={[8.8 + Math.sin(f * 0.06) * 0.18, 6.2 + Math.sin(f * 0.06) * 0.12, 1]} />
+
+    {/* FLAT-TOP textured golden sand beach (center y=-0.20, height=0.40 => TOP SURFACE IS EXACTLY y=0.00!) */}
+    <mesh geometry={cyl} material={m.sand} position={[0, -0.2, 5.6]} scale={[8.2, 0.4, 5.8]} receiveShadow />
+    {/* Secondary lower sandbar to the right */}
+    <mesh geometry={cyl} material={m.sand} position={[6.2, -0.24, 3.8]} scale={[4.4, 0.34, 3.6]} receiveShadow />
+
+    {/* Lush stepped green jungle hills rising behind the beach (z = -12..-1) */}
+    <mesh geometry={sph} material={m.jungle} position={[-6.5, -0.6, -7.5]} scale={[9.5, 5.2, 6.5]} />
+    <mesh geometry={sph} material={m.jungleLight} position={[3.2, -0.5, -9.0]} scale={[11.5, 6.8, 7.2]} />
+    <mesh geometry={sph} material={m.jungle} position={[11.0, -0.6, -6.5]} scale={[8.5, 4.8, 6.0]} />
+    {/* Low grassy coastal bush mound behind cottages */}
+    <mesh geometry={sph} material={m.jungleLight} position={[0.8, -0.1, -0.6]} scale={[5.6, 1.3, 2.8]} />
+
+    {/* Wooden Caribbean Harbor Pier on the left (where Tudor's ship docks!) */}
+    <group position={[-4.2, 0, 3.8]}>
+      <mesh geometry={box} material={m.deck} position={[0, 0.06, 0]} scale={[4.2, 0.14, 1.65]} castShadow receiveShadow />
+      {[-1.8, -0.6, 0.6, 1.8].map((px) =>
+        [-0.72, 0.72].map((pz) => (
+          <mesh key={`${px}_${pz}`} geometry={cyl} material={m.wood} position={[px, -0.2, pz]} scale={[0.11, 0.95, 0.11]} castShadow />
+        ))
+      )}
+      {/* Harbor crates & barrels on pier */}
+      <mesh geometry={box} material={m.saw} position={[-1.4, 0.38, -0.35]} scale={[0.55, 0.5, 0.55]} castShadow />
+      <mesh geometry={cyl} material={m.wood} position={[-0.75, 0.36, -0.38]} scale={[0.24, 0.5, 0.24]} castShadow />
+    </group>
+
+    {/* Colorful 1800s Caribbean colonial cottages + harbor welcome sign */}
+    <CaribbeanCottage m={m} p={[3.8, 0, 1.8]} ry={-0.25} wall={m.coral} sc={0.95} />
+    <CaribbeanCottage m={m} p={[0.4, 0, 1.2]} ry={0.08} wall={m.mint} sc={0.85} />
+    <group position={[-1.8, 0, 2.2]} rotation={[0, 0.22, 0]}>
+      <mesh geometry={cyl} material={m.wood} position={[-0.85, 0.9, 0]} scale={[0.06, 1.8, 0.06]} castShadow />
+      <mesh geometry={cyl} material={m.wood} position={[0.85, 0.9, 0]} scale={[0.06, 1.8, 0.06]} castShadow />
+      <mesh geometry={box} material={m.wood} position={[0, 1.55, 0]} scale={[2.0, 0.72, 0.08]} castShadow />
+      <mesh geometry={plane} material={m.harborSign} position={[0, 1.55, 0.05]} scale={[1.88, 0.64, 1]} />
+    </group>
+
+    {/* Curved segmented palm trees with arched drooping fronds */}
+    <CurvedPalm m={m} p={[-4.6, 0, 1.9]} sc={1.18} bend={-1} f={f} />
+    <CurvedPalm m={m} p={[-2.2, 0, 0.8]} sc={1.05} bend={1} f={f} />
+    <CurvedPalm m={m} p={[2.1, 0, 1.3]} sc={1.15} bend={-0.8} f={f} />
+    <CurvedPalm m={m} p={[5.4, 0, 2.8]} sc={1.22} bend={1} f={f} />
+    <CurvedPalm m={m} p={[6.2, 0, 5.8]} sc={1.0} bend={-1} f={f} />
+
+    {/* Thatched-Roof Tiki Ice-Drink Bar for [taste] beat (counter top at y=0.78!) */}
     {showTable && (
       <group position={[0, 0, 6.35]}>
-        <mesh geometry={box} material={m.woodFloor} position={[0, 0.74, 0]} scale={[4.8, 0.08, 0.75]} castShadow receiveShadow />
-        {[-2.1, 2.1].map((x) => (
-          <mesh key={x} geometry={box} material={m.wood} position={[x, 0.36, 0]} scale={[0.12, 0.72, 0.65]} castShadow />
-        ))}
+        {/* Wooden counter & bamboo front slats */}
+        <mesh geometry={box} material={m.woodFloor} position={[0, 0.74, 0]} scale={[4.8, 0.09, 0.78]} castShadow receiveShadow />
+        <mesh geometry={box} material={m.saw} position={[0, 0.36, 0.05]} scale={[4.5, 0.72, 0.62]} castShadow receiveShadow />
+        {/* 4 corner bamboo canopy posts */}
+        {[-2.2, 2.2].map((x) =>
+          [-0.32, 0.32].map((z) => (
+            <mesh key={`bp_${x}_${z}`} geometry={cyl} material={m.rope} position={[x, 1.35, z]} scale={[0.065, 2.7, 0.065]} castShadow />
+          ))
+        )}
+        {/* Woven thatched tiki roof + colorful "ES DINGIN!" signboard */}
+        <mesh geometry={box} material={m.thatch} position={[0, 2.72, 0]} scale={[5.2, 0.32, 1.35]} castShadow />
+        <mesh geometry={box} material={m.wood} position={[0, 2.38, 0.45]} scale={[2.35, 0.68, 0.07]} castShadow />
+        <mesh geometry={plane} material={m.barSign} position={[0, 2.38, 0.5]} scale={[2.22, 0.6, 1]} />
+        {/* Side wooden ice barrel */}
+        <mesh geometry={cyl} material={m.wood} position={[-2.65, 0.35, 0]} scale={[0.32, 0.7, 0.32]} castShadow />
+        <mesh geometry={sph} material={m.iceLight} position={[-2.65, 0.72, 0]} scale={[0.26, 0.14, 0.26]} />
       </group>
     )}
-    <IceBlock m={m} p={[3.8, 0, 5.2]} sc={0.8} cover={1} f={f} />
+    <IceBlock m={m} p={[3.8, 0, 5.2]} sc={0.82} cover={1} f={f} />
   </group>
 );
 
@@ -341,6 +699,8 @@ export const ColdDrink: React.FC<{m: IceMats; p: V3; f: number}> = ({m, p, f}) =
       <mesh key={i} geometry={box} material={m.iceLight} position={[x, 0.22 + Math.sin(f * 0.05 + i) * 0.01, 0]} rotation={[0.2, i, 0.1]} scale={0.075} />
     ))}
     <mesh geometry={cyl} material={m.red} position={[0.07, 0.42, 0]} rotation={[0, 0, -0.3]} scale={[0.014, 0.42, 0.014]} />
+    {/* Cute little tropical drink umbrella */}
+    <mesh geometry={cone} material={m.gold} position={[0.13, 0.56, 0]} rotation={[0, 0, -0.3]} scale={[0.14, 0.07, 0.14]} />
   </group>
 );
 
@@ -353,15 +713,12 @@ export const Newspaper: React.FC<{m: IceMats; p: V3; ry?: number; sc?: number}> 
 
 export const Prison: React.FC<{m: IceMats; p: V3}> = ({m, p}) => (
   <group position={p}>
-    {/* Stone cell back wall */}
     <mesh geometry={box} material={m.stone} position={[0, 1.75, -0.65]} scale={[5.6, 3.5, 0.25]} castShadow receiveShadow />
-    {/* Heavy iron bars */}
     {Array.from({length: 10}, (_, i) => (
       <mesh key={i} geometry={cyl} material={m.metal} position={[-2.25 + i * 0.5, 1.45, 0.35]} scale={[0.045, 2.9, 0.045]} castShadow />
     ))}
     <mesh geometry={box} material={m.dark} position={[0, 2.85, 0.35]} scale={[5.2, 0.14, 0.14]} />
     <mesh geometry={box} material={m.dark} position={[0, 0.12, 0.35]} scale={[5.2, 0.14, 0.14]} />
-    {/* Bold overhead prison sign */}
     <mesh geometry={box} material={m.dark} position={[0, 2.75, 0.45]} scale={[2.6, 0.92, 0.08]} castShadow />
     <mesh geometry={plane} material={m.prisonSign} position={[0, 2.75, 0.5]} scale={[2.48, 0.84, 1]} />
   </group>
@@ -370,26 +727,19 @@ export const Prison: React.FC<{m: IceMats; p: V3}> = ({m, p}) => (
 export const SawmillYard: React.FC<{m: IceMats; f: number}> = ({m, f}) => (
   <group>
     <SkyBackdrop m={m} tod="day" />
-    {/* Textured wood-plank yard floor */}
     <mesh geometry={plane} material={m.woodFloor} rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.01, 6]} scale={[60, 60, 1]} receiveShadow />
-    {/* Timber sawmill barn behind the action */}
     <group position={[0, 0, 2.8]}>
       <mesh geometry={box} material={m.barnWall} position={[0, 2.2, 0]} scale={[12, 4.4, 0.35]} castShadow receiveShadow />
       <mesh geometry={box} material={m.dark} position={[0, 4.5, 0.15]} scale={[12.4, 0.3, 0.6]} />
-      {/* Overhead banner sign */}
       <mesh geometry={box} material={m.wood} position={[0, 3.35, 0.25]} scale={[4.4, 1.35, 0.1]} castShadow />
       <mesh geometry={plane} material={m.millSign} position={[0, 3.35, 0.32]} scale={[4.2, 1.25, 1]} />
-      {/* Stacked giant wooden logs */}
       {[-3.4, -2.4, -1.4, 2.2, 3.2].map((x, i) => (
         <mesh key={i} geometry={cyl} material={m.wood} position={[x, 0.42 + (i % 2) * 0.45, 0.9]} rotation={[Math.PI / 2, 0, 0]} scale={[0.32, 2.2, 0.32]} castShadow />
       ))}
-      {/* Spinning circular saw blade */}
       <mesh geometry={circ} material={m.metal} position={[0.4, 1.35, 0.85]} rotation={[0, 0, f * 0.18]} scale={0.62} />
       <mesh geometry={box} material={m.wood} position={[0.4, 0.55, 0.85]} scale={[1.8, 1.1, 0.9]} castShadow />
-      {/* Giant golden sawdust pile */}
       <mesh geometry={cone} material={m.saw} position={[-0.2, 0.55, 1.65]} scale={[1.8, 1.1, 1.3]} castShadow receiveShadow />
     </group>
-    {/* Pine trees flanking the sawmill yard */}
     <PineTree m={m} p={[-7.5, 0, 3.5]} sc={1.35} />
     <PineTree m={m} p={[7.5, 0, 3.5]} sc={1.35} />
   </group>

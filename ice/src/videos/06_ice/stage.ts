@@ -149,7 +149,7 @@ export function stage(f: number): Stage {
 
     case 'arrive': {
       env = 'island';
-      ships.push({p: [-4.2, 0, 3.2], ry: 0.35, cargo: 1, wrapped: 1, sc: 0.85});
+      ships.push({p: [-5.6, 0, 2.2], ry: 0.25, cargo: 1, wrapped: 1, sc: 0.72});
       ices.push({p: [0.9, 0, 6.1], sc: 0.88, ry: 0.1, cover: 1, melt: 0});
       P.push(
         {who: TUDOR, p: [-1.25, 0, 6.5], ...seq(lf, [[0, 'present', 'proud'], [70, 'wave', 'grin']]), gaze: 'cam'},
@@ -174,9 +174,9 @@ export function stage(f: number): Stage {
     case 'boom': {
       env = 'sea';
       ships.push(
-        {p: [-4.6, 0, 5.0], ry: 0.12, cargo: 1, wrapped: 1, sc: pop(cl(lf / 16)) * 0.85},
+        {p: [-7.2, 0, 1.8], ry: 0.14, cargo: 1, wrapped: 1, sc: pop(cl(lf / 16)) * 0.72},
         {p: [0, 0, 5.4], ry: 0, cargo: 1, wrapped: 1, sc: pop(cl((lf - 45) / 16)) * 0.95},
-        {p: [4.6, 0, 5.0], ry: -0.12, cargo: 1, wrapped: 1, sc: pop(cl((lf - 95) / 16)) * 0.85},
+        {p: [7.2, 0, 1.8], ry: -0.14, cargo: 1, wrapped: 1, sc: pop(cl((lf - 95) / 16)) * 0.72},
       );
       // Crew standing solidly on the center ship deck!
       P.push(
