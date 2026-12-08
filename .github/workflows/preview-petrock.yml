@@ -21,7 +21,7 @@ on:
         default: Preview
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   stills:
@@ -102,9 +102,14 @@ jobs:
             -filter_complex "scale=270:480,tile=4x4:padding=6:margin=6:color=0x181820" \
             out/stills/contact_sheet.jpg
 
-      - name: Upload stills & contact sheet
-        uses: actions/upload-artifact@v4
-        with:
-          name: petrock-stills-${{ github.event.inputs.look || 'full' }}-${{ github.run_number }}
-          path: petrock/out/stills
-          retention-days: 14
+      # No Actions artifacts: they share the 500 MB storage quota. Publish straight to a Release.
+      - name: Publish contact sheet to Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          LOOK: ${{ github.event.inputs.look || 'full' }}
+          COMP: ${{ github.event.inputs.composition || 'Preview' }}
+        run: |
+          TAG="petrock-preview-${LOOK}-${COMP}-run-${GITHUB_RUN_NUMBER}"
+          gh release create "$TAG" petrock/out/stills/contact_sheet.jpg \
+            --title "Pet Rock preview stills (${LOOK} / ${COMP}, run #${GITHUB_RUN_NUMBER})" \
+            --notes "16-beat contact sheet, 4x4. Individual stills are inside the workflow run log/artifacts-free build."

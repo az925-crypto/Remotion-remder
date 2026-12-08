@@ -43,9 +43,17 @@ jobs:
         run: npm ci
       - working-directory: petrock
         run: npx tsx --tsconfig src/videos/07_petrock/tsconfig.json src/engine/check/gates.ts
+      - name: Create draft release for shard transfer (no artifacts)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="petrock-build-${{ github.run_id }}"
+          gh release create "$TAG" --draft \
+            --title "Pet Rock build ${{ github.run_id }}" \
+            --notes "Intermediate shards for this run; removed after the final merge."
 
   render-shard:
-    name: Render Shard ${{ matrix.shard }}/7
+    name: Render Shard ${{ matrix.shard }}/8
     needs: gates
     runs-on: ubuntu-latest
     timeout-minutes: 120
@@ -104,12 +112,12 @@ jobs:
             --muted \
             --props='{"voice":false}'
 
-      - name: Upload shard ${{ matrix.shard }}
-        uses: actions/upload-artifact@v4
-        with:
-          name: petrock-shard-${{ github.run_id }}-${{ matrix.shard }}
-          path: petrock/out/shards/part_${{ matrix.shard }}.mp4
-          retention-days: 3
+      - name: Upload shard ${{ matrix.shard }} to draft release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="petrock-build-${{ github.run_id }}"
+          gh release upload "$TAG" "petrock/out/shards/part_${{ matrix.shard }}.mp4" --clobber
 
   merge:
     name: Stitch Shards + Mux Audio & Publish Release
@@ -119,12 +127,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Download all shards
-        uses: actions/download-artifact@v4
-        with:
-          pattern: petrock-shard-${{ github.run_id }}-*
-          path: shards
-          merge-multiple: true
+      - name: Download shards from draft release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p shards
+          gh release download "petrock-build-${{ github.run_id }}" -D shards -p 'part_*.mp4'
+          ls -la shards
 
       - name: Install ffmpeg
         run: |
@@ -166,3 +175,8 @@ jobs:
           gh release create "$TAG" "$OUT_FILE" \
             --title "Pet Rock Gary Dahl 1975 (${LOOK} / ${COMP}, Run #${{ github.run_number }})" \
             --notes "3D animated short (Three.js + Remotion, 1080x1920 @ 30fps, 92s) — rendered via parallel 8-shard GitHub Actions."
+
+      - name: Remove draft shard release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release delete "petrock-build-${{ github.run_id }}" --yes --cleanup-tag
