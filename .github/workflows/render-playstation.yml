@@ -38,10 +38,10 @@ jobs:
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: petrock/package-lock.json
-      - working-directory: petrock
+          cache-dependency-path: playstation/package-lock.json
+      - working-directory: playstation
         run: npm ci
-      - working-directory: petrock
+      - working-directory: playstation
         run: npx tsx --tsconfig src/videos/08_playstation/tsconfig.json src/engine/check/gates.ts
       - name: Create draft release for shard transfer (no artifacts)
         env:
@@ -67,7 +67,7 @@ jobs:
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: petrock/package-lock.json
+          cache-dependency-path: playstation/package-lock.json
 
       - name: Install system libraries
         run: |
@@ -77,14 +77,14 @@ jobs:
             libdrm2 libgbm1 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 \
             libxrandr2 libasound2 libpango-1.0-0 libcairo2 || true
 
-      - working-directory: petrock
+      - working-directory: playstation
         run: npm ci
 
-      - working-directory: petrock
+      - working-directory: playstation
         run: npx remotion browser ensure
 
       - name: Render frame range for shard ${{ matrix.shard }}
-        working-directory: petrock
+        working-directory: playstation
         env:
           VIDEO: "08_playstation"
           REMOTION_LOOK: ${{ github.event.inputs.look || 'full' }}
@@ -151,7 +151,7 @@ jobs:
           LOOK="${{ github.event.inputs.look || 'full' }}"
           COMP="${{ github.event.inputs.composition || 'Video' }}"
           OUT="out/nintendo-sony-playstation-${LOOK}-${COMP}.mp4"
-          ffmpeg -y -f concat -safe 0 -i concat.txt -i petrock/public/playstation/master.mp3 \
+          ffmpeg -y -f concat -safe 0 -i concat.txt -i playstation/public/playstation/master.mp3 \
             -map 0:v:0 -map 1:a:0 \
             -c:v copy -c:a aac -b:a 192k -movflags +faststart -shortest \
             "$OUT"

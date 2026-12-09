@@ -38,7 +38,7 @@ jobs:
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: petrock/package-lock.json
+          cache-dependency-path: playstation/package-lock.json
 
       - name: Install system libraries for Chrome + WebGL + ffmpeg
         run: |
@@ -50,19 +50,19 @@ jobs:
             libxrandr2 libpango-1.0-0 libcairo2 || true
 
       - name: Install dependencies
-        working-directory: petrock
+        working-directory: playstation
         run: npm ci
 
       - name: Run engine hard gates (logic + framing)
-        working-directory: petrock
+        working-directory: playstation
         run: npx tsx --tsconfig src/videos/08_playstation/tsconfig.json src/engine/check/gates.ts
 
       - name: Ensure Remotion headless Chrome
-        working-directory: petrock
+        working-directory: playstation
         run: npx remotion browser ensure
 
       - name: Render 16 beat stills
-        working-directory: petrock
+        working-directory: playstation
         env:
           VIDEO: "08_playstation"
           REMOTION_LOOK: ${{ github.event.inputs.look || 'full' }}
@@ -110,6 +110,6 @@ jobs:
           COMP: ${{ github.event.inputs.composition || 'Preview' }}
         run: |
           TAG="playstation-preview-${LOOK}-${COMP}-run-${GITHUB_RUN_NUMBER}"
-          gh release create "$TAG" petrock/out/stills/contact_sheet.jpg \
+          gh release create "$TAG" playstation/out/stills/contact_sheet.jpg \
             --title "PlayStation preview stills (${LOOK} / ${COMP}, run #${GITHUB_RUN_NUMBER})" \
             --notes "16-beat contact sheet for the Nintendo/Sony CES story, 4x4. Individual stills stay inside the run log; no Actions artifacts."
