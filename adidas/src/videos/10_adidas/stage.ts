@@ -47,7 +47,7 @@ export function stage(f: number): Stage {
         {who: 'goldman', p: [-1.1, 0, 6.2], act: 'point', expr: 'angry', dir: 1, gaze: [1.1, 1.1, 6.2]},
         {who: 'shopper2', p: [1.1, 0, 6.2], act: 'point', expr: 'angry', dir: -1, gaze: [-1.1, 1.1, 6.2]},
       );
-      shoes.push({p: [-2.0, 0, 6.0], ry: -1.05, sc: 1.1, brand: 'adidas', t: lf / 30}, {p: [2.0, 0, 6.0], ry: 1.05, sc: 1.1, brand: 'puma', t: lf / 30});
+      shoes.push({p: [-1.5, 0, 6.0], ry: -1.05, sc: 1.0, brand: 'adidas', t: lf / 30}, {p: [1.5, 0, 6.0], ry: 1.05, sc: 1.0, brand: 'puma', t: lf / 30});
       break;
     }
     case 'origin': {
@@ -73,13 +73,13 @@ export function stage(f: number): Stage {
     case 'success': {
       loc = 'stadiumDay';
       const u = ease(cl(lf / 50));
-      const rx = -3.2 + u * 5.2;
+      const rx = -3.2 + u * 5.0;
       P.push(
         {who: 'youngman', p: [rx, 0, 6.0], act: 'walk', expr: 'grin', dir: 1, gaze: 'cam'},
-        {who: 'goldman', p: [2.2, 0, 5.4], act: 'cheer', expr: 'grin', gaze: [rx, 1.1, 6.0]},
-        {who: 'shopper2', p: [3.0, 0, 5.4], act: 'cheer', expr: 'grin', gaze: [rx, 1.1, 6.0]},
+        {who: 'goldman', p: [-2.4, 0, 5.3], act: 'cheer', expr: 'grin', gaze: 'cam'},
+        {who: 'shopper2', p: [-1.3, 0, 5.3], act: 'cheer', expr: 'grin', gaze: 'cam'},
       );
-      medal = {p: [2.2, 1.6, 5.6], k: ease(cl((lf - W('success', 'Olimpiade')) / 18))};
+      medal = {p: [-2.4, 1.7, 5.6], k: ease(cl((lf - W('success', 'Olimpiade')) / 18))};
       break;
     }
     case 'crack': {
@@ -178,8 +178,8 @@ export function stage(f: number): Stage {
       loc = 'river';
       extra.push('golden');
       P.push(
-        {who: 'goldman', p: [-1.2, 0, 6.2], act: 'idle', expr: 'proud', dir: -1, gaze: [-6, 2, 2.6]},
-        {who: 'shopper2', p: [1.2, 0, 6.2], act: 'idle', expr: 'proud', dir: 1, gaze: [6, 2, 2.6]},
+        {who: 'goldman', p: [-0.35, 0, 6.2], act: 'idle', expr: 'proud', dir: -1, gaze: [-6, 2, 2.6]},
+        {who: 'shopper2', p: [0.35, 0, 6.2], act: 'idle', expr: 'proud', dir: 1, gaze: [6, 2, 2.6]},
       );
       break;
     }

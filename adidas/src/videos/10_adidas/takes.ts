@@ -6,7 +6,7 @@ import {T} from '../../engine/core/clock';
 import {SHOT_REAL as R} from './timeline';
 
 export const PROPS: Props = {
-  medal: [[2.2, 1.7, 5.6], [0.85, 0.6, 0.25]],
+  medal: [[-2.4, 1.7, 5.6], [0.85, 0.6, 0.25]],
   contract: [[0, 0.82, 5.3], [0.62, 0.6, 0.5]],
   bridge: [[0, 0.5, 7.2], [1.9, 0.6, 1.1]],
   adiFacade: [[-4.6, 2.8, 2.6], [2.1, 2.5, 1.9]],
@@ -91,7 +91,7 @@ export const TAKES: Take[] = [
     name: 'divide',
     why: 'three rapid whips: rival bakeries, rival barber poles, then the two football teams',
     keys: [
-      K(R.divide, 'baker', 'MS', 4, 6, 42, {push: 1.04}),
+      K(R.divide, 'baker', 'FS', 0, 8, 56, {push: 1.03}),
       K(T('divide', 'tukang'), 'prop:barber', 'MS', 0, 6, 40, {move: 'whip', lead: 0.12, dur: 0.3, push: 1.04}),
       K(T('divide', 'bermusuhan'), 'prop:pitch', 'FS', 0, 16, 54, {move: 'whip', lead: 0.12, dur: 0.3, push: 1.04}),
     ],
@@ -100,8 +100,8 @@ export const TAKES: Take[] = [
     name: 'nick',
     why: 'side-tracking along the line of townsfolk all bowing their heads at each other\'s shoes',
     keys: [
-      K(R.nick, ['man', 'woman', 'shopper'], 'FS', 0, 4, 50, {push: 1.03}),
-      K(T('nick', 'Menunduk'), ['youngwoman', 'banker'], 'FS', 0, 4, 50, {move: 'dolly', lead: 0.2, dur: 1.1, push: 1.03}),
+      K(R.nick, ['man', 'woman', 'shopper', 'youngwoman'], 'FS', 0, 4, 58, {push: 1.03}),
+      K(T('nick', 'Menunduk'), ['youngwoman', 'banker'], 'FS', 0, 4, 58, {move: 'dolly', lead: 0.2, dur: 1.1, push: 1.03}),
     ],
   },
   {

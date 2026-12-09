@@ -200,7 +200,6 @@ export const Medal: React.FC<{m: AdiMats; p: V3; k?: number; ry?: number}> = ({m
           <mesh geometry={plane} material={medalMat} scale={[0.32, 0.32, 1]} />
         </group>
       ))}
-      {[-0.28, 0, 0.28].map((x, i) => <mesh key={'r' + i} geometry={cyl} material={m.gold} rotation={[Math.PI / 2, 0, 0]} position={[x, 0.66, -0.04]} scale={[0.11, 0.03, 0.11]} />)}
     </group>
   );
 };
@@ -385,12 +384,13 @@ export const DivideSet: React.FC<{m: AdiMats}> = ({m}) => (
     {[[-4.6, m.adiBlue, 'BAKERY', '#12335a'], [4.6, m.pumaRed, 'BÄCKEREI', '#7a1020']].map(([x, flag, label, col], i) => (
       <group key={i} position={[x as number, 0, 3.0]}>
         <mesh geometry={box} material={m.cream} position={[0, 1.8, 0]} scale={[3.2, 3.6, 2.4]} castShadow receiveShadow />
-        <mesh geometry={plane} material={m.shopSign(label as string, 'ROTI · BROT', '#8a3a5a', '#fbf3e0', '#f2c23a')} position={[0, 2.9, 1.22]} scale={[2.8, 1.0, 1]} />
+        <mesh geometry={plane} material={m.shopSign(label as string, 'ROTI · BROT', '#8a3a5a', '#fbf3e0', '#f2c23a')} position={[0, 2.35, 1.22]} scale={[2.8, 1.0, 1]} />
         <mesh geometry={box} material={m.wood} position={[0, 0.9, 1.22]} scale={[2.2, 1.4, 0.08]} />
         {/* striped awning + a bread display window */}
         <mesh geometry={box} material={flag as THREE.Material} position={[0, 1.75, 1.35]} scale={[3.0, 0.12, 0.9]} />
-        <mesh geometry={box} material={m.dark} position={[0, 0.95, 1.26]} scale={[1.9, 0.9, 0.06]} />
-        {[-0.55, 0, 0.55].map((bx) => <mesh key={bx} geometry={sph} material={m.gold} position={[bx, 0.95, 1.3]} scale={[0.22, 0.12, 0.1]} />)}
+        <mesh geometry={box} material={m.dark} position={[0, 1.0, 1.26]} scale={[1.9, 0.9, 0.06]} />
+        <mesh geometry={box} material={m.glass} position={[0, 1.0, 1.31]} scale={[1.8, 0.8, 0.03]} />
+        {[-0.45, 0.35].map((bx) => <mesh key={bx} geometry={sph} material={m.gold} position={[bx, 0.74, 1.34]} scale={[0.16, 0.1, 0.08]} />)}
         <mesh geometry={box} material={flag as THREE.Material} position={[1.2, 3.9, 0.2]} scale={[0.4, 0.5, 0.05]} />
         <mesh geometry={cyl} material={m.metal} position={[1.2, 4.5, 0.2]} scale={[0.04, 1.6, 0.04]} />
       </group>
