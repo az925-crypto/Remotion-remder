@@ -97,7 +97,7 @@ export function stage(f: number): Stage {
             [W('stage', 'Sony'), 'flex', 'grin'],
             [W('stage', 'dunia'), 'present', 'proud'],
           ])},
-        {who: 'kutaragi', p: [CES.pedestal[0] + 0.35, 0, CES.pedestal[2] + 0.75], gaze: 'cam',
+        {who: 'kutaragi', p: [CES.nintendo[0] + 1.3, 0, 4.65], gaze: 'cam',
           ...seq(lf, [[0, 'present', 'happy'], [W('stage', 'pameran'), 'proud', 'proud']])},
         {who: 'sonyexec', p: [CES.vipR[0] + 0.7, 0, CES.vipR[2] + 3.4], gaze: [CES.nintendo[0], 1.6, CES.nintendo[2]], bg: true, act: 'idle', expr: 'happy'},
       );

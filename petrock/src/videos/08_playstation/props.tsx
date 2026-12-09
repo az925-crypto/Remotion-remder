@@ -140,6 +140,17 @@ const tallyTex = () => {
   g.lineWidth = 10; g.strokeStyle = INK; g.strokeRect(6, 6, 500, 372);
   return tex(c);
 };
+const unitsTex = () => {
+  const c = cv(1024, 512), g = c.getContext('2d')!;
+  g.fillStyle = '#101828'; g.fillRect(0, 0, 1024, 512);
+  g.strokeStyle = '#e0b040'; g.lineWidth = 10; g.strokeRect(10, 10, 1004, 492);
+  g.textAlign = 'center';
+  g.fillStyle = '#9fe4e0'; g.font = `900 44px ${FONT}`; g.fillText('PLAYSTATION', 512, 96);
+  g.fillStyle = '#f2c23a'; g.font = `900 124px ${FONT}`; g.fillText('100,000,000', 512, 252);
+  g.fillStyle = '#f4f6fa'; g.font = `900 58px ${FONT}`; g.fillText('UNITS SOLD', 512, 340);
+  g.fillStyle = 'rgba(244,246,250,.7)'; g.font = `900 32px ${FONT}`; g.fillText('WORLDWIDE  ·  1994 – 2000', 512, 422);
+  return tex(c);
+};
 const retailTex = () => {
   const c = cv(1024, 512), g = c.getContext('2d')!;
   g.fillStyle = '#101828'; g.fillRect(0, 0, 1024, 512);
@@ -259,6 +270,7 @@ function useMats() {
       chartWall: new THREE.MeshBasicMaterial({map: chartWall}),
       retail: new THREE.MeshBasicMaterial({map: retailTex()}),
       price: new THREE.MeshToonMaterial({gradientMap: ramp, map: priceTex()}),
+      units: new THREE.MeshBasicMaterial({map: unitsTex()}),
       gameBox: new THREE.MeshToonMaterial({gradientMap: ramp, map: gbox}),
       day: new THREE.MeshBasicMaterial({map: drawDay()}),
       plaqueSony: new THREE.MeshToonMaterial({gradientMap: ramp, map: drawPlaque([['SONY', 1.5, '#f4f6fa']], {w: 1024, h: 256, bg: '#101828', border: '#e0b040'})}),
@@ -352,12 +364,6 @@ export const Ces: React.FC<{m: Mats; f: number; shot: string}> = ({m, f, shot}) 
         <PSConsole m={m} p={[0, 1.01, 0]} sc={0.9} ry={-0.4} />
         <Pl m={m.plaqueSony} p={[0, 0.6, 0.26]} s={[0.42, 0.14]} />
       </group>
-      {/* audience chairs */}
-      {[-3.2, -1.6, 0, 1.6, 3.2].map((x, i) => <React.Fragment key={i}>
-        <Chair m={m} p={[CES.cx + x, 0, 7.4]} ry={0} col={m.sonyBlue} />
-        <Chair m={m} p={[CES.cx + x, 0, 9.0]} ry={0} col={m.sonyBlue} />
-        <Chair m={m} p={[CES.cx + x, 0, 10.6]} ry={0} col={m.sonyBlue} />
-      </React.Fragment>)}
       <Bx m={m.red} p={[CES.cx - 4.9, 1.35, 7.4]} s={[0.06, 2.7, 0.06]} />
       <Pl m={m.plaqueNintendo} p={[CES.cx - 4.9, 2.4, 7.4]} s={[0.9, 0.3]} r={[0, -Math.PI / 2, 0]} />
       {/* ceiling truss */}
@@ -558,7 +564,6 @@ export const StudioSet: React.FC<{m: Mats; f: number; shot: string}> = ({m, f, s
   <group>
     <Pl m={m.carpet} p={[STUDIO.cx, 0, 5.2]} s={[15, 11]} r={[-Math.PI / 2, 0, 0]} />
     <Bx m={m.wallCream} p={[STUDIO.cx, 3.1, -0.62]} s={[15, 6.2, 0.24]} />
-    <Bx m={m.wood} p={[STUDIO.cx, 0.12, 8.6]} s={[15, 0.24, 4.6]} />
     {/* two big doors */}
     <Door m={m} p={[STUDIO.ninDoor[0], 0, STUDIO.ninDoor[2]]} col={m.nred} sign={m.plaqueNintendo} open={false} />
     <Door m={m} p={[STUDIO.sonyDoor[0], 0, STUDIO.sonyDoor[2]]} col={m.sonyBlue} sign={m.plaqueSony} open />
@@ -691,7 +696,7 @@ export const ChartSet: React.FC<{m: Mats; f: number; shot: string}> = ({m, f, sh
     {/* scoreboard counter */}
     <group position={[CHART.counter[0], CHART.counter[1], CHART.counter[2]]}>
       <Bx m={m.dark} p={[0, 0, 0]} s={[3.0, 1.0, 0.16]} r={[0, -0.2, 0]} />
-      <Pl m={m.retail} p={[0, 0, 0.1]} s={[2.8, 0.8]} r={[0, -0.2, 0]} />
+      <Pl m={m.units} p={[0, 0, 0.1]} s={[2.8, 0.8]} r={[0, -0.2, 0]} />
     </group>
     {/* stage lights + confetti */}
     <Bx m={m.iron} p={[CHART.cx, 6.1, 4.0]} s={[12, 0.12, 0.12]} />

@@ -15,7 +15,7 @@ export const PROPS: Props = {
   cdSign: [[STUDIO.cdSign[0], STUDIO.cdSign[1], STUDIO.cdSign[2]], [1.5, 0.55, 0.1]],
   tally: [[STUDIO.tally[0], STUDIO.tally[1], STUDIO.tally[2]], [2.2, 1.5, 0.1]],
   retailSign: [[STORE.sign[0], STORE.sign[1], STORE.sign[2]], [4.8, 1.5, 0.1]],
-  psBar: [[CHART.psBar[0], 2.5, CHART.psBar[2]], [1.4, 4.7, 1.0]],
+  psBar: [[CHART.psBar[0], 5.55, CHART.psBar[2]], [1.6, 0.5, 0.3]],
   fallenCrown: [[CHART.fallenCrown[0], 0.5, CHART.fallenCrown[2]], [0.45, 0.45, 0.45]],
   chartBoard: [[CHART.title[0], 3.1, CHART.title[2]], [7.7, 2.7, 0.2]],
 };
@@ -34,7 +34,7 @@ export const TAKES: Take[] = [
     name: 'king',
     why: 'Nintendo rules the industry from its throne room.',
     keys: [
-      K(R.king, ['yamauchi', 'nintendoexec'], 'FS', -12, 6, 44, {push: 1.04}),
+      K(R.king, 'yamauchi', 'FS', -6, 4, 44, {push: 1.04}),
       K(T('king', 'raja'), 'yamauchi', 'MS', 6, 3, 40, {move: 'arc', lead: 0.22, dur: 0.72, push: 1.06}),
     ],
   },
@@ -50,7 +50,7 @@ export const TAKES: Take[] = [
     name: 'stage',
     why: 'The Chicago CES keynote: Sony proudly announces the partnership.',
     keys: [
-      K(R.stage, ['ohga', 'kutaragi'], 'FS', -10, 6, 46, {push: 1.04}),
+      K(R.stage, 'ohga', 'FS', -8, 5, 44, {push: 1.04}),
       K(T('stage', 'dunia'), 'ohga', 'MS', 6, 3, 40, {move: 'dolly', lead: 0.22, dur: 0.7, push: 1.08}),
     ],
   },
@@ -133,16 +133,16 @@ export const TAKES: Take[] = [
     name: 'record',
     why: '100 million units: the PlayStation bar towers over Nintendo.',
     keys: [
-      K(R.record, 'kutaragi', 'WS', -10, 8, 46, {push: 1.04}),
+      K(R.record, 'kutaragi', 'FS', -10, 6, 46, {push: 1.04}),
       K(T('record', 'seratus'), 'kutaragi', 'MS', 6, 3, 40, {move: 'dolly', lead: 0.22, dur: 0.7, push: 1.07}),
-      K(T('record', 'menggulingkan'), 'prop:fallenCrown', 'CU', -8, 22, 36, {move: 'arc', lead: 0.2, dur: 0.65, push: 1.1}),
+      K(T('record', 'menggulingkan'), 'prop:psBar', 'WS', -6, 6, 48, {move: 'arc', lead: 0.2, dur: 0.65, push: 1.06}),
     ],
   },
   {
     name: 'karma',
     why: 'The throne room again: the plan has become Sony\'s weapon.',
     keys: [
-      K(R.karma, ['yamauchi', 'prop:psThrone'], 'FS', -12, 5, 44, {push: 1.04}),
+      K(R.karma, 'yamauchi', 'FS', -6, 4, 44, {push: 1.04}),
       K(T('karma', 'senjata'), 'yamauchi', 'MS', 6, 3, 40, {move: 'dolly', lead: 0.22, dur: 0.7, push: 1.08}),
     ],
   },
@@ -150,7 +150,7 @@ export const TAKES: Take[] = [
     name: 'end',
     why: 'Final pull-out: Nintendo wanted to protect its kingdom, and made its biggest rival.',
     keys: [
-      K(R.end, ['yamauchi', 'prop:psThrone'], 'FS', 8, 4, 46, {push: 0.97}),
+      K(R.end, 'yamauchi', 'FS', 8, 4, 46, {push: 0.97}),
       K(T('end', 'sendiri'), 'yamauchi', 'MS', -6, 3, 40, {move: 'dolly', lead: 0.3, dur: 1.2, push: 1.04}),
     ],
   },
