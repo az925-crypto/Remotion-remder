@@ -93,6 +93,7 @@ export const LAB = {
   cd: [113.25, 1.02, 3.6] as V3,
   blueprint: [113.15, 1.7, -0.5] as V3,
   stool: [114.6, 0, 2.2] as V3,
+  cool: [116, 4.35, 2.2] as V3,
 };
 
 /** developer-relations hall: Nintendo door left, Sony door right (devs + switch) */
