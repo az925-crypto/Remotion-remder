@@ -126,8 +126,8 @@ const chartWallTex = () => {
   g.strokeStyle = 'rgba(150,210,220,.18)'; g.lineWidth = 2;
   for (let x = 0; x <= 1024; x += 64) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, 512); g.stroke(); }
   for (let y = 0; y <= 512; y += 64) { g.beginPath(); g.moveTo(0, y); g.lineTo(1024, y); g.stroke(); }
-  g.fillStyle = '#9fe4e0'; g.textAlign = 'center'; g.font = `900 84px ${FONT}`; g.fillText('UNIT SALES 1994-2000', 512, 92);
-  g.font = `900 48px ${FONT}`; g.fillStyle = '#f2c23a'; g.fillText('100,000,000+', 512, 170);
+  g.fillStyle = '#9fe4e0'; g.textAlign = 'center'; g.font = `900 84px ${FONT}`; g.fillText('UNIT SALES 1994-2000', 512, 132);
+  g.font = `900 48px ${FONT}`; g.fillStyle = '#f2c23a'; g.fillText('100,000,000+', 512, 212);
   return tex(c);
 };
 const tallyTex = () => {
@@ -513,7 +513,7 @@ export const Lab: React.FC<{m: Mats; f: number; shot: string}> = ({m, f, shot}) 
     <Bx m={m.wallLab} p={[LAB.cx + 6.05, 3.0, 3.7]} s={[0.2, 6.0, 8.8]} />
     {/* whiteboard */}
     <group position={[LAB.whiteboard[0], 0, LAB.whiteboard[2]]}>
-      <Bx m={m.chrome} p={[0, 2.05, -0.02]} s={[3.4, 1.9, 0.06]} />
+      <Bx m={m.iron} p={[0, 2.05, -0.02]} s={[3.5, 2.0, 0.06]} />
       <Pl m={m.white} p={[0, 2.05, 0.03]} s={[3.2, 1.7]} />
       {[0, 1, 2].map((i) => <Bx key={i} m={i === 0 ? m.blue : m.dark} p={[-1.1 + i * 0.35, 2.4, 0.05]} s={[0.5, 0.03, 0.02]} r={[0, 0, 0.3 - i * 0.3]} noSh />)}
       <Bx m={m.red} p={[0.9, 1.9, 0.05]} s={[0.9, 0.5, 0.02]} noSh />
@@ -575,9 +575,6 @@ export const StudioSet: React.FC<{m: Mats; f: number; shot: string}> = ({m, f, s
       <Bx m={m.chrome} g={cyl16} p={[0.7, 1.12, 0]} s={[0.2, 0.02, 0.2]} />
       <Bx m={m.teal} g={cyl16} p={[0.7, 1.135, 0]} s={[0.16, 0.012, 0.16]} noSh />
     </group>
-    {/* CD tower */}
-    <Bx m={m.glass} p={[STUDIO.cx + 3.0, 1.4, 0.1]} s={[0.5, 2.6, 0.5]} />
-    {Array.from({length: 7}, (_, i) => <Bx key={i} m={i % 2 ? m.blue : m.white} g={cyl16} p={[STUDIO.cx + 3.0, 0.35 + i * 0.34, 0.1]} s={[0.22, 0.02, 0.22]} noSh />)}
     {shot === 'switch' && <>
       <Bx m={m.paper} p={[STUDIO.cx - 3.6, 2.1, 0.6]} s={[1.7, 1.1, 0.04]} r={[0, 0.5, 0]} />
       <Bx m={m.red} p={[STUDIO.cx - 3.6, 2.4, 0.62]} s={[1.2, 0.12, 0.02]} r={[0, 0.5, 0]} noSh />
