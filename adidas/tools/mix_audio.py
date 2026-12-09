@@ -6,7 +6,8 @@ import subprocess, wave, numpy as np
 SR = 48000
 DUR = 102.687
 N = int(round(DUR * SR))
-BGM_SRC = '/tmp/charleston.ogg'   # downloaded from Wikimedia Commons (Public domain)
+BGM_SRC = '/tmp/charleston.ogg'   # Wikimedia Commons, Public domain. Fetch with:
+#   curl -sL -o /tmp/charleston.ogg "https://upload.wikimedia.org/wikipedia/commons/7/76/Charleston_%281925%29_-_Edison_51542-R.ogg"
 
 def load_wav_mono(path):
     raw = subprocess.check_output(['ffmpeg', '-y', '-loglevel', 'error', '-i', path,

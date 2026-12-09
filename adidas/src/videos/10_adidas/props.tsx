@@ -376,37 +376,43 @@ export const Shoe: React.FC<{m: AdiMats; p: V3; ry?: number; sc?: number; brand?
   m, p, ry = 0, sc = 1, brand = 'plain', t = 0,
 }) => {
   const body = brand === 'adidas' ? m.adiBlue : brand === 'puma' ? m.pumaRed : m.leather;
+  const lace = brand === 'plain' ? m.stripeBlack : m.cream;
   return (
     <group position={p} rotation={[0, ry, 0]} scale={sc}>
       <mesh geometry={circ} material={m.blob} rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.012, 0]} scale={[0.66, 0.34, 1]} />
-      {/* chunky white midsole */}
-      <mesh geometry={box} material={m.sole} position={[0, 0.10, 0]} scale={[1.26, 0.18, 0.52]} castShadow receiveShadow />
-      <mesh geometry={sph} material={m.sole} position={[0.56, 0.11, 0]} scale={[0.2, 0.11, 0.26]} />
-      <mesh geometry={box} material={m.cream} position={[0, 0.19, 0]} scale={[1.2, 0.05, 0.46]} />
-      {/* rounded upper body */}
-      <mesh geometry={sph} material={body} position={[0.0, 0.33, 0]} scale={[0.58, 0.34, 0.26]} castShadow />
-      {/* toe cap */}
-      <mesh geometry={sph} material={body} position={[0.46, 0.27, 0]} scale={[0.3, 0.22, 0.25]} castShadow />
+      {/* dark rubber outsole + bright white midsole (strong 2-tone so it never reads as a pillow) */}
+      <mesh geometry={box} material={m.dark} position={[0, 0.045, 0]} scale={[1.3, 0.09, 0.54]} castShadow receiveShadow />
+      <mesh geometry={box} material={m.stripeWhite} position={[0, 0.13, 0]} scale={[1.24, 0.13, 0.5]} castShadow />
+      <mesh geometry={sph} material={m.stripeWhite} position={[0.55, 0.13, 0]} scale={[0.2, 0.1, 0.25]} />
+      {/* dark seam where upper meets sole */}
+      <mesh geometry={box} material={m.dark} position={[0, 0.2, 0]} scale={[1.18, 0.03, 0.46]} />
+      {/* tall rounded upper */}
+      <mesh geometry={sph} material={body} position={[0.0, 0.37, 0]} scale={[0.62, 0.42, 0.27]} castShadow />
+      {/* pointed toe */}
+      <mesh geometry={sph} material={body} position={[0.52, 0.31, 0]} scale={[0.3, 0.23, 0.25]} castShadow />
       {/* tall heel counter */}
-      <mesh geometry={box} material={body} position={[-0.46, 0.36, 0]} scale={[0.32, 0.44, 0.44]} castShadow />
-      <mesh geometry={sph} material={body} position={[-0.5, 0.44, 0]} scale={[0.18, 0.24, 0.22]} />
-      {/* padded ankle collar (dark opening) */}
-      <mesh geometry={sph} material={m.dark} position={[-0.34, 0.58, 0]} scale={[0.17, 0.07, 0.2]} />
-      {/* tongue */}
-      <mesh geometry={box} material={m.leather} position={[0.0, 0.53, 0]} rotation={[0, 0, -0.5]} scale={[0.22, 0.28, 0.3]} castShadow />
-      {/* laces */}
+      <mesh geometry={box} material={body} position={[-0.46, 0.42, 0]} scale={[0.34, 0.5, 0.46]} castShadow />
+      <mesh geometry={sph} material={body} position={[-0.5, 0.52, 0]} scale={[0.18, 0.26, 0.22]} />
+      {/* dark ankle opening */}
+      <mesh geometry={sph} material={m.dark} position={[-0.33, 0.68, 0]} scale={[0.18, 0.07, 0.21]} />
+      {/* tongue + laces (dark on the plain shoe, cream on the coloured ones) */}
+      <mesh geometry={box} material={lace} position={[0.0, 0.63, 0]} rotation={[0, 0, -0.5]} scale={[0.2, 0.28, 0.28]} castShadow />
       {[0, 1, 2, 3].map((i) => (
-        <mesh key={i} geometry={box} material={m.cream} position={[-0.06 + i * 0.14, 0.5 - i * 0.02, 0]} rotation={[0, 0, -0.4]} scale={[0.05, 0.04, 0.34]} />
+        <mesh key={i} geometry={box} material={lace} position={[-0.08 + i * 0.15, 0.6 - i * 0.02, 0]} rotation={[0, 0, -0.4]} scale={[0.05, 0.045, 0.34]} />
+      ))}
+      {/* dark eyelets */}
+      {[0, 1, 2, 3].map((i) => (
+        <mesh key={'e' + i} geometry={sph} material={m.dark} position={[-0.1 + i * 0.16, 0.6 - i * 0.02, 0.15]} scale={0.03} />
       ))}
       {/* brand mark on the visible side */}
       {brand === 'adidas' && [0, 1, 2].map((i) => (
-        <mesh key={'s' + i} geometry={box} material={m.stripeWhite} position={[-0.05 + i * 0.16, 0.34, 0.255]} rotation={[0, 0, -0.6]} scale={[0.06, 0.3, 0.02]} />
+        <mesh key={'s' + i} geometry={box} material={m.stripeWhite} position={[-0.05 + i * 0.16, 0.38, 0.265]} rotation={[0, 0, -0.6]} scale={[0.06, 0.34, 0.02]} />
       ))}
       {brand === 'puma' && (
-        <mesh geometry={box} material={m.stripeWhite} position={[0.1, 0.34, 0.255]} rotation={[0, 0, -1.0]} scale={[0.06, 0.44, 0.02]} />
+        <mesh geometry={box} material={m.stripeWhite} position={[0.1, 0.38, 0.265]} rotation={[0, 0, -1.0]} scale={[0.06, 0.5, 0.02]} />
       )}
       {/* sparkle when it is the hero */}
-      {brand !== 'plain' && <mesh geometry={sph} material={m.bulb} position={[-0.42, 0.74 + Math.sin(t * 3) * 0.03, 0.05]} scale={0.05} />}
+      {brand !== 'plain' && <mesh geometry={sph} material={m.bulb} position={[-0.42, 0.84 + Math.sin(t * 3) * 0.03, 0.05]} scale={0.05} />}
     </group>
   );
 };

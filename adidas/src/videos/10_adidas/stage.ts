@@ -69,7 +69,7 @@ export function stage(f: number): Stage {
     case 'hook': {
       smoke = 0.4;
       // two rival crowds facing off across the street, a giant split sneaker between them
-      shoes.push({p: [FX, 0, 6.8], ry: -1.15, sc: 1.9, brand: 'plain', t: lf / 30});
+      shoes.push({p: [FX, 0, 6.8], ry: -1.15, sc: 1.3, brand: 'plain', t: lf / 30});
       boards.push({p: [-4.6, 0, 6.1], ry: 0.28, sc: 1.0, brand: 'adidas'}, {p: [4.6, 0, 6.1], ry: -0.28, sc: 1.0, brand: 'puma'});
       P.push(
         {who: 'goldman', p: [-1.5, 0, 5.8], ...seq(lf, [[0, 'point', 'angry'], [W('hook', 'Adidas'), 'cross', 'smug']]), gaze: [1.5, 1.2, 5.8]},
@@ -103,7 +103,7 @@ export function stage(f: number): Stage {
         {who: 'shopper2', p: [0.2, 0, 6.1], ...seq(lf, [[0, 'talk', 'happy'], [W('team', 'karismatik'), 'present', 'grin']]), talk: true, gaze: [-1.9, 1.2, 6.0]},
         {who: 'man', p: [2.3, 0, 6.6], act: 'idle', expr: 'happy', gaze: [0.2, 1.2, 6.1]},
       );
-      shoes.push({p: [-1.9, 0, 6.9], ry: -1.1, sc: 0.55, brand: 'plain'});
+      shoes.push({p: [-1.0, 0, 6.9], ry: -1.1, sc: 0.5, brand: 'plain'});
       break;
     }
 
@@ -178,12 +178,12 @@ export function stage(f: number): Stage {
       split = true;
       // the whole town split down the middle
       P.push(
-        {who: 'man', p: [-1.6, 0, 6.2], act: 'cross', expr: 'angry', gaze: [1.6, 1.1, 6.2]},
-        {who: 'mechanic', p: [-3.0, 0, 6.4], act: 'flex', expr: 'angry', gaze: [1.6, 1.1, 6.2]},
-        {who: 'woman', p: [-4.4, 0, 6.6], act: 'point', expr: 'angry', gaze: [1.6, 1.1, 6.2]},
-        {who: 'shopper', p: [1.6, 0, 6.2], act: 'cross', expr: 'angry', gaze: [-1.6, 1.1, 6.2]},
-        {who: 'youngwoman', p: [3.0, 0, 6.4], act: 'point', expr: 'angry', gaze: [-1.6, 1.1, 6.2]},
-        {who: 'banker', p: [4.4, 0, 6.6], act: 'cross', expr: 'smug', gaze: [-1.6, 1.1, 6.2]},
+        {who: 'man', p: [-1.4, 0, 6.2], act: 'cross', expr: 'angry', gaze: [1.4, 1.1, 6.2]},
+        {who: 'mechanic', p: [-2.4, 0, 6.4], act: 'flex', expr: 'angry', gaze: [1.4, 1.1, 6.2]},
+        {who: 'woman', p: [-3.3, 0, 6.6], act: 'point', expr: 'angry', gaze: [1.4, 1.1, 6.2]},
+        {who: 'shopper', p: [1.4, 0, 6.2], act: 'cross', expr: 'angry', gaze: [-1.4, 1.1, 6.2]},
+        {who: 'youngwoman', p: [2.4, 0, 6.4], act: 'point', expr: 'angry', gaze: [-1.4, 1.1, 6.2]},
+        {who: 'banker', p: [3.3, 0, 6.6], act: 'cross', expr: 'smug', gaze: [-1.4, 1.1, 6.2]},
       );
       signs.push({p: [-2.8, 0, 5.15], l1: 'KUBU ADIDAS', bg: '#12335a', fg: '#f6efe0', bd: '#f6efe0', ry: 0.12}, {p: [2.8, 0, 5.15], l1: 'KUBU PUMA', bg: '#7a1020', fg: '#f6efe0', bd: '#f6efe0', ry: -0.12});
       break;
