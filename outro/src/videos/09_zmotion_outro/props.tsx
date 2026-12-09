@@ -206,7 +206,7 @@ const ZmotionLogoPlate: React.FC<{m: Mats; f: number}> = ({m, f}) => {
   }, []);
 
   const bob = Math.sin(f * 0.08) * 0.04;
-  const finaleBoost = 1 + ease(cl((f - 110) / 18)) * 0.1;
+  const finaleBoost = 1 + ease(cl((f - 84) / 16)) * 0.1;
 
   return (
     <group position={[STAGE.logo[0], STAGE.logo[1] + bob, STAGE.logo[2]]} scale={finaleBoost}>
@@ -250,38 +250,38 @@ const SparkleBurst: React.FC<{m: Mats; origin: V3; age: number; altMat: THREE.Ma
 
 // ---------- main Zmotion 3D creator studio ----------
 export const ZmotionStudio: React.FC<{m: Mats; f: number}> = ({m, f}) => {
-  const subClicked = f >= 62;
-  const likeClicked = f >= 102;
+  const subClicked = f >= 48;
+  const likeClicked = f >= 68;
 
   // bouncy pop scales on click
-  const subAge = f - 62;
-  const subScale = subAge < 0 ? 1 : 1 + Math.sin(Math.min(1, subAge / 14) * Math.PI) * 0.22;
+  const subAge = f - 48;
+  const subScale = subAge < 0 ? 1 : 1 + Math.sin(Math.min(1, subAge / 12) * Math.PI) * 0.22;
   const bellSwing = subAge < 0 ? 0 : Math.sin(subAge * 0.85) * Math.exp(-subAge * 0.065) * 0.45;
 
-  const likeAge = f - 102;
-  const likeScale = likeAge < 0 ? 1 : 1 + Math.sin(Math.min(1, likeAge / 14) * Math.PI) * 0.24;
+  const likeAge = f - 68;
+  const likeScale = likeAge < 0 ? 1 : 1 + Math.sin(Math.min(1, likeAge / 12) * Math.PI) * 0.24;
 
-  // 3D pointer cursor trajectory: enters f=40 -> Subscribe f=62 -> Like f=102 -> exits f=124
+  // 3D pointer cursor trajectory: enters f=32 -> Subscribe f=48 -> Like f=68 -> exits f=88
   let curPos: V3 | null = null;
-  if (f >= 40 && f <= 126) {
-    if (f < 62) {
-      const k = ease(cl((f - 40) / 22));
+  if (f >= 32 && f <= 90) {
+    if (f < 48) {
+      const k = ease(cl((f - 32) / 16));
       curPos = [0.6 + (STAGE.subBtn[0] + 0.15 - 0.6) * k, 0.4 + (STAGE.subBtn[1] - 0.18 - 0.4) * k, 1.75 - k * 0.15];
-    } else if (f < 72) {
-      const p = Math.sin(((f - 62) / 10) * Math.PI);
+    } else if (f < 55) {
+      const p = Math.sin(((f - 48) / 7) * Math.PI);
       curPos = [STAGE.subBtn[0] + 0.15, STAGE.subBtn[1] - 0.18, 1.6 - p * 0.12];
-    } else if (f < 102) {
-      const k = ease(cl((f - 72) / 30));
+    } else if (f < 68) {
+      const k = ease(cl((f - 55) / 13));
       curPos = [
         STAGE.subBtn[0] + 0.15 + (STAGE.likeBtn[0] + 0.15 - (STAGE.subBtn[0] + 0.15)) * k,
         STAGE.subBtn[1] - 0.18 + Math.sin(k * Math.PI) * 0.22,
         1.65,
       ];
-    } else if (f < 112) {
-      const p = Math.sin(((f - 102) / 10) * Math.PI);
+    } else if (f < 76) {
+      const p = Math.sin(((f - 68) / 8) * Math.PI);
       curPos = [STAGE.likeBtn[0] + 0.15, STAGE.likeBtn[1] - 0.18, 1.6 - p * 0.12];
     } else {
-      const k = ease(cl((f - 112) / 14));
+      const k = ease(cl((f - 76) / 14));
       curPos = [STAGE.likeBtn[0] + 0.15 + k * 1.4, STAGE.likeBtn[1] - 0.18 - k * 0.9, 1.65];
     }
   }
@@ -309,9 +309,9 @@ export const ZmotionStudio: React.FC<{m: Mats; f: number}> = ({m, f}) => {
       <Bx m={m.goldBright} p={[0, 4.85, -0.45]} s={[6.8, 0.08, 0.08]} noSh />
       <Bx m={m.orange} p={[0, 0.38, -0.46]} s={[14.0, 0.12, 0.08]} noSh />
 
-      {/* real Zmotion logo emblem + ZMOTION marquee */}
+      {/* real Zmotion logo emblem + ZMOTION marquee cleanly stacked ABOVE logo (zero button overlap!) */}
       <ZmotionLogoPlate m={m} f={f} />
-      <group position={[0, 1.48, -0.4]}>
+      <group position={[0, 3.82, -0.4]}>
         <Bx m={m.gold} p={[0, 0, -0.04]} s={[2.6, 0.66, 0.06]} noSh />
         <Pl m={m.banner} p={[0, 0, 0.01]} s={[2.5, 0.6]} />
       </group>
