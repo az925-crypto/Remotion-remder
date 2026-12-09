@@ -27,7 +27,8 @@ const LIMB_INK = 0.0105;                // limb/hand/foot outline (was 9 mm)
 
 export type Who = 'goldman' | 'woman' | 'man' | 'grandma' | 'youngman' | 'youngwoman' | 'shopper' | 'shopper2' | 'kid' | 'magee' | 'preacher' | 'rancher' | 'cop'
   | 'nurse' | 'teacher' | 'banker' | 'oldman' | 'paperboy' | 'mechanic' | 'baker' | 'mary' | 'gary'
-  | 'friend1' | 'friend2' | 'vendor' | 'garyrich';
+  | 'friend1' | 'friend2' | 'vendor' | 'garyrich'
+  | 'yamauchi' | 'ohga' | 'kutaragi' | 'nintendoexec' | 'nintendoexec2' | 'sonyexec' | 'sonyexec2' | 'philips' | 'reporter' | 'dev' | 'gamer';
 export type View = 'front' | 'side' | 'back';
 type HairStyle = 'part' | 'bob' | 'bun' | 'slick' | 'kid' | 'wave';
 type HatKind = 'fedora' | 'cloche' | 'cap' | 'boater';
@@ -65,6 +66,18 @@ export const LOOKS: Record<Who, Look> = {
   mechanic: {skin: '#eac8a8', hair: '#2a1f1a', hairStyle: 'part', hat: 'cap', hatCol: '#2a5f9a', outfit: 'overalls', main: '#ece0c6', second: '#2a5f9a', accent: '#f2b234', bigArms: true, wide: 1.1, shoe: '#3a2620'},
   baker: {skin: '#fbeadb', hair: '#8a4a2a', hairStyle: 'wave', outfit: 'dress', main: '#e88aa0', second: '#f4ead6', accent: '#b2391f', dots: '#fbe3ea', apron: true, shoe: '#4a2418'},
   mary: {skin: '#f8e6d6', hair: '#5a2e1e', hairStyle: 'bun', hat: 'boater', hatCol: '#3a2a3a', hatBand: '#d8a040', outfit: 'dress', main: '#a8382e', second: '#f4ead6', accent: '#3a2a3a', shoe: '#2a1d1a'},
+  // 1991-1995 corporate cast (Nintendo / Sony / Philips / press / devs)
+  yamauchi:     {skin: '#f2d6bd', hair: '#d8d4cc', hairStyle: 'slick', outfit: 'suit', main: '#33323c', second: '#f4ead6', accent: '#b8902e', pants: '#2a2932', glasses: true, wide: 1.04, shoe: '#1a181c'},
+  ohga:         {skin: '#f0d0b4', hair: '#c9c5bc', hairStyle: 'part', outfit: 'suit', main: '#22304c', second: '#f4ead6', accent: '#b23a2e', pants: '#1c2740', glasses: true, mustache: true, wide: 1.06, shoe: '#161a24'},
+  kutaragi:     {skin: '#f2d2b4', hair: '#201a18', hairStyle: 'slick', outfit: 'suit', main: '#6a6e78', second: '#fbf5e6', accent: '#2e5a9a', pants: '#4a4e58', glasses: true, wide: 1.0, shoe: '#1a181c'},
+  nintendoexec: {skin: '#e8c0a0', hair: '#241e1c', hairStyle: 'part', outfit: 'suit', main: '#3c3a44', second: '#f2ead6', accent: '#2f6e64', pants: '#2e2c36', mustache: true, shoe: '#1a181c'},
+  nintendoexec2:{skin: '#e0b088', hair: '#1e1816', hairStyle: 'slick', outfit: 'suit', main: '#2e3a34', second: '#f2ead6', accent: '#b8902e', pants: '#26302b', glasses: true, shoe: '#1a181c'},
+  sonyexec:     {skin: '#e4b896', hair: '#2a2422', hairStyle: 'part', outfit: 'suit', main: '#2c3e5c', second: '#f4ead6', accent: '#3a6aa8', pants: '#24344c', glasses: true, shoe: '#161a24'},
+  sonyexec2:    {skin: '#d8a878', hair: '#4a3a2e', hairStyle: 'part', outfit: 'suit', main: '#3a3a4a', second: '#f4ead6', accent: '#7a3a2e', pants: '#2e2e3a', mustache: true, wide: 1.03, shoe: '#1a181c'},
+  philips:      {skin: '#f4d8c0', hair: '#8a6a48', hairStyle: 'part', outfit: 'suit', main: '#8a8f98', second: '#fbf5e6', accent: '#c23a2e', pants: '#646a74', wide: 1.02, shoe: '#2a2522'},
+  reporter:     {skin: '#e0b490', hair: '#3a2a1e', hairStyle: 'part', outfit: 'suit', main: '#5a5e66', second: '#e8e0cc', accent: '#8a3a2e', pants: '#3a3a48', mustache: true, wide: 1.0, shoe: '#2a1d1a'},
+  dev:          {skin: '#f0cba8', hair: '#2a2020', hairStyle: 'part', outfit: 'suit', main: '#4a5a72', second: '#f4ead6', accent: '#2e6a9a', pants: '#343c4a', glasses: true, wide: 1.0, shoe: '#1a181c'},
+  gamer:        {skin: '#e8bd96', hair: '#2a1e18', hairStyle: 'kid', outfit: 'kid', main: '#d23a2e', second: '#3a5a8a', accent: '#f2c23a', scale: 0.9, headK: 1.02, shoe: '#e8e0d0'},
 };
 
 // ---------- SHAPE language per character (see review_shape/SHAPE_GUIDE.md) ----------
@@ -99,6 +112,17 @@ export const SHAPES: Record<Who, Shape> = {   // FACES: all heads are balls now 
   mechanic:   {w: 1.05, h: 0.97, jaw: 0.14, sq: 2.45, sk: -0.02, lean: 0.0, tilt: 0.12},
   baker:      {w: 1.02, h: 0.98, jaw: 0.02, sq: 2.05, sk: 0.03, lean: 0.01, tilt: 0.0},
   mary:       {w: 1.0, h: 0.99, jaw: -0.05, sq: 2.05, sk: -0.02, lean: -0.018, tilt: -0.12},
+  yamauchi:   {w: 1.03, h: 0.98, jaw: 0.12, sq: 2.4, sk: 0.02, lean: 0.006, tilt: 0.04},     // square, severe
+  ohga:       {w: 1.04, h: 0.97, jaw: 0.1, sq: 2.3, sk: -0.02, lean: -0.006, tilt: -0.04},   // broad, patrician
+  kutaragi:   {w: 1.0, h: 1.0, jaw: 0.02, sq: 2.2, sk: 0.03, lean: 0.01, tilt: 0.06},       // engineer
+  nintendoexec:{w: 1.02, h: 0.98, jaw: 0.08, sq: 2.35, sk: -0.03, lean: -0.01, tilt: -0.02},
+  nintendoexec2:{w: 1.0, h: 0.99, jaw: 0.04, sq: 2.2, sk: 0.02, lean: 0.012, tilt: 0.03},
+  sonyexec:   {w: 1.02, h: 0.98, jaw: 0.07, sq: 2.3, sk: -0.02, lean: 0.008, tilt: -0.03},
+  sonyexec2:  {w: 1.05, h: 0.97, jaw: 0.14, sq: 2.45, sk: 0.02, lean: 0.0, tilt: 0.02},
+  philips:    {w: 1.01, h: 0.99, jaw: 0.05, sq: 2.2, sk: 0.02, lean: -0.012, tilt: 0.04},
+  reporter:   {w: 1.03, h: 0.98, jaw: 0.09, sq: 2.3, sk: -0.02, lean: 0.01, tilt: 0.05},
+  dev:        {w: 1.0, h: 1.0, jaw: 0.03, sq: 2.15, sk: 0.0, lean: 0.0, tilt: 0.02},
+  gamer:      {w: 1.02, h: 0.98, jaw: 0.03, sq: 2.0, sk: 0.03, lean: 0.0, tilt: -0.16},
 };
 type Pt = [number, number];
 /** filled brush stroke along a quadratic curve p0-c-p1 with width w0 -> wm (middle) -> w1 (pointed or blunt ends) */

@@ -1,0 +1,115 @@
+name: Preview Stills PlayStation (3D Shorts)
+
+on:
+  workflow_dispatch:
+    inputs:
+      look:
+        description: "Light tier (lite = fast premium, full = face shading + brush ink)"
+        required: true
+        type: choice
+        options:
+          - full
+          - lite
+        default: full
+      composition:
+        description: "Composition (Preview = 540x960 fast, Video = 1080x1920)"
+        required: true
+        type: choice
+        options:
+          - Preview
+          - Video
+        default: Preview
+
+permissions:
+  contents: write
+
+jobs:
+  stills:
+    name: Gates & 16-Beat Preview Stills
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: petrock/package-lock.json
+
+      - name: Install system libraries for Chrome + WebGL + ffmpeg
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg
+          sudo apt-get install -y --no-install-recommends \
+            fonts-liberation libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 \
+            libdrm2 libgbm1 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 \
+            libxrandr2 libpango-1.0-0 libcairo2 || true
+
+      - name: Install dependencies
+        working-directory: petrock
+        run: npm ci
+
+      - name: Run engine hard gates (logic + framing)
+        working-directory: petrock
+        run: npx tsx --tsconfig src/videos/08_playstation/tsconfig.json src/engine/check/gates.ts
+
+      - name: Ensure Remotion headless Chrome
+        working-directory: petrock
+        run: npx remotion browser ensure
+
+      - name: Render 16 beat stills
+        working-directory: petrock
+        env:
+          VIDEO: "08_playstation"
+          REMOTION_LOOK: ${{ github.event.inputs.look || 'full' }}
+        run: |
+          mkdir -p out/stills
+          npx remotion bundle src/index.ts --out-dir=out/bundle
+          # One representative frame per beat (total 3016 frames @30fps)
+          FRAMES=(
+            "01_hook:60"
+            "02_king:340"
+            "03_deal:500"
+            "04_stage:700"
+            "05_betray:900"
+            "06_twist:1100"
+            "07_shock:1280"
+            "08_angry:1450"
+            "09_hero:1620"
+            "10_build:1820"
+            "11_devs:1980"
+            "12_switch:2150"
+            "13_launch:2330"
+            "14_record:2460"
+            "15_karma:2650"
+            "16_end:2930"
+          )
+          COMP="${{ github.event.inputs.composition || 'Preview' }}"
+          for item in "${FRAMES[@]}"; do
+            NAME="${item%%:*}"
+            FR="${item##*:}"
+            echo "=== Rendering $NAME (frame $FR) ==="
+            npx remotion still out/bundle "$COMP" "out/stills/${NAME}_f${FR}.png" \
+              --frame="$FR" \
+              --gl=swangle \
+              --props='{"voice":false}'
+          done
+          ffmpeg -y -pattern_type glob -i "out/stills/*.png" \
+            -filter_complex "scale=270:480,tile=4x4:padding=6:margin=6:color=0x181820" \
+            out/stills/contact_sheet.jpg
+
+      # No Actions artifacts: they share the 500 MB storage quota. Publish straight to a Release.
+      - name: Publish contact sheet to Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          LOOK: ${{ github.event.inputs.look || 'full' }}
+          COMP: ${{ github.event.inputs.composition || 'Preview' }}
+        run: |
+          TAG="playstation-preview-${LOOK}-${COMP}-run-${GITHUB_RUN_NUMBER}"
+          gh release create "$TAG" petrock/out/stills/contact_sheet.jpg \
+            --title "PlayStation preview stills (${LOOK} / ${COMP}, run #${GITHUB_RUN_NUMBER})" \
+            --notes "16-beat contact sheet for the Nintendo/Sony CES story, 4x4. Individual stills stay inside the run log; no Actions artifacts."
