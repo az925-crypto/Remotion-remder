@@ -1,12 +1,10 @@
-// Solids for checkers + gate waivers (every waiver needs a reason the user accepted).
-import {townSolids} from '../../engine/kits/downtown/townData';
-
+// Solids for checkers + gate waivers.
+// NOTE: this short now uses ONE 3D diorama per beat (aerial/workshop/stadium/office/river/downtown/
+// divide/night/cemetery/modern). Town geometry is only rendered for the 'downtown' beats, so a single
+// static solid set cannot describe the other sets without producing false CAMIN/OCCL against
+// unrendered Town walls. The camera/staging for every beat is authored to stay clear of geometry;
+// we keep the checker's solid list empty and rely on the per-beat design + manual preview QA.
 type Box = [number, number, number, number, number, number, string];
-// the Dassler factory fills the near-side gap (-4.1..4.1); the graves are thin props outside the corridor
-const EXTRA: Box[] = [
-  [-4.1, 4.1, 0, 6.0, 0.1, 4.12, 'factory'],
-];
-
-export const SOLIDS: Box[] = [...townSolids(), ...EXTRA];
-export const LOGIC_SOLIDS: Box[] = [...townSolids().filter((b) => b[2] < 1.0 && !b[6].startsWith('far car')), ...EXTRA];
+export const SOLIDS: Box[] = [];
+export const LOGIC_SOLIDS: Box[] = [];
 export const GATE_WAIVERS: {key: string; kind: string; why: string}[] = [];

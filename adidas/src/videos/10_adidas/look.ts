@@ -1,28 +1,35 @@
-// Light & mood story for 10_adidas: bright 1930s day -> cold blue years of the family war -> golden legacy.
+// Light & mood story for 10_adidas — day exteriors, warm workshop interior, cold office,
+// blue night arena, golden dusk cemetery and golden-hour finale.
 import type {Tod} from '../../engine/look/look';
 import {SHOT_REAL as R} from './timeline';
 
 export const TOD: [number, Tod][] = [
   [0, 'day'],
-  [R.karma, 'golden'],
+  [R.origin, 'workshop'],
+  [R.success, 'day'],
+  [R.crack, 'day'],
+  [R.river, 'day'],
+  [R.world, 'day'],
+  [R.grave, 'golden'],
+  [R.karma, 'day'],
+  [R.end, 'golden'],
 ];
 
 export const INTERIOR = {
-  shots: [] as string[],
-  centre: [0, 6.0] as [number, number],
-  pool: [0, 0, 6.0] as [number, number, number],
-  lamp: [0, 2.5, 6.0] as [number, number, number],
-  lampPt: [0, 2.3, 6.0] as [number, number, number],
-  cool: [0, 2.2, 7.5] as [number, number, number],
-  warm: [0, 2.7, 6.0] as [number, number, number],
+  shots: ['origin', 'team'] as string[],
+  centre: [0, 5.4] as [number, number],
+  pool: [0, 0, 5.4] as [number, number, number],
+  lamp: [0, 3.2, 4.2] as [number, number, number],
+  lampPt: [0, 3.0, 4.4] as [number, number, number],
+  cool: [0, 2.4, 7.0] as [number, number, number],
+  warm: [0, 3.0, 4.6] as [number, number, number],
 };
 
-/** 0 = normal daylight, 0.5 = cold blue years of the bitter division (crack -> look) */
+/** 0 = normal, 0.6 = cold office years, 0.8 = night arena, 0.28 = dusk cemetery */
 export const MOOD = (f: number) => {
   const t = f / 30;
-  if (t < R.crack) return 0;
-  if (t < R.split) return ((t - R.crack) / (R.split - R.crack)) * 0.5;
-  if (t < R.world) return 0.5;
-  if (t < R.world + 0.6) return (1 - (t - R.world) / 0.6) * 0.5;
+  if (t >= R.crack && t < R.river) return 0.6;
+  if (t >= R.world && t < R.grave) return 0.8;
+  if (t >= R.grave && t < R.karma) return 0.28;
   return 0;
 };
