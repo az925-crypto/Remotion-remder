@@ -17,7 +17,7 @@ export const PROPS: Props = {
   retailSign: [[STORE.sign[0], STORE.sign[1], STORE.sign[2]], [4.8, 1.5, 0.1]],
   psBar: [[CHART.psBar[0], 5.55, CHART.psBar[2]], [1.6, 0.5, 0.3]],
   fallenCrown: [[CHART.fallenCrown[0], 0.5, CHART.fallenCrown[2]], [0.45, 0.45, 0.45]],
-  chartBoard: [[CHART.title[0], 3.1, CHART.title[2]], [7.7, 2.7, 0.2]],
+  chartBoard: [[CHART.title[0], 3.1, 0.4], [7.7, 2.7, 0.2]],
 };
 
 export const TAKES: Take[] = [
@@ -135,7 +135,7 @@ export const TAKES: Take[] = [
     keys: [
       K(R.record, 'kutaragi', 'FS', -10, 6, 46, {push: 1.04}),
       K(T('record', 'seratus'), 'kutaragi', 'MS', 6, 3, 40, {move: 'dolly', lead: 0.22, dur: 0.7, push: 1.07}),
-      K(T('record', 'menggulingkan'), 'prop:psBar', 'WS', -6, 6, 48, {move: 'arc', lead: 0.2, dur: 0.65, push: 1.06}),
+      K(T('record', 'menggulingkan'), 'prop:chartBoard', 'FS', 0, 8, 50, {move: 'pan', lead: 0.2, dur: 0.65, push: 1.04}),
     ],
   },
   {

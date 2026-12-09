@@ -197,8 +197,6 @@ export function stage(f: number): Stage {
             [W('hero', 'menantang'), 'point', 'angry'],
             [W('hero', 'sendiri'), 'flex', 'grin'],
           ])},
-        {who: 'ohga', p: BOARD.ohgaHead, gaze: [BOARD.kutaragiHero[0], 1.35, BOARD.kutaragiHero[2]],
-          ...seq(lf, [[0, 'idle', 'surprised'], [W('hero', 'Kutaragi'), 'point', 'shock'], [W('hero', 'sendiri'), 'proud', 'grin']])},
         {who: 'sonyexec', p: [BOARD.cx - 1.75, 0, 5.05], gaze: [BOARD.kutaragiHero[0], 1.35, BOARD.kutaragiHero[2]],
           ...seq(lf, [[0, 'cross', 'worried'], [W('hero', 'sendiri'), 'cheer', 'happy']])},
       );
