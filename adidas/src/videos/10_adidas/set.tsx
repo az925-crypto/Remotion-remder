@@ -32,7 +32,7 @@ export const SetBefore: React.FC<P> = ({d, f, st, tod}) => (
       <Shoe key={'sh' + i} m={d} p={s.p} ry={s.ry} sc={s.sc} brand={s.brand} t={s.t ?? f / 30} />
     ))}
     {st.graves.map((g, i) => (
-      <Grave key={'gv' + i} m={d} p={g.p} who={g.who} ry={g.ry} sc={g.sc} />
+      <Grave key={'gv' + i} m={d} p={g.p} who={g.who} year={g.year} ry={g.ry} sc={g.sc} />
     ))}
     {st.signs.map((s, i) => (
       <StreetSign key={'sg' + i} m={d} p={s.p} l1={s.l1} l2={s.l2} bg={s.bg} fg={s.fg} bd={s.bd} ry={s.ry} sc={s.sc} />

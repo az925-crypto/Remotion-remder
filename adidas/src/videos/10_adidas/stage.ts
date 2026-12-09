@@ -9,7 +9,7 @@ export {TOTAL, shotAt};
 
 export type ShoeP = {p: V3; ry?: number; sc?: number; brand?: 'adidas' | 'puma' | 'plain'; t?: number};
 export type BoardP = {p: V3; ry?: number; sc?: number; brand?: 'adidas' | 'puma'};
-export type GraveP = {p: V3; who: string; ry?: number; sc?: number};
+export type GraveP = {p: V3; who: string; year?: string; ry?: number; sc?: number};
 export type SignP = {p: V3; l1: string; l2?: string; bg?: string; fg?: string; bd?: string; ry?: number; sc?: number};
 export type CoinP = {p: V3; n: number; t: number};
 
@@ -69,7 +69,7 @@ export function stage(f: number): Stage {
     case 'hook': {
       smoke = 0.4;
       // two rival crowds facing off across the street, a giant split sneaker between them
-      shoes.push({p: [FX, 0, 6.8], ry: -0.05, sc: 1.9, brand: 'plain', t: lf / 30});
+      shoes.push({p: [FX, 0, 6.8], ry: -1.15, sc: 1.9, brand: 'plain', t: lf / 30});
       boards.push({p: [-4.6, 0, 6.1], ry: 0.28, sc: 1.0, brand: 'adidas'}, {p: [4.6, 0, 6.1], ry: -0.28, sc: 1.0, brand: 'puma'});
       P.push(
         {who: 'goldman', p: [-1.5, 0, 5.8], ...seq(lf, [[0, 'point', 'angry'], [W('hook', 'Adidas'), 'cross', 'smug']]), gaze: [1.5, 1.2, 5.8]},
@@ -91,7 +91,7 @@ export function stage(f: number): Stage {
         {who: 'man', p: [-2.6, 0, 6.5], act: 'cheer', expr: 'happy', gaze: [0, 1.2, 6.0]},
         {who: 'woman', p: [2.6, 0, 6.5], act: 'bounce', expr: 'happy', gaze: [0, 1.2, 6.0]},
       );
-      shoes.push({p: [0, 0, 5.5], ry: 0, sc: 0.8, brand: 'plain'});
+      shoes.push({p: [0, 0, 5.5], ry: -1.15, sc: 0.8, brand: 'plain'});
       break;
     }
 
@@ -103,7 +103,7 @@ export function stage(f: number): Stage {
         {who: 'shopper2', p: [0.2, 0, 6.1], ...seq(lf, [[0, 'talk', 'happy'], [W('team', 'karismatik'), 'present', 'grin']]), talk: true, gaze: [-1.9, 1.2, 6.0]},
         {who: 'man', p: [2.3, 0, 6.6], act: 'idle', expr: 'happy', gaze: [0.2, 1.2, 6.1]},
       );
-      shoes.push({p: [-1.9, 0.78, 6.15], ry: 0.4, sc: 0.5, brand: 'plain'});
+      shoes.push({p: [-1.9, 0, 6.9], ry: -1.1, sc: 0.55, brand: 'plain'});
       break;
     }
 
@@ -116,7 +116,7 @@ export function stage(f: number): Stage {
         {who: 'youngman', p: [-1.1, 0, 6.6], ...seq(lf, [[0, 'cheer', 'grin'], [W('success', 'lari'), 'walk', 'grin']]), dir: 1, gaze: 'cam'},
         {who: 'youngwoman', p: [1.1, 0, 6.6], act: 'cheer', expr: 'grin', gaze: 'cam'},
       );
-      shoes.push({p: [0, 0, 6.9], ry: 0, sc: 1.2, brand: 'plain', t: lf / 30});
+      shoes.push({p: [0, 0, 6.9], ry: -1.15, sc: 1.2, brand: 'plain', t: lf / 30});
       medal = {p: [0, 1.5, 5.4], k: ease(cl((lf - W('success', 'Olimpiade')) / 18))};
       break;
     }
@@ -170,7 +170,7 @@ export function stage(f: number): Stage {
         {who: 'goldman', p: [-1.7, 0, 6.9], ...seq(lf, [[0, 'present', 'proud'], [W('brands', 'Adidas'), 'proud', 'smug']]), gaze: 'cam'},
         {who: 'shopper2', p: [1.7, 0, 6.9], ...seq(lf, [[0, 'present', 'proud'], [W('brands', 'Puma'), 'proud', 'grin']]), gaze: 'cam'},
       );
-      shoes.push({p: [-2.7, 0, 7.6], ry: 0.1, sc: 0.9, brand: 'adidas', t: lf / 30}, {p: [2.7, 0, 7.6], ry: -0.1, sc: 0.9, brand: 'puma', t: lf / 30});
+      shoes.push({p: [-2.7, 0, 7.6], ry: -1.1, sc: 0.9, brand: 'adidas', t: lf / 30}, {p: [2.7, 0, 7.6], ry: 1.1, sc: 0.9, brand: 'puma', t: lf / 30});
       break;
     }
 
@@ -185,7 +185,7 @@ export function stage(f: number): Stage {
         {who: 'youngwoman', p: [3.0, 0, 6.4], act: 'point', expr: 'angry', gaze: [-1.6, 1.1, 6.2]},
         {who: 'banker', p: [4.4, 0, 6.6], act: 'cross', expr: 'smug', gaze: [-1.6, 1.1, 6.2]},
       );
-      signs.push({p: [-3.4, 0, 5.1], l1: 'KUBU ADIDAS', bg: '#12335a', fg: '#f6efe0', bd: '#f6efe0', ry: 0.12}, {p: [3.4, 0, 5.1], l1: 'KUBU PUMA', bg: '#7a1020', fg: '#f6efe0', bd: '#f6efe0', ry: -0.12});
+      signs.push({p: [-2.8, 0, 5.15], l1: 'KUBU ADIDAS', bg: '#12335a', fg: '#f6efe0', bd: '#f6efe0', ry: 0.12}, {p: [2.8, 0, 5.15], l1: 'KUBU PUMA', bg: '#7a1020', fg: '#f6efe0', bd: '#f6efe0', ry: -0.12});
       break;
     }
 
@@ -239,7 +239,7 @@ export function stage(f: number): Stage {
         {who: 'shopper2', p: [3.6, 0, 6.1], act: 'present', expr: 'proud', gaze: [1.6, 1.1, 6.4]},
         {who: 'youngwoman', p: [1.6, 0, 6.4], act: 'cheer', expr: 'grin', gaze: 'cam'},
       );
-      shoes.push({p: [0, 0, 6.9], ry: 0, sc: 1.1, brand: 'plain', t: lf / 30});
+      shoes.push({p: [0, 0, 6.9], ry: -1.15, sc: 1.1, brand: 'plain', t: lf / 30});
       medal = {p: [0, 1.6, 5.5], k: 1};
       break;
     }
@@ -247,7 +247,7 @@ export function stage(f: number): Stage {
     case 'grave': {
       // never reconciled — buried at opposite ends
       P.push();
-      graves.push({p: [-3.2, 0, 6.6], who: 'ADI DASSLER', ry: 0.1, sc: 1.05}, {p: [3.2, 0, 6.6], who: 'RUDOLF DASSELER', ry: -0.1, sc: 1.05});
+      graves.push({p: [-3.2, 0, 6.6], who: 'ADI DASSLER', year: '1978', ry: 0.1, sc: 1.05}, {p: [3.2, 0, 6.6], who: 'RUDOLF DASSLER', year: '1974', ry: -0.1, sc: 1.05});
       signs.push({p: [0, 0, 5.4], l1: 'TAK PERNAH', l2: 'BERDAMAI', bg: '#2c222a', fg: '#cfc7bb', bd: '#8a8070', sc: ease(cl(lf / 16))});
       break;
     }
@@ -256,7 +256,7 @@ export function stage(f: number): Stage {
       smoke = 0.5;
       // from the bitter family war: billion-dollar brands
       boards.push({p: [-3.0, 0, 5.8], ry: 0.16, sc: 1.0, brand: 'adidas'}, {p: [3.0, 0, 5.8], ry: -0.16, sc: 1.0, brand: 'puma'});
-      shoes.push({p: [0, 0, 6.9], ry: 0, sc: 1.5, brand: 'plain', t: lf / 30});
+      shoes.push({p: [0, 0, 6.9], ry: -1.15, sc: 1.5, brand: 'plain', t: lf / 30});
       coins.push({p: [-3.0, 2.6, 5.8], n: 5, t: lf / 30}, {p: [3.0, 2.6, 5.8], n: 5, t: lf / 30 + 0.3});
       moneySign = {p: [0, 3.1, 5.2]};
       P.push(
@@ -269,7 +269,7 @@ export function stage(f: number): Stage {
     case 'end': {
       smoke = 0.45;
       // legacy: the two shoes side by side
-      shoes.push({p: [-1.15, 0, 6.5], ry: 0.12, sc: 1.25, brand: 'adidas', t: lf / 30}, {p: [1.15, 0, 6.5], ry: -0.12, sc: 1.25, brand: 'puma', t: lf / 30 + 0.5});
+      shoes.push({p: [-1.15, 0, 6.5], ry: -1.05, sc: 1.25, brand: 'adidas', t: lf / 30}, {p: [1.15, 0, 6.5], ry: 1.05, sc: 1.25, brand: 'puma', t: lf / 30 + 0.5});
       boards.push({p: [-3.6, 0, 5.9], ry: 0.2, sc: 0.95, brand: 'adidas'}, {p: [3.6, 0, 5.9], ry: -0.2, sc: 0.95, brand: 'puma'});
       P.push(
         {who: 'goldman', p: [-1.6, 0, 6.7], act: 'proud', expr: 'proud', gaze: 'cam'},

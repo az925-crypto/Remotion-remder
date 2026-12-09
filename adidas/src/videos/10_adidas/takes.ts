@@ -34,7 +34,7 @@ export const TAKES: Take[] = [
     name: 'hook',
     why: 'establish the whole shoe town + the two rival crowds, then arc onto the giant split sneaker',
     keys: [
-      K(R.hook, ['goldman', 'shopper2'], 'FS', 10, 12, 48, {push: 1.06}),
+      K(R.hook, ['goldman', 'shopper2'], 'FS', 10, 14, 54, {push: 1.06}),
       K(T('hook', 'Adidas'), 'prop:shoe_h', 'FS', -6, 6, 42, {move: 'arc', lead: 0.25, dur: 0.9, push: 1.08}),
     ],
   },
@@ -43,7 +43,7 @@ export const TAKES: Take[] = [
     why: 'the two brothers open the factory together; dolly wide to the shuhfabrik facade',
     keys: [
       K(R.origin, ['goldman', 'shopper2'], 'MS', 12, 8, 44, {push: 1.05}),
-      K(T('origin', 'Adi'), 'arms:goldman', 'MS', 12, 6, 42, {move: 'dolly', lead: 0.2, dur: 0.85, push: 1.05}),
+      K(T('origin', 'Adi'), ['goldman', 'shopper2'], 'FS', -8, 8, 50, {move: 'dolly', lead: 0.2, dur: 0.85, push: 1.05}),
     ],
   },
   {
@@ -100,7 +100,7 @@ export const TAKES: Take[] = [
     name: 'town',
     why: 'the whole town splits down the middle into two glaring camps',
     keys: [
-      K(R.town, ['man', 'shopper'], 'FS', 8, 8, 46, {push: 1.05}),
+      K(R.town, ['man', 'shopper'], 'FS', 8, 11, 58, {push: 1.05}),
       K(T('town', 'terbelah'), 'arms:man', 'MS', -10, 4, 40, {move: 'pan', lead: 0.15, dur: 0.6, push: 1.05}),
     ],
   },

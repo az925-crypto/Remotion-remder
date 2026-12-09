@@ -105,7 +105,7 @@ const medalTex = () => {
   return tex(c);
 };
 
-const graveTex = (name: string) => {
+const graveTex = (name: string, year: string) => {
   const c = cv(256, 320), g = c.getContext('2d')!;
   g.fillStyle = '#cfc7bb';
   g.fillRect(0, 0, 256, 320);
@@ -122,7 +122,7 @@ const graveTex = (name: string) => {
   g.font = `900 30px ${FONT}`;
   g.fillText(name, 128, 168);
   g.font = `600 22px ${FONT}`;
-  g.fillText('1949', 128, 214);
+  g.fillText(year, 128, 214);
   return tex(c);
 };
 
@@ -181,6 +181,44 @@ const shoeHeroTex = () => {
   return tex(c);
 };
 
+const brickTex = () => {
+  const c = cv(512, 512), g = c.getContext('2d')!;
+  g.fillStyle = '#a8443a';
+  g.fillRect(0, 0, 512, 512);
+  const bw = 64, bh = 30;
+  for (let row = 0; row * bh < 512; row++) {
+    const off = (row % 2) * (bw / 2);
+    for (let x = -bw; x < 512 + bw; x += bw) {
+      const shade = ((row * 7 + Math.floor((x + off) / bw) * 13) % 5) / 5;
+      g.fillStyle = shade < 0.2 ? '#b44c40' : shade < 0.5 ? '#a8443a' : shade < 0.8 ? '#9c3d34' : '#b24a3e';
+      g.fillRect(x + off + 2, row * bh + 2, bw - 4, bh - 4);
+    }
+  }
+  g.strokeStyle = 'rgba(40,20,20,0.35)';
+  g.lineWidth = 2;
+  for (let row = 0; row * bh < 512; row++) { g.beginPath(); g.moveTo(0, row * bh); g.lineTo(512, row * bh); g.stroke(); }
+  return tex(c);
+};
+
+const waterTex = () => {
+  const c = cv(512, 512), g = c.getContext('2d')!;
+  const grad = g.createLinearGradient(0, 0, 0, 512);
+  grad.addColorStop(0, '#2a5f86');
+  grad.addColorStop(1, '#173f5c');
+  g.fillStyle = grad;
+  g.fillRect(0, 0, 512, 512);
+  for (let i = 0; i < 22; i++) {
+    const y = (i / 22) * 512 + (i % 3) * 6;
+    g.beginPath();
+    g.strokeStyle = i % 2 ? 'rgba(190,225,240,0.35)' : 'rgba(30,90,130,0.4)';
+    g.lineWidth = i % 2 ? 3 : 5;
+    g.moveTo(0, y);
+    for (let x = 0; x <= 512; x += 32) g.lineTo(x, y + Math.sin(x * 0.05 + i) * 6);
+    g.stroke();
+  }
+  const t = tex(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(2, 8); return t;
+};
+
 // ---------- shared geometries ----------
 const box = new THREE.BoxGeometry(1, 1, 1);
 const cyl = new THREE.CylinderGeometry(1, 1, 1, 16);
@@ -194,6 +232,7 @@ function useAdiMats() {
     return {
       cream: lookToon({color: '#f3ead4'}),
       wall: lookToon({color: '#b98a5e'}),
+      wallBrick: new THREE.MeshToonMaterial({gradientMap: ramp, map: brickTex()}),
       wallDark: lookToon({color: '#8a5a3c'}),
       brick: lookToon({color: '#a8443a'}),
       roof: lookToon({color: '#6b3a2a'}),
@@ -201,7 +240,7 @@ function useAdiMats() {
       dark: lookToon({color: '#2a222c'}),
       metal: lookToon({color: '#8f97a0'}),
       glass: new THREE.MeshBasicMaterial({color: '#fff6dc', transparent: true, opacity: 0.22, depthWrite: false, side: THREE.DoubleSide}),
-      water: new THREE.MeshToonMaterial({gradientMap: ramp, color: new THREE.Color('#2f6f9a'), transparent: true, opacity: 0.9}),
+      water: new THREE.MeshToonMaterial({gradientMap: ramp, map: waterTex(), color: new THREE.Color('#ffffff')}),
       stone: lookToon({color: '#b4ac9c'}),
       gold: lookToon({color: '#e5b23a', emissive: '#3a2406'}),
       brass: lookToon({color: '#cfa042', emissive: '#2a1a05'}),
@@ -218,7 +257,7 @@ function useAdiMats() {
       factorySign: (line: string, sub: string) => new THREE.MeshToonMaterial({gradientMap: ramp, map: factorySignTex(line, sub), side: THREE.DoubleSide}),
       board: (brand: 'adidas' | 'puma') => new THREE.MeshToonMaterial({gradientMap: ramp, map: brandBoardTex(brand), side: THREE.DoubleSide}),
       medal: new THREE.MeshBasicMaterial({map: medalTex(), transparent: true, alphaTest: 0.4, side: THREE.DoubleSide}),
-      grave: (name: string) => new THREE.MeshToonMaterial({gradientMap: ramp, map: graveTex(name), side: THREE.DoubleSide}),
+      grave: (name: string, year: string) => new THREE.MeshToonMaterial({gradientMap: ramp, map: graveTex(name, year), side: THREE.DoubleSide}),
       checkSign: new THREE.MeshToonMaterial({gradientMap: ramp, map: checkSignTex(), side: THREE.DoubleSide}),
       money: new THREE.MeshToonMaterial({gradientMap: ramp, map: moneyTex(), side: THREE.DoubleSide}),
       shoeTag: new THREE.MeshToonMaterial({gradientMap: ramp, map: shoeHeroTex(), side: THREE.DoubleSide}),
@@ -265,33 +304,45 @@ export const Factory: React.FC<{m: AdiMats; p: V3; ry?: number; w?: number; h?: 
   m, p, ry = 0, w = 8.2, h = 5.4, d = 4, sc = 1, sign = 'DASSLER', sub = 'SCHUHFABRIK · 1924', smoke = 0, split = false,
 }) => {
   const chimY = h + 0.9;
+  const nWin = Math.max(3, Math.round(w / 1.6));
   return (
     <group position={p} rotation={[0, ry, 0]} scale={sc}>
-      <mesh geometry={box} material={m.wall} position={[0, h / 2, 0]} scale={[w, h, d]} castShadow receiveShadow />
-      <mesh geometry={box} material={m.wallDark} position={[0, h * 0.12, d / 2 + 0.02]} scale={[w + 0.05, h * 0.24, 0.08]} />
+      {/* red-brick wall body */}
+      <mesh geometry={box} material={m.wallBrick} position={[0, h / 2, 0]} scale={[w, h, d]} castShadow receiveShadow />
+      {/* stone base + cornice */}
+      <mesh geometry={box} material={m.stone} position={[0, 0.35, d / 2 + 0.02]} scale={[w + 0.06, 0.7, 0.1]} />
+      <mesh geometry={box} material={m.stone} position={[0, h - 0.25, d / 2 + 0.02]} scale={[w + 0.1, 0.34, 0.14]} castShadow />
+      {/* corner pilasters */}
+      {[-1, 1].map((s) => (
+        <mesh key={s} geometry={box} material={m.wallDark} position={[s * (w / 2 - 0.2), h / 2, d / 2 + 0.05]} scale={[0.4, h, 0.12]} castShadow />
+      ))}
+      {/* big roll door + sign plaque over it */}
+      <mesh geometry={box} material={m.wood} position={[0, 0.95, d / 2 + 0.04]} scale={[2.0, 1.7, 0.08]} />
+      <mesh geometry={box} material={m.dark} position={[0, 1.86, d / 2 + 0.06]} scale={[2.3, 0.2, 0.06]} />
       {/* upper floor windows */}
-      {Array.from({length: Math.max(3, Math.round(w / 1.5))}, (_, i) => {
-        const n = Math.max(3, Math.round(w / 1.5));
-        const x = -w / 2 + (i + 0.5) * (w / n);
+      {Array.from({length: nWin}, (_, i) => {
+        const x = -w / 2 + (i + 0.5) * (w / nWin);
         return (
           <React.Fragment key={i}>
-            <mesh geometry={box} material={m.glass} position={[x, h * 0.66, d / 2 + 0.03]} scale={[0.62, 0.86, 0.04]} />
-            <mesh geometry={box} material={m.dark} position={[x, h * 0.66, d / 2 + 0.07]} scale={[0.7, 0.1, 0.05]} />
+            <mesh geometry={box} material={m.dark} position={[x, h * 0.56, d / 2 + 0.03]} scale={[0.72, 1.0, 0.06]} />
+            <mesh geometry={m.glass ? box : box} material={m.glass} position={[x, h * 0.56, d / 2 + 0.07]} scale={[0.58, 0.86, 0.04]} />
           </React.Fragment>
         );
       })}
-      {/* big roll door + sign */}
-      <mesh geometry={box} material={m.wood} position={[0, 0.95, d / 2 + 0.03]} scale={[2.0, 1.9, 0.08]} />
-      <mesh geometry={plane} material={m.factorySign(sign, sub)} position={[0, h * 0.36, d / 2 + 0.06]} scale={[w * 0.72, 0.86, 1]} />
+      {/* factory name board */}
+      <mesh geometry={box} material={m.cream} position={[0, h * 0.78, d / 2 + 0.06]} scale={[w * 0.62 + 0.3, 0.9, 0.08]} />
+      <mesh geometry={plane} material={m.factorySign(sign, sub)} position={[0, h * 0.78, d / 2 + 0.11]} scale={[w * 0.6, 0.72, 1]} />
       {/* gable roof */}
-      <mesh geometry={box} material={m.roof} position={[0, h + 0.16, 0]} scale={[w + 0.4, 0.32, d + 0.4]} castShadow />
+      <mesh geometry={box} material={m.roof} position={[0, h + 0.16, 0]} scale={[w + 0.4, 0.34, d + 0.4]} castShadow />
       {/* chimney + smoke puffs */}
       <mesh geometry={cyl} material={m.brick} position={[w * 0.32, chimY, -d * 0.2]} scale={[0.28, 1.8, 0.28]} castShadow />
       {smoke > 0 && Array.from({length: 3}, (_, i) => (
         <mesh key={'s' + i} geometry={sph} material={m.blob} position={[w * 0.32 + Math.sin(i * 1.7) * 0.12, chimY + 1.1 + i * 0.42, -d * 0.2]} scale={0.28 + i * 0.12 + smoke * 0.1} />
       ))}
-      {/* split crack down the middle */}
-      {split && <mesh geometry={box} material={m.dark} position={[0, h / 2, d / 2 + 0.09]} scale={[0.16, h, 0.05]} />}
+      {/* split crack down the middle (jagged, off the window band) */}
+      {split && Array.from({length: 4}, (_, i) => (
+        <mesh key={'ck' + i} geometry={box} material={m.dark} position={[0.08 + (i % 2 ? 0.12 : -0.1), 0.6 + i * 1.15, d / 2 + 0.09]} rotation={[0, 0, i % 2 ? 0.16 : -0.13]} scale={[0.09, 1.3, 0.05]} />
+      ))}
     </group>
   );
 };
@@ -308,7 +359,7 @@ export const River: React.FC<{m: AdiMats; p: V3; w?: number; bridge?: boolean}> 
       <mesh geometry={plane} material={m.water} rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.03, 0]} scale={[w, len, 1]} />
       {/* bridge */}
       {bridge && (
-        <group position={[0, 0, 3.2]}>
+        <group position={[0, 0, 0]}>
           <mesh geometry={box} material={m.stone} position={[0, 0.32, 0]} scale={[w + 1.4, 0.24, 1.8]} castShadow />
           <mesh geometry={cyl} material={m.stone} rotation={[Math.PI / 2, 0, Math.PI / 2]} scale={[0.5, w + 1.4, 0.5]} position={[0, -0.05, 0]} />
           {[-1, 1].map((s) => (
@@ -324,32 +375,38 @@ export const River: React.FC<{m: AdiMats; p: V3; w?: number; bridge?: boolean}> 
 export const Shoe: React.FC<{m: AdiMats; p: V3; ry?: number; sc?: number; brand?: 'adidas' | 'puma' | 'plain'; t?: number}> = ({
   m, p, ry = 0, sc = 1, brand = 'plain', t = 0,
 }) => {
-  const body = brand === 'adidas' ? m.adiBlue : brand === 'puma' ? m.pumaRed : m.leatherBlack;
+  const body = brand === 'adidas' ? m.adiBlue : brand === 'puma' ? m.pumaRed : m.leather;
   return (
     <group position={p} rotation={[0, ry, 0]} scale={sc}>
-      <mesh geometry={circ} material={m.blob} rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.012, 0]} scale={[0.62, 0.42, 1]} />
-      {/* sole */}
-      <mesh geometry={box} material={m.sole} position={[0, 0.1, 0.02]} scale={[1.10, 0.16, 0.46]} castShadow receiveShadow />
-      <mesh geometry={box} material={m.cream} position={[0.02, 0.04, 0.02]} scale={[1.02, 0.05, 0.4]} />
-      {/* upper body */}
-      <mesh geometry={box} material={body} position={[0, 0.28, 0]} scale={[0.94, 0.3, 0.42]} castShadow />
-      {/* toe box */}
-      <mesh geometry={sph} material={body} position={[0.42, 0.24, 0]} scale={[0.3, 0.2, 0.22]} castShadow />
-      {/* heel collar */}
-      <mesh geometry={box} material={m.leather} position={[-0.42, 0.36, 0]} scale={[0.22, 0.34, 0.4]} castShadow />
+      <mesh geometry={circ} material={m.blob} rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.012, 0]} scale={[0.66, 0.34, 1]} />
+      {/* chunky white midsole */}
+      <mesh geometry={box} material={m.sole} position={[0, 0.10, 0]} scale={[1.26, 0.18, 0.52]} castShadow receiveShadow />
+      <mesh geometry={sph} material={m.sole} position={[0.56, 0.11, 0]} scale={[0.2, 0.11, 0.26]} />
+      <mesh geometry={box} material={m.cream} position={[0, 0.19, 0]} scale={[1.2, 0.05, 0.46]} />
+      {/* rounded upper body */}
+      <mesh geometry={sph} material={body} position={[0.0, 0.33, 0]} scale={[0.58, 0.34, 0.26]} castShadow />
+      {/* toe cap */}
+      <mesh geometry={sph} material={body} position={[0.46, 0.27, 0]} scale={[0.3, 0.22, 0.25]} castShadow />
+      {/* tall heel counter */}
+      <mesh geometry={box} material={body} position={[-0.46, 0.36, 0]} scale={[0.32, 0.44, 0.44]} castShadow />
+      <mesh geometry={sph} material={body} position={[-0.5, 0.44, 0]} scale={[0.18, 0.24, 0.22]} />
+      {/* padded ankle collar (dark opening) */}
+      <mesh geometry={sph} material={m.dark} position={[-0.34, 0.58, 0]} scale={[0.17, 0.07, 0.2]} />
+      {/* tongue */}
+      <mesh geometry={box} material={m.leather} position={[0.0, 0.53, 0]} rotation={[0, 0, -0.5]} scale={[0.22, 0.28, 0.3]} castShadow />
       {/* laces */}
-      {[0, 1, 2].map((i) => (
-        <mesh key={i} geometry={box} material={m.cream} position={[-0.05 + i * 0.16, 0.44, 0]} scale={[0.06, 0.05, 0.4]} />
+      {[0, 1, 2, 3].map((i) => (
+        <mesh key={i} geometry={box} material={m.cream} position={[-0.06 + i * 0.14, 0.5 - i * 0.02, 0]} rotation={[0, 0, -0.4]} scale={[0.05, 0.04, 0.34]} />
       ))}
-      {/* brand mark */}
+      {/* brand mark on the visible side */}
       {brand === 'adidas' && [0, 1, 2].map((i) => (
-        <mesh key={'s' + i} geometry={box} material={m.stripeWhite} position={[-0.12 + i * 0.2, 0.3, 0.215]} rotation={[0, 0, -0.5]} scale={[0.06, 0.3, 0.02]} />
+        <mesh key={'s' + i} geometry={box} material={m.stripeWhite} position={[-0.05 + i * 0.16, 0.34, 0.255]} rotation={[0, 0, -0.6]} scale={[0.06, 0.3, 0.02]} />
       ))}
       {brand === 'puma' && (
-        <mesh geometry={box} material={m.stripeWhite} position={[0.12, 0.3, 0.215]} rotation={[0, 0, -0.9]} scale={[0.055, 0.42, 0.02]} />
+        <mesh geometry={box} material={m.stripeWhite} position={[0.1, 0.34, 0.255]} rotation={[0, 0, -1.0]} scale={[0.06, 0.44, 0.02]} />
       )}
-      {/* sparkle star when it is the hero */}
-      {brand !== 'plain' && <mesh geometry={sph} material={m.bulb} position={[-0.4, 0.62 + Math.sin(t * 3) * 0.03, 0.05]} scale={0.05} />}
+      {/* sparkle when it is the hero */}
+      {brand !== 'plain' && <mesh geometry={sph} material={m.bulb} position={[-0.42, 0.74 + Math.sin(t * 3) * 0.03, 0.05]} scale={0.05} />}
     </group>
   );
 };
@@ -383,12 +440,12 @@ export const Medal: React.FC<{m: AdiMats; p: V3; k?: number; ry?: number}> = ({m
 };
 
 // ---------- 6. Gravestone ----------
-export const Grave: React.FC<{m: AdiMats; p: V3; who: string; ry?: number; sc?: number}> = ({m, p, who, ry = 0, sc = 1}) => (
+export const Grave: React.FC<{m: AdiMats; p: V3; who: string; year?: string; ry?: number; sc?: number}> = ({m, p, who, year = '19XX', ry = 0, sc = 1}) => (
   <group position={p} rotation={[0, ry, 0]} scale={sc}>
     <mesh geometry={circ} material={m.blob} rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.012, 0]} scale={[0.5, 0.34, 1]} />
     <mesh geometry={box} material={m.stone} position={[0, 0.52, 0]} scale={[0.66, 1.04, 0.16]} castShadow receiveShadow />
     <mesh geometry={cyl} material={m.stone} rotation={[Math.PI / 2, 0, 0]} position={[0, 1.04, 0]} scale={[0.33, 0.16, 0.33]} />
-    <mesh geometry={plane} material={m.grave(who)} position={[0, 0.54, 0.085]} scale={[0.56, 0.72, 1]} />
+    <mesh geometry={plane} material={m.grave(who, year)} position={[0, 0.54, 0.085]} scale={[0.56, 0.72, 1]} />
   </group>
 );
 
@@ -421,12 +478,19 @@ export const BoardLow: React.FC<{m: AdiMats; p: V3; kind: 'check' | 'money'; ry?
 // ---------- 9. Floating coins ----------
 export const Coins: React.FC<{m: AdiMats; p: V3; n: number; t: number; cam: THREE.Vector3}> = ({m, p, n, t, cam}) => {
   const yaw = Math.atan2(cam.x - p[0], cam.z - p[2]);
+  const N = Math.min(n, 4);
   return (
     <group position={p} rotation={[0, yaw, 0]}>
-      {Array.from({length: n}, (_, j) => {
-        const x = (j - (n - 1) / 2) * 0.16;
-        const y = Math.sin(t * 4.5 + j * 1.1) * 0.07 + (j % 2) * 0.05;
-        return <mesh key={j} geometry={cyl} material={m.gold} rotation={[Math.PI / 2, 0, 0]} position={[x, y, 0]} scale={[0.11, 0.03, 0.11]} />;
+      {Array.from({length: N}, (_, j) => {
+        const x = (j - (N - 1) / 2) * 0.22;
+        const y = Math.sin(t * 4.5 + j * 1.1) * 0.07 + (j % 2) * 0.06;
+        return (
+          <group key={j} position={[x, y, 0]}>
+            <mesh geometry={cyl} material={m.dark} rotation={[Math.PI / 2, 0, 0]} scale={[0.125, 0.028, 0.125]} />
+            <mesh geometry={cyl} material={m.gold} rotation={[Math.PI / 2, 0, 0]} scale={[0.108, 0.032, 0.108]} />
+            <mesh geometry={cyl} material={m.brass} rotation={[Math.PI / 2, 0, 0]} scale={[0.058, 0.034, 0.058]} />
+          </group>
+        );
       })}
     </group>
   );
