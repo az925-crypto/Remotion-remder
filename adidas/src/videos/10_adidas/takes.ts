@@ -18,6 +18,7 @@ export const PROPS: Props = {
   adiTower: [[-3.4, 6.0, 3.0], [1.5, 5.5, 1.3]],
   pumaTower: [[3.4, 6.0, 3.0], [1.5, 5.5, 1.3]],
   shoesLow: [[0, 0.4, 6.6], [0.9, 0.4, 0.5]],
+  bakeryL: [[-4.6, 1.8, 3.0], [1.7, 1.9, 1.3]],
 };
 
 export const TAKES: Take[] = [
@@ -91,7 +92,7 @@ export const TAKES: Take[] = [
     name: 'divide',
     why: 'three rapid whips: rival bakeries, rival barber poles, then the two football teams',
     keys: [
-      K(R.divide, 'baker', 'FS', 0, 8, 56, {push: 1.03}),
+      K(R.divide, 'prop:bakeryL', 'FS', 0, 6, 52, {push: 1.03}),
       K(T('divide', 'tukang'), 'prop:barber', 'MS', 0, 6, 40, {move: 'whip', lead: 0.12, dur: 0.3, push: 1.04}),
       K(T('divide', 'bermusuhan'), 'prop:pitch', 'FS', 0, 16, 54, {move: 'whip', lead: 0.12, dur: 0.3, push: 1.04}),
     ],

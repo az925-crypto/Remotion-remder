@@ -390,7 +390,7 @@ export const DivideSet: React.FC<{m: AdiMats}> = ({m}) => (
         <mesh geometry={box} material={flag as THREE.Material} position={[0, 1.75, 1.35]} scale={[3.0, 0.12, 0.9]} />
         <mesh geometry={box} material={m.dark} position={[0, 1.0, 1.26]} scale={[1.9, 0.9, 0.06]} />
         <mesh geometry={box} material={m.glass} position={[0, 1.0, 1.31]} scale={[1.8, 0.8, 0.03]} />
-        {[-0.45, 0.35].map((bx) => <mesh key={bx} geometry={sph} material={m.gold} position={[bx, 0.74, 1.34]} scale={[0.16, 0.1, 0.08]} />)}
+        {[-0.4, 0.3].map((bx) => <mesh key={bx} geometry={sph} material={m.gold} position={[bx, 0.62, 1.3]} scale={[0.12, 0.07, 0.06]} />)}
         <mesh geometry={box} material={flag as THREE.Material} position={[1.2, 3.9, 0.2]} scale={[0.4, 0.5, 0.05]} />
         <mesh geometry={cyl} material={m.metal} position={[1.2, 4.5, 0.2]} scale={[0.04, 1.6, 0.04]} />
       </group>
