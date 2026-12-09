@@ -274,8 +274,8 @@ export function stage(f: number): Stage {
             [W('switch', 'Nintendo'), 'present', 'proud'],
           ])},
         {who: 'dev', p: [148.6 + walk * 5.2, 0, 4.6], gaze: [156.2, 1.3, 2.1], act: 'walk', expr: 'happy'},
-        {who: 'nintendoexec2', p: [147.8 + walk * 3.2, 0, 5.8], gaze: [156.2, 1.3, 2.1], act: 'walk', expr: 'neutral'},
-        {who: 'reporter', p: [147.4 + walk * 4.6, 0, 6.9], gaze: [156.2, 1.3, 2.1], act: 'walk', expr: 'happy'},
+        {who: 'nintendoexec2', p: [147.8 + walk * 3.2, 0, 5.6], gaze: [156.2, 1.3, 2.1], act: 'walk', expr: 'neutral'},
+        {who: 'reporter', p: [148.2 + walk * 4.4, 0, 3.4], gaze: [156.2, 1.3, 2.1], act: 'walk', expr: 'happy'},
         {who: 'sonyexec', p: [STUDIO.desk[0] + 1.0, 0, STUDIO.desk[2] + 1.15], gaze: [153.0, 1.3, 5.0], bg: true, act: 'present', expr: 'happy'},
       );
       break;
