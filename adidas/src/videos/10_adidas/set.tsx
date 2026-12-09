@@ -19,6 +19,7 @@ const Env: React.FC<{d: AdiMats; st: Stage; tod: Tod}> = ({d, st, tod}) => {
     case 'stadiumDay': return <StadiumDaySet m={d} />;
     case 'office': return <OfficeSet m={d} />;
     case 'river': return <RiverValleySet m={d} golden={st.extra.includes('golden')} />;
+    case 'factories': return <RiverValleySet m={d} golden={st.extra.includes('golden')} bridge={false} />;
     case 'divide': return <DivideSet m={d} />;
     case 'stadiumNight': return <StadiumNightSet m={d} />;
     case 'cemetery': return <CemeterySet m={d} />;

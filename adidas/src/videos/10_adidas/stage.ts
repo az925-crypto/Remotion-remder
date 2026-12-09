@@ -7,7 +7,7 @@ import type {CarP, MeterP, Things} from '../../engine/kits/downtown/street';
 import type {CartP} from '../../engine/kits/grocery/store';
 export {TOTAL, shotAt};
 
-export type Loc = 'aerial' | 'workshop' | 'stadiumDay' | 'office' | 'river' | 'downtown' | 'divide' | 'stadiumNight' | 'cemetery' | 'modern';
+export type Loc = 'aerial' | 'workshop' | 'stadiumDay' | 'office' | 'river' | 'factories' | 'downtown' | 'divide' | 'stadiumNight' | 'cemetery' | 'modern';
 export type ShoeP = {p: V3; ry?: number; sc?: number; brand?: 'adidas' | 'puma' | 'plain'; t?: number};
 export type GraveP = {p: V3; who: string; year?: string; ry?: number; sc?: number};
 
@@ -47,7 +47,7 @@ export function stage(f: number): Stage {
         {who: 'goldman', p: [-1.1, 0, 6.2], act: 'point', expr: 'angry', dir: 1, gaze: [1.1, 1.1, 6.2]},
         {who: 'shopper2', p: [1.1, 0, 6.2], act: 'point', expr: 'angry', dir: -1, gaze: [-1.1, 1.1, 6.2]},
       );
-      shoes.push({p: [-2.8, 0, 6.0], ry: -1.05, sc: 0.9, brand: 'adidas', t: lf / 30}, {p: [2.8, 0, 6.0], ry: 1.05, sc: 0.9, brand: 'puma', t: lf / 30});
+      shoes.push({p: [-2.0, 0, 6.0], ry: -1.05, sc: 1.1, brand: 'adidas', t: lf / 30}, {p: [2.0, 0, 6.0], ry: 1.05, sc: 1.1, brand: 'puma', t: lf / 30});
       break;
     }
     case 'origin': {
@@ -110,7 +110,7 @@ export function stage(f: number): Stage {
       break;
     }
     case 'brands': {
-      loc = 'river';
+      loc = 'factories';
       P.push(
         {who: 'goldman', p: [-2.6, 0, 6.3], ...seq(lf, [[0, 'present', 'proud'], [W('brands', 'Adidas'), 'proud', 'smug']]), gaze: 'cam'},
         {who: 'shopper2', p: [2.6, 0, 6.3], ...seq(lf, [[0, 'present', 'proud'], [W('brands', 'Puma'), 'proud', 'grin']]), gaze: 'cam'},
@@ -139,7 +139,7 @@ export function stage(f: number): Stage {
     case 'nick': {
       loc = 'downtown';
       const line: [string, number][] = [['man', -3.0], ['woman', -1.5], ['shopper', 0.0], ['youngwoman', 1.5], ['banker', 3.0]];
-      line.forEach(([who, x], i) => P.push({who: who as any, p: [x, 0, 6.2], act: 'walk', expr: 'worried', dir: (i % 2 ? -1 : 1) as 1 | -1, look: i % 2 ? 0.55 : -0.55}));
+      line.forEach(([who, x], i) => P.push({who: who as any, p: [x, 0, 6.2], act: 'slump', expr: 'tired', dir: (i % 2 ? -1 : 1) as 1 | -1, look: i % 2 ? 0.95 : -0.95, gaze: [x + (i % 2 ? 1.2 : -1.2), 0.02, 6.9]}));
       break;
     }
     case 'look': {
@@ -169,8 +169,8 @@ export function stage(f: number): Stage {
     case 'karma': {
       loc = 'modern';
       P.push(
-        {who: 'goldman', p: [-1.4, 0, 6.0], act: 'cheer', expr: 'grin', gaze: 'cam'},
-        {who: 'shopper2', p: [1.4, 0, 6.0], act: 'cheer', expr: 'grin', gaze: 'cam'},
+        {who: 'goldman', p: [-2.0, 0, 6.0], act: 'cheer', expr: 'grin', gaze: 'cam'},
+        {who: 'shopper2', p: [2.0, 0, 6.0], act: 'cheer', expr: 'grin', gaze: 'cam'},
       );
       break;
     }
@@ -178,8 +178,8 @@ export function stage(f: number): Stage {
       loc = 'river';
       extra.push('golden');
       P.push(
-        {who: 'goldman', p: [-2.2, 0, 6.2], act: 'idle', expr: 'proud', dir: -1, gaze: [-6, 2, 2.6]},
-        {who: 'shopper2', p: [2.2, 0, 6.2], act: 'idle', expr: 'proud', dir: 1, gaze: [6, 2, 2.6]},
+        {who: 'goldman', p: [-1.2, 0, 6.2], act: 'idle', expr: 'proud', dir: -1, gaze: [-6, 2, 2.6]},
+        {who: 'shopper2', p: [1.2, 0, 6.2], act: 'idle', expr: 'proud', dir: 1, gaze: [6, 2, 2.6]},
       );
       break;
     }

@@ -71,21 +71,21 @@ jobs:
           npx remotion bundle src/index.ts --out-dir=out/bundle
           # One representative frame per beat (total 3081 frames @30fps)
           FRAMES=(
-            "01_hook:120"
+            "01_hook:205"
             "02_origin:380"
-            "03_team:560"
-            "04_success:760"
+            "03_team:640"
+            "04_success:840"
             "05_crack:960"
             "06_split:1180"
             "07_river:1360"
-            "08_brands:1490"
+            "08_brands:1500"
             "09_town:1700"
-            "10_divide:1860"
+            "10_divide:1900"
             "11_nick:2080"
             "12_look:2220"
             "13_world:2420"
-            "14_grave:2560"
-            "15_karma:2800"
+            "14_grave:2680"
+            "15_karma:2870"
             "16_end:2990"
           )
           COMP="${{ github.event.inputs.composition || 'Preview' }}"

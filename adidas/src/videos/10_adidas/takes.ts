@@ -6,7 +6,7 @@ import {T} from '../../engine/core/clock';
 import {SHOT_REAL as R} from './timeline';
 
 export const PROPS: Props = {
-  medal: [[2.2, 1.6, 5.6], [0.45, 0.55, 0.25]],
+  medal: [[2.2, 1.7, 5.6], [0.85, 0.6, 0.25]],
   contract: [[0, 0.82, 5.3], [0.62, 0.6, 0.5]],
   bridge: [[0, 0.5, 7.2], [1.9, 0.6, 1.1]],
   adiFacade: [[-4.6, 2.8, 2.6], [2.1, 2.5, 1.9]],
@@ -26,7 +26,7 @@ export const TAKES: Take[] = [
     why: 'start tight on the two brothers, then rise and widen to the bird\'s-eye town split by the river',
     keys: [
       K(R.hook, ['goldman', 'shopper2'], 'FS', 0, 8, 44, {push: 1.05}),
-      K(T('hook', 'Adidas'), ['goldman', 'shopper2'], 'FS', 0, 55, 50, {move: 'dolly', lead: 0.3, dur: 1.2, fov1: 80}),
+      K(T('hook', 'Adidas'), ['goldman', 'shopper2'], 'FS', 0, 42, 50, {move: 'dolly', lead: 0.3, dur: 1.2, fov1: 70}),
     ],
   },
   {
@@ -46,8 +46,8 @@ export const TAKES: Take[] = [
     name: 'success',
     why: 'low-angle tracking on the runner\'s feet, then tilt up to the podium and gold medal',
     keys: [
-      K(R.success, 'youngman', 'FS', 6, -4, 44, {push: 1.02}),
-      K(T('success', 'Olimpiade'), 'prop:medal', 'MS', -6, 10, 40, {move: 'dolly', lead: 0.25, dur: 0.9, push: 1.06}),
+      K(R.success, 'youngman', 'FS', 6, 0, 50, {push: 1.02}),
+      K(T('success', 'Olimpiade'), 'prop:medal', 'MS', -6, 8, 46, {move: 'dolly', lead: 0.25, dur: 0.9, push: 1.06}),
     ],
   },
   {
@@ -75,8 +75,8 @@ export const TAKES: Take[] = [
     name: 'brands',
     why: 'whip-pan from the ADIDAS facade across the river to the PUMA facade',
     keys: [
-      K(R.brands, 'prop:adiFacade', 'FS', 8, 8, 44, {push: 1.03}),
-      K(T('brands', 'selatan'), 'prop:pumaFacade', 'FS', -8, 8, 44, {move: 'whip', lead: 0.12, dur: 0.35, push: 1.05}),
+      K(R.brands, 'goldman', 'MS', 6, 8, 44, {push: 1.03}),
+      K(T('brands', 'selatan'), 'shopper2', 'MS', -6, 8, 44, {move: 'whip', lead: 0.12, dur: 0.35, push: 1.05}),
     ],
   },
   {
@@ -122,16 +122,16 @@ export const TAKES: Take[] = [
     name: 'grave',
     why: 'start close on RUDOLF\'s grave, then a slow pull-back/pan across the wide grass to ADI\'s grave',
     keys: [
-      K(R.grave, 'prop:graveL', 'MS', -4, 8, 42, {push: 1.03}),
-      K(T('grave', 'dimakamkan'), 'prop:graveR', 'FS', 4, 8, 50, {move: 'dolly', lead: 0.25, dur: 1.2, fov1: 74}),
+      K(R.grave, 'prop:graveL', 'WS', -4, 8, 50, {push: 1.03}),
+      K(T('grave', 'dimakamkan'), 'prop:graveR', 'WS', 4, 8, 50, {move: 'dolly', lead: 0.25, dur: 1.2, fov1: 80}),
     ],
   },
   {
     name: 'karma',
     why: 'dramatic low-angle tilt-up the two glass towers as the billions rise',
     keys: [
-      K(R.karma, 'prop:adiTower', 'FS', -6, -6, 64, {push: 1.03}),
-      K(T('karma', 'miliaran'), 'prop:pumaTower', 'FS', 6, 30, 64, {move: 'dolly', lead: 0.2, dur: 1.1, push: 1.04}),
+      K(R.karma, ['goldman', 'shopper2'], 'FS', -6, 2, 66, {push: 1.03}),
+      K(T('karma', 'miliaran'), ['goldman', 'shopper2'], 'FS', 6, 30, 66, {move: 'dolly', lead: 0.2, dur: 1.1, fov1: 74}),
     ],
   },
   {
