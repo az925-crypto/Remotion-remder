@@ -126,17 +126,17 @@ const chartWallTex = () => {
   g.strokeStyle = 'rgba(150,210,220,.18)'; g.lineWidth = 2;
   for (let x = 0; x <= 1024; x += 64) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, 512); g.stroke(); }
   for (let y = 0; y <= 512; y += 64) { g.beginPath(); g.moveTo(0, y); g.lineTo(1024, y); g.stroke(); }
-  g.fillStyle = '#9fe4e0'; g.textAlign = 'center'; g.font = `900 84px ${FONT}`; g.fillText('UNIT SALES 1994-2000', 512, 132);
-  g.font = `900 48px ${FONT}`; g.fillStyle = '#f2c23a'; g.fillText('100,000,000+', 512, 212);
+  g.fillStyle = '#9fe4e0'; g.textAlign = 'center'; g.font = `900 34px ${FONT}`; g.fillText('UNIT SALES 1994-2000', 512, 108);
   return tex(c);
 };
 const tallyTex = () => {
   const c = cv(512, 384), g = c.getContext('2d')!;
   g.fillStyle = '#f2e3c0'; g.fillRect(0, 0, 512, 384);
-  g.fillStyle = INK; g.textAlign = 'center'; g.font = `900 40px ${FONT}`; g.fillText('DEVELOPER DEFECTIONS', 256, 62);
-  g.fillStyle = '#c8432a'; g.font = `900 30px ${FONT}`; g.fillText('NINTENDO  →  SONY', 256, 116);
-  g.fillStyle = INK; g.font = `900 150px ${FONT}`; g.fillText('30+', 256, 268);
-  g.fillStyle = '#2f6e64'; g.font = `900 34px ${FONT}`; g.fillText('30+ STUDIOS LEAVE', 256, 336);
+  g.fillStyle = INK; g.textAlign = 'center'; g.font = `900 44px ${FONT}`; g.fillText('DEVELOPER', 256, 74);
+  g.fillText('DEFECTIONS', 256, 124);
+  g.fillStyle = '#c8432a'; g.font = `900 28px ${FONT}`; g.fillText('NINTENDO  →  SONY', 256, 166);
+  g.fillStyle = INK; g.font = `900 128px ${FONT}`; g.fillText('30+', 256, 288);
+  g.fillStyle = '#2f6e64'; g.font = `900 30px ${FONT}`; g.fillText('STUDIOS LEAVE', 256, 344);
   g.lineWidth = 10; g.strokeStyle = INK; g.strokeRect(6, 6, 500, 372);
   return tex(c);
 };
@@ -516,9 +516,9 @@ export const Lab: React.FC<{m: Mats; f: number; shot: string}> = ({m, f, shot}) 
       <Bx m={m.iron} p={[0, 2.05, -0.02]} s={[3.5, 2.0, 0.06]} />
       <Pl m={m.white} p={[0, 2.05, 0.03]} s={[3.2, 1.7]} />
       {[0, 1, 2].map((i) => <Bx key={i} m={i === 0 ? m.blue : m.dark} p={[-1.1 + i * 0.35, 2.4, 0.05]} s={[0.5, 0.03, 0.02]} r={[0, 0, 0.3 - i * 0.3]} noSh />)}
-      <Bx m={m.red} p={[0.9, 1.9, 0.05]} s={[0.9, 0.5, 0.02]} noSh />
-      <Bx m={m.dark} p={[0.9, 2.32, 0.05]} s={[0.5, 0.06, 0.02]} noSh />
-      <Bx m={m.dark} p={[0.9, 2.12, 0.05]} s={[0.7, 0.05, 0.02]} noSh />
+      <Bx m={m.red} p={[-1.05, 1.82, 0.05]} s={[0.55, 0.32, 0.02]} noSh />
+      <Bx m={m.dark} p={[0.55, 2.34, 0.05]} s={[0.5, 0.06, 0.02]} noSh />
+      <Bx m={m.dark} p={[0.55, 2.14, 0.05]} s={[0.7, 0.05, 0.02]} noSh />
     </group>
     <Pl m={m.screenPhilips} p={[LAB.blueprint[0], LAB.blueprint[1], LAB.blueprint[2]]} s={[1.9, 1.2]} />
     <Bx m={m.chrome} p={[LAB.blueprint[0], LAB.blueprint[1], LAB.blueprint[2] - 0.03]} s={[2.0, 1.3, 0.05]} />
@@ -687,8 +687,8 @@ export const ChartSet: React.FC<{m: Mats; f: number; shot: string}> = ({m, f, sh
     </group>
     {/* scoreboard counter */}
     <group position={[CHART.counter[0], CHART.counter[1], CHART.counter[2]]}>
-      <Bx m={m.dark} p={[0, 0, 0]} s={[3.0, 1.0, 0.16]} r={[0, -0.2, 0]} />
-      <Pl m={m.units} p={[0, 0, 0.1]} s={[2.8, 0.8]} r={[0, -0.2, 0]} />
+      <Bx m={m.dark} p={[0, 0, 0]} s={[3.2, 1.7, 0.16]} />
+      <Pl m={m.units} p={[0, 0, 0.1]} s={[3.0, 1.5]} />
     </group>
     {/* stage lights + confetti */}
     <Bx m={m.iron} p={[CHART.cx, 6.1, 4.0]} s={[12, 0.12, 0.12]} />

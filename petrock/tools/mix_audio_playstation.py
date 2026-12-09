@@ -5,7 +5,7 @@
 - procedural SFX synced to the 16 beats (camera shutters, whooshes, dings, impacts)
 - ducking + -14 LUFS / -1.5 dBTP delivery
 Writes public/playstation/master.wav and public/playstation/master.mp3."""
-import subprocess, wave, numpy as np
+import os, subprocess, wave, numpy as np
 from scipy import signal
 
 SR = 48000
@@ -260,11 +260,43 @@ pcm = (wav * 32767).astype(np.int16)
 with wave.open('/tmp/playstation_mix.wav', 'wb') as w:
     w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes(pcm.tobytes())
 
+# two-pass loudnorm: a single pass always undershoots the target, so measure first
+p1 = subprocess.run([
+    'ffmpeg', '-hide_banner', '-i', '/tmp/playstation_mix.wav',
+    '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json', '-f', 'null', '-'
+], capture_output=True, text=True)
+import json as _json
+_m = p1.stderr.rfind('{'); _stats = _json.loads(p1.stderr[_m:p1.stderr.rfind('}') + 1])
+print('pass1', {k: _stats[k] for k in ('input_i', 'input_tp', 'input_lra', 'target_offset')})
+_loud = (f"loudnorm=I=-14:TP=-1.5:LRA=11"
+         f":measured_I={_stats['input_i']}:measured_TP={_stats['input_tp']}"
+         f":measured_LRA={_stats['input_lra']}:measured_thresh={_stats['input_thresh']}"
+         f":offset={_stats['target_offset']}:linear=true:print_format=summary")
 subprocess.check_call([
     'ffmpeg', '-y', '-loglevel', 'error', '-i', '/tmp/playstation_mix.wav',
-    '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11',
+    '-af', _loud,
     '-ar', str(SR), '-ac', '2', '-c:a', 'pcm_s16le', 'public/playstation/master.wav'
 ])
+
+# linear loudnorm still lands a fraction under target; trim the residual with one makeup pass
+def _lufs(path):
+    r = subprocess.run(['ffmpeg', '-hide_banner', '-i', path,
+                        '-af', 'loudnorm=print_format=json', '-f', 'null', '-'],
+                       capture_output=True, text=True)
+    j = r.stderr.rfind('{')
+    return float(_json.loads(r.stderr[j:r.stderr.rfind('}') + 1])['input_i'])
+
+for _ in range(3):
+    _delta = -14.0 - _lufs('public/playstation/master.wav')
+    print('residual', round(_delta, 2), 'dB')
+    if abs(_delta) <= 0.1:
+        break
+    subprocess.check_call([
+        'ffmpeg', '-y', '-loglevel', 'error', '-i', 'public/playstation/master.wav',
+        '-af', f'volume={_delta}dB,alimiter=limit=0.841:level=disabled',
+        '-ar', str(SR), '-ac', '2', '-c:a', 'pcm_s16le', '/tmp/playstation_master_tmp.wav'
+    ])
+    os.replace('/tmp/playstation_master_tmp.wav', 'public/playstation/master.wav')
 subprocess.check_call([
     'ffmpeg', '-y', '-loglevel', 'error', '-i', 'public/playstation/master.wav',
     '-c:a', 'libmp3lame', '-b:a', '192k', 'public/playstation/master.mp3'

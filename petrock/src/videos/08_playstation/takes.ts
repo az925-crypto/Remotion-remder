@@ -66,7 +66,7 @@ export const TAKES: Take[] = [
     name: 'twist',
     why: 'The new partner is presented; Sony watches from the aisle.',
     keys: [
-      K(R.twist, ['yamauchi', 'philips'], 'FS', -12, 6, 44, {push: 1.05}),
+      K(R.twist, ['yamauchi', 'philips'], 'FS', -6, 6, 46, {push: 1.05}),
       K(T('twist', 'Philips'), 'philips', 'MS', 6, 3, 40, {move: 'dolly', lead: 0.2, dur: 0.65, push: 1.07}),
     ],
   },
@@ -151,7 +151,7 @@ export const TAKES: Take[] = [
     why: 'Final pull-out: Nintendo wanted to protect its kingdom, and made its biggest rival.',
     keys: [
       K(R.end, 'yamauchi', 'FS', 8, 4, 46, {push: 0.97}),
-      K(T('end', 'sendiri'), ['yamauchi', 'prop:psThrone'], 'MS', -6, 3, 42, {move: 'dolly', lead: 0.3, dur: 1.2, push: 1.04}),
+      K(T('end', 'sendiri'), ['yamauchi', 'prop:psThrone'], 'MS', -6, 3, 46, {move: 'dolly', lead: 0.3, dur: 1.2, push: 1.04}),
     ],
   },
 ];
