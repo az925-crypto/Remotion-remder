@@ -133,10 +133,10 @@ const chartWallTex = () => {
 const tallyTex = () => {
   const c = cv(512, 384), g = c.getContext('2d')!;
   g.fillStyle = '#f2e3c0'; g.fillRect(0, 0, 512, 384);
-  g.fillStyle = INK; g.textAlign = 'center'; g.font = `900 40px ${FONT}`; g.fillText('STUDIO DEFECTIONS', 256, 62);
+  g.fillStyle = INK; g.textAlign = 'center'; g.font = `900 40px ${FONT}`; g.fillText('DEVELOPER DEFECTIONS', 256, 62);
   g.fillStyle = '#c8432a'; g.font = `900 30px ${FONT}`; g.fillText('NINTENDO  →  SONY', 256, 116);
   g.fillStyle = INK; g.font = `900 150px ${FONT}`; g.fillText('30+', 256, 268);
-  g.fillStyle = '#2f6e64'; g.font = `900 34px ${FONT}`; g.fillText('DEVELOPERS LEAVE', 256, 336);
+  g.fillStyle = '#2f6e64'; g.font = `900 34px ${FONT}`; g.fillText('30+ STUDIOS LEAVE', 256, 336);
   g.lineWidth = 10; g.strokeStyle = INK; g.strokeRect(6, 6, 500, 372);
   return tex(c);
 };
@@ -347,7 +347,6 @@ export const Ces: React.FC<{m: Mats; f: number; shot: string}> = ({m, f, shot}) 
       <Sign p={[CES.sign[0], 0, CES.sign[2]]} mat={m.plaqueNintendo} w={2.6} h={0.55} y={4.72} />
       {/* side drapes and wing banners */}
       {[-5.4, 5.4].map((x) => <Bx key={x} m={m.curtain} p={[CES.cx + x, 2.7, 0.2]} s={[0.8, 5.2, 0.3]} />)}
-      {[-3.1, 3.1].map((x) => <Bx key={x} m={m.nred} p={[CES.cx + x, 1.6, -0.28]} s={[0.7, 2.8, 0.04]} />)}
       {/* keynote podium */}
       <group position={[CES.podium[0], 0, CES.podium[2]]}>
         <Bx m={m.woodD} p={[0, 0.58, 0]} s={[1.05, 1.16, 0.62]} />
@@ -551,10 +550,6 @@ export const Lab: React.FC<{m: Mats; f: number; shot: string}> = ({m, f, shot}) 
         {[0, 1, 2, 3].map((j) => <Bx key={j} m={j % 2 ? m.cream : m.grey} p={[0, y + 0.16, -0.65 + j * 0.42]} s={[0.3, 0.28, 0.32]} />)}
       </group>)}
     </group>)}
-    {/* ceiling strip lights */}
-    <LightBar m={m} p={[LAB.cx - 2.0, 4.6, 2.2]} w={2.6} cool />
-    <LightBar m={m} p={[LAB.cx + 2.0, 4.6, 2.2]} w={2.6} cool />
-    <Bx m={m.coolLamp} p={[LAB.cool[0], LAB.cool[1], LAB.cool[2]]} s={[0.06, 0.4, 0.06]} noSh />
     {shot === 'build' && <Bx m={m.paper} p={[LAB.cx + 1.6, 0.9, 4.4]} s={[0.6, 0.4, 0.02]} r={[-1.2, 0, 0]} />}
   </group>
 );
@@ -581,8 +576,8 @@ export const StudioSet: React.FC<{m: Mats; f: number; shot: string}> = ({m, f, s
       <Bx m={m.teal} g={cyl16} p={[0.7, 1.135, 0]} s={[0.16, 0.012, 0.16]} noSh />
     </group>
     {/* CD tower */}
-    <Bx m={m.glass} p={[STUDIO.cx - 1.5, 1.4, 0.1]} s={[0.5, 2.6, 0.5]} />
-    {Array.from({length: 7}, (_, i) => <Bx key={i} m={i % 2 ? m.blue : m.white} g={cyl16} p={[STUDIO.cx - 1.5, 0.35 + i * 0.34, 0.1]} s={[0.22, 0.02, 0.22]} noSh />)}
+    <Bx m={m.glass} p={[STUDIO.cx + 3.0, 1.4, 0.1]} s={[0.5, 2.6, 0.5]} />
+    {Array.from({length: 7}, (_, i) => <Bx key={i} m={i % 2 ? m.blue : m.white} g={cyl16} p={[STUDIO.cx + 3.0, 0.35 + i * 0.34, 0.1]} s={[0.22, 0.02, 0.22]} noSh />)}
     {shot === 'switch' && <>
       <Bx m={m.paper} p={[STUDIO.cx - 3.6, 2.1, 0.6]} s={[1.7, 1.1, 0.04]} r={[0, 0.5, 0]} />
       <Bx m={m.red} p={[STUDIO.cx - 3.6, 2.4, 0.62]} s={[1.2, 0.12, 0.02]} r={[0, 0.5, 0]} noSh />

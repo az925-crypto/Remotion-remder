@@ -91,7 +91,7 @@ export const TAKES: Take[] = [
     name: 'hero',
     why: 'Kutaragi stands and challenges the room: build our own console.',
     keys: [
-      K(R.hero, 'kutaragi', 'MS', 6, 4, 40, {push: 1.05}),
+      K(R.hero, 'kutaragi', 'MS', 6, 9, 40, {push: 1.05}),
       K(T('hero', 'sendiri'), 'kutaragi', 'CU', 2, 3, 36, {move: 'dolly', lead: 0.2, dur: 0.6, push: 1.08}),
     ],
   },
@@ -135,7 +135,7 @@ export const TAKES: Take[] = [
     keys: [
       K(R.record, 'kutaragi', 'FS', -10, 6, 46, {push: 1.04}),
       K(T('record', 'seratus'), 'kutaragi', 'MS', 6, 3, 40, {move: 'dolly', lead: 0.22, dur: 0.7, push: 1.07}),
-      K(T('record', 'menggulingkan'), 'prop:chartBoard', 'FS', 0, 8, 50, {move: 'pan', lead: 0.2, dur: 0.65, push: 1.04}),
+      K(T('record', 'menggulingkan'), 'kutaragi', 'FS', 0, 2, 58, {push: 1.0}),
     ],
   },
   {
@@ -151,7 +151,7 @@ export const TAKES: Take[] = [
     why: 'Final pull-out: Nintendo wanted to protect its kingdom, and made its biggest rival.',
     keys: [
       K(R.end, 'yamauchi', 'FS', 8, 4, 46, {push: 0.97}),
-      K(T('end', 'sendiri'), 'yamauchi', 'MS', -6, 3, 40, {move: 'dolly', lead: 0.3, dur: 1.2, push: 1.04}),
+      K(T('end', 'sendiri'), ['yamauchi', 'prop:psThrone'], 'MS', -6, 3, 42, {move: 'dolly', lead: 0.3, dur: 1.2, push: 1.04}),
     ],
   },
 ];

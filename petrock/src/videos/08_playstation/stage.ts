@@ -177,7 +177,7 @@ export function stage(f: number): Stage {
             [W('angry', 'keluar'), 'cross', 'angry'],
             [W('angry', 'game'), 'slump', 'sad'],
           ])},
-        {who: 'sonyexec', p: [BOARD.cx - 1.75, 0, 5.05], gaze: [BOARD.ohgaHead[0], 1.3, BOARD.ohgaHead[2]],
+        {who: 'sonyexec', p: [BOARD.cx - 0.8, 0, 5.15], gaze: [BOARD.ohgaHead[0], 1.3, BOARD.ohgaHead[2]],
           ...seq(lf, [[0, 'idle', 'worried'], [W('angry', 'keluar'), 'shrug', 'sad']])},
         {who: 'sonyexec2', p: [BOARD.cx + 1.75, 0, 5.05], gaze: [BOARD.ohgaHead[0], 1.3, BOARD.ohgaHead[2]],
           ...seq(lf, [[0, 'cross', 'tired'], [W('angry', 'murka'), 'shrug', 'worried'], [W('angry', 'industri'), 'lookSide', 'sad']])},
@@ -216,8 +216,6 @@ export function stage(f: number): Stage {
           ])},
         {who: 'dev', p: LAB.engL, gaze: [LAB.bench[0] - 1.2, 1.0, LAB.bench[2]],
           ...seq(lf, [[0, 'present', 'happy'], [W('build', 'nol'), 'cheer', 'grin']])},
-        {who: 'sonyexec', p: LAB.engR, gaze: [LAB.bench[0] + 1.6, 1.0, LAB.bench[2]],
-          ...seq(lf, [[0, 'idle', 'neutral'], [W('build', 'resmi'), 'present', 'proud']])},
       );
       break;
     }
@@ -226,23 +224,17 @@ export function stage(f: number): Stage {
     case 'devs': {
       env = 'studio';
       P.push(
-        {who: 'kutaragi', p: [STUDIO.sonyOpen[0] - 0.4, 0, 1.4], gaze: [STUDIO.dev1[0], 1.3, STUDIO.dev1[2]], talk: true,
+        {who: 'kutaragi', p: [STUDIO.sonyOpen[0] - 1.0, 0, 1.7], gaze: [STUDIO.sonyOpen[0] - 3.2, 1.4, 2.9], talk: true,
           ...seq(lf, [
             [0, 'present', 'proud'],
             [W('devs', 'murah'), 'point', 'smug'],
             [W('devs', 'pintu'), 'present', 'grin'],
           ])},
-        {who: 'dev', p: STUDIO.dev1, gaze: [STUDIO.sonyOpen[0], 1.5, STUDIO.sonyOpen[2]],
-          ...seq(lf, [[0, 'idle', 'happy'], [W('devs', 'murah'), 'present', 'surprised']])},
-        {who: 'reporter', p: STUDIO.dev2, gaze: [STUDIO.cdSign[0], STUDIO.cdSign[1], STUDIO.cdSign[2]],
-          ...seq(lf, [[0, 'cross', 'worried'], [W('devs', 'pintu'), 'proud', 'happy']])},
-        {who: 'nintendoexec', p: STUDIO.dev3, gaze: [STUDIO.ninDoor[0], 1.4, STUDIO.ninDoor[2]], bg: true, act: 'idle', expr: 'tired'},
-        {who: 'sonyexec', p: STUDIO.dev4, gaze: [STUDIO.sonyOpen[0], 1.4, STUDIO.sonyOpen[2]], bg: true, act: 'idle', expr: 'neutral'},
+        {who: 'dev', p: [STUDIO.sonyOpen[0] - 3.15, 0, 2.75], gaze: [STUDIO.sonyOpen[0], 1.5, STUDIO.sonyOpen[2]],
+          ...seq(lf, [[0, 'idle', 'happy'], [W('devs', 'murah'), 'present', 'surprised'], [W('devs', 'pintu'), 'walk', 'grin']])},
       );
       break;
     }
-
-    // ------------------------------------------------------------------ switch: the defections
     case 'switch': {
       env = 'studio';
       const walk = ease(cl(lf / 96));
