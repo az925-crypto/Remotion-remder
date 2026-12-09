@@ -126,7 +126,6 @@ const chartWallTex = () => {
   g.strokeStyle = 'rgba(150,210,220,.18)'; g.lineWidth = 2;
   for (let x = 0; x <= 1024; x += 64) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, 512); g.stroke(); }
   for (let y = 0; y <= 512; y += 64) { g.beginPath(); g.moveTo(0, y); g.lineTo(1024, y); g.stroke(); }
-  g.fillStyle = '#9fe4e0'; g.textAlign = 'center'; g.font = `900 34px ${FONT}`; g.fillText('UNIT SALES 1994-2000', 512, 108);
   return tex(c);
 };
 const tallyTex = () => {
@@ -491,11 +490,6 @@ export const Press: React.FC<{m: Mats; f: number; shot: string}> = ({m, f, shot}
       <Microphone m={m} p={[-0.2, 0.77, 0.3]} ry={0.2} />
       <Microphone m={m} p={[0.3, 0.77, 0.32]} ry={-0.2} />
     </group>
-    {/* camera flashes from the press line */}
-    {[PRESS.repL, PRESS.repR, PRESS.repBack].map((p, i) => <group key={i} position={p}>
-      <Bx m={m.dark} p={[0, 1.2, 0.1]} s={[0.2, 0.14, 0.1]} />
-      <mesh geometry={circG} material={m.white} position={[0, 1.2, 0.17]} scale={0.06} />
-    </group>)}
     <Bx m={m.iron} p={[PRESS.cx, 4.6, 0.5]} s={[9, 0.1, 0.1]} />
     {[-3, 0, 3].map((x) => <group key={x} position={[PRESS.cx + x, 4.45, 0.5]}>
       <Bx m={m.iron} p={[0, 0.1, 0]} s={[0.24, 0.05, 0.24]} />

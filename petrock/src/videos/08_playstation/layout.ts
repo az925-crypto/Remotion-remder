@@ -34,7 +34,7 @@ export const THRONE = {
   execR: [2.45, 0, 2.75] as V3,
   crownTable: [2.05, 0, 1.95] as V3,
   crown: [2.05, 0.94, 1.95] as V3,
-  psThrone: [-0.85, 0, 1.6] as V3,
+  psThrone: [-0.3, 0, 1.6] as V3,
   yamauchiStand: [-2.15, 0, 3.15] as V3,
   endSpot: [-0.9, 0, 3.35] as V3,
   endCrown: [1.35, 0, 3.05] as V3,
