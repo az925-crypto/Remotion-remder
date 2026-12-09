@@ -8,12 +8,12 @@ export type Env = 'ces' | 'throne' | 'board' | 'press' | 'lab' | 'studio' | 'sto
 /** CES keynote hall (hook + stage + betray + twist) */
 export const CES = {
   cx: -40, backZ: -0.7, w: 12.4, frontZ: 13.4,
-  screen: [-40, 2.95, -0.43] as V3,
+  screen: [-40, 2.5, -0.43] as V3,
   sign: [-40, 4.72, -0.41] as V3,
-  podium: [-40, 0, 3.5] as V3,
+  podium: [-41.15, 0, 4.1] as V3,
   podiumTop: 1.14,
-  nintendo: [-40.18, 0, 4.62] as V3,
-  partner: [-38.48, 0, 4.5] as V3,          // Sony exec in stage / Philips exec in twist
+  nintendo: [-39.75, 0, 4.62] as V3,
+  partner: [-38.7, 0, 4.5] as V3,          // Sony exec in stage / Philips exec in twist
   ohgaHook: [-38.62, 0, 4.35] as V3,
   pedestal: [-36.15, 0, 3.6] as V3,
   proto: [-36.15, 1.0, 3.6] as V3,
@@ -36,7 +36,7 @@ export const THRONE = {
   crown: [2.05, 0.94, 1.95] as V3,
   psThrone: [0, 0, 1.6] as V3,
   yamauchiStand: [-2.15, 0, 3.15] as V3,
-  endSpot: [0, 0, 3.4] as V3,
+  endSpot: [-0.9, 0, 3.35] as V3,
   endCrown: [1.35, 0, 3.05] as V3,
   endCrownTop: [1.35, 0.98, 3.05] as V3,
   crest: [0, 3.9, -0.55] as V3,

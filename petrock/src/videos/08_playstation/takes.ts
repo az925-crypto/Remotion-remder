@@ -25,7 +25,7 @@ export const TAKES: Take[] = [
     name: 'hook',
     why: 'CES headline: the Nintendo president and his Sony partner, then the public humiliation.',
     keys: [
-      K(R.hook, ['yamauchi', 'ohga'], 'FS', 12, 6, 44, {push: 1.05}),
+      K(R.hook, ['yamauchi', 'ohga'], 'MS', 10, 4, 42, {push: 1.05}),
       K(T('hook', 'membatalkan'), 'yamauchi', 'MS', 4, 3, 40, {move: 'dolly', lead: 0.25, dur: 0.7, push: 1.06}),
       K(T('hook', 'balas'), 'ohga', 'MS', -10, 3, 40, {move: 'arc', lead: 0.22, dur: 0.7, push: 1.06}),
     ],

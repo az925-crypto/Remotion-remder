@@ -342,8 +342,8 @@ export const Ces: React.FC<{m: Mats; f: number; shot: string}> = ({m, f, shot}) 
       <Bx m={m.curtain} p={[CES.cx, 3.1, -0.47]} s={[8.2, 5.7, 0.05]} />
       {[-5.9, 5.9].map((x) => <Bx key={x} m={m.curtainB} p={[CES.cx + x, 3.1, -0.35]} s={[0.55, 5.6, 0.14]} />)}
       {[-4.4, 4.4].map((x) => <Bx key={x} m={m.gold} p={[CES.cx + x, 4.1, -0.3]} s={[0.08, 2.6, 0.1]} />)}
-      <Bx m={m.dark} p={[CES.cx, 2.95, -0.34]} s={[7.4, 3.2, 0.08]} />
-      <Pl m={screen} p={[CES.screen[0], CES.screen[1], CES.screen[2] + 0.06]} s={[7.0, 2.9]} />
+      <Bx m={m.dark} p={[CES.cx, 2.5, -0.34]} s={[7.4, 3.2, 0.08]} />
+      <Pl m={screen} p={[CES.screen[0], CES.screen[1], -0.28]} s={[7.0, 2.9]} />
       <Sign p={[CES.sign[0], 0, CES.sign[2]]} mat={m.plaqueNintendo} w={2.6} h={0.55} y={4.72} />
       {/* side drapes and wing banners */}
       {[-5.4, 5.4].map((x) => <Bx key={x} m={m.curtain} p={[CES.cx + x, 2.7, 0.2]} s={[0.8, 5.2, 0.3]} />)}
