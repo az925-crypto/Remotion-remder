@@ -329,9 +329,9 @@ export const OfficeSet: React.FC<{m: AdiMats}> = ({m}) => (
     {/* chairs */}
     {[[-1.6, 4.3], [1.6, 4.3], [-1.6, 6.3], [1.6, 6.3]].map(([x, z], i) => <group key={i} position={[x, 0, z]}><mesh geometry={box} material={m.dark} position={[0, 0.5, 0]} scale={[0.5, 0.9, 0.5]} /></group>)}
     {/* pendant lamp above the table so the torn contract reads */}
-    <mesh geometry={cyl} material={m.dark} position={[0, 2.5, 5.3]} scale={[0.03, 0.6, 0.03]} />
-    <mesh geometry={cone} material={m.metal} position={[0, 2.15, 5.3]} scale={[0.3, 0.3, 0.3]} />
-    <mesh geometry={sph} material={m.bulb} position={[0, 2.05, 5.3]} scale={0.12} />
+    <mesh geometry={cyl} material={m.dark} position={[1.6, 2.5, 5.3]} scale={[0.03, 0.6, 0.03]} />
+    <mesh geometry={cone} material={m.metal} position={[1.6, 2.15, 5.3]} scale={[0.3, 0.3, 0.3]} />
+    <mesh geometry={sph} material={m.bulb} position={[1.6, 2.05, 5.3]} scale={0.12} />
   </group>
 );
 
@@ -395,6 +395,12 @@ export const DivideSet: React.FC<{m: AdiMats}> = ({m}) => (
         <mesh geometry={cyl} material={m.metal} position={[1.2, 4.5, 0.2]} scale={[0.04, 1.6, 0.04]} />
       </group>
     ))}
+    {/* barbershop building behind the poles */}
+    <group position={[0, 0, 2.8]}>
+      <mesh geometry={box} material={m.cream} position={[0, 1.8, 0]} scale={[3.0, 3.6, 2.2]} castShadow receiveShadow />
+      <mesh geometry={plane} material={m.shopSign('BARBER', 'CUKUR', '#2f6f53', '#f6efe0', '#f2c23a')} position={[0, 2.9, 1.12]} scale={[2.6, 1.0, 1]} />
+      <mesh geometry={box} material={m.wood} position={[0, 0.9, 1.14]} scale={[1.0, 1.8, 0.08]} />
+    </group>
     {/* barbershop poles between, one blue one red */}
     {[[-0.8, m.adiBlue], [0.8, m.pumaRed]].map(([x, col], i) => (
       <group key={i} position={[x as number, 0, 4.6]}>
@@ -470,11 +476,19 @@ export const AerialCitySet: React.FC<{m: AdiMats}> = ({m}) => {
       {/* river splitting the town */}
       <mesh geometry={plane} material={m.water} rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.02, 6]} scale={[1.6, 14, 1]} />
       {/* left (Adidas, blue) and right (Puma, red) block rows */}
-      {left.map(([x, z], i) => <mesh key={'l' + i} geometry={box} material={i % 2 ? m.blueFacade : m.cream} position={[x - 3, 0.55 + (i % 3) * 0.3, z]} scale={[1.2, 1.1 + (i % 3) * 0.5, 1.2]} castShadow />)}
-      {right.map(([x, z], i) => <mesh key={'r' + i} geometry={box} material={i % 2 ? m.redFacade : m.cream} position={[x + 3, 0.55 + (i % 3) * 0.3, z]} scale={[1.2, 1.1 + (i % 3) * 0.5, 1.2]} castShadow />)}
-      {/* the two hero factories */}
-      <mesh geometry={box} material={m.adiBlue} position={[-5.6, 1.1, 6.0]} scale={[2.2, 2.2, 2.2]} castShadow />
-      <mesh geometry={box} material={m.pumaRed} position={[5.6, 1.1, 6.0]} scale={[2.2, 2.2, 2.2]} castShadow />
+      {left.map(([x, z], i) => <mesh key={'l' + i} geometry={box} material={i % 2 ? m.blueFacade : m.cream} position={[x - 3, 1.3, z]} scale={[1.3, 2.6 + (i % 3) * 0.5, 1.3]} castShadow />)}
+      {right.map(([x, z], i) => <mesh key={'r' + i} geometry={box} material={i % 2 ? m.redFacade : m.cream} position={[x + 3, 1.3, z]} scale={[1.3, 2.6 + (i % 3) * 0.5, 1.3]} castShadow />)}
+      {/* the two hero factories, taller with coloured roofs */}
+      <group position={[-5.6, 0, 6.0]}>
+        <mesh geometry={box} material={m.adiBlue} position={[0, 1.7, 0]} scale={[2.4, 3.4, 2.4]} castShadow />
+        <mesh geometry={box} material={m.blueFacade} position={[0, 3.6, 0]} scale={[2.7, 0.4, 2.7]} />
+        <mesh geometry={box} material={m.stripeWhite} position={[0, 1.7, 1.21]} scale={[1.6, 0.5, 0.04]} />
+      </group>
+      <group position={[5.6, 0, 6.0]}>
+        <mesh geometry={box} material={m.pumaRed} position={[0, 1.7, 0]} scale={[2.4, 3.4, 2.4]} castShadow />
+        <mesh geometry={box} material={m.redFacade} position={[0, 3.6, 0]} scale={[2.7, 0.4, 2.7]} />
+        <mesh geometry={box} material={m.stripeWhite} position={[0, 1.7, 1.21]} scale={[1.6, 0.5, 0.04]} />
+      </group>
       <Tree m={m} p={[-7.6, 0.1, 4.2]} sc={1.0} /><Tree m={m} p={[7.6, 0.1, 4.2]} sc={1.0} />
       {/* street lamps along both banks + a couple of foreground blocks so the town reads */}
       {[4.2, 6.4, 8.6, 10.8].map((z) => [-2.3, 2.3].map((x) => (
