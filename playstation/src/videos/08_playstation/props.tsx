@@ -482,13 +482,13 @@ export const Press: React.FC<{m: Mats; f: number; shot: string}> = ({m, f, shot}
       <CRT m={m} p={[0, 0.9, 0.0]} sc={1.2} screen={m.tvGlow} />
       <Bx m={m.woodD} p={[0, 1.72, -0.05]} s={[1.0, 0.28, 0.4]} />
     </group>
-    {/* press table */}
-    <group position={[PRESS.papers[0], 0, PRESS.papers[2]]}>
+    {/* press table — placed back near TV so it never cuts across speakers */}
+    <group position={[PRESS.cx, 0, 2.2]}>
       <Bx m={m.woodL} p={[0, 0.72, 0]} s={[2.6, 0.08, 1.05]} />
       {[-1.05, 1.05].map((x) => <Bx key={x} m={m.woodD} p={[x, 0.36, 0]} s={[0.14, 0.72, 0.8]} />)}
       {[0, 1, 2, 3].map((i) => <Bx key={i} m={m.paper} p={[-0.8 + i * 0.5, 0.79, 0.05]} s={[0.44, 0.015, 0.3]} r={[0, 0.2 * i - 0.3, 0]} />)}
-      <Microphone m={m} p={[-0.2, 0.77, 0.3]} ry={0.2} />
-      <Microphone m={m} p={[0.3, 0.77, 0.32]} ry={-0.2} />
+      <Microphone m={m} p={[-0.85, 0.77, 0.3]} ry={0.25} />
+      <Microphone m={m} p={[0.85, 0.77, 0.32]} ry={-0.25} />
     </group>
     <Bx m={m.iron} p={[PRESS.cx, 4.6, 0.5]} s={[9, 0.1, 0.1]} />
     {[-3, 0, 3].map((x) => <group key={x} position={[PRESS.cx + x, 4.45, 0.5]}>
@@ -514,8 +514,11 @@ export const Lab: React.FC<{m: Mats; f: number; shot: string}> = ({m, f, shot}) 
       <Bx m={m.dark} p={[0.55, 2.34, 0.05]} s={[0.5, 0.06, 0.02]} noSh />
       <Bx m={m.dark} p={[0.55, 2.14, 0.05]} s={[0.7, 0.05, 0.02]} noSh />
     </group>
-    <Pl m={m.screenPhilips} p={[LAB.blueprint[0], LAB.blueprint[1], LAB.blueprint[2]]} s={[1.9, 1.2]} />
-    <Bx m={m.chrome} p={[LAB.blueprint[0], LAB.blueprint[1], LAB.blueprint[2] - 0.03]} s={[2.0, 1.3, 0.05]} />
+    {/* lab header accent + PlayStation project plaque (instead of Philips screen) */}
+    <Bx m={m.sonyBlue} p={[LAB.cx, 4.15, -0.49]} s={[12.0, 0.65, 0.06]} />
+    <Pl m={m.plaqueSony} p={[LAB.cx, 4.15, -0.44]} s={[2.6, 0.52]} />
+    <Pl m={m.plaquePlay} p={[LAB.blueprint[0], LAB.blueprint[1], LAB.blueprint[2]]} s={[1.9, 1.0]} />
+    <Bx m={m.chrome} p={[LAB.blueprint[0], LAB.blueprint[1], LAB.blueprint[2] - 0.03]} s={[2.0, 1.1, 0.05]} />
     {/* workbench */}
     <group position={[LAB.bench[0], 0, LAB.bench[2]]}>
       <Bx m={m.woodL} p={[0, 0.86, 0]} s={[4.2, 0.1, 1.0]} />

@@ -117,7 +117,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           TAG="playstation-build-${{ github.run_id }}"
-          gh release upload "$TAG" "petrock/out/shards/part_${{ matrix.shard }}.mp4" --clobber
+          gh release upload "$TAG" "playstation/out/shards/part_${{ matrix.shard }}.mp4" --clobber
 
   merge:
     name: Stitch Shards + Mux Audio & Publish Release

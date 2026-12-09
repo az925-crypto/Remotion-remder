@@ -1,165 +1,179 @@
-// Camera TAKES for 08_playstation: one continuous take per beat, keyed on the spoken words. Cuts land on beat
-// boundaries so the eight dioramas read as a single 1991-1995 corporate story. Subject names match stage.ts.
+// Camera TAKES for 08_playstation (v2): environment-first establishing shots, prop-driven storytelling,
+// varied elevation/crane/low-angle/whip/pullpush dynamics, and impact KICKS so all 8 dioramas shine.
 import {K, type Take, type Kick, type Whip, type Flash, type Props} from '../../engine/camera/takes_api';
 import {T} from '../../engine/core/clock';
 import {SHOT_REAL as R} from './timeline';
 import {BOARD, CES, CHART, LAB, PRESS, STORE, STUDIO, THRONE} from './layout';
 
 export const PROPS: Props = {
-  proto: [[CES.proto[0], 1.2, CES.proto[2]], [0.5, 0.3, 0.35]],
-  protoBoard: [[BOARD.proto[0], 1.05, BOARD.proto[2]], [0.85, 0.3, 0.5]],
-  cdDeal: [[BOARD.kutaragiDeal[0], 1.08, BOARD.kutaragiDeal[2]], 0.18],
-  crownTable: [[THRONE.crown[0], 1.05, THRONE.crown[2]], [0.35, 0.35, 0.35]],
-  psThrone: [[THRONE.psThrone[0], 0.85, THRONE.psThrone[2]], [0.95, 0.55, 0.65]],
-  benchGear: [[LAB.bench[0], 1.02, LAB.bench[2]], [1.15, 0.4, 0.55]],
-  cdSign: [[STUDIO.cdSign[0], STUDIO.cdSign[1], STUDIO.cdSign[2]], [1.5, 0.55, 0.1]],
-  tally: [[STUDIO.tally[0], STUDIO.tally[1], STUDIO.tally[2]], [2.2, 1.5, 0.1]],
-  retailSign: [[STORE.sign[0], STORE.sign[1], STORE.sign[2]], [4.8, 1.5, 0.1]],
-  psBar: [[CHART.psBar[0], 5.55, CHART.psBar[2]], [1.6, 0.5, 0.3]],
-  fallenCrown: [[CHART.fallenCrown[0], 0.5, CHART.fallenCrown[2]], [0.45, 0.45, 0.45]],
-  chartBoard: [[CHART.title[0], 3.1, 0.4], [7.7, 2.7, 0.2]],
+  cesScreen: [[CES.screen[0], 2.55, CES.screen[2]], [3.8, 1.75, 0.2]],
+  proto: [[CES.proto[0], 1.15, CES.proto[2]], [0.55, 0.35, 0.4]],
+  protoBoard: [[BOARD.proto[0], 1.05, BOARD.proto[2]], [0.85, 0.35, 0.5]],
+  cdDeal: [[BOARD.kutaragiDeal[0], 1.08, BOARD.kutaragiDeal[2]], 0.22],
+  crownTable: [[THRONE.crown[0], 1.05, THRONE.crown[2]], [0.4, 0.4, 0.4]],
+  psThrone: [[THRONE.psThrone[0], 0.95, THRONE.psThrone[2]], [1.05, 0.65, 0.7]],
+  newsWall: [[PRESS.newsWall[0], 2.35, PRESS.newsWall[2]], [3.6, 1.6, 0.2]],
+  benchGear: [[LAB.bench[0], 1.05, LAB.bench[2]], [1.5, 0.45, 0.55]],
+  cdSign: [[STUDIO.cdSign[0], STUDIO.cdSign[1], STUDIO.cdSign[2]], [1.4, 0.55, 0.15]],
+  tally: [[STUDIO.tally[0], STUDIO.tally[1], STUDIO.tally[2]], [2.2, 1.4, 0.15]],
+  retailSign: [[STORE.sign[0], 2.6, STORE.sign[2]], [3.4, 1.4, 0.2]],
+  kiosk: [[STORE.kiosk[0], 1.35, 4.82], [0.75, 0.85, 0.2]],
+  pyramid: [[STORE.pyramid[0], 0.95, 3.82], [1.0, 0.85, 0.2]],
+  psBar: [[CHART.psBar[0], 2.75, 2.02], [1.3, 2.2, 0.2]],
+  fallenCrown: [[CHART.fallenCrown[0], 0.42, CHART.fallenCrown[2]], [0.45, 0.4, 0.45]],
+  chartBoard: [[CHART.cx, 2.9, 0.8], [5.4, 2.4, 0.8]],
 };
 
 export const TAKES: Take[] = [
   {
     name: 'hook',
-    why: 'CES headline: the Nintendo president and his Sony partner, then the public humiliation.',
+    why: 'Wide CES stage establish showing full banner + prototype, then whip to Yamauchi and arc to Ohga.',
     keys: [
-      K(R.hook, ['yamauchi', 'ohga'], 'MS', 10, 4, 42, {push: 1.05}),
-      K(T('hook', 'membatalkan'), 'yamauchi', 'MS', 4, 3, 40, {move: 'dolly', lead: 0.25, dur: 0.7, push: 1.06}),
-      K(T('hook', 'balas'), 'ohga', 'MS', -10, 3, 40, {move: 'arc', lead: 0.22, dur: 0.7, push: 1.06}),
+      K(R.hook, ['yamauchi', 'ohga', 'prop:proto'], 'WS', 14, 11, 50, {push: 1.06}),
+      K(T('hook', 'membatalkan'), 'yamauchi', 'MS', -12, 2, 40, {move: 'whip', lead: 0.18, dur: 0.36, push: 1.08}),
+      K(T('hook', 'balas'), ['ohga', 'prop:proto'], 'FS', 18, 5, 44, {move: 'arc', lead: 0.22, dur: 0.7, push: 1.06}),
     ],
   },
   {
     name: 'king',
-    why: 'Nintendo rules the industry from its throne room.',
+    why: 'High crane-down establishing the full red-carpet throne room & crown table, then heroic low-angle on Yamauchi.',
     keys: [
-      K(R.king, 'yamauchi', 'FS', -6, 4, 44, {push: 1.04}),
-      K(T('king', 'raja'), 'yamauchi', 'MS', 6, 3, 40, {move: 'arc', lead: 0.22, dur: 0.72, push: 1.06}),
+      K(R.king, ['yamauchi', 'prop:crownTable'], 'WS', -14, 16, 50, {crane: -7, push: 1.08}),
+      K(T('king', 'raja'), 'yamauchi', 'MS', 8, -2, 40, {move: 'dolly', lead: 0.22, dur: 0.75, push: 1.08}),
     ],
   },
   {
     name: 'deal',
-    why: 'Sony boardroom: the CD-console deal, sealed with a handshake.',
+    why: 'Wide Sony boardroom with skyline window & table, then dolly to Kutaragi presenting the CD console prototype.',
     keys: [
-      K(R.deal, ['ohga', 'yamauchi'], 'FS', 8, 6, 44, {push: 1.05}),
-      K(T('deal', 'Play'), 'kutaragi', 'MS', -14, 3, 40, {move: 'arc', lead: 0.22, dur: 0.7, push: 1.06}),
+      K(R.deal, ['ohga', 'yamauchi', 'prop:protoBoard'], 'WS', 16, 12, 48, {push: 1.05}),
+      K(T('deal', 'konsol'), ['prop:protoBoard', 'kutaragi'], 'MS', -16, 6, 40, {move: 'dolly', lead: 0.22, dur: 0.72, push: 1.08}),
     ],
   },
   {
     name: 'stage',
-    why: 'The Chicago CES keynote: Sony proudly announces the partnership.',
+    why: 'Sweeping wide CES stage as Ohga walks toward the PlayStation prototype beneath the full keynote banner.',
     keys: [
-      K(R.stage, 'ohga', 'FS', -8, 5, 44, {push: 1.04}),
-      K(T('stage', 'dunia'), 'ohga', 'MS', 6, 3, 40, {move: 'dolly', lead: 0.22, dur: 0.7, push: 1.08}),
+      K(R.stage, ['ohga', 'prop:proto'], 'WS', -16, 10, 50, {arc: 14, push: 1.05}),
+      K(T('stage', 'dunia'), ['ohga', 'prop:proto'], 'FS', 10, 2, 44, {move: 'dolly', lead: 0.24, dur: 0.75, push: 1.07}),
     ],
   },
   {
     name: 'betray',
-    why: 'Next morning: Nintendo cancels Sony and names Philips instead.',
+    why: 'Wide reveal of the NINTENDO CANCELLED / PHILIPS banner as Philips enters, then dramatic pullpush on Yamauchi.',
     keys: [
-      K(R.betray, ['yamauchi', 'philips'], 'FS', 14, 6, 44, {push: 1.05}),
-      K(T('betray', 'menggelar'), 'yamauchi', 'MS', 4, 3, 40, {move: 'dolly', lead: 0.22, dur: 0.65, push: 1.07}),
+      K(R.betray, ['yamauchi', 'philips', 'prop:cesScreen'], 'WS', 12, 9, 52, {push: 1.05}),
+      K(T('betray', 'menggelar'), 'yamauchi', 'MS', -8, 2, 38, {move: 'pullpush', lead: 0.2, dur: 0.55, push: 1.1}),
     ],
   },
   {
     name: 'twist',
-    why: 'The new partner is presented; Sony watches from the aisle.',
+    why: 'Philips celebrates with Yamauchi, then whip across the hall to Ohga watching humiliated from the aisle.',
     keys: [
-      K(R.twist, ['yamauchi', 'philips'], 'FS', -6, 6, 46, {push: 1.05}),
-      K(T('twist', 'Philips'), 'philips', 'MS', 6, 3, 40, {move: 'dolly', lead: 0.2, dur: 0.65, push: 1.07}),
+      K(R.twist, ['yamauchi', 'philips'], 'FS', -18, 7, 46, {push: 1.05}),
+      K(T('twist', 'Philips'), 'ohga', 'MS', 20, 6, 40, {move: 'whip', lead: 0.18, dur: 0.42, push: 1.08}),
     ],
   },
   {
     name: 'shock',
-    why: 'Press room: the business world reacts to the humiliation.',
+    why: 'Wide press room showing the NINTENDO BETRAYS newspaper wall & reporters, then pullpush on shocked Ohga.',
     keys: [
-      K(R.shock, ['ohga', 'reporter'], 'FS', 10, 5, 44, {push: 1.05}),
-      K(T('shock', 'dipermalukan'), 'ohga', 'MS', -8, 3, 40, {move: 'dolly', lead: 0.22, dur: 0.7, push: 1.08}),
+      K(R.shock, ['ohga', 'reporter', 'prop:newsWall'], 'WS', 14, 10, 50, {push: 1.05}),
+      K(T('shock', 'dipermalukan'), 'ohga', 'MS', -10, 2, 38, {move: 'pullpush', lead: 0.2, dur: 0.52, push: 1.1}),
     ],
   },
   {
     name: 'angry',
-    why: 'Sony boardroom: Ohga furious, executives ready to quit.',
+    why: 'Wide boardroom as Ohga paces in fury, pullpush on his rage, then whip to nervous executives.',
     keys: [
-      K(R.angry, ['ohga', 'sonyexec'], 'FS', -10, 6, 44, {push: 1.05}),
-      K(T('angry', 'murka'), 'ohga', 'MS', 6, 3, 38, {move: 'dolly', lead: 0.2, dur: 0.62, push: 1.08}),
-      K(T('angry', 'keluar'), 'sonyexec', 'MS', -14, 3, 40, {move: 'arc', lead: 0.22, dur: 0.72, push: 1.05}),
+      K(R.angry, ['ohga', 'sonyexec', 'sonyexec2'], 'WS', -14, 12, 48, {push: 1.06}),
+      K(T('angry', 'murka'), 'ohga', 'MS', 8, -1, 38, {move: 'pullpush', lead: 0.18, dur: 0.46, push: 1.1}),
+      K(T('angry', 'keluar'), ['sonyexec', 'sonyexec2'], 'FS', -16, 5, 44, {move: 'whip', lead: 0.2, dur: 0.42, push: 1.05}),
     ],
   },
   {
     name: 'hero',
-    why: 'Kutaragi stands and challenges the room: build our own console.',
+    why: 'Arc around Kutaragi striding forward in the boardroom, then heroic low-angle push on "konsol sendiri!".',
     keys: [
-      K(R.hero, 'kutaragi', 'MS', 6, 9, 40, {push: 1.05}),
-      K(T('hero', 'sendiri'), 'kutaragi', 'CU', 2, 3, 36, {move: 'dolly', lead: 0.2, dur: 0.6, push: 1.08}),
+      K(R.hero, ['kutaragi', 'sonyexec'], 'FS', 18, 6, 44, {arc: -14, push: 1.05}),
+      K(T('hero', 'sendiri'), 'kutaragi', 'MCU', -4, -2, 36, {move: 'dolly', lead: 0.2, dur: 0.56, push: 1.1}),
     ],
   },
   {
     name: 'build',
-    why: 'Sony lab: the game division is built from zero.',
+    why: 'High crane-down over the Sony engineering lab & workbench, then close focus on console/CD gear.',
     keys: [
-      K(R.build, ['kutaragi', 'dev'], 'FS', -12, 7, 46, {push: 1.05}),
-      K(T('build', 'nol'), ['kutaragi', 'prop:benchGear'], 'MS', 8, 3, 40, {move: 'dolly', lead: 0.22, dur: 0.7, push: 1.07}),
+      K(R.build, ['kutaragi', 'dev', 'prop:benchGear'], 'WS', -16, 15, 50, {crane: -6, push: 1.06}),
+      K(T('build', 'nol'), ['prop:benchGear', 'kutaragi'], 'FS', 14, 7, 42, {move: 'dolly', lead: 0.22, dur: 0.72, push: 1.08}),
     ],
   },
   {
     name: 'devs',
-    why: 'Cheap CDs open the doors: developers line up for Sony.',
+    why: 'Wide developer-relations hall with both doors & 30+ tally, push to CD sign, then arc to Kutaragi welcoming devs.',
     keys: [
-      K(R.devs, ['kutaragi', 'dev'], 'FS', 14, 6, 46, {push: 1.04}),
-      K(T('devs', 'murah'), 'prop:cdSign', 'CU', -2, 4, 34, {move: 'dolly', lead: 0.2, dur: 0.6, push: 1.1}),
-      K(T('devs', 'pintu'), ['kutaragi', 'dev'], 'MS', 8, 3, 40, {move: 'arc', lead: 0.22, dur: 0.7, push: 1.05}),
+      K(R.devs, ['prop:tally', 'kutaragi', 'dev'], 'WS', 14, 11, 50, {push: 1.05}),
+      K(T('devs', 'murah'), 'prop:cdSign', 'CU', -4, 4, 36, {move: 'dolly', lead: 0.2, dur: 0.56, push: 1.1}),
+      K(T('devs', 'pintu'), ['kutaragi', 'dev'], 'FS', 16, 5, 44, {move: 'arc', lead: 0.22, dur: 0.68, push: 1.06}),
     ],
   },
   {
     name: 'switch',
-    why: 'Studios defect: one, two, dozens walk from Nintendo to Sony.',
+    why: 'High sweeping wide shot tracking studios crossing from Nintendo to Sony, then whip to triumphant Kutaragi.',
     keys: [
-      K(R.switch, ['dev', 'nintendoexec2'], 'FS', -10, 6, 46, {push: 1.04}),
-      K(T('switch', 'Nintendo'), 'kutaragi', 'MS', 4, 3, 40, {move: 'arc', lead: 0.22, dur: 0.72, push: 1.06}),
+      K(R.switch, ['dev', 'nintendoexec2', 'prop:tally'], 'WS', -16, 15, 52, {arc: 16, push: 1.04}),
+      K(T('switch', 'Nintendo'), ['kutaragi', 'dev'], 'FS', 12, 4, 44, {move: 'whip', lead: 0.2, dur: 0.45, push: 1.07}),
     ],
   },
   {
     name: 'launch',
-    why: 'Launch day: the market explodes in the game store.',
+    why: 'High crane-down into the full game store (shelves, pyramid, kiosk, sign), arc to gamer at kiosk, then wide explosion.',
     keys: [
-      K(R.launch, 'gamer', 'FS', -14, 5, 44, {push: 1.05}),
-      K(T('launch', 'diluncurkan'), 'gamer', 'MS', 8, 3, 40, {move: 'arc', lead: 0.2, dur: 0.65, push: 1.07}),
-      K(T('launch', 'meledak'), ['gamer', 'vendor'], 'FS', -8, 5, 46, {move: 'pan', lead: 0.2, dur: 0.7, push: 1.04}),
+      K(R.launch, ['prop:retailSign', 'gamer', 'vendor'], 'WS', -14, 14, 52, {crane: -6, push: 1.05}),
+      K(T('launch', 'diluncurkan'), ['gamer', 'prop:kiosk'], 'FS', 14, 5, 44, {move: 'arc', lead: 0.2, dur: 0.65, push: 1.07}),
+      K(T('launch', 'meledak'), ['gamer', 'vendor', 'prop:pyramid'], 'WS', -10, 8, 48, {move: 'dolly', lead: 0.2, dur: 0.65, push: 1.05}),
     ],
   },
   {
     name: 'record',
-    why: '100 million units: the PlayStation bar towers over Nintendo.',
+    why: 'Full sales-record arena showing 100M PlayStation bar towering over Nintendo, low-angle climb, then whip to fallen crown.',
     keys: [
-      K(R.record, 'kutaragi', 'FS', -10, 6, 46, {push: 1.04}),
-      K(T('record', 'seratus'), 'kutaragi', 'MS', 6, 3, 40, {move: 'dolly', lead: 0.22, dur: 0.7, push: 1.07}),
-      K(T('record', 'menggulingkan'), 'kutaragi', 'FS', 0, 2, 58, {push: 1.0}),
+      K(R.record, ['prop:chartBoard', 'kutaragi'], 'WS', -12, 9, 54, {push: 1.04}),
+      K(T('record', 'seratus'), ['prop:psBar', 'kutaragi'], 'FS', 12, -2, 48, {move: 'dolly', lead: 0.22, dur: 0.72, push: 1.07}),
+      K(T('record', 'menggulingkan'), ['prop:fallenCrown', 'yamauchi'], 'FS', -14, 10, 44, {move: 'whip', lead: 0.2, dur: 0.48, push: 1.08}),
     ],
   },
   {
     name: 'karma',
-    why: 'The throne room again: the plan has become Sony\'s weapon.',
+    why: 'Wide throne room revealing PlayStation seated on Nintendo\'s golden throne, then slow dolly to Yamauchi.',
     keys: [
-      K(R.karma, 'yamauchi', 'FS', -6, 4, 44, {push: 1.04}),
-      K(T('karma', 'senjata'), 'yamauchi', 'MS', 6, 3, 40, {move: 'dolly', lead: 0.22, dur: 0.7, push: 1.08}),
+      K(R.karma, ['yamauchi', 'prop:psThrone', 'kutaragi'], 'WS', -14, 12, 50, {push: 1.05}),
+      K(T('karma', 'senjata'), ['yamauchi', 'prop:psThrone'], 'FS', 10, 4, 44, {move: 'dolly', lead: 0.24, dur: 0.75, push: 1.07}),
     ],
   },
   {
     name: 'end',
-    why: 'Final pull-out: Nintendo wanted to protect its kingdom, and made its biggest rival.',
+    why: 'Closing pull-out + high crane tableau: Yamauchi, Kutaragi, and the PlayStation console on the golden throne.',
     keys: [
-      K(R.end, 'yamauchi', 'FS', 8, 4, 46, {push: 0.97}),
-      K(T('end', 'sendiri'), ['yamauchi', 'prop:psThrone'], 'MS', -6, 3, 46, {move: 'dolly', lead: 0.3, dur: 1.2, push: 1.04}),
+      K(R.end, ['yamauchi', 'prop:psThrone'], 'FS', 14, 5, 46, {push: 0.94}),
+      K(T('end', 'sendiri'), ['yamauchi', 'prop:psThrone', 'kutaragi'], 'WS', -8, 13, 52, {move: 'dolly', lead: 0.28, dur: 1.3, push: 0.96}),
     ],
   },
 ];
 
-export const KICKS: Kick[] = [];
+export const KICKS: Kick[] = [
+  {t: T('hook', 'membatalkan'), a: 0.14, z: 0.08},
+  {t: T('betray', 'menggelar'), a: 0.16, z: 0.09},
+  {t: T('shock', 'dipermalukan'), a: 0.16, z: 0.08},
+  {t: T('angry', 'murka'), a: 0.18, z: 0.1},
+  {t: T('hero', 'sendiri'), a: 0.16, z: 0.08},
+  {t: T('launch', 'meledak'), a: 0.18, z: 0.1},
+  {t: T('record', 'seratus'), a: 0.18, z: 0.1},
+  {t: T('karma', 'senjata'), a: 0.14, z: 0.07},
+];
 export const WHIPS: Whip[] = [];
 export const FLASHES: Flash[] = [
   {t: T('shock', 'dipermalukan'), a: 0.55},
   {t: T('shock', 'publik'), a: 0.4},
-  {t: T('launch', 'meledak'), a: 0.25},
+  {t: T('launch', 'meledak'), a: 0.3},
+  {t: T('record', 'seratus'), a: 0.25},
 ];
