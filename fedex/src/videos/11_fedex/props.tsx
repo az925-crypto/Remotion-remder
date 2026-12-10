@@ -310,7 +310,7 @@ export const HookSet: React.FC<{m: FedexMats; f: number; tod?: Tod}> = ({m, tod 
   <group position={[HOOK.cx, 0, 0]}>
     <Ground m={m} w={HOOK.w + 20} d={HOOK.d} z={6} mat={m.runway} />
     <SkyDome m={m} tod={tod} night />
-    <LightRig p={{ambient: {c: '#2a3558', i: 0.35}, key: {c: '#b08cff', i: 90, pos: [HOOK.table[0] + 1.5, 4.5, HOOK.table[2] + 3.0], angle: 0.7, dist: 16}, rim: {c: '#39d0ff', i: 42, pos: [-1.0, 2.2, 1.0], dist: 22}}} />
+    <LightRig p={{ambient: {c: '#2a3558', i: 0.147}, key: {c: '#b08cff', i: 37.8, pos: [HOOK.table[0] + 1.5, 4.5, HOOK.table[2] + 3.0], angle: 0.7, dist: 16}, rim: {c: '#39d0ff', i: 17.64, pos: [-1.0, 2.2, 1.0], dist: 22}}} />
     {/* ---- BACKGROUND: runway + hangar + control tower silhouette ---- */}
     <group>
       {Array.from({length: 10}, (_, i) => <M key={i} m={m.cream} p={[-11 + i * 2.2, 0.012, HOOK.runwayZ]} s={[1.0, 0.01, 0.14]} />)}
@@ -333,11 +333,11 @@ export const HookSet: React.FC<{m: FedexMats; f: number; tod?: Tod}> = ({m, tod 
       <mesh geometry={circ} material={m.blob} rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.02, 0]} scale={[2.1, 1.4, 1]} />
       <mesh geometry={cyl} material={m.felt} position={[0, 0.86, 0]} scale={[1.5, 0.16, 1.05]} />
       <M m={m.purpleD} p={[0, 0.42, 0]} s={[2.9, 0.84, 2.0]} />
-      <Glow c={FX.neonBlue} p={[0, 0.95, 0]} s={3.4} o={0.22} r={[-Math.PI / 2, 0, 0]} />
+      <Glow c={FX.neonBlue} p={[0, 0.95, 0]} s={3.4} o={0.11} r={[-Math.PI / 2, 0, 0]} />
       <CashCase m={m} p={[HOOK.case5k[0] - HOOK.table[0], HOOK.case5k[1], HOOK.case5k[2] - HOOK.table[2]]} />
       {[-0.8, -0.3, 0.4, 0.9].map((x, i) => <ChipStack key={i} m={m} p={[x, 0.95, 0.45]} n={3 + i} />)}
     </group>
-    <NeonPanel mat={m.neonCasino} color={FX.neonBlue} p={HOOK.neon} s={[3.0, 1.0]} glow={0.6} />
+    <NeonPanel mat={m.neonCasino} color={FX.neonBlue} p={HOOK.neon} s={[3.0, 1.0]} glow={0.33} />
   </group>
 );
 
@@ -356,7 +356,7 @@ const CashCase: React.FC<{m: FedexMats; p: V3; ry?: number}> = ({m, p, ry = 0}) 
 export const OfficeSet: React.FC<{m: FedexMats; f: number; shot?: string}> = ({m, shot = 'dream'}) => (
   <group position={[OFFICE.cx, 0, 0]}>
     <Room m={m} w={OFFICE.w} h={OFFICE.h} d={OFFICE.d} wall={m.cream} floor={m.wood} />
-    <LightRig p={{hemi: {c: '#fff2dc', g: '#3a2a1c', i: 0.5}, key: {c: '#ffd9a0', i: 60, pos: [2.2, 3.4, 4.0], angle: 0.8, penumbra: 0.9, dist: 16}, rim: {c: '#9ab6ff', i: 26, pos: [-3.5, 2.6, 1.0], dist: 20}}} />
+    <LightRig p={{hemi: {c: '#fff2dc', g: '#3a2a1c', i: 0.21}, key: {c: '#ffd9a0', i: 25.2, pos: [2.2, 3.4, 4.0], angle: 0.8, penumbra: 0.9, dist: 16}, rim: {c: '#9ab6ff', i: 10.92, pos: [-3.5, 2.6, 1.0], dist: 20}}} />
     {/* ---- BACKGROUND: window (left) · book/archive shelf (right) ---- */}
     <group>
       <M m={m.windGlass} p={[-3.9, 2.5, -0.6]} s={[2.0, 2.0, 0.06]} />
@@ -384,7 +384,7 @@ export const OfficeSet: React.FC<{m: FedexMats; f: number; shot?: string}> = ({m
       <M m={m.brass} p={[OFFICE.lamp[0], OFFICE.deskTop + 0.16, OFFICE.lamp[2]]} s={[0.03, 0.32, 0.03]} />
       <mesh geometry={cone} material={m.feltD} position={[OFFICE.lamp[0], OFFICE.deskTop + 0.36, OFFICE.lamp[2] - 0.05]} rotation={[0.5, 0, 0]} scale={[0.2, 0.24, 0.2]} />
       <Bulb m={m} p={[OFFICE.lamp[0], OFFICE.deskTop + 0.22, OFFICE.lamp[2] + 0.06]} s={0.05} />
-      <Glow c="#ffd9a0" p={[OFFICE.lamp[0], OFFICE.deskTop + 0.22, OFFICE.lamp[2] + 0.12]} s={0.7} o={0.5} />
+      <Glow c="#ffd9a0" p={[OFFICE.lamp[0], OFFICE.deskTop + 0.22, OFFICE.lamp[2] + 0.12]} s={0.7} o={0.25} />
       {/* retro phone + file folders */}
       <M m={m.dark} p={[OFFICE.phone[0], onTop(OFFICE.deskTop, 0.16), OFFICE.phone[2]]} s={[0.34, 0.16, 0.26]} />
       <M m={m.dark} p={[OFFICE.phone[0], onTop(OFFICE.deskTop, 0.06), OFFICE.phone[2] - 0.18]} s={[0.34, 0.05, 0.12]} />
@@ -420,7 +420,7 @@ export const AirfieldSet: React.FC<{m: FedexMats; f: number; tod?: Tod}> = ({m, 
   <group position={[AIRFIELD.cx, 0, 0]}>
     <Ground m={m} w={70} d={54} z={4} mat={m.runway} />
     <SkyDome m={m} tod={tod} />
-    <LightRig p={{hemi: {c: '#eaf2ff', g: '#4a4438', i: 0.35}, key: {c: '#fff4e0', i: 40, pos: [6, 8, 6], angle: 0.9, dist: 30}}} />
+    <LightRig p={{hemi: {c: '#eaf2ff', g: '#4a4438', i: 0.147}, key: {c: '#fff4e0', i: 16.8, pos: [6, 8, 6], angle: 0.9, dist: 30}}} />
     {/* runway marks + edge lights */}
     {Array.from({length: 12}, (_, i) => <M key={i} m={m.cream} p={[i * 2.0 - 12, 0.012, 12]} s={[0.9, 0.01, 0.14]} />)}
     {[-8, -4, 0, 4, 8].map((x, i) => <><Bulb key={'l' + i} m={m} p={[x, 0.2, 15.5]} s={0.09} /><Bulb key={'r' + i} m={m} p={[x, 0.2, 8.5]} s={0.09} /></>)}
@@ -449,7 +449,7 @@ export const AirfieldSet: React.FC<{m: FedexMats; f: number; tod?: Tod}> = ({m, 
 export const InvoiceSet: React.FC<{m: FedexMats; f: number}> = ({m}) => (
   <group position={[INVOICE.cx, 0, 0]}>
     <Room m={m} w={INVOICE.w} h={INVOICE.h} d={INVOICE.d} wall={m.concreteD} floor={m.carpet} />
-    <LightRig p={{ambient: {c: '#2a2c3a', i: 0.3}, key: {c: '#ffd9a0', i: 70, pos: [INVOICE.desk[0] - 0.9, 2.6, INVOICE.desk[2] + 1.2], angle: 0.7, penumbra: 0.9, dist: 10}}} />
+    <LightRig p={{ambient: {c: '#2a2c3a', i: 0.126}, key: {c: '#ffd9a0', i: 29.4, pos: [INVOICE.desk[0] - 0.9, 2.6, INVOICE.desk[2] + 1.2], angle: 0.7, penumbra: 0.9, dist: 10}}} />
     {/* desk */}
     <M m={m.darkWood} p={[INVOICE.desk[0], INVOICE.deskTop - 0.05, INVOICE.desk[2]]} s={[INVOICE.deskW, 0.1, INVOICE.deskD]} />
     <M m={m.darkWood} p={[INVOICE.desk[0] - INVOICE.deskW / 2 + 0.12, 0.4, INVOICE.desk[2]]} s={[0.12, 0.8, INVOICE.deskD]} />
@@ -464,7 +464,7 @@ export const InvoiceSet: React.FC<{m: FedexMats; f: number}> = ({m}) => (
     <M m={m.brass} p={[INVOICE.lamp[0], INVOICE.deskTop + 0.17, INVOICE.lamp[2]]} s={[0.03, 0.34, 0.03]} />
     <mesh geometry={cone} material={m.feltD} position={[INVOICE.lamp[0] + 0.18, INVOICE.deskTop + 0.4, INVOICE.lamp[2] - 0.12]} rotation={[0.6, 0, 0.4]} scale={[0.22, 0.26, 0.22]} />
     <Bulb m={m} p={[INVOICE.lamp[0] + 0.24, INVOICE.deskTop + 0.3, INVOICE.lamp[2] - 0.2]} s={0.06} />
-    <Glow c="#ffd9a0" p={[INVOICE.desk[0], INVOICE.deskTop + 0.8, INVOICE.desk[2] + 0.35]} s={2.4} o={0.28} />
+    <Glow c="#ffd9a0" p={[INVOICE.desk[0], INVOICE.deskTop + 0.8, INVOICE.desk[2] + 0.35]} s={2.4} o={0.14} />
     {/* foreground: a chair + scattered papers */}
     <M m={m.dark} p={[INVOICE.fred[0] - 1.4, 0.5, INVOICE.fred[2] - 0.4]} s={[0.6, 0.1, 0.6]} />
     <M m={m.paper} p={[-1.9, 0.02, 5.6]} s={[0.5, 0.01, 0.36]} r={[0, 0.5, 0]} />
@@ -477,7 +477,7 @@ export const InvoiceSet: React.FC<{m: FedexMats; f: number}> = ({m}) => (
 export const BankSet: React.FC<{m: FedexMats; f: number}> = ({m}) => (
   <group position={[BANK.cx, 0, 0]}>
     <Room m={m} w={BANK.w} h={BANK.h} d={BANK.d} wall={m.marble} floor={m.marble} back={true} sides={false} />
-    <LightRig p={{ambient: {c: '#3a4258', i: 0.35}, key: {c: '#dfe8ff', i: 55, pos: [-1.0, 4.0, 4.6], angle: 0.9, penumbra: 0.9, dist: 18}, rim: {c: '#5fd0a0', i: 40, pos: [1.4, 1.4, 3.0], dist: 12}}} />
+    <LightRig p={{ambient: {c: '#3a4258', i: 0.147}, key: {c: '#dfe8ff', i: 23.1, pos: [-1.0, 4.0, 4.6], angle: 0.9, penumbra: 0.9, dist: 18}, rim: {c: '#5fd0a0', i: 16.8, pos: [1.4, 1.4, 3.0], dist: 12}}} />
     {/* marble pillars */}
     <M m={m.marble} p={[BANK.pillarL[0], 2.8, BANK.pillarL[2]]} s={[0.8, 5.6, 0.8]} />
     <M m={m.marble} p={[BANK.pillarR[0], 2.8, BANK.pillarR[2]]} s={[0.8, 5.6, 0.8]} />
@@ -501,7 +501,7 @@ export const BankSet: React.FC<{m: FedexMats; f: number}> = ({m}) => (
       <mesh geometry={box} material={m.dark} position={[0, 0.5, -0.03]} scale={[1.32, 0.94, 0.05]} />
       <mesh geometry={plane} material={m.passbookGlow} position={[0, 0.5, 0]} scale={[1.28, 0.9, 1]} />
     </group>
-    <Glow c="#5fff9a" p={[BANK.counter[0], BANK.counterTop + 0.7, BANK.counter[2] + 0.35]} s={1.6} o={0.3} />
+    <Glow c="#5fff9a" p={[BANK.counter[0], BANK.counterTop + 0.7, BANK.counter[2] + 0.35]} s={1.6} o={0.15} />
   </group>
 );
 
@@ -514,8 +514,8 @@ export const BoardroomSet: React.FC<{m: FedexMats; f: number; shot?: string}> = 
   <group position={[BOARDROOM.cx, 0, 0]}>
     <Room m={m} w={BOARDROOM.w} h={BOARDROOM.h} d={BOARDROOM.d} wall={m.cream} floor={m.carpet} />
     <LightRig p={invest
-      ? {hemi: {c: '#fff2dc', g: '#3a2a1c', i: 0.45}, key: {c: '#ffdca8', i: 55, pos: [2.6, 3.4, 4.4], angle: 0.85, dist: 18}, rim: {c: '#8fb6ff', i: 22, pos: [-3.5, 2.6, 1.2], dist: 20}}
-      : {ambient: {c: '#333a52', i: 0.3}, key: {c: '#b9c6e6', i: 45, pos: [-2, 3.4, 4.4], angle: 0.9, dist: 16}, rim: {c: '#7f9cff', i: 30, pos: [3.0, 2.4, 0.8], dist: 20}}} />
+      ? {hemi: {c: '#fff2dc', g: '#3a2a1c', i: 0.19}, key: {c: '#ffdca8', i: 22, pos: [2.6, 3.4, 4.4], angle: 0.85, dist: 18}, rim: {c: '#8fb6ff', i: 9, pos: [-3.5, 2.6, 1.2], dist: 20}}
+      : {ambient: {c: '#333a52', i: 0.13}, key: {c: '#b9c6e6', i: 18, pos: [-2, 3.4, 4.4], angle: 0.9, dist: 16}, rim: {c: '#7f9cff', i: 12, pos: [3.0, 2.4, 0.8], dist: 20}}} />
     {/* BACK: big glass wall — dark hangar silhouette (panic) / bright dawn sky (invest) */}
     <group>
       <M m={m.cream} p={[BOARDROOM.window[0], BOARDROOM.window[1], BOARDROOM.window[2] + 0.06]} s={[3.6, 2.7, 0.1]} />
@@ -544,7 +544,7 @@ export const VegasSet: React.FC<{m: FedexMats; f: number; tod?: Tod}> = ({m, tod
   <group position={[VEGAS.cx, 0, 0]}>
     <Ground m={m} w={54} d={48} z={6} mat={m.road} />
     <SkyDome m={m} tod={tod} night />
-    <LightRig p={{ambient: {c: '#2a2050', i: 0.4}, key: {c: '#ff5ec0', i: 70, pos: [VEGAS.signMain[0], 6, VEGAS.signMain[2] + 3], angle: 0.9, dist: 26}, rim: {c: '#39d0ff', i: 40, pos: [-10, 3, 2], dist: 26}}} />
+    <LightRig p={{ambient: {c: '#2a2050', i: 0.168}, key: {c: '#ff5ec0', i: 29.4, pos: [VEGAS.signMain[0], 6, VEGAS.signMain[2] + 3], angle: 0.9, dist: 26}, rim: {c: '#39d0ff', i: 16.8, pos: [-10, 3, 2], dist: 26}}} />
     {/* pavement marks + sidewalks */}
     <M m={m.cream} p={[-2.2, 0.012, 6]} s={[0.16, 0.01, 26]} />
     <M m={m.cream} p={[2.2, 0.012, 6]} s={[0.16, 0.01, 26]} />
@@ -561,12 +561,12 @@ export const VegasSet: React.FC<{m: FedexMats; f: number; tod?: Tod}> = ({m, tod
     ))}
     {[VEGAS.palmL, VEGAS.palmR].map((p, i) => <Palm key={i} m={m} p={p} s={1.1} />)}
     {/* neon signs on the facade */}
-    <NeonPanel mat={m.neonVegas} color={FX.neonPink} p={VEGAS.signMain} s={[6.0, 2.0]} glow={0.7} />
-    <NeonPanel mat={m.neonCasino} color={FX.neonBlue} p={[10, 3.4, VEGAS.stripZ + 0.62]} s={[4.0, 1.4]} glow={0.6} />
-    <NeonPanel mat={m.neonHotel} color={FX.neonPink} p={[-11, 4.0, VEGAS.stripZ + 0.62]} s={[4.0, 1.4]} glow={0.6} />
-    <NeonPanel mat={m.neonRoyal} color={FX.neonGold} p={[19, 4.4, VEGAS.stripZ + 0.62]} s={[3.6, 1.3]} glow={0.6} />
+    <NeonPanel mat={m.neonVegas} color={FX.neonPink} p={VEGAS.signMain} s={[6.0, 2.0]} glow={0.385} />
+    <NeonPanel mat={m.neonCasino} color={FX.neonBlue} p={[10, 3.4, VEGAS.stripZ + 0.62]} s={[4.0, 1.4]} glow={0.33} />
+    <NeonPanel mat={m.neonHotel} color={FX.neonPink} p={[-11, 4.0, VEGAS.stripZ + 0.62]} s={[4.0, 1.4]} glow={0.33} />
+    <NeonPanel mat={m.neonRoyal} color={FX.neonGold} p={[19, 4.4, VEGAS.stripZ + 0.62]} s={[3.6, 1.3]} glow={0.33} />
     {/* FOREGROUND: street lamps + slot machines */}
-    {[VEGAS.lampL, VEGAS.lampR].map((p, i) => <group key={i}><M m={m.dark} p={[p[0], 1.9, p[2]]} s={[0.09, 3.8, 0.09]} /><M m={m.dark} p={[p[0], 3.75, p[2] - 0.35]} s={[0.7, 0.08, 0.08]} /><Bulb m={m} p={[p[0], 3.68, p[2] - 0.62]} s={0.15} /><Glow c="#ffe6b0" p={[p[0], 3.68, p[2] - 0.62]} s={1.0} o={0.35} /></group>)}
+    {[VEGAS.lampL, VEGAS.lampR].map((p, i) => <group key={i}><M m={m.dark} p={[p[0], 1.9, p[2]]} s={[0.09, 3.8, 0.09]} /><M m={m.dark} p={[p[0], 3.75, p[2] - 0.35]} s={[0.7, 0.08, 0.08]} /><Bulb m={m} p={[p[0], 3.68, p[2] - 0.62]} s={0.15} /><Glow c="#ffe6b0" p={[p[0], 3.68, p[2] - 0.62]} s={1.0} o={0.175} /></group>)}
     {[-6.5, -5.4].map((x, i) => <group key={'s' + i}><M m={m.purpleD} p={[x, 0.95, 2.6]} s={[0.85, 1.9, 0.75]} /><mesh geometry={plane} material={m.purpleL} position={[x, 1.3, 2.99]} scale={[0.5, 0.5, 1]} /><Bulb m={m} p={[x, 1.95, 2.45]} s={0.09} /></group>)}
   </group>
 );
@@ -585,11 +585,11 @@ const Palm: React.FC<{m: FedexMats; p: V3; s?: number}> = ({m, p, s = 1}) => (
 export const CasinoSet: React.FC<{m: FedexMats; f: number; shot?: string}> = ({m, f, shot = 'table'}) => (
   <group position={[CASINO.cx, 0, 0]}>
     <Room m={m} w={CASINO.w} h={CASINO.h} d={CASINO.d} wall={m.carpet} floor={m.carpet} />
-    <LightRig p={{ambient: {c: '#2a2438', i: 0.3}, key: {c: '#ffcf8a', i: 95, pos: [CASINO.lamp[0], CASINO.lamp[1] - 0.7, CASINO.lamp[2] + 0.1], angle: 0.75, penumbra: 0.95, dist: 8}, rim: {c: '#ff5ec0', i: 34, pos: [CASINO.wheelPoster[0] + 0.4, 2.4, CASINO.wheelPoster[2] + 0.4], dist: 10}}} />
+    <LightRig p={{ambient: {c: '#2a2438', i: 0.126}, key: {c: '#ffcf8a', i: 39.9, pos: [CASINO.lamp[0], CASINO.lamp[1] - 0.7, CASINO.lamp[2] + 0.1], angle: 0.75, penumbra: 0.95, dist: 8}, rim: {c: '#ff5ec0', i: 14.28, pos: [CASINO.wheelPoster[0] + 0.4, 2.4, CASINO.wheelPoster[2] + 0.4], dist: 10}}} />
     {/* BACK: other tables (dim) + royal poster + pillars */}
     {[CASINO.tableBG_L, CASINO.tableBG_R].map((p, i) => <group key={i} position={[p[0], 0, p[2]]}><mesh geometry={cyl} material={m.feltD} position={[0, 0.85, 0]} scale={[1.3, 0.14, 0.95]} /><M m={m.purpleD} p={[0, 0.42, 0]} s={[2.4, 0.8, 1.7]} /></group>)}
     {[-5.4, 5.4].map((x, i) => <M key={'pil' + i} m={m.marble} p={[x, 2.6, 1.2]} s={[0.5, 5.2, 0.5]} />)}
-    <NeonPanel mat={m.neonRoyal} color={FX.neonGold} p={CASINO.wheelPoster} s={[2.8, 1.0]} glow={0.5} />
+    <NeonPanel mat={m.neonRoyal} color={FX.neonGold} p={CASINO.wheelPoster} s={[2.8, 1.0]} glow={0.275} />
     {/* MID: the blackjack table (half-round felt on a body) */}
     <group position={[CASINO.table[0], 0, CASINO.table[2]]}>
       <mesh geometry={circ} material={m.blob} rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.02, 0]} scale={[2.0, 1.0, 1]} />
@@ -616,7 +616,7 @@ export const CasinoSet: React.FC<{m: FedexMats; f: number; shot?: string}> = ({m
     <M m={m.dark} p={[CASINO.lamp[0], CASINO.lamp[1], CASINO.lamp[2]]} s={[0.05, 1.3, 0.05]} />
     <mesh geometry={cone} material={m.gold} position={[CASINO.lamp[0], CASINO.lamp[1] - 0.75, CASINO.lamp[2]]} scale={[0.55, 0.56, 0.55]} />
     <Bulb m={m} p={[CASINO.lamp[0], CASINO.lamp[1] - 1.05, CASINO.lamp[2]]} s={0.13} />
-    <Glow c="#ffcf8a" p={[CASINO.table[0], 0.98, CASINO.table[2]]} s={3.2} o={0.3} r={[-Math.PI / 2, 0, 0]} />
+    <Glow c="#ffcf8a" p={[CASINO.table[0], 0.98, CASINO.table[2]]} s={3.2} o={0.15} r={[-Math.PI / 2, 0, 0]} />
   </group>
 );
 
@@ -626,15 +626,15 @@ export const CasinoSet: React.FC<{m: FedexMats; f: number; shot?: string}> = ({m
 export const CasinoExitSet: React.FC<{m: FedexMats; f: number}> = ({m}) => (
   <group position={[CASINO_EXIT.cx, 0, 0]}>
     <Room m={m} w={CASINO_EXIT.w} h={CASINO_EXIT.h} d={CASINO_EXIT.d} wall={m.carpet} floor={m.carpet} />
-    <LightRig p={{ambient: {c: '#2a2438', i: 0.32}, key: {c: '#ffd9a0', i: 80, pos: [CASINO_EXIT.sign27[0] + 0.6, 3.2, CASINO_EXIT.sign27[2] + 2.2], angle: 0.8, dist: 12}, rim: {c: '#ff5ec0', i: 40, pos: [-3, 2.4, 2.4], dist: 14}}} />
+    <LightRig p={{ambient: {c: '#2a2438', i: 0.134}, key: {c: '#ffd9a0', i: 33.6, pos: [CASINO_EXIT.sign27[0] + 0.6, 3.2, CASINO_EXIT.sign27[2] + 2.2], angle: 0.8, dist: 12}, rim: {c: '#ff5ec0', i: 16.8, pos: [-3, 2.4, 2.4], dist: 14}}} />
     {/* exit door + neon */}
     <M m={m.purpleD} p={[CASINO_EXIT.door[0], 1.5, CASINO_EXIT.door[2]]} s={[1.7, 3.0, 0.2]} />
-    <NeonPanel mat={m.neonCasino} color={FX.neonBlue} p={[CASINO_EXIT.door[0], 3.4, CASINO_EXIT.door[2] + 0.14]} s={[1.7, 0.6]} glow={0.5} />
+    <NeonPanel mat={m.neonCasino} color={FX.neonBlue} p={[CASINO_EXIT.door[0], 3.4, CASINO_EXIT.door[2] + 0.14]} s={[1.7, 0.6]} glow={0.275} />
     {/* the golden $27,000 sign — framed fully in the win take */}
     <group position={CASINO_EXIT.sign27}>
       <mesh geometry={box} material={m.dark} scale={[1.9, 1.1, 0.12]} />
       <mesh geometry={plane} material={m.gold27} position={[0, 0, 0.07]} scale={[1.8, 1.0, 1]} />
-      <Glow c={FX.neonGold} p={[0, 0, 0.16]} s={2.6} o={0.45} />
+      <Glow c={FX.neonGold} p={[0, 0, 0.16]} s={2.6} o={0.225} />
     </group>
     {/* chip towers on a side table */}
     <M m={m.purpleD} p={[2.4, 0.5, 6.6]} s={[1.4, 1.0, 0.9]} />
@@ -651,7 +651,7 @@ export const RunwayMorningSet: React.FC<{m: FedexMats; f: number; tod?: Tod}> = 
   <group position={[RUNWAY_M.cx, 0, 0]}>
     <Ground m={m} w={70} d={54} z={4} mat={m.runway} />
     <SkyDome m={m} tod={tod} />
-    <LightRig p={{ambient: {c: '#4a3a2c', i: 0.3}, key: {c: '#ffcf8a', i: 70, pos: [7, 5, 5], angle: 0.9, dist: 30}, rim: {c: '#ffd0a0', i: 34, pos: [-8, 3, -6], dist: 26}}} />
+    <LightRig p={{ambient: {c: '#4a3a2c', i: 0.126}, key: {c: '#ffcf8a', i: 29.4, pos: [7, 5, 5], angle: 0.9, dist: 30}, rim: {c: '#ffd0a0', i: 14.28, pos: [-8, 3, -6], dist: 26}}} />
     {Array.from({length: 12}, (_, i) => <M key={i} m={m.cream} p={[i * 2.0 - 12, 0.012, 12]} s={[0.9, 0.01, 0.14]} />)}
     {[-8, -4, 0, 4, 8].map((x, i) => <><Bulb key={'l' + i} m={m} p={[x, 0.2, 15.5]} s={0.09} /><Bulb key={'r' + i} m={m} p={[x, 0.2, 8.5]} s={0.09} /></>)}
     {/* control tower in the background */}
@@ -681,7 +681,7 @@ export const CargoHubSet: React.FC<{m: FedexMats; f: number; tod?: Tod}> = ({m, 
   return (
   <group position={[CARGO.cx, 0, 0]}>
     <Room m={m} w={CARGO.w} h={CARGO.h} d={CARGO.d} wall={m.concrete} floor={m.steelFloor} />
-    <LightRig p={{hemi: {c: '#fff2dc', g: '#2a2a30', i: 0.4}, key: {c: '#ffe0b0', i: 55, pos: [2.4, 4.0, 5.0], angle: 0.85, dist: 20}, rim: {c: '#9ab6ff', i: 26, pos: [-4, 3, 1.0], dist: 22}}} />
+    <LightRig p={{hemi: {c: '#fff2dc', g: '#2a2a30', i: 0.168}, key: {c: '#ffe0b0', i: 23.1, pos: [2.4, 4.0, 5.0], angle: 0.85, dist: 20}, rim: {c: '#9ab6ff', i: 10.92, pos: [-4, 3, 1.0], dist: 22}}} />
     <M m={m.steel} p={[0, 3.6, -0.05]} s={[CARGO.w, 0.4, 0.6]} />
     {/* BACKGROUND: fleet of planes + hangar bays */}
     <Plane m={m} p={CARGO.planeL} ry={-1.2} s={0.85} />
@@ -724,7 +724,7 @@ export const WorldMapSet: React.FC<{m: FedexMats; f: number}> = ({m, f}) => {
   return (
   <group position={[WORLD.cx, 0, 0]}>
     <Room m={m} w={WORLD.w} h={WORLD.h} d={WORLD.d} wall={m.night} floor={m.carpet} />
-    <LightRig p={{ambient: {c: '#2a3560', i: 0.35}, key: {c: '#8fb6ff', i: 80, pos: [WORLD.globe[0] + 1, 5.5, WORLD.globe[2] + 4], angle: 0.9, penumbra: 0.9, dist: 14}, rim: {c: '#ff8a3d', i: 40, pos: [WORLD.globe[0] - 4, 3.0, WORLD.globe[2] - 2], dist: 18}}} />
+    <LightRig p={{ambient: {c: '#2a3560', i: 0.147}, key: {c: '#8fb6ff', i: 33.6, pos: [WORLD.globe[0] + 1, 5.5, WORLD.globe[2] + 4], angle: 0.9, penumbra: 0.9, dist: 14}, rim: {c: '#ff8a3d', i: 16.8, pos: [WORLD.globe[0] - 4, 3.0, WORLD.globe[2] - 2], dist: 18}}} />
     {/* command-room glass walls + towers */}
     <M m={m.darkGlass} p={[-WORLD.w / 2 + 0.5, 2.6, 2.0]} s={[0.1, 5.2, 8]} />
     <M m={m.darkGlass} p={[WORLD.w / 2 - 0.5, 2.6, 2.0]} s={[0.1, 5.2, 8]} />
@@ -732,7 +732,7 @@ export const WorldMapSet: React.FC<{m: FedexMats; f: number}> = ({m, f}) => {
     {/* the hero globe, floating + slowly spinning */}
     <group position={WORLD.globe}>
       <mesh geometry={sph} material={m.world} rotation={[0.32, spin, 0]} scale={WORLD.globeR} />
-      <Glow c="#4a90d8" p={[0, 0, 0]} s={WORLD.globeR * 2.6} o={0.18} depthTest={false} />
+      <Glow c="#4a90d8" p={[0, 0, 0]} s={WORLD.globeR * 2.6} o={0.09} depthTest={false} />
       {arcs.map(([a, m2, b], i) => <RouteArc key={i} m={m} a={a} mid={m2} b={b} />)}
       {[[0.0, 0.98, 0.04], [0.4, 0.9, 0.05], [-0.3, 0.94, 0.05]].map(([x, y, s], i) => <mesh key={'p' + i} geometry={sph} material={m.orange} position={[x * WORLD.globeR, y * WORLD.globeR, 0.3 * WORLD.globeR]} scale={0.12} />)}
       <mesh geometry={carpetStand} material={m.dark} position={[0, -WORLD.globeR - 0.7, 0]} />
@@ -751,7 +751,7 @@ const RouteArc: React.FC<{m: FedexMats; a: V3; mid: V3; b: V3}> = ({m, a, mid, b
   const mp = pts[Math.floor(pts.length / 2)];
   return (<>
     <mesh geometry={geo} material={m.orange} />
-    <Glow c="#ff8a3d" p={[mp.x, mp.y, mp.z]} s={0.5} o={0.6} />
+    <Glow c="#ff8a3d" p={[mp.x, mp.y, mp.z]} s={0.5} o={0.3} />
   </>);
 };
 
@@ -762,7 +762,7 @@ export const RunwaySunsetSet: React.FC<{m: FedexMats; f: number; tod?: Tod}> = (
   <group position={[RUNWAY_S.cx, 0, 0]}>
     <Ground m={m} w={70} d={54} z={4} mat={m.runway} />
     <SkyDome m={m} tod={tod} />
-    <LightRig p={{ambient: {c: '#5a4a3a', i: 0.3}, key: {c: '#ffb46c', i: 65, pos: [8, 4, 6], angle: 0.95, dist: 34}, rim: {c: '#ffd6b0', i: 36, pos: [-9, 3, -8], dist: 30}}} />
+    <LightRig p={{ambient: {c: '#5a4a3a', i: 0.126}, key: {c: '#ffb46c', i: 27.3, pos: [8, 4, 6], angle: 0.95, dist: 34}, rim: {c: '#ffd6b0', i: 15.12, pos: [-9, 3, -8], dist: 30}}} />
     {Array.from({length: 12}, (_, i) => <M key={i} m={m.cream} p={[i * 2.0 - 12, 0.012, 12]} s={[0.9, 0.01, 0.14]} />)}
     {[-8, -4, 0, 4, 8].map((x, i) => <><Bulb key={'l' + i} m={m} p={[x, 0.2, 15.5]} s={0.09} /><Bulb key={'r' + i} m={m} p={[x, 0.2, 8.5]} s={0.09} /></>)}
     <M m={m.purple} p={[RUNWAY_S.sign[0], 1.7, RUNWAY_S.sign[2]]} s={[4.0, 2.6, 0.3]} />

@@ -23,11 +23,11 @@ export const INTERIOR = {
 /** per-scene exposure multiplier on the global light rig (cinematic: night scenes a touch darker, golden act brighter) */
 export const EV = (f: number) => {
   const t = f / 30;
-  if (t < R.fleet) return 0.95;        // hook (night runway) + dream
-  if (t < R.vegas) return 1.0;         // offices / airfield / bank / boardroom
-  if (t < R.monday) return 0.93;       // vegas + casino (night)
-  if (t < R.invest) return 1.06;       // golden monday takeoff
-  return 1.0;
+  if (t < R.fleet) return 0.85;        // hook (night runway) + dream
+  if (t < R.vegas) return 0.9;         // offices / airfield / bank / boardroom
+  if (t < R.monday) return 0.82;       // vegas + casino (night)
+  if (t < R.invest) return 0.98;       // golden monday takeoff
+  return 0.9;
 };
 
 /** per-scene fog override {near, far} (linear; keeps the engine ink pass compatible) — gives the wide outdoor /
