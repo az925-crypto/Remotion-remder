@@ -27,7 +27,7 @@ export const TAKES: Take[] = [
     why: 'v11 framing: two-shot then rise over the split town — but with wider spacing between objects (not top-down)',
     keys: [
       K(R.hook, ['goldman', 'shopper2'], 'FS', 0, 8, 44, {push: 1.05}),
-      K(T('hook', 'Adidas'), ['goldman', 'shopper2'], 'FS', 0, 62, 50, {move: 'dolly', lead: 0.3, dur: 1.2, fov1: 76}),
+      K(T('hook', 'Adidas'), ['goldman', 'shopper2'], 'FS', 0, 28, 60, {move: 'dolly', lead: 0.3, dur: 1.4, fov1: 84}),
     ],
   },
   {
