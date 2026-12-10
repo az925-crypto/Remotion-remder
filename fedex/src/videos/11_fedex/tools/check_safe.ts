@@ -17,7 +17,7 @@ const checks: [string, string, number][] = [
   ['hook', 'hookTable', 10.3],
   ['burn', 'bills', 3.6],
   ['zero', 'invoice', 2.4],
-  ['bank', 'passbook', 3.5],
+  ['bank', 'passbook', 4.2],
   ['vegas', 'neonMain', 6.4],
   ['table', 'cards', 1.6],
   ['bet', 'cards', 0.7], ['bet', 'chips', 5.7],

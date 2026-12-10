@@ -25,7 +25,7 @@ export const PAL = {
 export type PalKey = keyof typeof PAL;
 
 /** room dimensions big enough that the 9:16 frustum never reaches a wall edge (anti void-leak) */
-export const ROOM = {w: 28, d: 24, h: 9.5};
+export const ROOM = {w: 30, d: 32, h: 9.5};   // 30x32 => back wall at z=-12, floor runs to z=+20 (camera always inside)
 export const TOP = {desk: 0.82, table: 0.80, felt: 0.95, counter: 0.95, podium: 0.92, bar: 1.06};
 
 /** base x of each location, kept far apart so no set ever sees another */
@@ -46,21 +46,21 @@ export const AIRPORT = {
   planes: [[-9.0, 0, 2.2], [10.0, 0, 4.4], [23.0, 0, 1.0]] as V3[],   // 3 parked FedEx planes (background)
   planeHero: [0, 0, 2.6] as V3, planeHeroS: 1.15,
   hangar: [-20.0, 0, -9.5] as V3, tower: [16.0, 0, -11.0] as V3,
-  fuelTruck: [-7.0, 0, 6.4] as V3, tug: [4.6, 0, 7.4] as V3,
+  fuelTruck: [-13.5, 0, 9.0] as V3, tug: [10.5, 0, 8.4] as V3,
   runwayZ: 9, fred: [-3.4, 0, 8.2] as V3,
 };
 
 // ---------- OFFICE 1973 (Scene 02 dream · 04 burn · 05 zero) ----------
 export const OFFICE = {
   cx: LOC_CX.office,
-  desk: [-0.6, 0, 3.9] as V3, deskTop: TOP.desk, deskW: 3.0, deskD: 1.5,
-  lamp: [-2.1, TOP.desk, 3.5] as V3, phone: [0.7, TOP.desk, 3.5] as V3,
+  desk: [-0.6, 0, 3.9] as V3, deskTop: TOP.desk, deskW: 3.4, deskD: 1.7,
+  lamp: [-1.7, TOP.desk, 3.7] as V3, phone: [0.5, TOP.desk, 3.7] as V3,
   chair: [-0.6, 0, 2.5] as V3, guest: [2.4, 0, 2.6] as V3,
-  shelf: [7.0, 0, -3.4] as V3, files: [9.4, 0, -3.0] as V3, plant: [-8.6, 0, 3.2] as V3,
-  cron: [8.2, 3.6, -6.0] as V3, clock: [-2.0, 3.4, -6.0] as V3,
-  map: [-2.4, 2.6, -11.9] as V3, chart: [2.2, 2.5, -11.9] as V3, door: [-7.0, 0, -3.0] as V3,
+  shelf: [7.0, 0, -9.4] as V3, files: [10.6, 0, -9.0] as V3, plant: [-8.6, 0, 3.2] as V3,
+  cron: [8.2, 3.6, -11.7] as V3, clock: [9.4, 3.6, -11.75] as V3,
+  map: [-2.4, 2.6, -11.9] as V3, chart: [2.2, 2.5, -11.9] as V3, door: [-7.0, 0, -11.5] as V3,
   crates: [-6.6, 0, 6.6] as V3, bills: [-0.6, TOP.desk, 3.6] as V3,
-  fred: [-1.0, 0, 5.6] as V3,
+  fred: [-1.0, 0, 5.6] as V3, mapFred: [-1.8, 0, -9.2] as V3,
 };
 
 // ---------- BANK (Scene 06) ----------
@@ -76,7 +76,7 @@ export const BANK = {
 // ---------- VEGAS (Scene 08) ----------
 export const VEGAS = {
   cx: LOC_CX.vegas, stripZ: -13.0,
-  fred: [-1.0, 0, 6.6] as V3, signMain: [0.0, 6.6, -12.4] as V3,
+  fred: [-1.0, 0, 6.6] as V3, signMain: [0.0, 4.5, -12.0] as V3,
   carL: [-9.0, 0, 3.0] as V3, carR: [8.0, 0, 2.2] as V3, carPark: [-11.0, 0, 8.5] as V3,
   lampL: [-7.5, 0, 6.0] as V3, lampR: [7.5, 0, 6.0] as V3,
   palmL: [-13.0, 0, 4.0] as V3, palmR: [13.0, 0, 4.0] as V3,
@@ -100,7 +100,7 @@ export const MEETING = {
   cx: LOC_CX.meeting,
   table: [0, 0, 4.9] as V3, tableTop: TOP.table, tableW: 5.6, tableD: 2.2,
   window: [-2.6, 2.9, -11.9] as V3, worldMap: [3.4, 2.8, -11.9] as V3,
-  door: [7.0, 0, 3.4] as V3, credenza: [8.0, 0, -4.0] as V3, plant: [-7.6, 0, 3.0] as V3,
+  door: [12.0, 0, 6.0] as V3, credenza: [8.0, 0, -9.6] as V3, plant: [-9.0, 0, 3.0] as V3,
   fred: [0, 0, 6.7] as V3, fredInvest: [3.9, 0, 6.8] as V3,
   invA: [-1.7, 0, 3.6] as V3, invB: [0.9, 0, 3.6] as V3, invC: [3.1, 0, 4.1] as V3,
 };

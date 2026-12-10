@@ -43,8 +43,8 @@ export function stage(f: number): Stage {
     case 'dream': {
       loc = 'office';
       P.push(
-        {who: FRED, p: [OFFICE.fred[0], 0, OFFICE.fred[2]], ...seq(lf, [[0, 'present', 'proud'], [W('dream', 'membangun'), 'point', 'happy']]), gaze: [OFFICE.map[0], OFFICE.map[1], OFFICE.map[2]]},
-        {who: 'man', p: [OFFICE.guest[0], 0, OFFICE.guest[2]], act: 'idle', expr: 'happy', gaze: [OFFICE.fred[0], 1.2, OFFICE.fred[2]]},
+        {who: FRED, p: [OFFICE.mapFred[0], 0, OFFICE.mapFred[2]], ...seq(lf, [[0, 'present', 'proud'], [W('dream', 'membangun'), 'point', 'happy']]), gaze: [OFFICE.map[0], OFFICE.map[1], OFFICE.map[2]]},
+        {who: 'man', p: [OFFICE.mapFred[0] + 3.0, 0, OFFICE.mapFred[2] + 1.1], act: 'idle', expr: 'happy', gaze: [OFFICE.mapFred[0], 1.2, OFFICE.mapFred[2]]},
       );
       break;
     }

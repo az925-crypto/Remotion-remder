@@ -242,22 +242,27 @@ const on = (top: number, h: number) => top + h / 2 + 0.01;
 
 /** full room: floor + back wall + 2 side walls + ceiling + baseboard + wall panel band. Sized big (ROOM) so the 9:16
  *  frustum never reaches an edge (anti void-leak). */
-export const Room: React.FC<{m: FedexMats; w?: number; d?: number; h?: number; floor: THREE.Material; wall: THREE.Material; wainscot?: THREE.Material; trim?: THREE.Material; ceil?: THREE.Material; sideMats?: [THREE.Material, THREE.Material]}> =
-  ({m, w = ROOM.w, d = ROOM.d, h = ROOM.h, floor, wall, wainscot, trim, ceil}) => (
-  <>
-    <mesh geometry={plane} material={floor} rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.01, d / 2 - 2]} scale={[w, d, 1]} receiveShadow />
-    <mesh geometry={plane} material={ceil ?? wall} rotation={[Math.PI / 2, 0, 0]} position={[0, h, d / 2 - 2]} scale={[w, d, 1]} />
-    <M m={wall} p={[0, h / 2, -2]} s={[w, h, 0.4]} />
-    <M m={wall} p={[-w / 2, h / 2, d / 2 - 2]} s={[0.4, h, d]} />
-    <M m={wall} p={[w / 2, h / 2, d / 2 - 2]} s={[0.4, h, d]} />
-    {/* baseboard + wainscot band + ceiling moulding (architecture detail) */}
-    <M m={trim ?? wall} p={[0, 0.18, -1.78]} s={[w, 0.36, 0.06]} sh={false} />
-    <M m={trim ?? wall} p={[-w / 2 + 0.22, 0.18, d / 2 - 2]} s={[0.06, 0.36, d]} sh={false} />
-    <M m={trim ?? wall} p={[w / 2 - 0.22, 0.18, d / 2 - 2]} s={[0.06, 0.36, d]} sh={false} />
-    {wainscot && <><M m={wainscot} p={[0, 0.75, -1.76]} s={[w, 1.1, 0.05]} sh={false} /><M m={wainscot} p={[-w / 2 + 0.24, 0.75, d / 2 - 2]} s={[0.05, 1.1, d]} sh={false} /><M m={wainscot} p={[w / 2 - 0.24, 0.75, d / 2 - 2]} s={[0.05, 1.1, d]} sh={false} /></>}
-    <M m={trim ?? wall} p={[0, h - 0.3, -1.76]} s={[w, 0.22, 0.08]} sh={false} />
-  </>
-);
+export const Room: React.FC<{m: FedexMats; w?: number; d?: number; h?: number; floor: THREE.Material; wall: THREE.Material; wainscot?: THREE.Material; trim?: THREE.Material; ceil?: THREE.Material; openBack?: boolean}> =
+  ({m, w = ROOM.w, d = ROOM.d, h = ROOM.h, floor, wall, wainscot, trim, ceil, openBack}) => {
+    // BACK WALL pinned at z=-12 (all background art is hung at z~-11.x) and the floor runs FORWARD to z=-12+d, so the
+    // camera (usually z~+4..16) always sits inside the box: no wall is ever missed, and no void leaks at the frame edge.
+    const bz = -12, cz = bz + d / 2;
+    return (
+    <>
+      <mesh geometry={plane} material={floor} rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.01, cz]} scale={[w, d, 1]} receiveShadow />
+      <mesh geometry={plane} material={ceil ?? wall} rotation={[Math.PI / 2, 0, 0]} position={[0, h, cz]} scale={[w, d, 1]} />
+      {!openBack && <M m={wall} p={[0, h / 2, bz]} s={[w, h, 0.4]} />}
+      <M m={wall} p={[-w / 2, h / 2, cz]} s={[0.4, h, d]} />
+      <M m={wall} p={[w / 2, h / 2, cz]} s={[0.4, h, d]} />
+      {/* baseboard + wainscot band + ceiling moulding (architecture detail) */}
+      {!openBack && <M m={trim ?? wall} p={[0, 0.18, bz + 0.22]} s={[w, 0.36, 0.06]} sh={false} />}
+      <M m={trim ?? wall} p={[-w / 2 + 0.22, 0.18, cz]} s={[0.06, 0.36, d]} sh={false} />
+      <M m={trim ?? wall} p={[w / 2 - 0.22, 0.18, cz]} s={[0.06, 0.36, d]} sh={false} />
+      {wainscot && <><M m={wainscot} p={[-w / 2 + 0.24, 0.75, cz]} s={[0.05, 1.1, d]} sh={false} /><M m={wainscot} p={[w / 2 - 0.24, 0.75, cz]} s={[0.05, 1.1, d]} sh={false} />{!openBack && <M m={wainscot} p={[0, 0.75, bz + 0.24]} s={[w, 1.1, 0.05]} sh={false} />}</>}
+      {!openBack && <M m={trim ?? wall} p={[0, h - 0.3, bz + 0.24]} s={[w, 0.22, 0.08]} sh={false} />}
+    </>
+    );
+  };
 
 /** soft 3D cloud cluster (drifts slowly) */
 export const Cloud: React.FC<{p: V3; s?: number; f?: number; col?: THREE.Material}> = ({p, s = 1, f = 0, col}) => (
@@ -368,7 +373,7 @@ export const AirportSet: React.FC<{m: FedexMats; f: number; mode?: 'night' | 'mo
     {/* perimeter fence */}
     {Array.from({length: 12}, (_, i) => <M key={'f' + i} m={m.steelD} p={[-30 + i * 5.4, 0.7, -2.0]} s={[0.08, 1.4, 0.08]} />)}
     {/* fleet: 3 parked FedEx planes (background) + hero plane (midground) */}
-    {AIRPORT.planes.map((q, i) => <Plane key={'p' + i} m={m} p={q} ry={-1.9 + i * 0.5} s={0.8} />)}
+    {AIRPORT.planes.map((q, i) => <Plane key={'p' + i} m={m} p={q} ry={-0.35 + i * 0.5} s={0.8} />)}
     <Plane m={m} p={AIRPORT.planeHero} ry={-0.35} s={AIRPORT.planeHeroS} climb={heroClimb} ground={mode !== 'golden'} />
     {/* fuel truck + tug (foreground) */}
     {mode === 'golden' ? null : <Van m={m} p={AIRPORT.fuelTruck} ry={-1.1} />}
@@ -425,8 +430,8 @@ export const OfficeSet: React.FC<{m: FedexMats; f: number; shot?: string}> = ({m
     {/* MIDGROUND: desk + lamp + phone + chair + guest chair */}
     <group>
       <M m={m.darkWood} p={[OFFICE.desk[0], OFFICE.deskTop - 0.05, OFFICE.desk[2]]} s={[OFFICE.deskW, 0.1, OFFICE.deskD]} />
-      <M m={m.darkWood} p={[OFFICE.desk[0] - 1.0, 0.4, OFFICE.desk[2]]} s={[1.0, 0.8, OFFICE.deskD - 0.2]} />
-      <M m={m.darkWood} p={[OFFICE.desk[0] + 1.0, 0.4, OFFICE.desk[2]]} s={[1.0, 0.8, OFFICE.deskD - 0.2]} />
+      {[-1, 1].map((sd, i) => <M key={i} m={m.darkWood} p={[OFFICE.desk[0] + sd * (OFFICE.deskW / 2 - 0.7), OFFICE.deskTop / 2, OFFICE.desk[2]]} s={[1.4, OFFICE.deskTop, OFFICE.deskD]} />)}
+      <M m={m.darkWood} p={[OFFICE.desk[0], OFFICE.deskTop - 0.15, OFFICE.desk[2] - OFFICE.deskD / 2 + 0.1]} s={[OFFICE.deskW - 0.4, 0.24, 0.18]} />
       {/* banker lamp: base + stem + connected green shade + soft bulb */}
       <group position={OFFICE.lamp}>
         <M m={m.brass} p={[0, on(OFFICE.deskTop, 0.03), 0]} s={[0.22, 0.03, 0.22]} />
@@ -671,8 +676,13 @@ export const MeetingSet: React.FC<{m: FedexMats; f: number; shot?: string}> = ({
       <M m={m.cream} p={[MEETING.window[0], 4.4, -11.72]} s={[9.0, 6.4, 0.3]} />
       <M m={invest ? m.dayGlass : m.darkGlass} p={[MEETING.window[0], 4.4, -11.5]} s={[8.6, 6.0, 0.06]} />
       {[-4, -2, 0, 2, 4].map((x, i) => <M key={i} m={m.cream} p={[MEETING.window[0] + x * 0.9, 4.4, -11.42]} s={[0.12, 6.0, 0.08]} sh={false} />)}
-      {!invest && <Plane m={m} p={[-3.4, 0.9, -9.0]} ry={-1.9} s={0.85} ground={false} />}
-      {invest && <>{[[-9.0, 5.4, 3.0], [-4.0, 7.2, 4.0], [1.5, 6.0, 3.4], [6.0, 8.4, 4.2], [10.5, 5.0, 3.0]].map(([x, h, w], i) => <M key={i} m={m.concreteD} p={[x * 0.6, h / 2 - 4, -9.6 + (i % 2)]} s={[w, h, 3]} />)}</>}
+      {!invest && <Plane m={m} p={[-2.6, 0.9, -11.55]} ry={0.35} s={0.85} ground={false} lights={false} />}
+      {invest && <>{[[-9.5, 5.4, 2.6], [-6.0, 7.6, 3.2], [-2.6, 5.0, 2.4], [1.2, 8.6, 3.6], [4.8, 6.2, 2.8], [8.2, 5.6, 2.6]].map(([x, h, w], i) => (
+        <group key={i} position={[x, 0, -11.7]}>
+          <M m={m.concreteD} p={[0, h / 2 - 0.3, 0]} s={[w, h, 0.5]} />
+          {Array.from({length: Math.floor(h / 1.3)}, (_, r) => <mesh key={r} geometry={plane} material={m.windGlass} position={[0, 1.0 + r * 1.3, 0.28]} scale={[w * 0.55, 0.32, 1]} />)}
+        </group>
+      ))}</>}
       <mesh geometry={plane} material={m.world} position={MEETING.worldMap} scale={[2.8, 1.4, 1]} />
       <M m={m.darkWood} p={[MEETING.credenza[0], 0.6, MEETING.credenza[2]]} s={[3.4, 1.2, 1.0]} />
       {[0.4, 0.9].map((y, i) => <M key={i} m={m.brass} p={[MEETING.credenza[0], y, MEETING.credenza[2] + 0.5]} s={[3.0, 0.06, 0.06]} />)}
@@ -709,13 +719,10 @@ export const HQSet: React.FC<{m: FedexMats; f: number; mode?: 'boom' | 'empire'}
     {/* panoramic window wall (both sides) with skyline + planes/trucks outside */}
     <M m={m.darkGlass} p={[-13.6, 4.5, 2.0]} s={[0.2, 9, 22]} /><M m={m.darkGlass} p={[13.6, 4.5, 2.0]} s={[0.2, 9, 22]} />
     <M m={m.darkGlass} p={[0, 4.5, -11.6]} s={[28, 9, 0.2]} />
-    {/* skyline + fleet outside */}
-    {[[-12, 9, 4], [-6, 13, 5], [1, 8, 4], [7, 12, 5], [12, 10, 4]].map(([x, h, w], i) => <group key={i} position={[x, 0, -16]}><M m={m.nightL} p={[0, h / 2, 0]} s={[w, h, 4]} />{Array.from({length: Math.floor(h / 1.4)}, (_, r) => <mesh key={r} geometry={plane} material={m.bulb} position={[0, 1 + r * 1.4, 2.02]} scale={[w * 0.5, 0.12, 1]} />)}</group>)}
-    {mode === 'boom' && <><Plane m={m} p={[-16, 0, -12]} ry={-1.9} s={0.9} /><Plane m={m} p={[16, 0, -12]} ry={-2.1} s={0.9} /><Van m={m} p={[-9, 0, -10]} ry={-1.6} /><Van m={m} p={[9, 0, -10]} ry={-1.9} /></>}
-    {mode === 'empire' && <>
-      {/* wall control screens */}
-      {[[-8.5, 4.4, -11.4], [-4.5, 4.4, -11.4], [7.5, 4.4, -11.4]].map((q, i) => <mesh key={i} geometry={plane} material={m.sign(i === 0 ? [{t: 'GLOBAL', col: '#7fe0ff', k: 1}, {t: 'ROUTES 128', col: '#bfe', k: 0.6}] : i === 1 ? [{t: 'RADAR', col: '#7fe0ff', k: 1}, {t: '▲▲▲', col: '#7fff9a', k: 0.7}] : [{t: 'REVENUE', col: '#7fe0ff', k: 1}, {t: '$B ▲', col: '#ffd24a', k: 0.9}], {bg: '#0a1826', bd: '#2a6a9a', w: 384, h: 256})} position={q as V3} scale={[2.4, 1.6, 1]} />)}
-    </>}
+    {/* bg: wall control screens + FedEx wordmark on the back wall (both modes) */}
+    {[[-8.6, 3.7, -11.35], [-4.6, 3.7, -11.35], [7.6, 3.7, -11.35]].map((q, i) => <mesh key={'scr' + i} geometry={plane} material={m.sign(i === 2 ? [{t: 'REVENUE', col: '#7fe0ff', k: 1}, {t: '$B ▲', col: '#ffd24a', k: 0.9}] : i === 1 ? [{t: 'RADAR', col: '#7fe0ff', k: 1}, {t: '▲▲▲', col: '#7fff9a', k: 0.7}] : [{t: 'GLOBAL', col: '#7fe0ff', k: 1}, {t: 'ROUTES 128', col: '#bfe', k: 0.6}], {bg: '#0a1826', bd: '#2a6a9a', w: 384, h: 256})} position={q as V3} scale={[2.6, 1.72, 1]} />)}
+    <mesh geometry={plane} material={m.fedex} position={[-1.2, 6.5, -11.35]} scale={[3.6, 1.3, 1]} />
+    {[[-12, 5.5, 3.0], [-8.6, 8.0, 3.6], [12, 6.5, 3.2]].map(([x, h, w], i) => <group key={'tw' + i} position={[x, 0, -11.6]}><M m={m.nightL} p={[0, h / 2, 0]} s={[w, h, 1.2]} />{Array.from({length: Math.floor(h / 1.5)}, (_, r) => <mesh key={r} geometry={plane} material={m.bulb} position={[0, 1.2 + r * 1.5, 0.63]} scale={[w * 0.45, 0.14, 1]} />)}</group>)}
     {/* desk + cheque (boom) */}
     <group>
       <M m={m.darkWood} p={[HQ.desk[0], HQ.deskTop - 0.05, HQ.desk[2]]} s={[3.0, 0.1, 1.6]} />
@@ -745,7 +752,7 @@ export const HQSet: React.FC<{m: FedexMats; f: number; mode?: 'boom' | 'empire'}
   </group>
   );
 };
-const Coin: React.FC<{m: FedexMats; i: number; t: number}> = ({m, i, t}) => { const ph = (t * 0.9 + i * 0.27) % 1, y = 6.2 - ph * 5.6, x = ((i * 53) % 13) - 6.5, z = 5 + ((i * 37) % 6); return <mesh geometry={cyl} material={m.gold} position={[x, Math.max(0.05, y), z]} rotation={[t * 4 + i, 0, Math.PI / 2]} scale={[0.15, 0.03, 0.15]} />; };
+const Coin: React.FC<{m: FedexMats; i: number; t: number}> = ({m, i, t}) => { const ph = (t * 0.9 + i * 0.27) % 1, y = 5.4 - ph * 4.6; const a = i * 2.399, r = 0.5 + ((i * 7) % 10) * 0.26; return <mesh geometry={cyl} material={m.gold} position={[Math.cos(a) * r, Math.max(0.05, y), 5.6 + Math.sin(a) * r * 0.55]} rotation={[t * 4 + i, 0, Math.PI / 2]} scale={[0.13, 0.03, 0.13]} />; };
 const RouteArc: React.FC<{m: FedexMats; a: V3; mid: V3; b: V3}> = ({m, a, mid, b}) => {
   const pts = useMemo(() => { const va = new THREE.Vector3(...a).multiplyScalar(HQ.globeR), vb = new THREE.Vector3(...b).multiplyScalar(HQ.globeR), vm = new THREE.Vector3(...mid).multiplyScalar(HQ.globeR); return new THREE.QuadraticBezierCurve3(va, vm, vb).getPoints(16); }, [a, b, mid]);
   const geo = useMemo(() => new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 18, 0.03, 6, false), [pts]);
