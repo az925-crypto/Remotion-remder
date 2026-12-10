@@ -496,7 +496,7 @@ export const BankSet: React.FC<{m: FedexMats; f: number}> = ({m}) => (
     <M m={m.brass} p={[BANK.pillarL[0], 8.6, BANK.pillarL[2]]} s={[1.2, 0.3, 1.2]} /><M m={m.brass} p={[BANK.pillarR[0], 8.6, BANK.pillarR[2]]} s={[1.2, 0.3, 1.2]} />
     {/* chandelier (brass ring + candles), carpet runner, wall clock, safe-deposit boxes */}
     <group position={[0, 6.4, -0.5]}>
-      <M m={m.brass} p={[0, 0.9, 0]} s={[0.06, 1.8, 0.06]} />
+      <M m={m.brass} p={[0, 1.55, 0]} s={[0.06, 3.1, 0.06]} />
       <mesh geometry={torus} material={m.brass} rotation={[Math.PI / 2, 0, 0]} position={[0, 0, 0]} scale={[1.8, 1.8, 1.8]} />
       {Array.from({length: 10}, (_, i) => { const a = (i / 10) * Math.PI * 2; return <mesh key={i} geometry={sph} material={m.bulb} position={[Math.cos(a) * 1.8, 0.16, Math.sin(a) * 1.8]} scale={0.13} />; })}
       <Bulb m={m} p={[0, 0.1, 0]} s={0.16} /><Glow c="#ffe6b0" p={[0, 0.1, 0]} s={2.4} o={0.18} />

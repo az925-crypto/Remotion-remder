@@ -91,7 +91,7 @@ export const TAKES: Take[] = [
     ]},
   {name: 'invest', why: 'smooth truck right past the row of nodding investors',
     keys: [
-      K(R.invest, ['banker', 'preacher', 'shopper2', 'goldman'], 'MS', -14, 6, 50, {push: 1.04}),
+      K(R.invest, ['banker', 'preacher', 'shopper2', 'goldman'], 'MS', -14, 2, 46, {push: 1.04}),
       K(T('invest', 'menyerah'), ['shopper2', 'goldman'], 'MS', 12, 5, 48, {move: 'dolly', lead: 0.35, dur: 1.6, push: 1.02}),
     ]},
   {name: 'boom', why: 'push-in with a micro-shake as the $11,000,000 cheque lands and coins rain',
