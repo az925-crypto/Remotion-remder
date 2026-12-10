@@ -8,7 +8,7 @@ export const PROPS: Props = {
   hookPlane: [[AIRPORT.cx, 1.4, 2.6], [3.2, 1.6, 3.2]],
   hookTable: [[CASINO.cx, 1.0, 4.8], [1.9, 0.6, 1.3]],
   crates: [[OFFICE.cx - 6.6, 0.5, 6.6], [0.8, 0.6, 0.8]],
-  usaMap: [[OFFICE.cx - 2.4, 2.6, -11.9], [1.6, 1.1, 0.2]],
+  usaMap: [[OFFICE.cx - 2.4, 2.6, -11.7], [1.6, 1.1, 0.2]],
   bills: [[OFFICE.cx - 0.6, TOP.desk + 0.2, 3.6], [1.3, 0.3, 0.6]],
   chart: [[OFFICE.cx + 2.2, 2.5, -11.9], [1.2, 0.9, 0.2]],
   planeFleet: [[AIRPORT.cx - 3.0, 1.7, 3.0], [8.0, 2.2, 3.2]],
@@ -56,13 +56,13 @@ export const TAKES: Take[] = [
     ]},
   {name: 'bank', why: 'push-in from the wide vault to Fred + the dim $5,000 balance screen',
     keys: [
-      K(R.bank, 'prop:vault', 'FS', 6, 8, 50, {push: 1.03}),
+      K(R.bank, 'prop:vault', 'FS', 0, 10, 46, {push: 1.03}),
       K(T('bank', 'lima'), ['goldman', 'prop:passbook'], 'MS', -8, 6, 46, {move: 'dolly', lead: 0.3, dur: 1.1, push: 1.02}),
     ]},
   {name: 'panic', why: 'slow dramatic pull-back as the investors walk out of the board room',
     keys: [
-      K(R.panic, 'goldman', 'MS', 8, 4, 46, {push: 1.06}),
-      K(T('panic', 'menolak'), ['goldman', 'prop:door'], 'FS', 0, 6, 54, {move: 'dolly', lead: 0.35, dur: 1.6, fov1: 62, push: 0.97}),
+      K(R.panic, 'goldman', 'FS', 8, 6, 50, {push: 1.05}),
+      K(T('panic', 'menolak'), ['goldman', 'prop:door'], 'FS', 4, 6, 56, {move: 'dolly', lead: 0.35, dur: 1.6, fov1: 64, push: 0.98}),
     ]},
   {name: 'vegas', why: 'heroic low-angle tracking shot, camera retreating in front of Fred on the Strip',
     keys: [

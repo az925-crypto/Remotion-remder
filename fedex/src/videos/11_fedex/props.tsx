@@ -494,6 +494,16 @@ export const BankSet: React.FC<{m: FedexMats; f: number}> = ({m}) => (
     <M m={m.marble} p={[BANK.pillarL[0], 4.2, BANK.pillarL[2]]} s={[1.0, 8.4, 1.0]} />
     <M m={m.marble} p={[BANK.pillarR[0], 4.2, BANK.pillarR[2]]} s={[1.0, 8.4, 1.0]} />
     <M m={m.brass} p={[BANK.pillarL[0], 8.6, BANK.pillarL[2]]} s={[1.2, 0.3, 1.2]} /><M m={m.brass} p={[BANK.pillarR[0], 8.6, BANK.pillarR[2]]} s={[1.2, 0.3, 1.2]} />
+    {/* chandelier (brass ring + candles), carpet runner, wall clock, safe-deposit boxes */}
+    <group position={[0, 6.4, -0.5]}>
+      <M m={m.brass} p={[0, 0.9, 0]} s={[0.06, 1.8, 0.06]} />
+      <mesh geometry={torus} material={m.brass} rotation={[Math.PI / 2, 0, 0]} position={[0, 0, 0]} scale={[1.8, 1.8, 1.8]} />
+      {Array.from({length: 10}, (_, i) => { const a = (i / 10) * Math.PI * 2; return <mesh key={i} geometry={sph} material={m.bulb} position={[Math.cos(a) * 1.8, 0.16, Math.sin(a) * 1.8]} scale={0.13} />; })}
+      <Bulb m={m} p={[0, 0.1, 0]} s={0.16} /><Glow c="#ffe6b0" p={[0, 0.1, 0]} s={2.4} o={0.18} />
+    </group>
+    <mesh geometry={plane} material={m.red} rotation={[-Math.PI / 2, 0, 0]} position={[-1.2, 0.03, 1.5]} scale={[3.4, 7.5, 1]} />
+    <mesh geometry={circ} material={m.sign([{t: '9', col: INK, k: 0.6}, {t: '·', col: INK, k: 0.4}], {bg: '#fbf3e0', bd: '#8a5a12', w: 256, h: 256})} position={[8.6, 4.6, -11.7]} rotation={[0, 0, 0]} scale={0.9} />
+    {Array.from({length: 24}, (_, i) => <M key={'bx' + i} m={i % 2 ? m.steelD : m.steel} p={[-9.0 + (i % 6) * 0.8, 1.2 + Math.floor(i / 6) * 0.8, -11.6]} s={[0.72, 0.7, 0.24]} />)}
     {/* vault: thick round door + spinning wheel + hinges + indicator light */}
     <group position={BANK.vault}>
       <M m={m.steel} p={[0, 2.6, -0.6]} s={[7.0, 5.2, 0.6]} />
@@ -676,11 +686,16 @@ export const MeetingSet: React.FC<{m: FedexMats; f: number; shot?: string}> = ({
       <M m={m.cream} p={[MEETING.window[0], 4.4, -11.72]} s={[9.0, 6.4, 0.3]} />
       <M m={invest ? m.dayGlass : m.darkGlass} p={[MEETING.window[0], 4.4, -11.5]} s={[8.6, 6.0, 0.06]} />
       {[-4, -2, 0, 2, 4].map((x, i) => <M key={i} m={m.cream} p={[MEETING.window[0] + x * 0.9, 4.4, -11.42]} s={[0.12, 6.0, 0.08]} sh={false} />)}
-      {!invest && <Plane m={m} p={[-2.6, 0.9, -11.55]} ry={0.35} s={0.85} ground={false} lights={false} />}
+      {!invest && <>{[[-9.5, 5.4, 2.6], [-6.0, 7.6, 3.2], [-2.6, 5.0, 2.4], [1.2, 8.6, 3.6], [4.8, 6.2, 2.8], [8.2, 5.6, 2.6]].map(([x, h, w], i) => (
+        <group key={i} position={[x, 0, -11.66]}>
+          <M m={m.nightL} p={[0, h / 2 - 0.3, 0]} s={[w, h, 0.08]} />
+          {Array.from({length: Math.floor(h / 1.3)}, (_, r) => <mesh key={r} geometry={plane} material={m.bulb} position={[0, 1.0 + r * 1.3, 0.05]} scale={[w * 0.5, 0.13, 1]} />)}
+        </group>
+      ))}</>}
       {invest && <>{[[-9.5, 5.4, 2.6], [-6.0, 7.6, 3.2], [-2.6, 5.0, 2.4], [1.2, 8.6, 3.6], [4.8, 6.2, 2.8], [8.2, 5.6, 2.6]].map(([x, h, w], i) => (
-        <group key={i} position={[x, 0, -11.7]}>
-          <M m={m.concreteD} p={[0, h / 2 - 0.3, 0]} s={[w, h, 0.5]} />
-          {Array.from({length: Math.floor(h / 1.3)}, (_, r) => <mesh key={r} geometry={plane} material={m.windGlass} position={[0, 1.0 + r * 1.3, 0.28]} scale={[w * 0.55, 0.32, 1]} />)}
+        <group key={i} position={[x, 0, -11.66]}>
+          <M m={m.concreteD} p={[0, h / 2 - 0.3, 0]} s={[w, h, 0.08]} />
+          {Array.from({length: Math.floor(h / 1.3)}, (_, r) => <mesh key={r} geometry={plane} material={m.windGlass} position={[0, 1.0 + r * 1.3, 0.05]} scale={[w * 0.5, 0.13, 1]} />)}
         </group>
       ))}</>}
       <mesh geometry={plane} material={m.world} position={MEETING.worldMap} scale={[2.8, 1.4, 1]} />

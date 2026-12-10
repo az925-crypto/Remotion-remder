@@ -57,8 +57,8 @@ export const OFFICE = {
   lamp: [-1.7, TOP.desk, 3.7] as V3, phone: [0.5, TOP.desk, 3.7] as V3,
   chair: [-0.6, 0, 2.5] as V3, guest: [2.4, 0, 2.6] as V3,
   shelf: [7.0, 0, -9.4] as V3, files: [10.6, 0, -9.0] as V3, plant: [-8.6, 0, 3.2] as V3,
-  cron: [8.2, 3.6, -11.7] as V3, clock: [9.4, 3.6, -11.75] as V3,
-  map: [-2.4, 2.6, -11.9] as V3, chart: [2.2, 2.5, -11.9] as V3, door: [-7.0, 0, -11.5] as V3,
+  cron: [8.2, 3.6, -11.7] as V3, clock: [9.4, 3.6, -11.7] as V3,
+  map: [-2.4, 2.6, -11.7] as V3, chart: [2.2, 2.5, -11.7] as V3, door: [-7.0, 0, -11.5] as V3,
   crates: [-6.6, 0, 6.6] as V3, bills: [-0.6, TOP.desk, 3.6] as V3,
   fred: [-1.0, 0, 5.6] as V3, mapFred: [-1.8, 0, -9.2] as V3,
 };
@@ -66,7 +66,7 @@ export const OFFICE = {
 // ---------- BANK (Scene 06) ----------
 export const BANK = {
   cx: LOC_CX.bank,
-  vault: [5.2, 0, -6.4] as V3, pillarL: [-6.4, 0, 2.0] as V3, pillarR: [6.2, 0, 2.0] as V3,
+  vault: [5.2, 0, -6.4] as V3, pillarL: [-9.5, 0, 2.5] as V3, pillarR: [9.5, 0, 2.5] as V3,
   counter: [-1.2, 0, 4.0] as V3, counterTop: TOP.counter, counterW: 4.2,
   passbook: [-1.2, TOP.counter, 3.9] as V3, teller: [-1.2, 2.4, -6.0] as V3,
   plant: [7.6, 0, 4.6] as V3, robe: [-1.2, 0, 6.6] as V3,
@@ -99,10 +99,10 @@ export const CASINO = {
 export const MEETING = {
   cx: LOC_CX.meeting,
   table: [0, 0, 4.9] as V3, tableTop: TOP.table, tableW: 5.6, tableD: 2.2,
-  window: [-2.6, 2.9, -11.9] as V3, worldMap: [3.4, 2.8, -11.9] as V3,
+  window: [-2.6, 2.9, -11.9] as V3, worldMap: [3.4, 2.8, -11.7] as V3,
   door: [12.0, 0, 6.0] as V3, credenza: [8.0, 0, -9.6] as V3, plant: [-9.0, 0, 3.0] as V3,
-  fred: [0, 0, 6.7] as V3, fredInvest: [3.9, 0, 6.8] as V3,
-  invA: [-1.7, 0, 3.6] as V3, invB: [0.9, 0, 3.6] as V3, invC: [3.1, 0, 4.1] as V3,
+  fred: [0, 0, 8.5] as V3, fredInvest: [3.6, 0, 8.5] as V3,
+  invA: [-1.7, 0, 3.3] as V3, invB: [0.9, 0, 3.3] as V3, invC: [3.2, 0, 3.6] as V3,
 };
 export const HQ = {
   cx: LOC_CX.hq,
