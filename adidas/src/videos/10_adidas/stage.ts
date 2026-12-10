@@ -34,6 +34,7 @@ export function stage(f: number): Stage {
   const Mt: MeterP[] = [];
   const things: Things = {};
   const extra: string[] = [];
+  const bgp = (who: any, x: number, z: number, dir: 1 | -1, sp = 0.02): PersonP => ({who, p: [x + lf * sp * dir, 0, z], act: 'walk', expr: 'neutral', dir, bg: true});
   const shoes: ShoeP[] = [];
   const graves: GraveP[] = [];
   let contract: Stage['contract'];
@@ -58,6 +59,7 @@ export function stage(f: number): Stage {
         {who: 'man', p: [-3.4, 0, 5.4], act: 'idle', expr: 'happy', gaze: [0, 1.1, 6.0]},
       );
       shoes.push({p: [-2.4, 1.0, 5.2], ry: -1.0, sc: 0.5, brand: 'plain'});
+      P.push(bgp('woman', -6, 6.8, 1));
       break;
     }
     case 'team': {
@@ -107,6 +109,7 @@ export function stage(f: number): Stage {
         {who: 'mechanic', p: [1.0 - u * 2.4, 0, 7.6], act: 'walk', expr: 'neutral', dir: -1, gaze: 'cam'},
         {who: 'woman', p: [-2.2, 0, 6.2], act: 'idle', expr: 'neutral', gaze: [0, 1.0, 7.2]},
       );
+      P.push(bgp('shopper', -7, 6.4, 1), bgp('banker', 7, 6.4, -1));
       break;
     }
     case 'brands': {
@@ -126,6 +129,7 @@ export function stage(f: number): Stage {
         {who: 'shopper', p: [1.5, 0, 6.2], act: 'cross', expr: 'angry', gaze: [-1.5, 1.1, 6.2]},
         {who: 'youngwoman', p: [2.8, 0, 6.3], act: 'point', expr: 'angry', gaze: [-1.5, 1.1, 6.2]},
       );
+      P.push(bgp('woman', -8, 7.2, 1), bgp('man', -7, 5.4, 1), bgp('shopper', 8, 7.0, -1), bgp('banker', 7, 5.6, -1));
       break;
     }
     case 'divide': {
@@ -140,6 +144,7 @@ export function stage(f: number): Stage {
       loc = 'downtown';
       const line: [string, number][] = [['man', -3.0], ['woman', -1.5], ['shopper', 0.0], ['youngwoman', 1.5], ['banker', 3.0]];
       line.forEach(([who, x], i) => P.push({who: who as any, p: [x, 0, 6.2], act: 'slump', expr: 'tired', dir: (i % 2 ? -1 : 1) as 1 | -1, look: i % 2 ? 0.95 : -0.95, gaze: [x + (i % 2 ? 1.2 : -1.2), 0.02, 6.9]}));
+      P.push(bgp('mechanic', -8, 7.4, 1), bgp('preacher', 8, 7.4, -1));
       break;
     }
     case 'look': {
@@ -149,6 +154,7 @@ export function stage(f: number): Stage {
         {who: 'goldman', p: [0.8, 0, 6.1], act: 'idle', expr: 'neutral', dir: 1, look: 0.7},
       );
       shoes.push({p: [-0.8, 0, 6.6], ry: -1.0, sc: 0.5, brand: 'adidas'}, {p: [0.8, 0, 6.6], ry: 1.0, sc: 0.5, brand: 'puma'});
+      P.push(bgp('woman', -6, 6.6, 1), bgp('mechanic', 6, 6.6, -1));
       break;
     }
     case 'world': {
@@ -159,6 +165,7 @@ export function stage(f: number): Stage {
         {who: 'shopper2', p: [2.0, 0, 6.1], ...seq(lf, [[0, 'present', 'proud'], [W('world', 'dunia'), 'point', 'proud']]), gaze: [0, 1.2, 6.0]},
       );
       shoes.push({p: [-1.1, 0, 6.7], ry: -1.0, sc: 0.55, brand: 'adidas'}, {p: [1.1, 0, 6.7], ry: 1.0, sc: 0.55, brand: 'puma'});
+      P.push(bgp('woman', -5.5, 6.6, 1), bgp('man', 5.5, 6.6, -1));
       break;
     }
     case 'grave': {
@@ -172,6 +179,7 @@ export function stage(f: number): Stage {
         {who: 'goldman', p: [-2.0, 0, 6.0], act: 'cheer', expr: 'grin', gaze: 'cam'},
         {who: 'shopper2', p: [2.0, 0, 6.0], act: 'cheer', expr: 'grin', gaze: 'cam'},
       );
+      P.push(bgp('woman', -6, 6.6, 1), bgp('mechanic', 6, 6.6, -1));
       break;
     }
     case 'end': {

@@ -249,6 +249,43 @@ const BackWall: React.FC<{mat: THREE.Material; w?: number; h?: number; z?: numbe
   <mesh geometry={box} material={mat} position={[0, y, z]} scale={[w, h, 0.3]} castShadow receiveShadow />
 );
 
+// ---- small world-building helpers (used to fill the empty sets) ----
+const House: React.FC<{m: AdiMats; p: V3; w?: number; h?: number; d?: number; col?: THREE.Material; ry?: number}> = ({m, p, w = 1.5, h = 2.2, d = 1.5, col, ry = 0}) => (
+  <group position={p} rotation={[0, ry, 0]}>
+    <mesh geometry={box} material={col ?? m.cream} position={[0, h / 2, 0]} scale={[w, h, d]} castShadow receiveShadow />
+    <mesh geometry={box} material={m.redFacade} position={[0, h + 0.16, 0]} scale={[w + 0.18, 0.34, d + 0.18]} castShadow />
+    <mesh geometry={box} material={m.glass} position={[0, h * 0.62, d / 2 + 0.02]} scale={[w * 0.5, 0.42, 0.04]} />
+    <mesh geometry={box} material={m.wood} position={[0, h * 0.24, d / 2 + 0.02]} scale={[w * 0.32, 0.5, 0.04]} />
+  </group>
+);
+const LampP: React.FC<{m: AdiMats; p: V3}> = ({m, p}) => (
+  <group position={p}>
+    <mesh geometry={cyl} material={m.dark} position={[0, 0.9, 0]} scale={[0.05, 1.8, 0.05]} castShadow />
+    <mesh geometry={sph} material={m.bulb} position={[0, 1.85, 0]} scale={0.11} />
+  </group>
+);
+const CarSmall: React.FC<{m: AdiMats; p: V3; ry?: number; col?: THREE.Material}> = ({m, p, ry = 0, col}) => (
+  <group position={p} rotation={[0, ry, 0]}>
+    <mesh geometry={box} material={col ?? m.redFacade} position={[0, 0.35, 0]} scale={[1.7, 0.5, 0.8]} castShadow />
+    <mesh geometry={box} material={m.glass} position={[0, 0.72, 0]} scale={[0.9, 0.42, 0.7]} />
+    {[-0.55, 0.55].map((x) => [-0.4, 0.4].map((z) => <mesh key={x + '' + z} geometry={cyl} material={m.dark} rotation={[0, 0, Math.PI / 2]} position={[x, 0.18, z]} scale={[0.18, 0.06, 0.18]} />))}
+  </group>
+);
+const Boat: React.FC<{m: AdiMats; p: V3; ry?: number}> = ({m, p, ry = 0}) => (
+  <group position={p} rotation={[0, ry, 0]}>
+    <mesh geometry={box} material={m.wood} position={[0, 0.07, 0]} scale={[1.6, 0.2, 0.6]} castShadow />
+    <mesh geometry={cyl} material={m.metal} position={[0, 0.62, 0]} scale={[0.04, 1.0, 0.04]} />
+    <mesh geometry={box} material={m.white} position={[0.3, 0.5, 0]} scale={[0.02, 0.5, 0.32]} />
+  </group>
+);
+const Headstone: React.FC<{m: AdiMats; p: V3; ry?: number; sc?: number}> = ({m, p, ry = 0, sc = 1}) => (
+  <group position={p} rotation={[0, ry, 0]} scale={sc}>
+    <mesh geometry={box} material={m.stone} position={[0, 0.36, 0]} scale={[0.42, 0.72, 0.12]} castShadow />
+    <mesh geometry={cyl} material={m.stone} rotation={[Math.PI / 2, 0, 0]} position={[0, 0.72, 0]} scale={[0.21, 0.12, 0.21]} />
+    <mesh geometry={sph} material={m.leaf} position={[0.24, 0.9, 0]} scale={[0.1, 0.07, 0.1]} />
+  </group>
+);
+
 // (1) 1920s shoe workshop + small showroom — origin, team
 export const WorkshopSet: React.FC<{m: AdiMats}> = ({m}) => (
   <group>
@@ -289,6 +326,20 @@ export const WorkshopSet: React.FC<{m: AdiMats}> = ({m}) => (
       <mesh geometry={box} material={m.cream} position={[0, 1.04, 0]} scale={[2.1, 0.08, 0.8]} />
       <mesh geometry={plane} material={m.shopSign('DASSLER', 'SCHUHE', '#27493f', '#f6e7b4', '#f2c23a')} position={[0, 1.9, 0.32]} scale={[1.7, 0.85, 1]} />
     </group>
+    {/* ceiling beams + wall clock + shoes hanging from the beams + a stool */}
+    {[3.4, 4.2, 5.0, 5.8, 6.6].map((z) => <mesh key={'bm' + z} geometry={box} material={m.wood} position={[0, 4.6, z]} scale={[13, 0.16, 0.16]} />)}
+    <group position={[3.0, 3.4, 1.62]}>
+      <mesh geometry={cyl} material={m.wood} rotation={[Math.PI / 2, 0, 0]} scale={[0.42, 0.06, 0.42]} />
+      <mesh geometry={box} material={m.cream} position={[0.16, 0, 0.03]} scale={[0.02, 0.3, 0.02]} />
+      <mesh geometry={box} material={m.cream} position={[-0.16, 0, 0.03]} scale={[0.02, 0.3, 0.02]} />
+    </group>
+    {[[-1.4, 4.2, m.adiBlue], [-0.6, 4.2, m.redFacade], [0.4, 5.0, m.white], [1.2, 5.0, m.leatherBlack]].map(([x, z, c], i) => (
+      <group key={'hg' + i} position={[x as number, 4.25, z as number]}><mesh geometry={cyl} material={m.wood} position={[0, 0.18, 0]} scale={[0.012, 0.36, 0.012]} /><mesh geometry={box} material={c as THREE.Material} position={[0, 0.0, 0]} scale={[0.3, 0.12, 0.16]} /></group>
+    ))}
+    <group position={[1.6, 0, 4.6]}>
+      <mesh geometry={cyl} material={m.wood} position={[0, 0.35, 0]} scale={[0.32, 0.06, 0.32]} />
+      <mesh geometry={cyl} material={m.wood} position={[0, 0.18, 0]} scale={[0.05, 0.35, 0.05]} />
+    </group>
   </group>
 );
 
@@ -308,6 +359,16 @@ export const StadiumDaySet: React.FC<{m: AdiMats}> = ({m}) => (
       <mesh geometry={box} material={m.white} position={[0, 0.35, 0]} scale={[1.0, 0.7, 0.9]} castShadow />
       <mesh geometry={box} material={m.gold} position={[0, 0.75, 0]} scale={[1.06, 0.1, 0.95]} />
       <mesh geometry={box} material={m.cream} position={[0, 0.95, 0.42]} scale={[0.24, 0.18, 0.04]} />
+      <mesh geometry={box} material={m.white} position={[1.1, 0.25, 0]} scale={[1.0, 0.5, 0.9]} />
+      <mesh geometry={box} material={m.white} position={[-1.1, 0.15, 0]} scale={[1.0, 0.3, 0.9]} />
+    </group>
+    {/* more crowd tiers + country flags + other runners + a scoreboard */}
+    {[3, 4, 5].map((i) => <mesh key={'ct' + i} geometry={box} material={m.crowd} position={[0, 1.0 + i * 0.9, 1.2 - i * 0.5]} scale={[18, 1.0, 1.2]} castShadow />)}
+    {[-6.5, -3.2, 3.2, 6.5].map((x) => <mesh key={'fl' + x} geometry={box} material={x < 0 ? m.adiBlue : m.pumaRed} position={[x, 4.2, 2.6]} scale={[0.6, 0.8, 0.05]} />)}
+    {[[-1.2, 6.4, 0.02], [0.4, 6.3, 0.05], [1.4, 6.5, 0.03]].map(([x, z, ry], i) => <group key={'rv' + i} position={[x, 0, z]} rotation={[0, ry, 0]}><mesh geometry={cyl} material={i % 2 ? m.adiBlue : m.pumaRed} position={[0, 0.7, 0]} scale={[0.18, 1.4, 0.18]} /><mesh geometry={sph} material={m.cream} position={[0, 1.5, 0]} scale={0.18} /></group>)}
+    <group position={[-4.6, 0, 2.2]}>
+      <mesh geometry={box} material={m.dark} position={[0, 2.2, 0]} scale={[1.8, 1.0, 0.1]} />
+      <mesh geometry={plane} material={m.cream} position={[0, 2.2, 0.07]} scale={[1.6, 0.8, 1]} />
     </group>
   </group>
 );
@@ -331,6 +392,19 @@ export const OfficeSet: React.FC<{m: AdiMats}> = ({m}) => (
     <mesh geometry={cyl} material={m.dark} position={[1.6, 2.5, 5.3]} scale={[0.03, 0.6, 0.03]} />
     <mesh geometry={cone} material={m.metal} position={[1.6, 2.15, 5.3]} scale={[0.3, 0.3, 0.3]} />
     <mesh geometry={sph} material={m.bulb} position={[1.6, 2.05, 5.3]} scale={0.12} />
+    {/* wall clock + bookcase + globe + papers so the office is not bare */}
+    <group position={[-3.4, 3.3, 1.62]}>
+      <mesh geometry={cyl} material={m.cream} rotation={[Math.PI / 2, 0, 0]} scale={[0.42, 0.05, 0.42]} />
+      <mesh geometry={box} material={m.dark} position={[0.12, 0.06, 0.04]} scale={[0.02, 0.2, 0.02]} />
+      <mesh geometry={box} material={m.dark} position={[-0.08, -0.06, 0.04]} rotation={[0, 0, Math.PI / 2]} scale={[0.02, 0.16, 0.02]} />
+    </group>
+    <group position={[5.6, 0, 2.0]}>
+      <mesh geometry={box} material={m.wood} position={[0, 1.3, 0]} scale={[1.8, 2.6, 0.4]} castShadow />
+      {[0.7, 1.4, 2.1].map((y, r) => <group key={y}><mesh geometry={box} material={m.wood} position={[0, y, 0.02]} scale={[1.7, 0.06, 0.38]} />{[0, 1, 2, 3].map((i2) => <mesh key={i2} geometry={box} material={[m.adiBlue, m.pumaRed, m.cream, m.dark][(r + i2) % 4]} position={[-0.6 + i2 * 0.4, y + 0.18, 0.02]} scale={[0.28, 0.36, 0.28]} />)}</group>)}
+    </group>
+    <mesh geometry={sph} material={m.metal} position={[-1.2, 0.95, 5.3]} scale={0.18} />
+    <mesh geometry={sph} material={m.leaf} position={[-1.2, 0.95, 5.3]} scale={[0.16, 0.16, 0.16]} />
+    {[[-0.4, 5.1, 0.2], [0.5, 5.4, -0.15], [1.0, 5.1, 0.3]].map(([x, z, ry], i) => <mesh key={'pp' + i} geometry={box} material={m.cream} rotation={[0, ry, 0]} position={[x, 0.82, z]} scale={[0.3, 0.01, 0.22]} />)}
   </group>
 );
 
@@ -372,6 +446,14 @@ export const RiverValleySet: React.FC<{m: AdiMats; golden?: boolean; bridge?: bo
       <mesh geometry={plane} material={m.board('puma')} position={[0, 4.3, 1.62]} scale={[3.2, 1.0, 1]} />
     </group>
     <Tree m={m} p={[-7.4, 0, 8.4]} sc={1.1} /><Tree m={m} p={[7.4, 0, 8.4]} sc={1.2} /><Tree m={m} p={[-7.6, 0, 4.2]} sc={0.9} /><Tree m={m} p={[7.6, 0, 4.2]} sc={1.0} />
+    {/* boats on the water + far-bank houses + a fence + extra greenery */}
+    <Boat m={m} p={[0, 0.06, 3.6]} ry={0.25} />
+    <Boat m={m} p={[0, 0.06, 10.6]} ry={-0.3} />
+    <House m={m} p={[-8.6, 0, 3.0]} w={1.5} h={2.4} d={1.5} col={m.cream} />
+    <House m={m} p={[-9.4, 0, 6.0]} w={1.4} h={2.0} d={1.4} col={m.blueFacade} />
+    <House m={m} p={[8.6, 0, 3.0]} w={1.5} h={2.4} d={1.5} col={m.cream} />
+    <House m={m} p={[9.4, 0, 6.0]} w={1.4} h={2.0} d={1.4} col={m.redFacade} />
+    {[2.6, 4.2, 5.8, 9.4, 11.0].map((z) => [-1.6, 1.6].map((x) => <LampP key={'rf' + x + z} m={m} p={[x, 0, z]} />))}
   </group>
 );
 
@@ -415,6 +497,17 @@ export const DivideSet: React.FC<{m: AdiMats}> = ({m}) => (
     {[-5.6, 5.6].map((gx) => <group key={gx} position={[gx, 0, 8.6]}><mesh geometry={box} material={m.white} position={[0, 0.9, 0]} scale={[0.08, 1.8, 0.08]} /><mesh geometry={box} material={m.white} position={[0.9, 0.9, 0]} scale={[0.08, 1.8, 0.08]} /><mesh geometry={box} material={m.white} position={[0.45, 1.7, 0]} scale={[1.0, 0.08, 0.08]} /></group>)}
     {[0, 1, 2, 3, 4].map((i) => <mesh key={'b' + i} geometry={sph} material={m.adiBlue} position={[-2.6 + i * 1.2, 0.4, 9.4]} scale={0.28} />)}
     {[0, 1, 2, 3, 4].map((i) => <mesh key={'r' + i} geometry={sph} material={m.pumaRed} position={[-2.6 + i * 1.2, 0.4, 7.8]} scale={0.28} />)}
+    {/* market stalls + a few townsfolk walking so the street is alive */}
+    {[[-2.4, 5.6], [2.4, 5.6]].map(([x, z], i) => (
+      <group key={'st' + i} position={[x, 0, z]}>
+        <mesh geometry={box} material={m.wood} position={[0, 0.5, 0]} scale={[1.2, 0.1, 0.8]} />
+        <mesh geometry={box} material={i % 2 ? m.adiBlue : m.pumaRed} position={[0, 1.1, -0.3]} scale={[1.3, 0.6, 0.1]} />
+        {[-0.35, 0, 0.35].map((bx) => <mesh key={bx} geometry={sph} material={m.gold} position={[bx, 0.62, 0.1]} scale={[0.1, 0.08, 0.08]} />)}
+      </group>
+    ))}
+    {[[-6.2, 5.2, m.adiBlue], [-5.4, 6.2, m.cream], [5.6, 5.4, m.pumaRed], [6.4, 6.4, m.cream], [0, 5.8, m.dark]].map(([x, z, c], i) => (
+      <group key={'ppl' + i} position={[x as number, 0, z as number]}><mesh geometry={cyl} material={c as THREE.Material} position={[0, 0.7, 0]} scale={[0.16, 1.4, 0.16]} /><mesh geometry={sph} material={m.cream} position={[0, 1.5, 0]} scale={0.16} /></group>
+    ))}
   </group>
 );
 
@@ -431,6 +524,12 @@ export const StadiumNightSet: React.FC<{m: AdiMats}> = ({m}) => (
     {[-3.4, 3.4].map((x) => <mesh key={'l' + x} geometry={sph} material={m.bulb} position={[x, 6.4, 3.2]} scale={0.18} />)}
     {/* center spotlight circle */}
     <mesh geometry={circ} material={m.white} rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.03, 6.0]} scale={2.2} />
+    {/* lit crowd tiers + flags + a few spare athletes warming up */}
+    {[2, 3, 4].map((i) => <mesh key={'nc' + i} geometry={box} material={m.crowd} position={[0, 1.0 + i * 0.85, 1.4 - i * 0.4]} scale={[18, 0.9, 1.1]} />)}
+    {[-6.0, -2.4, 2.4, 6.0].map((x) => <mesh key={'nf' + x} geometry={box} material={x < 0 ? m.adiBlue : m.pumaRed} position={[x, 3.8, 2.2]} scale={[0.6, 0.8, 0.05]} />)}
+    {[[-3.2, 5.6, m.adiBlue], [3.2, 5.6, m.pumaRed], [-4.0, 6.4, m.white]].map(([x, z, c], i) => (
+      <group key={'ath' + i} position={[x as number, 0, z as number]}><mesh geometry={cyl} material={c as THREE.Material} position={[0, 0.7, 0]} scale={[0.18, 1.4, 0.18]} /><mesh geometry={sph} material={m.cream} position={[0, 1.5, 0]} scale={0.18} /></group>
+    ))}
   </group>
 );
 
@@ -443,6 +542,16 @@ export const CemeterySet: React.FC<{m: AdiMats}> = ({m}) => (
     {[-7, -4, -1, 2, 5, 8].map((x, i) => <Tree key={i} m={m} p={[x, 0, 2.4]} sc={1.5} pine />)}
     {Array.from({length: 22}, (_, i) => <mesh key={'f' + i} geometry={box} material={m.dark} position={[-8 + i * 0.8, 0.6, 2.9]} scale={[0.05, 1.2, 0.05]} />)}
     <mesh geometry={box} material={m.dark} position={[0, 1.2, 2.9]} scale={[18, 0.06, 0.06]} />
+    {/* rows of headstones + flowers + a bench so the cemetery feels full */}
+    {[-7.4, -5.8, -4.2, -2.6, -1.0, 0.6, 2.2, 3.8, 5.4, 7.0].map((x, i) => <Headstone key={'hs' + i} m={m} p={[x, 0, 3.6 + (i % 2) * 0.9]} ry={0.05 * ((i % 3) - 1)} sc={0.9} />)}
+    {[-6.6, -3.4, -0.2, 3.0, 6.2].map((x, i) => <mesh key={'fl' + i} geometry={sph} material={m.pumaRed} position={[x, 0.5, 4.9]} scale={[0.08, 0.08, 0.08]} />)}
+    <group position={[-2.4, 0, 6.4]}>
+      <mesh geometry={box} material={m.wood} position={[0, 0.45, 0]} scale={[1.8, 0.12, 0.5]} />
+      <mesh geometry={box} material={m.wood} position={[-0.7, 0.22, 0]} scale={[0.12, 0.45, 0.12]} />
+      <mesh geometry={box} material={m.wood} position={[0.7, 0.22, 0]} scale={[0.12, 0.45, 0.12]} />
+      <mesh geometry={box} material={m.wood} position={[0, 0.75, -0.2]} scale={[1.8, 0.5, 0.12]} />
+    </group>
+    <Tree m={m} p={[-9.2, 0, 3.0]} sc={1.6} pine /><Tree m={m} p={[9.2, 0, 3.0]} sc={1.7} pine />
   </group>
 );
 
@@ -462,43 +571,65 @@ export const ModernCitySet: React.FC<{m: AdiMats}> = ({m}) => (
     {/* rising billions graph + coins between the two towers */}
     {[0.6, 1.4, 2.2, 3.0, 3.8, 4.6].map((h, i) => <mesh key={'g' + i} geometry={box} material={i === 5 ? m.gold : m.brass} position={[-1.5 + i * 0.6, h / 2, 5.8]} scale={[0.4, h, 0.4]} castShadow />)}
     {[-1.2, -0.6, 0, 0.6, 1.2].map((x, i) => <mesh key={'c' + i} geometry={cyl} material={m.gold} rotation={[Math.PI / 2, 0, 0]} position={[x, 1.6 + (i % 3) * 0.5, 5.4]} scale={[0.13, 0.03, 0.13]} />)}
+    {/* skyline behind + street life below */}
+    {[[-8.0, 3.0, 1.6, 12], [-6.2, 1.6, 1.5, 9], [6.2, 1.6, 1.5, 9], [8.0, 3.0, 1.6, 12], [-4.6, 1.4, 1.3, 7], [4.6, 1.4, 1.3, 7]].map(([x, z, w, h], i) => (
+      <group key={'sk' + i} position={[x as number, 0, z as number]}><mesh geometry={box} material={i % 2 ? m.blueFacade : m.cream} position={[0, (h as number) / 2, 0]} scale={[w as number, h as number, w as number]} castShadow /><mesh geometry={box} material={m.stone} position={[0, (h as number) + 0.2, 0]} scale={[(w as number) + 0.2, 0.3, (w as number) + 0.2]} /></group>
+    ))}
+    <CarSmall m={m} p={[-2.6, 0, 8.6]} ry={0} col={m.adiBlue} />
+    <CarSmall m={m} p={[2.6, 0, 8.6]} ry={Math.PI} col={m.pumaRed} />
+    {[[-3.4, 5.2], [3.4, 5.2], [-2.8, 7.6], [2.8, 7.6]].map(([x, z], i) => (
+      <group key={'pl' + i} position={[x, 0, z]}><mesh geometry={cyl} material={i % 2 ? m.adiBlue : m.pumaRed} position={[0, 0.7, 0]} scale={[0.16, 1.4, 0.16]} /><mesh geometry={sph} material={m.cream} position={[0, 1.5, 0]} scale={0.16} /></group>
+    ))}
   </group>
 );
 
 // (hook) bird's-eye town split by a river — aerial
 export const AerialCitySet: React.FC<{m: AdiMats}> = ({m}) => {
-  const left: [number, number][] = []; const right: [number, number][] = [];
-  for (let i = 0; i < 5; i++) for (let j = 0; j < 3; j++) { (i < 2 ? left : right).push([-4 + i * 1.7 - 0.0, 3.4 + j * 1.7]); }
+  const cols = [m.cream, m.blueFacade, m.redFacade, m.white, m.stone];
+  const houses: React.ReactElement[] = [];
+  for (let i = 0; i < 5; i++) for (let j = 0; j < 4; j++) {
+    const z = 2.6 + j * 1.9;
+    const h = 1.8 + ((i + j) % 4) * 0.6;
+    houses.push(<House key={'hl' + i + j} m={m} p={[-3.6 - i * 1.5, 0, z]} w={1.4} h={h} d={1.4} col={cols[(i + j) % cols.length]} ry={0.06 * (((i + j) % 3) - 1)} />);
+    houses.push(<House key={'hr' + i + j} m={m} p={[3.6 + i * 1.5, 0, z]} w={1.4} h={h} d={1.4} col={cols[(i + j + 2) % cols.length]} ry={-0.06 * (((i + j) % 3) - 1)} />);
+  }
   return (
     <group>
       <SkyBackdrop m={m} kind="day" />
-      <mesh geometry={box} material={m.grass} position={[0, -0.1, 6]} scale={[18, 0.2, 14]} receiveShadow />
-      {/* river splitting the town */}
-      <mesh geometry={plane} material={m.water} rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.02, 6]} scale={[1.6, 14, 1]} />
-      {/* left (Adidas, blue) and right (Puma, red) block rows */}
-      {left.map(([x, z], i) => <mesh key={'l' + i} geometry={box} material={i % 2 ? m.blueFacade : m.cream} position={[x - 3, 1.3, z]} scale={[1.3, 2.6 + (i % 3) * 0.5, 1.3]} castShadow />)}
-      {right.map(([x, z], i) => <mesh key={'r' + i} geometry={box} material={i % 2 ? m.redFacade : m.cream} position={[x + 3, 1.3, z]} scale={[1.3, 2.6 + (i % 3) * 0.5, 1.3]} castShadow />)}
-      {/* the two hero factories, taller with coloured roofs */}
-      <group position={[-5.6, 0, 6.0]}>
-        <mesh geometry={box} material={m.adiBlue} position={[0, 1.7, 0]} scale={[2.4, 3.4, 2.4]} castShadow />
-        <mesh geometry={box} material={m.blueFacade} position={[0, 3.6, 0]} scale={[2.7, 0.4, 2.7]} />
-        <mesh geometry={box} material={m.stripeWhite} position={[0, 1.7, 1.21]} scale={[1.6, 0.5, 0.04]} />
+      <mesh geometry={box} material={m.grass} position={[0, -0.1, 6]} scale={[22, 0.2, 16]} receiveShadow />
+      {/* roads flanking the river */}
+      {[-2.4, 2.4].map((x) => <mesh key={x} geometry={plane} material={m.stone} rotation={[-Math.PI / 2, 0, 0]} position={[x, 0.03, 6]} scale={[1.8, 15, 1]} />)}
+      {/* river splitting the town + bridge */}
+      <mesh geometry={plane} material={m.water} rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.02, 6]} scale={[1.5, 15, 1]} />
+      <mesh geometry={box} material={m.stone} position={[0, 0.22, 7.4]} scale={[3.2, 0.2, 1.6]} />
+      {houses}
+      {/* the two hero factories, tall with roof signs + chimneys */}
+      <group position={[-6.2, 0, 6.0]}>
+        <mesh geometry={box} material={m.adiBlue} position={[0, 1.9, 0]} scale={[2.6, 3.8, 2.6]} castShadow />
+        <mesh geometry={box} material={m.blueFacade} position={[0, 4.0, 0]} scale={[2.9, 0.4, 2.9]} />
+        <mesh geometry={box} material={m.stripeWhite} position={[0, 1.9, 1.31]} scale={[1.8, 0.6, 0.04]} />
+        <mesh geometry={cyl} material={m.brick} position={[0.9, 4.7, -0.6]} scale={[0.16, 1.4, 0.16]} />
+        <mesh geometry={sph} material={m.blob} position={[0.9, 5.6, -0.6]} scale={0.32} />
       </group>
-      <group position={[5.6, 0, 6.0]}>
-        <mesh geometry={box} material={m.pumaRed} position={[0, 1.7, 0]} scale={[2.4, 3.4, 2.4]} castShadow />
-        <mesh geometry={box} material={m.redFacade} position={[0, 3.6, 0]} scale={[2.7, 0.4, 2.7]} />
-        <mesh geometry={box} material={m.stripeWhite} position={[0, 1.7, 1.21]} scale={[1.6, 0.5, 0.04]} />
+      <group position={[6.2, 0, 6.0]}>
+        <mesh geometry={box} material={m.pumaRed} position={[0, 1.9, 0]} scale={[2.6, 3.8, 2.6]} castShadow />
+        <mesh geometry={box} material={m.redFacade} position={[0, 4.0, 0]} scale={[2.9, 0.4, 2.9]} />
+        <mesh geometry={box} material={m.stripeWhite} position={[0, 1.9, 1.31]} scale={[1.8, 0.6, 0.04]} />
+        <mesh geometry={cyl} material={m.brick} position={[-0.9, 4.7, -0.6]} scale={[0.16, 1.4, 0.16]} />
+        <mesh geometry={sph} material={m.blob} position={[-0.9, 5.6, -0.6]} scale={0.32} />
       </group>
-      <Tree m={m} p={[-7.6, 0.1, 4.2]} sc={1.0} /><Tree m={m} p={[7.6, 0.1, 4.2]} sc={1.0} />
-      {/* street lamps along both banks + a couple of foreground blocks so the town reads */}
-      {[4.2, 6.4, 8.6, 10.8].map((z) => [-2.3, 2.3].map((x) => (
-        <group key={x + '' + z} position={[x, 0.1, z]}>
-          <mesh geometry={cyl} material={m.dark} position={[0, 0.7, 0]} scale={[0.05, 1.4, 0.05]} />
-          <mesh geometry={sph} material={m.bulb} position={[0, 1.45, 0]} scale={0.09} />
-        </group>
-      )))}
-      {[[-3.2, 9.6, m.cream], [-5.4, 10.6, m.blueFacade], [3.2, 9.6, m.cream], [5.4, 10.6, m.redFacade]].map(([x, z, mat], i) => (
-        <mesh key={'fb' + i} geometry={box} material={mat as THREE.Material} position={[x as number, 0.7, z as number]} scale={[1.4, 1.4, 1.4]} castShadow />
+      {/* lamps, trees, cars, boats */}
+      {[3.0, 5.4, 7.8, 10.2].map((z) => [-2.0, 2.0].map((x) => <LampP key={'lm' + x + z} m={m} p={[x, 0.05, z]} />))}
+      {[[-10.4, 3.4], [10.4, 3.4], [-9.6, 9.0], [9.6, 9.0]].map(([x, z], i) => <Tree key={'t' + i} m={m} p={[x, 0, z]} sc={1.1} />)}
+      <CarSmall m={m} p={[-2.4, 0, 4.0]} ry={0} col={m.blueFacade} />
+      <CarSmall m={m} p={[-2.4, 0, 8.4]} ry={Math.PI} col={m.white} />
+      <CarSmall m={m} p={[2.4, 0, 5.2]} ry={0} col={m.redFacade} />
+      <CarSmall m={m} p={[2.4, 0, 9.6]} ry={Math.PI} col={m.dark} />
+      <Boat m={m} p={[0, 0.06, 3.2]} ry={0.2} />
+      <Boat m={m} p={[0, 0.06, 10.6]} ry={-0.3} />
+      {/* tiny background people on the sidewalks */}
+      {[[-2.0, 4.6, m.adiBlue], [-1.8, 7.0, m.cream], [2.0, 4.4, m.pumaRed], [1.8, 8.2, m.cream], [-2.2, 9.8, m.adiBlue], [2.2, 7.2, m.pumaRed]].map(([x, z, c], i) => (
+        <group key={'pp' + i} position={[x as number, 0, z as number]}><mesh geometry={sph} material={c as THREE.Material} position={[0, 1.2, 0]} scale={0.14} /><mesh geometry={box} material={c as THREE.Material} position={[0, 0.6, 0]} scale={[0.28, 1.0, 0.24]} /></group>
       ))}
     </group>
   );
