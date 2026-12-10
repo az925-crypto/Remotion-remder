@@ -13,8 +13,8 @@ export const PROPS: Props = {
   chart: [[OFFICE.cx + 2.2, 2.5, -11.9], [1.2, 0.9, 0.2]],
   planeFleet: [[AIRPORT.cx - 3.0, 1.7, 3.0], [8.0, 2.2, 3.2]],
   invoice: [[OFFICE.cx - 0.6, 0.9, OFFICE.desk[2]], [0.62, 0.3, 0.78]],
-  vault: [[BANK.cx + 5.0, 2.4, -6.0], [2.6, 2.4, 0.6]],
-  passbook: [[BANK.cx - 0.8, 1.72, 4.45], [0.78, 0.55, 0.2]],
+  vault: [[BANK.cx + 3.4, 2.0, -3.2], [1.8, 1.9, 0.6]],
+  passbook: [[BANK.cx + 0.9, 1.72, 5.75], [0.78, 0.55, 0.2]],
   neonMain: [[VEGAS.cx, 4.25, 0.4], [2.3, 0.72, 0.3]],
   table: [[CASINO.cx, 1.0, 4.8], [1.8, 0.6, 1.3]],
   mtable: [[MEETING.cx, 0.85, 4.9], [2.9, 0.55, 1.15]],
@@ -67,8 +67,8 @@ export const TAKES: Take[] = [
     ]},
   {name: 'vegas', why: 'heroic low-angle tracking shot, camera retreating in front of Fred on the Strip',
     keys: [
-      K(R.vegas, ['goldman', 'prop:neonMain'], 'FS', 4, 4, 50, {push: 1.03}),
-      K(T('vegas', 'Las'), ['goldman', 'prop:neonMain'], 'FS', 2, 5, 48, {move: 'dolly', lead: 0.4, dur: 1.6, push: 1.05}),
+      K(R.vegas, ['goldman', 'prop:neonMain'], 'FS', 4, 4, 50, {push: 1.03, sy: -0.14}),
+      K(T('vegas', 'Las'), ['goldman', 'prop:neonMain'], 'FS', 2, 5, 48, {move: 'dolly', lead: 0.4, dur: 1.6, push: 1.05, sy: -0.14}),
     ]},
   {name: 'table', why: 'high-angle crane-down, tilting slowly onto the blackjack table',
     keys: [
@@ -97,8 +97,8 @@ export const TAKES: Take[] = [
     ]},
   {name: 'boom', why: 'push-in with a micro-shake as the $11,000,000 cheque lands and coins rain',
     keys: [
-      K(R.boom, ['goldman', 'prop:check'], 'MS', 0, 14, 46, {push: 1.0, smooth: 0}),
-      K(T('boom', 'sebelas'), ['goldman', 'prop:check'], 'FS', 0, 8, 56, {move: 'dolly', lead: 0.28, dur: 1.3, fov1: 66, push: 0.98}),
+      K(R.boom, ['goldman', 'prop:check'], 'MS', 0, 22, 46, {push: 1.0, smooth: 0}),
+      K(T('boom', 'sebelas'), ['goldman', 'prop:check'], 'FS', 0, 16, 56, {move: 'dolly', lead: 0.28, dur: 1.3, fov1: 66, push: 0.98}),
     ]},
   {name: 'empire', why: 'slow orbital pan around the glowing globe and its gold route arcs',
     keys: [

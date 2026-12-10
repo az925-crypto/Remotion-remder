@@ -509,8 +509,9 @@ export const OfficeSet: React.FC<{m: FedexMats; f: number; shot?: string}> = ({m
         </group>
       </>}
       {zero && (
-        /* the $24k invoice LIES ON THE DESK TOP (y = deskTop + 0.03), 15 deg toward the camera */
-        <mesh geometry={plane} material={m.invoice} position={[OFFICE.desk[0], OFFICE.deskTop + 0.03, OFFICE.desk[2]]} rotation={[-Math.PI / 2 + 0.26, 0, 0]} scale={[1.15, 1.53, 1]} />
+        /* the $24k invoice rests ON the desk top (15 deg toward the camera); raised just enough that the
+           whole card clears the desk surface instead of sinking through it */
+        <mesh geometry={plane} material={m.invoice} position={[OFFICE.desk[0], OFFICE.deskTop + 0.2, OFFICE.desk[2]]} rotation={[-Math.PI / 2 + 0.26, 0, 0]} scale={[1.15, 1.53, 1]} />
       )}
     </group>
   </group>
@@ -544,23 +545,23 @@ export const BankSet: React.FC<{m: FedexMats; f: number}> = ({m}) => (
       {Array.from({length: 10}, (_, i) => { const a = (i / 10) * Math.PI * 2; return <mesh key={i} geometry={sph} material={m.bulb} position={[Math.cos(a) * 1.8, 0.16, Math.sin(a) * 1.8]} scale={0.13} />; })}
       <Bulb m={m} p={[0, 0.1, 0]} s={0.16} /><Glow c="#ffe6b0" p={[0, 0.1, 0]} s={2.4} o={0.18} />
     </group>
-    <mesh geometry={plane} material={m.red} rotation={[-Math.PI / 2, 0, 0]} position={[-1.2, 0.03, 1.5]} scale={[3.4, 7.5, 1]} />
+    <mesh geometry={plane} material={m.red} rotation={[-Math.PI / 2, 0, 0]} position={[BANK.counter[0], 0.03, 1.5]} scale={[3.4, 7.5, 1]} />
     <mesh geometry={circ} material={m.sign([{t: '9', col: INK, k: 0.6}, {t: '·', col: INK, k: 0.4}], {bg: '#fbf3e0', bd: '#8a5a12', w: 256, h: 256})} position={[8.6, 4.6, -11.7]} rotation={[0, 0, 0]} scale={0.9} />
     {Array.from({length: 24}, (_, i) => <M key={'bx' + i} m={i % 2 ? m.steelD : m.steel} p={[-9.0 + (i % 6) * 0.8, 1.2 + Math.floor(i / 6) * 0.8, -11.6]} s={[0.72, 0.7, 0.24]} />)}
     {/* vault: thick round door + spinning wheel + hinges + indicator light */}
     <group position={BANK.vault}>
-      <M m={m.steel} p={[0, 2.4, -0.6]} s={[5.2, 4.8, 0.6]} />
-      <group position={[0, 2.4, -0.2]}>
-        <mesh geometry={cyl} material={m.steelD} rotation={[Math.PI / 2, 0, 0]} scale={[1.8, 0.5, 1.8]} />
-        <mesh geometry={cyl} material={m.steel} rotation={[Math.PI / 2, 0, 0]} scale={[1.55, 0.54, 1.55]} />
-        <mesh geometry={torus} material={m.brass} scale={0.98} />
-        <mesh geometry={torus} material={m.steelD} scale={0.54} />
-        <M m={m.brass} p={[0, 0, 0.3]} s={[2.1, 0.2, 0.08]} />
-        <M m={m.brass} p={[0, 0, 0.3]} s={[0.2, 2.1, 0.08]} />
-        {[[0.9, 0.9], [-0.9, 0.9], [0.9, -0.9], [-0.9, -0.9]].map(([x, y], i) => <mesh key={i} geometry={cyl} material={m.brass} position={[x, y, 0.34]} rotation={[Math.PI / 2, 0, 0]} scale={[0.14, 0.1, 0.14]} />)}
+      <M m={m.steel} p={[0, 2.0, -0.6]} s={[3.6, 4.0, 0.6]} />
+      <group position={[0, 2.0, -0.2]}>
+        <mesh geometry={cyl} material={m.steelD} rotation={[Math.PI / 2, 0, 0]} scale={[1.35, 0.5, 1.35]} />
+        <mesh geometry={cyl} material={m.steel} rotation={[Math.PI / 2, 0, 0]} scale={[1.15, 0.54, 1.15]} />
+        <mesh geometry={torus} material={m.brass} scale={0.74} />
+        <mesh geometry={torus} material={m.steelD} scale={0.42} />
+        <M m={m.brass} p={[0, 0, 0.3]} s={[1.6, 0.16, 0.08]} />
+        <M m={m.brass} p={[0, 0, 0.3]} s={[0.16, 1.6, 0.08]} />
+        {[[0.66, 0.66], [-0.66, 0.66], [0.66, -0.66], [-0.66, -0.66]].map(([x, y], i) => <mesh key={i} geometry={cyl} material={m.brass} position={[x, y, 0.34]} rotation={[Math.PI / 2, 0, 0]} scale={[0.12, 0.1, 0.12]} />)}
       </group>
-      <mesh geometry={sph} material={m.green} position={[2.3, 3.1, 0.1]} scale={0.15} />
-      <mesh geometry={plane} material={m.sign([{t: 'VAULT', col: FX.cream, k: 1}], {bg: FX.purple, bd: FX.gold, w: 256, h: 96})} position={[0, 4.6, 0.4]} scale={[2.0, 0.64, 1]} />
+      <mesh geometry={sph} material={m.green} position={[1.6, 2.55, 0.1]} scale={0.13} />
+      <mesh geometry={plane} material={m.sign([{t: 'VAULT', col: FX.cream, k: 1}], {bg: FX.purple, bd: FX.gold, w: 256, h: 96})} position={[0, 3.85, 0.4]} scale={[1.6, 0.52, 1]} />
     </group>
     {/* velour rope stanchions + big plant + info board */}
     {[-3.2, -1.2, 0.8].map((x, i) => <group key={i} position={[x, 0, 6.4]}><mesh geometry={cyl} material={m.brass} position={[0, 0.5, 0]} scale={[0.05, 1.0, 0.05]} /><mesh geometry={sph} material={m.brass} position={[0, 1.0, 0]} scale={0.08} /><mesh geometry={cyl} material={m.brass} position={[0, 0.04, 0]} scale={[0.16, 0.08, 0.16]} /></group>)}
@@ -573,13 +574,13 @@ export const BankSet: React.FC<{m: FedexMats; f: number}> = ({m}) => (
       <M m={m.marble} p={[BANK.counter[0] - 1.7, 0.46, BANK.counter[2]]} s={[0.5, 0.92, 1.0]} />
       <M m={m.marble} p={[BANK.counter[0] + 1.7, 0.46, BANK.counter[2]]} s={[0.5, 0.92, 1.0]} />
       {/* $5,000 balance monitor standing ON the counter top, facing the camera */}
-      <group position={[BANK.counter[0] + 0.6, BANK.counterTop + 0.01, BANK.counter[2] - 0.15]} rotation={[-0.21, 0, 0]}>
+      <group position={[BANK.passbook[0], BANK.counterTop + 0.01, BANK.passbook[2]]} rotation={[-0.21, 0, 0]}>
         <M m={m.dark} p={[0, 0.03, 0]} s={[0.72, 0.06, 0.52]} />
         <M m={m.dark} p={[0, 0.19, -0.06]} s={[0.12, 0.36, 0.12]} />
         <mesh geometry={box} material={m.dark} position={[0, 0.8, -0.1]} scale={[1.52, 1.04, 0.1]} />
         <mesh geometry={plane} material={m.passbook} position={[0, 0.8, -0.04]} scale={[1.44, 0.96, 1]} />
       </group>
-      <Glow c="#5fff9a" p={[BANK.counter[0] + 0.6, BANK.counterTop + 1.1, BANK.counter[2] + 0.2]} s={1.8} o={0.22} />
+      <Glow c="#5fff9a" p={[BANK.passbook[0], BANK.counterTop + 1.1, BANK.passbook[2] + 0.2]} s={1.8} o={0.22} />
       <mesh geometry={cyl} material={m.dark} position={[0.7, on(BANK.counterTop, 0.14), 3.5]} scale={[0.09, 0.14, 0.09]} />
       {[[-0.6, 0.2], [-0.3, 0.5]].map(([x, r], i) => <mesh key={i} geometry={plane} material={m.paper} position={[x, BANK.counterTop + 0.012, 3.8 + i * 0.12]} rotation={[-Math.PI / 2, 0, r]} scale={[0.5, 0.38, 1]} />)}
     </group>
@@ -610,7 +611,7 @@ export const VegasSet: React.FC<{m: FedexMats; f: number; people?: any[]}> = ({m
     <LightRig p={{hemi: {sky: '#2a2050', ground: '#1a1230', i: 0.4}, key: {c: '#ff5ec0', i: 30, pos: [0, 12, 20], target: [0, 0, 4], angle: 0.95, dist: 40}, rim: {c: '#39d0ff', i: 18, pos: [-14, 4, 6], dist: 30}}} />
     {/* sidewalks + lane markings */}
     <M m={m.sidewalk} p={[-12.5, 0.07, 4]} s={[5, 0.14, 46]} /><M m={m.sidewalk} p={[12.5, 0.07, 4]} s={[5, 0.14, 46]} />
-    {Array.from({length: 12}, (_, i) => <M key={i} m={m.cream} p={[-1.0, 0.012, -18 + i * 4]} s={[0.16, 0.01, 1.4]} />)}
+    {Array.from({length: 12}, (_, i) => <M key={i} m={m.cream} p={[-3.6, 0.012, -18 + i * 4]} s={[0.16, 0.01, 1.4]} />)}
     {/* BACKGROUND: 6 casino facades both sides with lit windows + marquee canopies + neon */}
     {[[-16, 12, 6], [-7, 16, 7], [2, 10, 6], [10, 14, 7], [19, 11, 6], [-25, 9, 6]].map(([x, h, w], i) => (
       <group key={i} position={[x, 0, VEGAS.stripZ - 1.0]}>
@@ -723,8 +724,8 @@ export const CasinoSet: React.FC<{m: FedexMats; f: number; shot?: string; people
       <mesh geometry={plane} material={m.gold27} position={[CASINO.sign27[0], CASINO.sign27[1], CASINO.sign27[2]]} scale={[1.62, 0.81, 1]} />
       <Glow c="#ffd24a" p={[CASINO.sign27[0], CASINO.sign27[1], CASINO.sign27[2] - 0.25]} s={2.0} o={0.22} />
       {h && <>
-        <CashBundle m={m} p={[h.R.x - CASINO.cx, h.R.y - 0.02, h.R.z]} ry={0.3} />
-        <CashBundle m={m} p={[h.L.x - CASINO.cx, h.L.y - 0.02, h.L.z]} ry={-0.3} />
+        <CashBundle m={m} p={[h.R.x - CASINO.cx + 0.2, h.R.y + 0.14, h.R.z]} ry={0.3} s={0.85} />
+        <CashBundle m={m} p={[h.L.x - CASINO.cx - 0.2, h.L.y + 0.14, h.L.z]} ry={-0.3} s={0.85} />
       </>}
     </>}
   </group>
@@ -743,8 +744,8 @@ const Briefcase: React.FC<{m: FedexMats; p: V3; ry?: number}> = ({m, p, ry = 0})
   </group>
 );
 /** banded stack of green banknotes */
-const CashBundle: React.FC<{m: FedexMats; p: V3; ry?: number}> = ({m, p, ry = 0}) => (
-  <group position={p} rotation={[0, ry, 0]}>
+const CashBundle: React.FC<{m: FedexMats; p: V3; ry?: number; s?: number}> = ({m, p, ry = 0, s = 1}) => (
+  <group position={p} rotation={[0, ry, 0]} scale={s}>
     {[0, 1, 2, 3].map((i) => <M key={i} m={m.cash} p={[0, i * 0.042, 0]} s={[0.36, 0.04, 0.21]} />)}
     <M m={m.dark} p={[0, 0.06, 0]} s={[0.1, 0.2, 0.23]} />
   </group>
