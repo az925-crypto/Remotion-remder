@@ -402,8 +402,7 @@ export const OfficeSet: React.FC<{m: AdiMats}> = ({m}) => (
       <mesh geometry={box} material={m.wood} position={[0, 1.3, 0]} scale={[1.8, 2.6, 0.4]} castShadow />
       {[0.7, 1.4, 2.1].map((y, r) => <group key={y}><mesh geometry={box} material={m.wood} position={[0, y, 0.02]} scale={[1.7, 0.06, 0.38]} />{[0, 1, 2, 3].map((i2) => <mesh key={i2} geometry={box} material={[m.adiBlue, m.pumaRed, m.cream, m.dark][(r + i2) % 4]} position={[-0.6 + i2 * 0.4, y + 0.18, 0.02]} scale={[0.28, 0.36, 0.28]} />)}</group>)}
     </group>
-    <mesh geometry={sph} material={m.metal} position={[-1.2, 0.95, 5.3]} scale={0.18} />
-    <mesh geometry={sph} material={m.leaf} position={[-1.2, 0.95, 5.3]} scale={[0.16, 0.16, 0.16]} />
+    <mesh geometry={sph} material={m.metal} position={[-2.4, 0.95, 5.3]} scale={0.16} />
     {[[-0.4, 5.1, 0.2], [0.5, 5.4, -0.15], [1.0, 5.1, 0.3]].map(([x, z, ry], i) => <mesh key={'pp' + i} geometry={box} material={m.cream} rotation={[0, ry, 0]} position={[x, 0.82, z]} scale={[0.3, 0.01, 0.22]} />)}
   </group>
 );
@@ -589,9 +588,9 @@ export const AerialCitySet: React.FC<{m: AdiMats}> = ({m}) => {
   const houses: React.ReactElement[] = [];
   for (let i = 0; i < 5; i++) for (let j = 0; j < 4; j++) {
     const z = 2.6 + j * 1.9;
-    const h = 1.8 + ((i + j) % 4) * 0.6;
-    houses.push(<House key={'hl' + i + j} m={m} p={[-3.6 - i * 1.5, 0, z]} w={1.4} h={h} d={1.4} col={cols[(i + j) % cols.length]} ry={0.06 * (((i + j) % 3) - 1)} />);
-    houses.push(<House key={'hr' + i + j} m={m} p={[3.6 + i * 1.5, 0, z]} w={1.4} h={h} d={1.4} col={cols[(i + j + 2) % cols.length]} ry={-0.06 * (((i + j) % 3) - 1)} />);
+    const h = 2.0 + ((i + j) % 4) * 0.6;
+    houses.push(<House key={'hl' + i + j} m={m} p={[-2.9 - i * 1.6, 0, z]} w={1.5} h={h} d={1.5} col={cols[(i + j) % cols.length]} ry={0.06 * (((i + j) % 3) - 1)} />);
+    houses.push(<House key={'hr' + i + j} m={m} p={[2.9 + i * 1.6, 0, z]} w={1.5} h={h} d={1.5} col={cols[(i + j + 2) % cols.length]} ry={-0.06 * (((i + j) % 3) - 1)} />);
   }
   return (
     <group>

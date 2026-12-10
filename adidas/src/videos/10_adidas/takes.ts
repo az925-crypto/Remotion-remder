@@ -27,7 +27,7 @@ export const TAKES: Take[] = [
     why: 'start tight on the two brothers, then rise and widen to the bird\'s-eye town split by the river',
     keys: [
       K(R.hook, ['goldman', 'shopper2'], 'FS', 0, 8, 44, {push: 1.05}),
-      K(T('hook', 'Adidas'), ['goldman', 'shopper2'], 'FS', 0, 42, 50, {move: 'dolly', lead: 0.3, dur: 1.2, fov1: 70}),
+      K(T('hook', 'Adidas'), ['goldman', 'shopper2'], 'FS', 0, 62, 50, {move: 'dolly', lead: 0.3, dur: 1.2, fov1: 76}),
     ],
   },
   {
