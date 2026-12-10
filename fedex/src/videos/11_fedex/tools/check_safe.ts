@@ -12,7 +12,7 @@ const cam = new THREE.PerspectiveCamera(40, ASPECT, 0.05, 200);
 // safe zone: 15%..85% horizontal -> |x|<=0.70 ; 15%..72% vertical (from top) -> y in [-0.44, 0.70].
 // The engine's GROUP framing rect is [-0.8,0.8], i.e. it deliberately fills ~80% of the half-width, so a group
 // subject (e.g. Fred + the LAS VEGAS gate) lands at ~0.83 — still 8% clear of the frame border. Tolerance 0.86.
-const SAFE = {x: 0.86, yTop: 0.70, yBot: -0.44};
+const SAFE = {x: 0.80, yTop: 0.70, yBot: -0.44};
 
 const checks: [string, string, number][] = [
   ['hook', 'hookTable', 10.3],

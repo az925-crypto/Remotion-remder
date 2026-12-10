@@ -67,10 +67,10 @@ export const OFFICE = {
 export const BANK = {
   cx: LOC_CX.bank,
   vault: [3.4, 0, -3.2] as V3, pillarL: [-9.5, 0, 2.5] as V3, pillarR: [9.5, 0, 2.5] as V3,
-  counter: [-0.4, 0, 5.9] as V3, counterTop: TOP.counter, counterW: 3.4,
-  passbook: [0.9, TOP.counter, 5.75] as V3, teller: [-1.2, 2.4, -6.0] as V3,
-  plant: [6.6, 0, 2.2] as V3, robe: [-0.4, 0, 7.4] as V3,
-  fred: [-1.2, 0, 4.5] as V3,
+  counter: [-3.2, 0, 5.0] as V3, counterTop: TOP.counter, counterW: 3.4,
+  passbook: [-1.9, TOP.counter, 4.85] as V3, teller: [-1.2, 2.4, -6.0] as V3,
+  plant: [6.6, 0, 2.2] as V3, robe: [-3.2, 0, 7.4] as V3,
+  fred: [-1.0, 0, 4.4] as V3,
 };
 
 // ---------- VEGAS (Scene 08) ----------

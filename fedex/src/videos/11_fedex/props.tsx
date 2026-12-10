@@ -790,6 +790,8 @@ export const MeetingSet: React.FC<{m: FedexMats; f: number; shot?: string}> = ({
     <M m={m.brass} p={[MEETING.table[0], MEETING.tableTop - 0.12, MEETING.table[2]]} s={[MEETING.tableW + 0.1, 0.04, MEETING.tableD + 0.1]} />
     {[-2.4, -0.8, 0.8, 2.4].map((x) => [-0.8, 0.8].map((z) => <M key={`${x}_${z}`} m={m.darkWood} p={[x, 0.39, MEETING.table[2] + z]} s={[0.16, 0.78, 0.16]} />))}
     {[-2.0, -0.7, 0.6, 1.9].map((x, i) => <Chair key={i} m={m} p={[x, 0, MEETING.table[2] - 1.7]} ry={0} exec />)}
+    {/* foreground chair backs (keep the bottom of the frame occupied — no bare floor) */}
+    {[-0.2, 1.2, 2.6].map((x, i) => <Chair key={'n' + i} m={m} p={[x, 0, MEETING.table[2] + 2.6]} ry={Math.PI} exec />)}
     {[-1.8, 0, 1.8].map((x, i) => <mesh key={i} geometry={cyl} material={m.glass} position={[x, on(MEETING.tableTop, 0.24), MEETING.table[2] - 0.2]} scale={[0.09, 0.24, 0.09]} />)}
     {/* [invest] each investor holds a paper up (face still clear) */}
     {invest && [MEETING.invA, MEETING.invB, MEETING.invC].map((p, i) => <mesh key={'np' + i} geometry={plane} material={m.sign([{t: i === 1 ? 'FEDEX SAVED' : 'THE JOURNAL', col: i === 1 ? '#b2391f' : INK, k: 1}], {bg: '#efe6d0', bd: INK, w: 300, h: 400})} position={[p[0] - 0.34, 1.02, p[2] + 0.42]} rotation={[-0.45, 0.2, 0.06]} scale={[0.46, 0.6, 1]} />)}
@@ -838,7 +840,7 @@ export const HQSet: React.FC<{m: FedexMats; f: number; mode?: 'boom' | 'empire'}
       <M m={m.darkWood} p={[HQ.desk[0], HQ.deskTop - 0.05, HQ.desk[2]]} s={[3.0, 0.1, 1.6]} />
       <M m={m.darkWood} p={[HQ.desk[0] - 1.2, 0.4, HQ.desk[2]]} s={[0.14, 0.8, 1.4]} /><M m={m.darkWood} p={[HQ.desk[0] + 1.2, 0.4, HQ.desk[2]]} s={[0.14, 0.8, 1.4]} />
       {/* the $11,000,000 cheque LIES ON THE DESK TOP (y = deskTop + 0.02) */}
-      <mesh geometry={plane} material={m.check} position={[HQ.desk[0], HQ.deskTop + 0.02, HQ.desk[2] - 0.3]} rotation={[-Math.PI / 2 + 0.3, 0, 0]} scale={[2.2, 1.03, 1]} />
+      <mesh geometry={plane} material={m.check} position={[HQ.desk[0], HQ.deskTop + 0.02, HQ.desk[2] + 0.2]} rotation={[-Math.PI / 2 + 0.3, 0, 0]} scale={[2.2, 1.03, 1]} />
       {/* trophy + FedEx box shelf */}
       <M m={m.darkWood} p={[3.6, 1.4, HQ.desk[2] - 1.0]} s={[2.0, 2.8, 0.5]} />
       {[0.6, 1.5, 2.4].map((y, i) => <mesh key={i} geometry={cyl} material={m.gold} position={[3.2 + i * 0.4, y, HQ.desk[2] - 0.6]} scale={[0.14, 0.4, 0.14]} />)}
