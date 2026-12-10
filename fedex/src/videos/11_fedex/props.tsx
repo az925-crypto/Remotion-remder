@@ -627,10 +627,10 @@ export const VegasSet: React.FC<{m: FedexMats; f: number; people?: any[]}> = ({m
     {[VEGAS.lampL, VEGAS.lampR].map((p, i) => <group key={i}><M m={m.dark} p={[p[0], 2.0, p[2]]} s={[0.1, 4.0, 0.1]} /><M m={m.dark} p={[p[0], 3.9, p[2] - 0.4]} s={[0.7, 0.08, 0.08]} /><Bulb m={m} p={[p[0], 3.82, p[2] - 0.7]} s={0.15} /><Glow c="#ffe6b0" p={[p[0], 3.82, p[2] - 0.7]} s={1.0} o={0.2} /></group>)}
     {/* "LAS VEGAS" gateway arch (sign pulled clear of the facade bulbs -> no z-fighting) + vertical neon signs */}
     <group>
-      {[-6.0, 6.0].map((x, i) => <M key={'ap' + i} m={m.steelD} p={[x, 2.4, 0.4]} s={[0.5, 4.8, 0.5]} />)}
-      <M m={m.purpleD} p={[0, 5.0, 0.4]} s={[13.2, 0.7, 0.7]} />
-      {Array.from({length: 9}, (_, i) => <mesh key={'ab' + i} geometry={sph} material={m.bulb} position={[-5.4 + i * 1.35, 5.0, 0.82]} scale={0.09} />)}
-      <NeonPanel mat={m.neonVegas} color={FX.neonGold} p={VEGAS.signMain} s={[4.6, 1.35]} glow={0.3} />
+      {[-4.4, 4.4].map((x, i) => <M key={'ap' + i} m={m.steelD} p={[x, 1.9, 1.2]} s={[0.48, 3.8, 0.48]} />)}
+      <M m={m.purpleD} p={[0, 3.75, 1.2]} s={[9.8, 0.6, 0.6]} />
+      {Array.from({length: 7}, (_, i) => <mesh key={'ab' + i} geometry={sph} material={m.bulb} position={[-4.2 + i * 1.4, 3.75, 1.52]} scale={0.09} />)}
+      <NeonPanel mat={m.neonVegas} color={FX.neonGold} p={VEGAS.signMain} s={[3.4, 1.05]} glow={0.3} />
     </group>
     <NeonPanel mat={m.neonCasino} color={FX.neonBlue} p={[-20.5, 5.0, VEGAS.stripZ + 2.4]} s={[1.6, 4.0]} glow={0.28} rot={[0, 0, Math.PI / 2]} />
     <NeonPanel mat={m.neonHotel} color={FX.neonPink} p={[15.5, 5.4, VEGAS.stripZ + 2.4]} s={[1.6, 4.2]} glow={0.28} rot={[0, 0, Math.PI / 2]} />

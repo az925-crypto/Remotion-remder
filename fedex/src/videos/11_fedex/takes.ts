@@ -15,7 +15,7 @@ export const PROPS: Props = {
   invoice: [[OFFICE.cx - 0.6, 0.9, OFFICE.desk[2]], [0.62, 0.3, 0.78]],
   vault: [[BANK.cx + 3.4, 2.0, -3.2], [1.8, 1.9, 0.6]],
   passbook: [[BANK.cx - 1.9, 1.72, 4.85], [0.78, 0.55, 0.2]],
-  neonMain: [[VEGAS.cx, 4.25, 0.4], [2.3, 0.72, 0.3]],
+  neonMain: [[VEGAS.cx, 3.0, 1.2], [1.75, 0.6, 0.3]],
   table: [[CASINO.cx, 1.0, 4.8], [1.8, 0.6, 1.3]],
   mtable: [[MEETING.cx, 0.85, 4.9], [2.9, 0.55, 1.15]],
   cards: [[CASINO.cx + 0.35, 1.0, 4.55], [0.9, 0.2, 0.55]],
@@ -67,8 +67,8 @@ export const TAKES: Take[] = [
     ]},
   {name: 'vegas', why: 'heroic low-angle tracking shot, camera retreating in front of Fred on the Strip',
     keys: [
-      K(R.vegas, ['goldman', 'prop:neonMain'], 'WS', 4, 4, 50, {push: 1.03, sy: 0.12}),
-      K(T('vegas', 'Las'), ['goldman', 'prop:neonMain'], 'WS', 2, 5, 48, {move: 'dolly', lead: 0.4, dur: 1.6, push: 1.05, sy: 0.12}),
+      K(R.vegas, ['goldman', 'prop:neonMain'], 'WS', 4, 4, 50, {push: 1.03, sy: 0.13}),
+      K(T('vegas', 'Las'), ['goldman', 'prop:neonMain'], 'WS', 2, 5, 48, {move: 'dolly', lead: 0.4, dur: 1.6, push: 1.05, sy: 0.13}),
     ]},
   {name: 'table', why: 'high-angle crane-down, tilting slowly onto the blackjack table',
     keys: [
@@ -92,7 +92,7 @@ export const TAKES: Take[] = [
     ]},
   {name: 'invest', why: 'smooth truck right past the row of nodding investors',
     keys: [
-      K(R.invest, ['banker', 'preacher', 'shopper2'], 'MS', -10, 4, 46, {push: 1.05}),
+      K(R.invest, ['banker', 'preacher', 'shopper2'], 'FS', -10, 5, 46, {push: 1.05}),
       K(T('invest', 'menyerah'), 'goldman', 'MS', 12, 5, 48, {move: 'dolly', lead: 0.35, dur: 1.6, push: 1.02}),
     ]},
   {name: 'boom', why: 'push-in with a micro-shake as the $11,000,000 cheque lands and coins rain',

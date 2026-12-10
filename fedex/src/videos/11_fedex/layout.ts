@@ -76,7 +76,7 @@ export const BANK = {
 // ---------- VEGAS (Scene 08) ----------
 export const VEGAS = {
   cx: LOC_CX.vegas, stripZ: -13.0,
-  fred: [0.0, 0, 3.6] as V3, signMain: [0.0, 4.25, 0.4] as V3,
+  fred: [0.0, 0, 3.6] as V3, signMain: [0.0, 3.0, 1.2] as V3,
   carL: [-9.0, 0, 3.0] as V3, carR: [8.0, 0, 2.2] as V3, carPark: [-11.0, 0, 8.5] as V3,
   lampL: [-7.5, 0, 6.0] as V3, lampR: [7.5, 0, 6.0] as V3,
   palmL: [-13.0, 0, 4.0] as V3, palmR: [13.0, 0, 4.0] as V3,
