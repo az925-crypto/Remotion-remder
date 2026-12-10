@@ -45,14 +45,14 @@ export function stage(f: number): Stage {
     case 'hook': {
       loc = 'aerial';
       P.push(
-        {who: 'goldman', p: [-1.1, 0, 6.2], act: 'point', expr: 'angry', dir: 1, gaze: [1.1, 1.1, 6.2]},
-        {who: 'shopper2', p: [1.1, 0, 6.2], act: 'point', expr: 'angry', dir: -1, gaze: [-1.1, 1.1, 6.2]},
+        {who: 'goldman', p: [-1.9, 0, 8.0], act: 'point', expr: 'angry', dir: 1, gaze: [1.9, 1.1, 8.0]},
+        {who: 'shopper2', p: [1.9, 0, 8.0], act: 'point', expr: 'angry', dir: -1, gaze: [-1.9, 1.1, 8.0]},
       );
-      shoes.push({p: [-1.5, 0, 6.0], ry: -1.05, sc: 1.0, brand: 'adidas', t: lf / 30}, {p: [1.5, 0, 6.0], ry: 1.05, sc: 1.0, brand: 'puma', t: lf / 30});
-      // Stroll strictly along the left/right river promenades (along Z, never crossing the river water!)
+      shoes.push({p: [-1.9, 0, 8.7], ry: -1.05, sc: 1.0, brand: 'adidas', t: lf / 30}, {p: [1.9, 0, 8.7], ry: 1.05, sc: 1.0, brand: 'puma', t: lf / 30});
+      // background walkers stroll the sidewalks (never across the canal centre)
       P.push(
-        {who: 'man', p: [-1.55, 0, 3.4 + lf * 0.01], act: 'walk', expr: 'neutral', dir: 1, bg: true},
-        {who: 'woman', p: [1.55, 0, 5.4 - lf * 0.01], act: 'walk', expr: 'neutral', dir: -1, bg: true},
+        {who: 'man', p: [-2.9, 0, 4.0 + lf * 0.01], act: 'walk', expr: 'neutral', dir: 1, bg: true},
+        {who: 'woman', p: [2.9, 0, 6.0 - lf * 0.01], act: 'walk', expr: 'neutral', dir: -1, bg: true},
       );
       break;
     }

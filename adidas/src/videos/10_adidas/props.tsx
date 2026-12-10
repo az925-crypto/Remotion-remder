@@ -864,44 +864,50 @@ export const AerialCitySet: React.FC<{m: AdiMats}> = ({m}) => {
   for (let i = 0; i < 3; i++) for (let j = 0; j < 4; j++) {
     const z = 1.9 + j * 2.7;
     const h = 2.0 + ((i + j) % 4) * 0.6;
-    houses.push(<House key={'hl' + i + j} m={m} p={[-5.4 - i * 1.95, 0, z]} w={1.5} h={h} d={1.5} col={cols[(i + j) % cols.length]} ry={0.06 * (((i + j) % 3) - 1)} />);
-    houses.push(<House key={'hr' + i + j} m={m} p={[5.4 + i * 1.95, 0, z]} w={1.5} h={h} d={1.5} col={cols[(i + j + 2) % cols.length]} ry={-0.06 * (((i + j) % 3) - 1)} />);
+    houses.push(<House key={'hl' + i + j} m={m} p={[-7.2 - i * 1.8, 0, z]} w={1.5} h={h} d={1.5} col={cols[(i + j) % cols.length]} ry={0.06 * (((i + j) % 3) - 1)} />);
+    houses.push(<House key={'hr' + i + j} m={m} p={[7.2 + i * 1.8, 0, z]} w={1.5} h={h} d={1.5} col={cols[(i + j + 2) % cols.length]} ry={-0.06 * (((i + j) % 3) - 1)} />);
   }
   return (
     <group>
       <SkyBackdrop m={m} kind="day" />
-      <Cloud m={m} p={[-2.2, 7.6, 0.9]} sc={1.0} /><Cloud m={m} p={[2.4, 7.2, 0.9]} sc={0.9} />
-      <Bird m={m} p={[-1.0, 5.2, 2.2]} sc={0.75} /><Bird m={m} p={[1.1, 5.5, 2.4]} sc={0.65} />
-      {/* green valley + subtle rolling hills at upper horizon */}
-      <mesh geometry={box} material={m.grass} position={[0, -0.1, 6.2]} scale={[26, 0.2, 20]} receiveShadow />
-      {[-3.2, 0, 3.2].map((x, i) => <mesh key={'ahill' + i} geometry={sph} material={i === 1 ? m.grassDark : m.grass} position={[x, 0.1, 0.9]} scale={[3.6, 1.5, 1.0]} />)}
-      {/* dense Bavarian village roofline + church spire across the upper horizon (z = 1.1..1.8) */}
-      {[-2.8, -1.7, -0.6, 0.6, 1.7, 2.8].map((x, i) => <House key={'ahz' + i} m={m} p={[x, 0, 1.35]} w={1.15} h={1.7 + (i % 3) * 0.55} d={1.05} col={cols[i % cols.length]} />)}
+      <Cloud m={m} p={[-3.0, 8.0, 0.9]} sc={1.0} /><Cloud m={m} p={[3.2, 7.6, 0.9]} sc={0.9} />
+      <Bird m={m} p={[-1.4, 6.0, 2.2]} sc={0.75} /><Bird m={m} p={[1.5, 6.3, 2.4]} sc={0.65} />
+      {/* green valley + subtle rolling hills at upper horizon (symmetric) */}
+      <mesh geometry={box} material={m.grass} position={[0, -0.1, 6.2]} scale={[30, 0.2, 20]} receiveShadow />
+      {[-4.0, 0, 4.0].map((x, i) => <mesh key={'ahill' + i} geometry={sph} material={i === 1 ? m.grassDark : m.grass} position={[x, 0.1, 0.9]} scale={[4.0, 1.5, 1.0]} />)}
+      {/* village roofline + church spire across the upper horizon */}
+      {[-3.6, -2.2, -0.8, 0.8, 2.2, 3.6].map((x, i) => <House key={'ahz' + i} m={m} p={[x, 0, 1.35]} w={1.15} h={1.7 + (i % 3) * 0.55} d={1.05} col={cols[i % cols.length]} />)}
       <group position={[0, 0, 1.25]}>
         <mesh geometry={box} material={m.cream} position={[0, 1.4, 0]} scale={[0.7, 2.8, 0.7]} />
         <mesh geometry={cone} material={m.redFacade} position={[0, 3.25, 0]} scale={[0.5, 1.1, 0.5]} />
       </group>
-      {/* riverfront cobblestone promenades + asphalt roads with dashed lane markings */}
-      {[-1.55, 1.55].map((x) => <mesh key={'pr' + x} geometry={plane} material={m.stone} rotation={[-Math.PI / 2, 0, 0]} position={[x, 0.025, 6.2]} scale={[0.95, 16.5, 1]} />)}
-      {[-2.45, 2.45].map((x) => (
+      {/* symmetric cobbled promenades (sidewalk) + asphalt roads with dashed lane markings */}
+      {[-2.0, 2.0].map((x) => <mesh key={'pr' + x} geometry={plane} material={m.stone} rotation={[-Math.PI / 2, 0, 0]} position={[x, 0.025, 6.2]} scale={[1.15, 16.5, 1]} />)}
+      {[-3.6, 3.6].map((x) => (
         <group key={'rd' + x}>
-          <mesh geometry={plane} material={m.asphalt} rotation={[-Math.PI / 2, 0, 0]} position={[x, 0.03, 6.2]} scale={[1.15, 16.5, 1]} />
+          <mesh geometry={plane} material={m.asphalt} rotation={[-Math.PI / 2, 0, 0]} position={[x, 0.03, 6.2]} scale={[1.25, 16.5, 1]} />
           {[1.8, 3.0, 4.2, 5.4, 6.6, 7.8, 9.0, 10.2, 11.4].map((dz) => <mesh key={dz} geometry={plane} material={m.white} rotation={[-Math.PI / 2, 0, 0]} position={[x, 0.04, dz]} scale={[0.08, 0.52, 1]} />)}
         </group>
       ))}
-      {/* river splitting the town + stone embankments + wooden river piers */}
-      <mesh geometry={plane} material={m.water} rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.02, 6.2]} scale={[1.6, 17, 1]} />
-      {[-0.95, 0.95].map((x) => <mesh key={'bk' + x} geometry={box} material={m.stone} position={[x, 0.09, 6.2]} scale={[0.32, 0.18, 17]} />)}
-      {[-0.82, 0.82].map((x, i) => <mesh key={'pier' + i} geometry={box} material={m.wood} position={[x, 0.12, 4.5 + i * 4.5]} scale={[0.45, 0.1, 0.95]} />)}
-      {/* central stone bridge with railings & corner lamps (clear of foreground characters & unobstructed) */}
-      <group position={[0, 0, 7.55]}>
-        <mesh geometry={box} material={m.stone} position={[0, 0.22, 0]} scale={[3.6, 0.24, 1.55]} castShadow />
-        {[-0.72, 0.72].map((bz) => <mesh key={bz} geometry={box} material={m.stone} position={[0, 0.42, bz]} scale={[3.6, 0.2, 0.12]} />)}
-        {[-1.6, 1.6].map((lx) => <LampP key={'abl' + lx} m={m} p={[lx, 0.36, 0.72]} />)}
+      {/* central canal splitting the town + stone embankments (aligned along z) */}
+      <mesh geometry={plane} material={m.water} rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.02, 6.2]} scale={[1.7, 17, 1]} />
+      {[-1.0, 1.0].map((x) => <mesh key={'bk' + x} geometry={box} material={m.stone} position={[x, 0.09, 6.2]} scale={[0.34, 0.18, 17]} />)}
+      {/* wooden mooring piers — aligned parallel to the canal, hugging the banks */}
+      {[-0.62, 0.62].map((x, i) => [-2.0, 1.0].map((off, j) => <mesh key={'pier' + i + j} geometry={box} material={m.wood} position={[x, 0.12, 6.2 + off + j * 3.0]} scale={[0.34, 0.1, 1.1]} />))}
+      {/* z-far orange bridge crossing the canal (kept high/far so the canal reads clean to the bottom) */}
+      <group position={[0, 0, 4.0]}>
+        <mesh geometry={box} material={m.stone} position={[0, 0.22, 0]} scale={[4.2, 0.24, 1.5]} castShadow />
+        {[-0.66, 0.66].map((bz) => <mesh key={bz} geometry={box} material={m.stone} position={[0, 0.44, bz]} scale={[4.2, 0.22, 0.12]} />)}
+        {[-1.9, 1.9].map((lx) => <LampP key={'abl' + lx} m={m} p={[lx, 0.36, 0.66]} />)}
+      </group>
+      {/* second orange bridge further away (upper corner of the canal) */}
+      <group position={[0, 0, 1.9]}>
+        <mesh geometry={box} material={m.wood} position={[0, 0.2, 0]} scale={[3.4, 0.22, 1.2]} castShadow />
+        {[-1.55, 1.55].map((lx) => <LampP key={'abl2' + lx} m={m} p={[lx, 0.32, 0.55]} />)}
       </group>
       {houses}
-      {/* hero ADIDAS (left) & PUMA (right) factories pulled right into the 9:16 portrait corridor with BIG readable roof & facade signs + chimneys */}
-      <group position={[-2.35, 0, 3.35]}>
+      {/* hero ADIDAS (left) & PUMA (right) factories flanking the canal, symmetric, with roof/facade signs + chimneys */}
+      <group position={[-5.6, 0, 2.4]}>
         <mesh geometry={box} material={m.adiBlue} position={[0, 1.45, 0]} scale={[2.1, 2.9, 2.3]} castShadow />
         <mesh geometry={box} material={m.blueFacade} position={[0, 3.05, 0]} scale={[2.3, 0.28, 2.5]} />
         {[1.0, 1.9].map((y) => <mesh key={y} geometry={box} material={m.bulb} position={[0, y, 1.18]} scale={[1.6, 0.34, 0.04]} />)}
@@ -912,7 +918,7 @@ export const AerialCitySet: React.FC<{m: AdiMats}> = ({m}) => {
         <mesh geometry={sph} material={m.smoke} position={[1.02, 5.05, -0.55]} scale={0.38} />
         <mesh geometry={sph} material={m.smoke} position={[1.3, 5.45, -0.55]} scale={0.44} />
       </group>
-      <group position={[2.35, 0, 3.35]}>
+      <group position={[5.6, 0, 2.4]}>
         <mesh geometry={box} material={m.pumaRed} position={[0, 1.45, 0]} scale={[2.1, 2.9, 2.3]} castShadow />
         <mesh geometry={box} material={m.redFacade} position={[0, 3.05, 0]} scale={[2.3, 0.28, 2.5]} />
         {[1.0, 1.9].map((y) => <mesh key={y} geometry={box} material={m.bulb} position={[0, y, 1.18]} scale={[1.6, 0.34, 0.04]} />)}
@@ -923,31 +929,33 @@ export const AerialCitySet: React.FC<{m: AdiMats}> = ({m}) => {
         <mesh geometry={sph} material={m.smoke} position={[-1.02, 5.05, -0.55]} scale={0.38} />
         <mesh geometry={sph} material={m.smoke} position={[-1.3, 5.45, -0.55]} scale={0.44} />
       </group>
-      {/* foreground riverside townhouses & shops below the bridge (z = 9.0..11.2) so bottom of bird's-eye frame is lush & dense */}
-      <House m={m} p={[-3.3, 0, 9.2]} w={1.35} h={2.2} d={1.35} col={m.cream} />
-      <House m={m} p={[3.3, 0, 9.2]} w={1.35} h={2.2} d={1.35} col={m.cream} />
-      <House m={m} p={[-3.3, 0, 11.0]} w={1.35} h={2.5} d={1.35} col={m.blueFacade} />
-      <House m={m} p={[3.3, 0, 11.0]} w={1.35} h={2.5} d={1.35} col={m.redFacade} />
-      {/* riverside market stalls, benches, flower pots, park trees, lamps (clear of z=6.2), cars & boats */}
-      {[[-1.45, 5.0, m.adiBlue], [1.45, 5.0, m.pumaRed], [-1.45, 9.0, m.adiBlue], [1.45, 9.0, m.pumaRed], [-1.45, 10.6, m.gold], [1.45, 10.6, m.gold]].map(([x, z, c], i) => (
+      {/* foreground riverfront townhouses & shops (symmetric, beyond the sidewalks) */}
+      <House m={m} p={[-6.6, 0, 9.4]} w={1.35} h={2.2} d={1.35} col={m.cream} />
+      <House m={m} p={[6.6, 0, 9.4]} w={1.35} h={2.2} d={1.35} col={m.cream} />
+      <House m={m} p={[-6.6, 0, 11.4]} w={1.35} h={2.5} d={1.35} col={m.blueFacade} />
+      <House m={m} p={[6.6, 0, 11.4]} w={1.35} h={2.5} d={1.35} col={m.redFacade} />
+      {/* riverside market stalls + crates on the sidewalks, symmetric & clear of the canal centre */}
+      {[[-2.9, 4.6, m.adiBlue], [2.9, 4.6, m.pumaRed], [-2.9, 8.8, m.adiBlue], [2.9, 8.8, m.pumaRed], [-2.9, 11.4, m.gold], [2.9, 11.4, m.gold]].map(([x, z, c], i) => (
         <group key={'mk' + i} position={[x as number, 0, z as number]}>
           <mesh geometry={box} material={m.wood} position={[0, 0.36, 0]} scale={[0.68, 0.48, 0.85]} />
           <mesh geometry={box} material={c as THREE.Material} position={[0, 0.76, 0]} scale={[0.82, 0.12, 1.0]} />
         </group>
       ))}
-      <CrateStack m={m} p={[-1.55, 0, 4.1]} brand="adidas" />
-      <CrateStack m={m} p={[1.25, 0, 4.1]} brand="puma" />
-      {[2.4, 4.5, 8.8, 10.5].map((z) => [-1.25, 1.25].map((x) => <LampP key={'lm' + x + z} m={m} p={[x, 0.05, z]} />))}
-      {[[-1.45, 2.2], [1.45, 2.2], [-3.2, 5.6], [3.2, 5.6], [-1.5, 9.8], [1.5, 9.8], [-3.2, 7.6], [3.2, 7.6]].map(([x, z], i) => <Tree key={'t' + i} m={m} p={[x, 0, z]} sc={0.8} />)}
-      <CarSmall m={m} p={[-2.45, 0, 5.0]} ry={0} col={m.adiBlue} />
-      <CarSmall m={m} p={[-2.45, 0, 8.8]} ry={Math.PI} col={m.white} />
-      <CarSmall m={m} p={[2.45, 0, 5.4]} ry={0} col={m.pumaRed} />
-      <CarSmall m={m} p={[2.45, 0, 9.6]} ry={Math.PI} col={m.dark} />
-      <Boat m={m} p={[0, 0.06, 2.9]} ry={0.2} />
-      <Boat m={m} p={[0, 0.06, 5.3]} ry={-0.18} />
-      <Boat m={m} p={[0, 0.06, 9.8]} ry={0.25} />
-      {/* bustling pedestrians on both riverbanks */}
-      {[[-1.4, 4.4, m.adiBlue], [-1.3, 6.6, m.cream], [1.4, 4.3, m.pumaRed], [1.3, 8.2, m.cream], [-1.45, 9.5, m.adiBlue], [1.45, 9.5, m.pumaRed], [-1.35, 11.1, m.gold], [1.35, 11.1, m.white]].map(([x, z, c], i) => (
+      <CrateStack m={m} p={[-3.3, 0, 5.6]} brand="adidas" />
+      <CrateStack m={m} p={[3.3, 0, 5.6]} brand="puma" />
+      {/* lamps, trees, cars all mirrored along the sidewalks/roads */}
+      {[3.0, 5.2, 7.4, 9.6, 11.8].map((z) => [-2.9, 2.9].map((x) => <LampP key={'lm' + x + z} m={m} p={[x, 0.05, z]} />))}
+      {[[-4.4, 3.2], [4.4, 3.2], [-4.4, 6.6], [4.4, 6.6], [-4.4, 10.0], [4.4, 10.0], [-4.4, 12.6], [4.4, 12.6]].map(([x, z], i) => <Tree key={'t' + i} m={m} p={[x, 0, z]} sc={0.9} />)}
+      <CarSmall m={m} p={[-3.6, 0, 3.6]} ry={0} col={m.adiBlue} />
+      <CarSmall m={m} p={[-3.6, 0, 8.8]} ry={Math.PI} col={m.white} />
+      <CarSmall m={m} p={[3.6, 0, 5.2]} ry={0} col={m.pumaRed} />
+      <CarSmall m={m} p={[3.6, 0, 10.4]} ry={Math.PI} col={m.dark} />
+      {/* boats aligned parallel to the canal, offset off the centre-line (never between the two brothers) */}
+      <Boat m={m} p={[-0.34, 0.06, 2.6]} ry={0} />
+      <Boat m={m} p={[0.36, 0.06, 5.4]} ry={0} />
+      <Boat m={m} p={[-0.32, 0.06, 10.6]} ry={0} />
+      {/* bustling pedestrians on both sidewalks */}
+      {[[-2.9, 4.2, m.adiBlue], [-2.9, 6.6, m.cream], [2.9, 4.0, m.pumaRed], [2.9, 7.2, m.cream], [-2.9, 9.4, m.adiBlue], [2.9, 9.4, m.pumaRed], [-2.9, 11.6, m.gold], [2.9, 11.6, m.white]].map(([x, z, c], i) => (
         <group key={'pp' + i} position={[x as number, 0, z as number]}><mesh geometry={sph} material={m.cream} position={[0, 1.15, 0]} scale={0.14} /><mesh geometry={box} material={c as THREE.Material} position={[0, 0.58, 0]} scale={[0.26, 0.96, 0.22]} /></group>
       ))}
     </group>
