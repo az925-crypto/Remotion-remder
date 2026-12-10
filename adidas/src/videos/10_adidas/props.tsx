@@ -135,6 +135,7 @@ const sph = new THREE.SphereGeometry(1, 14, 10);
 const plane = new THREE.PlaneGeometry(1, 1);
 const circ = new THREE.CircleGeometry(1, 24);
 const cone = new THREE.ConeGeometry(1, 1, 12);
+const pyr = new THREE.ConeGeometry(1, 1, 4);
 
 function useAdiMats() {
   return useMemo(() => {
@@ -289,12 +290,24 @@ const BackWall: React.FC<{mat: THREE.Material; w?: number; h?: number; z?: numbe
 );
 
 // ---- small world-building helpers (used to fill the empty sets) ----
-const House: React.FC<{m: AdiMats; p: V3; w?: number; h?: number; d?: number; col?: THREE.Material; ry?: number}> = ({m, p, w = 1.5, h = 2.2, d = 1.5, col, ry = 0}) => (
+const House: React.FC<{m: AdiMats; p: V3; w?: number; h?: number; d?: number; col?: THREE.Material; ry?: number}> = ({m, p, w = 1.4, h = 2.8, d = 1.4, col, ry = 0}) => (
   <group position={p} rotation={[0, ry, 0]}>
+    {/* body */}
     <mesh geometry={box} material={col ?? m.cream} position={[0, h / 2, 0]} scale={[w, h, d]} castShadow receiveShadow />
-    <mesh geometry={box} material={m.redFacade} position={[0, h + 0.16, 0]} scale={[w + 0.18, 0.34, d + 0.18]} castShadow />
-    <mesh geometry={box} material={m.glass} position={[0, h * 0.62, d / 2 + 0.02]} scale={[w * 0.5, 0.42, 0.04]} />
-    <mesh geometry={box} material={m.wood} position={[0, h * 0.24, d / 2 + 0.02]} scale={[w * 0.32, 0.5, 0.04]} />
+    {/* gable/hip roof (4-sided pyramid, edges aligned to the walls) */}
+    <mesh geometry={pyr} material={m.redFacade} position={[0, h + 0.55, 0]} rotation={[0, Math.PI / 4, 0]} scale={[w * 0.84, 1.15, d * 0.84]} castShadow />
+    {/* chimney */}
+    <mesh geometry={box} material={m.brick} position={[w * 0.26, h + 0.75, -d * 0.18]} scale={[0.16, 0.75, 0.16]} castShadow />
+    {/* front windows: two rows of two (dark frame + glass) */}
+    {[0.36, 0.66].map((fy, r) => [-1, 1].map((sx) => (
+      <React.Fragment key={'w' + r + sx}>
+        <mesh geometry={box} material={m.dark} position={[sx * w * 0.23, h * fy, d / 2 + 0.015]} scale={[w * 0.3, h * 0.18, 0.03]} />
+        <mesh geometry={box} material={m.glass} position={[sx * w * 0.23, h * fy, d / 2 + 0.035]} scale={[w * 0.24, h * 0.13, 0.02]} />
+      </React.Fragment>
+    )))}
+    {/* door + step */}
+    <mesh geometry={box} material={m.wood} position={[0, h * 0.15, d / 2 + 0.03]} scale={[w * 0.32, h * 0.3, 0.04]} />
+    <mesh geometry={box} material={m.stone} position={[0, 0.05, d / 2 + 0.13]} scale={[w * 0.46, 0.1, 0.22]} />
   </group>
 );
 const LampP: React.FC<{m: AdiMats; p: V3}> = ({m, p}) => (
