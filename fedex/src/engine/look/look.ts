@@ -117,7 +117,7 @@ LOOK_SKY.workshop = LOOK_SKY.day;
 /** characters are unlit painted billboards: give them the light colour, never a brown cast (heads must stay white). */
 export const LOOK_CHAR_TINT: Record<Tod, string> = <any>{day: '#fffdf9', golden: V5 ? '#fff1e2' : '#fff2e6', workshop: V5 ? '#fffdf9' : '#fff6ec'};
 /** soft halo behind characters (separates them from busy backgrounds, reads as rim) */
-export const LOOK_HALO: Record<Tod, {color: string; opacity: number}> = <any>{day: {color: '#e6f0ff', opacity: 0.16}, golden: {color: '#ffd7a8', opacity: 0.22}, workshop: {color: '#ffe2b8', opacity: 0.16}};
+export const LOOK_HALO: Record<Tod, {color: string; opacity: number}> = <any>{day: {color: '#e6f0ff', opacity: 0}, golden: {color: '#ffd7a8', opacity: 0}, workshop: {color: '#ffe2b8', opacity: 0}};
 
 /**
  * palette harmonisation for every authored material colour: cleans "muddy" mid browns/olives, lifts very dark
@@ -188,7 +188,7 @@ export const LOOK_COLOUR: Record<Tod, ColourOpts> | null = V5 ? null : {
 };
 export const LOOK_BLACK: [number, number, number] = [10 / 255, 9 / 255, 20 / 255];   // lifted, blue-violet black
 /** premium: bloom only on real highlights (threshold .82 -> .92, intensity .55 -> .33). The old bloom was the largest single source of the milky veil. */
-export const LOOK_BLOOM = V4 ? {intensity: 0.55, threshold: 0.82, smoothing: 0.25, radius: 0.75} : {intensity: 0.33, threshold: 0.92, smoothing: 0.25, radius: 0.75};
+export const LOOK_BLOOM = V4 ? {intensity: 0.4, threshold: 0.9, smoothing: 0.25, radius: 0.75} : {intensity: 0.24, threshold: 0.95, smoothing: 0.25, radius: 0.75};
 export const LOOK_NOISE = 0.035;            // overlay grain opacity
 /** background blur relative to the camera solver's cInf. Colour v2: 0.6 -> 0.47 (the judge measured the background blur ~22 % above RC) */
 export const LOOK_DOF = {cInfScale: V5 ? 0.6 : XV('dof', 0.47)};

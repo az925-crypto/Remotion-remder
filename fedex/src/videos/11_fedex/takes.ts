@@ -1,176 +1,123 @@
-// Camera TAKES for 11_fedex — one cinematic move per beat (movie-like grammar):
-// fast push-in + split whip (hook), truck right (dream), low-angle tracking pan (fleet), slow dolly-in + tilt (burn),
-// dramatic push + Dutch tilt (zero), zoom-in (bank), slow pull-back (panic), side-tracking pan (vegas),
-// high-angle crane-down (table), close orbit (bet), heroic low-angle reveal (win), pan-up takeoff (monday),
-// truck across the table (invest), energetic zoom-out (boom), orbital globe (empire), majestic pull-back (end).
+// Camera TAKES for 11_fedex — one cinematic move per beat (smooth, never a static CCTV feel).
 import {K, type Take, type Kick, type Whip, type Flash, type Props} from '../../engine/camera/takes_api';
 import {T} from '../../engine/core/clock';
 import {SHOT_REAL as R} from './timeline';
-import {TOP, HOOK, OFFICE, AIRFIELD, INVOICE, BANK, BOARDROOM, VEGAS, CASINO, CASINO_EXIT, RUNWAY_M, CARGO, WORLD, RUNWAY_S} from './layout';
+import {TOP, AIRPORT, OFFICE, BANK, VEGAS, CASINO, MEETING, HQ} from './layout';
 
 export const PROPS: Props = {
-  hookPlane: [[HOOK.cx - 9.0, 1.2, 2.6], [3.0, 1.5, 3.0]],
-  hookTable: [[HOOK.cx + 6.6, 0.9, 4.8], [1.6, 0.6, 1.1]],
-  case5k: [[HOOK.cx + 6.0, HOOK.case5k[1], 4.6], [0.4, 0.3, 0.3]],
-  crates: [[OFFICE.cx - 3.6, 0.5, 6.6], [0.7, 0.55, 0.7]],
-  usaMap: [[OFFICE.cx - 2.6, 2.35, -0.55], [1.1, 0.85, 0.2]],
-  chart: [[OFFICE.cx + 0.2, 2.35, -0.55], [0.85, 0.75, 0.2]],
-  bills: [[OFFICE.cx - 0.6, TOP.desk + 0.1, 3.6], [0.45, 0.22, 0.4]],
-  planeFleet: [[AIRFIELD.cx - 7.0, 1.2, 2.6], [3.0, 1.5, 3.0]],
-  invoice: [[INVOICE.cx, 0.85, INVOICE.desk[2] + 0.1], [0.9, 1.1, 0.25]],
-  vault: [[BANK.cx + 2.8, 1.7, 0.7], [1.5, 1.8, 0.5]],
-  passbook: [[BANK.cx - 0.8, 0.62, 3.9], [0.75, 0.5, 0.25]],
-  door: [[BOARDROOM.cx + 6.2, 1.1, 3.4], [0.7, 1.2, 0.3]],
-  neonMain: [[VEGAS.cx + 1.0, 4.8, -0.6], [3.0, 1.1, 0.4]],
-  table: [[CASINO.cx, 0.9, 4.8], [1.6, 0.5, 1.1]],
-  cards: [[CASINO.cx - 0.1, 0.97, 4.7], [0.5, 0.15, 0.3]],
-  chips: [[CASINO.cx + 1.75, 0.97, 4.95], [0.6, 0.3, 0.35]],
-  cash: [[CASINO_EXIT.cx + 0.5, 1.12, 6.05], [0.4, 0.4, 0.3]],
-  sign27: [[CASINO_EXIT.cx + 2.3, 1.95, 4.3], [1.0, 0.6, 0.2]],
-  planeMonday: [[RUNWAY_M.cx, 1.2, 2.8], [3.0, 1.5, 3.0]],
-  check: [[CARGO.cx, 0.55, CARGO.desk[2] + 0.12], [1.0, 0.55, 0.25]],
-  globe: [[WORLD.cx, WORLD.globe[1], WORLD.globe[2]], WORLD.globeR],
-  planeEnd: [[RUNWAY_S.cx + 6.0, 4.2, -7.0], [2.6, 1.5, 2.6]],
+  hookPlane: [[AIRPORT.cx, 1.4, 2.6], [3.2, 1.6, 3.2]],
+  hookTable: [[CASINO.cx, 1.0, 4.8], [1.9, 0.6, 1.3]],
+  crates: [[OFFICE.cx - 6.6, 0.5, 6.6], [0.8, 0.6, 0.8]],
+  usaMap: [[OFFICE.cx - 2.4, 2.6, -11.9], [1.6, 1.1, 0.2]],
+  bills: [[OFFICE.cx - 0.6, TOP.desk + 0.2, 3.6], [1.3, 0.3, 0.6]],
+  chart: [[OFFICE.cx + 2.2, 2.5, -11.9], [1.2, 0.9, 0.2]],
+  planeFleet: [[AIRPORT.cx - 9, 1.4, 2.2], [3.2, 1.6, 3.2]],
+  invoice: [[OFFICE.cx - 0.6, 0.9, OFFICE.desk[2] + 0.1], [1.0, 1.2, 0.25]],
+  vault: [[BANK.cx + 5.2, 2.6, -6.4], [3.5, 2.6, 0.6]],
+  passbook: [[BANK.cx - 1.2, 1.1, 3.8], [0.75, 0.5, 0.25]],
+  neonMain: [[VEGAS.cx, 6.6, -12.4], [3.6, 1.2, 0.4]],
+  table: [[CASINO.cx, 1.0, 4.8], [1.8, 0.6, 1.3]],
+  cards: [[CASINO.cx - 0.2, 1.0, 4.35], [0.5, 0.15, 0.3]],
+  chips: [[CASINO.cx + 1.9, 1.0, 4.95], [0.6, 0.3, 0.35]],
+  cash: [[CASINO.cx + 0.6, 1.12, 6.15], [0.4, 0.4, 0.3]],
+  sign27: [[CASINO.cx - 2.6, 2.2, 3.6], [1.1, 0.7, 0.2]],
+  door: [[MEETING.cx + 7, 1.3, 3.4], [0.8, 1.3, 0.3]],
+  planeMonday: [[AIRPORT.cx, 1.4, 2.6], [3.2, 1.6, 3.2]],
+  check: [[HQ.cx, 0.9, 6.05], [1.15, 0.55, 0.25]],
+  globe: [[HQ.cx, HQ.globe[1], HQ.globe[2]], HQ.globeR],
+  planeEnd: [[AIRPORT.cx, 3.0, 2.6], [3.2, 1.6, 3.2]],
 };
 
 export const TAKES: Take[] = [
-  {
-    name: 'hook',
-    why: 'fast push-in on the dark cargo plane, then a split whip/zoom to the green-neon table + the $5,000 case',
+  {name: 'hook', why: 'low-angle night cargo plane, then a split fast-cut to the blackjack table + $5,000 case',
     keys: [
-      K(R.hook, 'prop:hookPlane', 'FS', -12, 8, 50, {push: 1.14}),
-      K(T('hook', 'kasino'), 'prop:hookTable', 'MS', 10, 12, 44, {move: 'whip', lead: 0.1, dur: 0.34, push: 1.0}),
-    ],
-  },
-  {
-    name: 'dream',
-    why: 'slow truck right past the FedEx crates in the foreground to Fred pointing at the US route map',
+      K(R.hook, 'prop:hookPlane', 'FS', -14, 0, 52, {push: 1.12}),
+      K(T('hook', 'kasino'), ['goldman', 'prop:hookTable'], 'MS', 8, 10, 46, {move: 'whip', lead: 0.1, dur: 0.34, push: 1.06, smooth: 0}),
+    ]},
+  {name: 'dream', why: 'slow dolly-in from a 3/4 right angle onto Fred, the route map behind him',
     keys: [
-      K(R.dream, ['goldman', 'prop:crates'], 'FS', -8, 7, 48, {push: 1.04}),
-      K(T('dream', 'membangun'), 'prop:usaMap', 'MS', 6, 6, 44, {move: 'dolly', lead: 0.35, dur: 1.5, push: 1.0}),
-    ],
-  },
-  {
-    name: 'fleet',
-    why: 'low-angle tracking pan following the cargo planes and the couriers on the apron',
+      K(R.dream, 'goldman', 'FS', 20, 8, 50, {push: 1.04}),
+      K(T('dream', 'membangun'), 'goldman', 'MS', 14, 8, 46, {move: 'dolly', lead: 0.35, dur: 1.6, push: 1.0}),
+    ]},
+  {name: 'fleet', why: 'smooth truck right following the planes + couriers on the bright apron',
     keys: [
-      K(R.fleet, 'prop:planeFleet', 'FS', -6, -1, 52, {push: 1.05}),
-      K(T('fleet', 'paket'), ['goldman', 'man', 'paperboy'], 'MS', 12, 3, 44, {move: 'pan', lead: 0.3, dur: 1.3, push: 1.04}),
-    ],
-  },
-  {
-    name: 'burn',
-    why: 'slow dolly-in on the red bill stacks, then a tilt to the falling cash chart',
+      K(R.fleet, 'prop:planeFleet', 'FS', -10, 8, 52, {push: 1.04}),
+      K(T('fleet', 'paket'), ['man', 'paperboy'], 'MS', 16, 5, 46, {move: 'dolly', lead: 0.3, dur: 1.4, push: 1.02}),
+    ]},
+  {name: 'burn', why: 'Dutch tilt + fast push-in on the bill piles and the falling cash chart',
     keys: [
-      K(R.burn, 'goldman', 'MS', 8, 4, 42, {push: 1.12}),
-      K(T('burn', 'membengkak'), ['goldman', 'prop:bills'], 'MS', -12, 4, 44, {move: 'dolly', lead: 0.3, dur: 1.1, push: 1.06, crane: 10}),
-    ],
-  },
-  {
-    name: 'zero',
-    why: 'dramatic slow push-in with a slight Dutch tilt onto the $24,000 DUE MONDAY invoice',
+      K(R.burn, 'goldman', 'MS', 8, 4, 44, {roll: -0.07, push: 1.16}),
+      K(T('burn', 'membengkak'), ['goldman', 'prop:bills'], 'MS', -10, 6, 46, {move: 'dolly', lead: 0.25, dur: 0.9, push: 1.04, roll: -0.06}),
+    ]},
+  {name: 'zero', why: 'high-angle 45 deg slow zoom-in on the $24,000 invoice on the desk',
     keys: [
-      K(R.zero, ['goldman', 'prop:invoice'], 'FS', 4, 10, 46, {push: 1.04, roll: 0.05}),
-      K(T('zero', 'tagihan'), 'prop:invoice', 'MS', 0, 16, 44, {move: 'dolly', lead: 0.3, dur: 1.1, push: 1.0, roll: 0.06}),
-    ],
-  },
-  {
-    name: 'bank',
-    why: 'slow zoom-in from the wide vault to Fred\'s panic and the dim $5,000 account screen',
+      K(R.zero, ['goldman', 'prop:invoice'], 'FS', 6, 45, 48, {push: 1.04}),
+      K(T('zero', 'tagihan'), 'prop:invoice', 'MS', 0, 42, 44, {move: 'dolly', lead: 0.3, dur: 1.2, push: 1.0, smooth: 0}),
+    ]},
+  {name: 'bank', why: 'push-in from the wide vault to Fred + the dim $5,000 balance screen',
     keys: [
-      K(R.bank, ['goldman', 'prop:vault'], 'FS', 10, 8, 48, {push: 1.05}),
-      K(T('bank', 'lima'), ['goldman', 'prop:passbook'], 'MS', -6, 6, 44, {move: 'dolly', lead: 0.3, dur: 1.1, push: 1.08}),
-      K(T('bank', 'dolar'), 'arms:goldman', 'MCU', -8, 4, 40, {move: 'arc', lead: 0.15, dur: 0.6, push: 1.06}),
-    ],
-  },
-  {
-    name: 'panic',
-    why: 'slow pull-back away from Fred as the three investors walk out of the boardroom',
+      K(R.bank, ['goldman', 'prop:vault'], 'MS', 10, 8, 48, {push: 1.05}),
+      K(T('bank', 'lima'), ['goldman', 'prop:passbook'], 'MS', -6, 6, 44, {move: 'dolly', lead: 0.3, dur: 1.1, push: 1.02}),
+      K(T('bank', 'dolar'), 'arms:goldman', 'CU', -8, 4, 42, {move: 'arc', lead: 0.15, dur: 0.6, push: 1.04}),
+    ]},
+  {name: 'panic', why: 'slow dramatic pull-back as the investors walk out of the board room',
     keys: [
-      K(R.panic, 'goldman', 'MS', 8, 4, 44, {push: 1.06}),
-      K(T('panic', 'menolak'), ['goldman', 'prop:door'], 'FS', 0, 6, 52, {move: 'dolly', lead: 0.35, dur: 1.6, fov1: 60, push: 0.96}),
-    ],
-  },
-  {
-    name: 'vegas',
-    why: 'side-tracking pan right following Fred along the neon Strip',
+      K(R.panic, 'goldman', 'MS', 8, 4, 46, {push: 1.06}),
+      K(T('panic', 'menolak'), ['goldman', 'prop:door'], 'FS', 0, 6, 54, {move: 'dolly', lead: 0.35, dur: 1.6, fov1: 62, push: 0.97}),
+    ]},
+  {name: 'vegas', why: 'heroic low-angle tracking shot, camera retreating in front of Fred on the Strip',
     keys: [
-      K(R.vegas, 'goldman', 'MS', 20, 4, 44, {push: 1.05}),
-      K(T('vegas', 'Las'), 'prop:neonMain', 'MS', -12, 6, 48, {move: 'dolly', lead: 0.2, dur: 0.8, push: 1.0}),
-    ],
-  },
-  {
-    name: 'table',
-    why: 'high-angle crane down onto the blackjack table under the pendant lamp',
+      K(R.vegas, 'goldman', 'MS', 0, -2, 46, {push: 1.04}),
+      K(T('vegas', 'Las'), ['goldman', 'prop:neonMain'], 'FS', 0, 8, 54, {move: 'dolly', lead: 0.3, dur: 1.4, push: 0.99}),
+    ]},
+  {name: 'table', why: 'high-angle crane-down, tilting slowly onto the blackjack table',
     keys: [
-      K(R.table, ['goldman', 'prop:table'], 'FS', 6, 40, 48, {crane: -24, push: 1.05}),
-      K(T('table', 'mempertaruhkan'), ['goldman', 'banker'], 'MS', 12, 10, 46, {move: 'dolly', lead: 0.3, dur: 1.0, push: 1.05}),
-    ],
-  },
-  {
-    name: 'bet',
-    why: 'close orbit on the green felt as the A + 10 open and the chip stack grows through the night',
+      K(R.table, ['goldman', 'prop:table'], 'FS', 6, 42, 50, {crane: -26, push: 1.04}),
+      K(T('table', 'mempertaruhkan'), 'prop:table', 'MS', 0, 20, 44, {push: 1.0}),
+    ]},
+  {name: 'bet', why: 'dynamic close orbit to the right as the cards open and the chips grow',
     keys: [
-      K(R.bet, ['goldman', 'prop:cards'], 'MS', -8, 26, 42, {push: 1.05}),
-      K(T('bet', 'menggunung'), 'prop:chips', 'MS', 10, 24, 44, {move: 'arc', lead: 0.3, dur: 1.1, push: 1.0}),
-    ],
-  },
-  {
-    name: 'win',
-    why: 'heroic low-angle slow reveal of Fred with the cash and the glowing $27,000',
+      K(R.bet, 'prop:cards', 'MS', -10, 28, 42, {push: 1.04}),
+      K(T('bet', 'menggunung'), 'prop:chips', 'MS', 12, 24, 42, {move: 'arc', lead: 0.3, dur: 1.1, push: 1.0}),
+    ]},
+  {name: 'win', why: 'low-angle slow tilt-up + zoom-out revealing Fred, the cash and the glowing $27,000',
     keys: [
-      K(R.win, ['goldman', 'prop:cash'], 'MS', 0, -2, 40, {push: 0.99}),
-      K(T('win', 'tujuh'), 'prop:sign27', 'MS', -6, 6, 44, {move: 'dolly', lead: 0.35, dur: 1.4, fov1: 52, push: 1.0}),
-    ],
-  },
-  {
-    name: 'monday',
-    why: 'pan-up following the FedEx plane climbing into the golden morning sky',
+      K(R.win, ['goldman', 'prop:cash'], 'MS', 0, -2, 44, {push: 1.0}),
+      K(T('win', 'tujuh'), ['goldman', 'prop:sign27'], 'MS', -4, 6, 54, {move: 'dolly', lead: 0.35, dur: 1.5, fov1: 62, push: 0.98, smooth: 0}),
+    ]},
+  {name: 'monday', why: 'pan + tilt-up following the FedEx plane climbing into the sunrise',
     keys: [
-      K(R.monday, 'prop:planeMonday', 'FS', -10, 6, 50, {push: 1.05}),
-      K(T('monday', 'mengudara'), ['goldman', 'prop:planeMonday'], 'FS', 4, 6, 50, {move: 'pan', lead: 0.35, dur: 1.6, crane: -6, push: 1.03}),
-    ],
-  },
-  {
-    name: 'invest',
-    why: 'smooth truck left-to-right across the long table as the investors read and nod',
+      K(R.monday, ['goldman', 'prop:planeMonday'], 'FS', -8, 6, 52, {push: 1.04}),
+      K(T('monday', 'mengudara'), 'prop:planeMonday', 'FS', 6, 4, 52, {move: 'pan', lead: 0.35, dur: 1.6, crane: -8, push: 1.02}),
+    ]},
+  {name: 'invest', why: 'smooth truck right past the row of nodding investors',
     keys: [
-      K(R.invest, ['banker', 'preacher', 'shopper2', 'goldman'], 'MS', -10, 5, 46, {push: 1.05}),
-      K(T('invest', 'menyerah'), ['goldman', 'shopper2'], 'MS', 12, 5, 46, {move: 'dolly', lead: 0.35, dur: 1.6, push: 1.05}),
-    ],
-  },
-  {
-    name: 'boom',
-    why: 'energetic zoom-out from the $11,000,000 cheque + coin rain, revealing the growing fleet behind',
+      K(R.invest, ['banker', 'preacher', 'shopper2', 'goldman'], 'MS', -12, 5, 48, {push: 1.04}),
+      K(T('invest', 'menyerah'), ['shopper2', 'goldman'], 'MS', 12, 5, 48, {move: 'dolly', lead: 0.35, dur: 1.6, push: 1.02}),
+    ]},
+  {name: 'boom', why: 'push-in with a micro-shake as the $11,000,000 cheque lands and coins rain',
     keys: [
-      K(R.boom, 'prop:check', 'MS', 0, 14, 42, {push: 1.0}),
-      K(T('boom', 'sebelas'), ['goldman', 'prop:check'], 'FS', 0, 7, 54, {move: 'dolly', lead: 0.3, dur: 1.4, fov1: 66, push: 0.97}),
-    ],
-  },
-  {
-    name: 'empire',
-    why: 'smooth orbital camera around the floating glowing globe and its flight routes',
+      K(R.boom, 'prop:check', 'MS', 0, 16, 44, {push: 1.0, smooth: 0}),
+      K(T('boom', 'sebelas'), ['goldman', 'prop:check'], 'FS', 0, 8, 56, {move: 'dolly', lead: 0.28, dur: 1.3, fov1: 66, push: 0.98}),
+    ]},
+  {name: 'empire', why: 'slow orbital pan around the glowing globe and its gold route arcs',
     keys: [
-      K(R.empire, ['goldman', 'prop:globe'], 'FS', -20, 10, 50, {push: 1.04}),
-      K(T('empire', 'miliaran'), ['goldman', 'prop:globe'], 'FS', 22, 8, 50, {move: 'arc', lead: 0.5, dur: 2.0, push: 1.04}),
-    ],
-  },
-  {
-    name: 'end',
-    why: 'slow cinematic pull-back from Fred\'s silhouette as the plane climbs, then hold',
+      K(R.empire, ['goldman', 'prop:globe'], 'FS', -20, 10, 52, {push: 1.03}),
+      K(T('empire', 'miliaran'), 'prop:globe', 'FS', 24, 8, 52, {move: 'arc', lead: 0.5, dur: 2.0, push: 1.03}),
+    ]},
+  {name: 'end', why: 'dramatic low-angle slow pull-back from Fred watching the plane at golden hour, then hold',
     keys: [
-      K(R.end, ['goldman', 'prop:planeEnd'], 'FS', 0, 6, 54, {push: 1.03}),
-      K(T('end', 'segalanya'), 'goldman', 'FS', 0, 8, 50, {move: 'dolly', lead: 0.35, dur: 1.7, fov1: 74, push: 0.98}),
-    ],
-  },
+      K(R.end, ['goldman', 'prop:planeEnd'], 'FS', 0, -2, 54, {push: 1.02}),
+      K(T('end', 'segalanya'), 'goldman', 'FS', 0, 6, 50, {move: 'dolly', lead: 0.35, dur: 1.7, fov1: 76, push: 0.97}),
+    ]},
 ];
 
 export const KICKS: Kick[] = [
   {t: R.hook, a: 0.7, z: 0.03},
-  {t: R.panic, a: 0.8, z: 0.035},
+  {t: R.panic, a: 0.85, z: 0.04},
   {t: R.win, a: 0.9, z: 0.04},
-  {t: R.boom, a: 0.8, z: 0.035},
+  {t: T('boom', 'sebelas'), a: 0.85, z: 0.045},
   {t: R.end, a: 0.7, z: 0.03},
 ];
 export const WHIPS: Whip[] = [];
-export const FLASHES: Flash[] = [{t: R.win, a: 0.22}];
+export const FLASHES: Flash[] = [{t: R.win, a: 0.2}];

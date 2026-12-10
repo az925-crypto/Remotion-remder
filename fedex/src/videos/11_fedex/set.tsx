@@ -1,9 +1,9 @@
-// Set for 11_fedex — picks the 3D diorama for the current beat (st.loc) and renders the shared scene props.
+// Set for 11_fedex — picks the living 3D environment for the current beat (st.loc + shot) and renders it.
 import React from 'react';
 import * as THREE from 'three';
 import {shotAt} from '../../engine/core/clock';
 import type {Tod} from '../../engine/look/look';
-import {useFedexMats, HookSet, OfficeSet, AirfieldSet, InvoiceSet, BankSet, BoardroomSet, VegasSet, CasinoSet, CasinoExitSet, RunwayMorningSet, CargoHubSet, WorldMapSet, RunwaySunsetSet, type FedexMats} from './props';
+import {useFedexMats, AirportSet, OfficeSet, BankSet, VegasSet, CasinoSet, MeetingSet, HQSet, type FedexMats} from './props';
 import type {Stage} from './stage';
 
 export const AUDIO: {voice: string | null; bed: string | null} = {voice: 'fedex/master.mp3', bed: null};
@@ -11,21 +11,19 @@ export const useSetData = () => useFedexMats();
 
 type P = {d: FedexMats; f: number; st: Stage; cam: THREE.Vector3; vel: (THREE.Vector3 | null)[]; tod: Tod};
 
-const Env: React.FC<{d: FedexMats; f: number; st: Stage; tod: Tod; shot: string}> = ({d, f, st, tod, shot}) => {
+const Env: React.FC<{d: FedexMats; f: number; st: Stage; tod: Tod; shot: string}> = ({d, f, st, shot}) => {
+  if (shot === 'hook') return <><AirportSet m={d} f={f} mode="night" /><CasinoSet m={d} f={f} shot="hook" /></>;
   switch (st.loc) {
-    case 'hook': return <HookSet m={d} f={f} tod={tod} />;
+    case 'airport':
+      if (shot === 'fleet') return <AirportSet m={d} f={f} mode="morning" />;
+      if (shot === 'monday') return <AirportSet m={d} f={f} mode="sunrise" />;
+      return <AirportSet m={d} f={f} mode="golden" />;                       // end
     case 'office': return <OfficeSet m={d} f={f} shot={shot} />;
-    case 'airfield': return <AirfieldSet m={d} f={f} tod={tod} />;
-    case 'invoice': return <InvoiceSet m={d} f={f} />;
     case 'bank': return <BankSet m={d} f={f} />;
-    case 'boardroom': return <BoardroomSet m={d} f={f} shot={shot} />;
-    case 'vegas': return <VegasSet m={d} f={f} tod={tod} />;
+    case 'vegas': return <VegasSet m={d} f={f} />;
     case 'casino': return <CasinoSet m={d} f={f} shot={shot} />;
-    case 'casinoExit': return <CasinoExitSet m={d} f={f} />;
-    case 'runwayMorning': return <RunwayMorningSet m={d} f={f} tod={tod} />;
-    case 'cargoHub': return <CargoHubSet m={d} f={f} tod={tod} />;
-    case 'worldMap': return <WorldMapSet m={d} f={f} />;
-    case 'runwaySunset': return <RunwaySunsetSet m={d} f={f} tod={tod} />;
+    case 'meeting': return <MeetingSet m={d} f={f} shot={shot} />;
+    case 'hq': return <HQSet m={d} f={f} mode={shot === 'boom' ? 'boom' : 'empire'} />;
     default: return <OfficeSet m={d} f={f} shot={shot} />;
   }
 };
