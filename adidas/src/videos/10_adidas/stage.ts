@@ -49,6 +49,7 @@ export function stage(f: number): Stage {
         {who: 'shopper2', p: [1.1, 0, 6.2], act: 'point', expr: 'angry', dir: -1, gaze: [-1.1, 1.1, 6.2]},
       );
       shoes.push({p: [-1.5, 0, 6.0], ry: -1.05, sc: 1.0, brand: 'adidas', t: lf / 30}, {p: [1.5, 0, 6.0], ry: 1.05, sc: 1.0, brand: 'puma', t: lf / 30});
+      P.push(bgp('man', -2.6, 4.6, 1, 0.014), bgp('woman', 2.6, 5.35, -1, 0.014), bgp('shopper', -2.8, 3.6, 1, 0.012), bgp('banker', 2.8, 2.8, -1, 0.012));
       break;
     }
     case 'origin': {
@@ -119,6 +120,7 @@ export function stage(f: number): Stage {
         {who: 'shopper2', p: [2.6, 0, 6.3], ...seq(lf, [[0, 'present', 'proud'], [W('brands', 'Puma'), 'proud', 'grin']]), gaze: 'cam'},
       );
       shoes.push({p: [-2.6, 0, 6.8], ry: -1.05, sc: 0.7, brand: 'adidas', t: lf / 30}, {p: [2.6, 0, 6.8], ry: 1.05, sc: 0.7, brand: 'puma', t: lf / 30});
+      P.push(bgp('mechanic', -5.6, 5.2, 1, 0.015), bgp('woman', 5.6, 5.4, -1, 0.015));
       break;
     }
     case 'town': {
@@ -138,6 +140,7 @@ export function stage(f: number): Stage {
         {who: 'baker', p: [-4.6, 0, 5.0], act: 'idle', expr: 'smug', gaze: [4.6, 1.2, 5.0]},
         {who: 'grandma', p: [4.6, 0, 5.0], act: 'idle', expr: 'smug', gaze: [-4.6, 1.2, 5.0]},
       );
+      P.push(bgp('shopper', -6.8, 5.8, 1, 0.016), bgp('man', 6.8, 5.9, -1, 0.016));
       break;
     }
     case 'nick': {
@@ -154,7 +157,7 @@ export function stage(f: number): Stage {
         {who: 'goldman', p: [0.8, 0, 6.1], act: 'idle', expr: 'neutral', dir: 1, look: 0.7},
       );
       shoes.push({p: [-0.8, 0, 6.6], ry: -1.0, sc: 0.5, brand: 'adidas'}, {p: [0.8, 0, 6.6], ry: 1.0, sc: 0.5, brand: 'puma'});
-      P.push(bgp('woman', -6, 6.6, 1), bgp('mechanic', 6, 6.6, -1));
+      P.push(bgp('woman', -6, 6.6, 1), bgp('mechanic', 6, 6.6, -1), bgp('banker', -4.5, 5.6, 1, 0.016), bgp('shopper', 4.5, 5.6, -1, 0.016));
       break;
     }
     case 'world': {
@@ -179,7 +182,7 @@ export function stage(f: number): Stage {
         {who: 'goldman', p: [-2.0, 0, 6.0], act: 'cheer', expr: 'grin', gaze: 'cam'},
         {who: 'shopper2', p: [2.0, 0, 6.0], act: 'cheer', expr: 'grin', gaze: 'cam'},
       );
-      P.push(bgp('woman', -6, 6.6, 1), bgp('mechanic', 6, 6.6, -1));
+      P.push(bgp('woman', -6, 6.6, 1), bgp('mechanic', 6, 6.6, -1), bgp('banker', -4.5, 5.6, 1, 0.016), bgp('shopper', 4.5, 5.6, -1, 0.016));
       break;
     }
     case 'end': {

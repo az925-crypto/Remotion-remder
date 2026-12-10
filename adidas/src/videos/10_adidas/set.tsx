@@ -4,7 +4,7 @@ import * as THREE from 'three';
 import type {Tod} from '../../engine/look/look';
 import {Town, StreetClock} from '../../engine/kits/downtown/town';
 import {Car} from '../../engine/kits/downtown/street';
-import {useAdiMats, WorkshopSet, StadiumDaySet, OfficeSet, RiverValleySet, DivideSet, StadiumNightSet, CemeterySet, ModernCitySet, AerialCitySet, Shoe, Grave, Medal, Contract, MoneyCase, type AdiMats} from './props';
+import {useAdiMats, WorkshopSet, StadiumDaySet, OfficeSet, RiverValleySet, DivideSet, StadiumNightSet, CemeterySet, ModernCitySet, AerialCitySet, DowntownDressing, Shoe, Grave, Medal, Contract, MoneyCase, type AdiMats} from './props';
 import type {Stage} from './stage';
 
 export const AUDIO: {voice: string | null; bed: string | null} = {voice: 'adidas/master.mp3', bed: null};
@@ -25,7 +25,7 @@ const Env: React.FC<{d: AdiMats; st: Stage; tod: Tod}> = ({d, st, tod}) => {
     case 'cemetery': return <CemeterySet m={d} />;
     case 'modern': return <ModernCitySet m={d} />;
     case 'downtown':
-    default: return <><Town tod={tod} /><StreetClock hours={st.clock} /></>;
+    default: return <><Town tod={tod} /><StreetClock hours={st.clock} /><DowntownDressing m={d} /></>;
   }
 };
 
