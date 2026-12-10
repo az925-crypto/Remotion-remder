@@ -23,7 +23,8 @@ export const PROPS: Props = {
   table: [[CASINO.cx, 0.9, 4.4], [1.6, 0.5, 1.1]],
   cards: [[CASINO.cx, 0.94, 4.1], [0.5, 0.15, 0.35]],
   chips: [[CASINO.cx + 1.7, 0.94, 4.6], [0.4, 0.3, 0.3]],
-  cash: [[CASINO_EXIT.cx, 1.35, 4.9], [0.4, 0.4, 0.3]],
+  cash: [[CASINO_EXIT.cx + 0.55, 1.12, 5.75], [0.4, 0.4, 0.3]],
+  sign27: [[CASINO_EXIT.cx + 1.9, 1.7, 3.4], [1.0, 0.6, 0.2]],
   door: [[BOARDROOM.cx + 5.6, 1.1, 3.2], [0.7, 1.2, 0.3]],
 };
 
@@ -110,10 +111,10 @@ export const TAKES: Take[] = [
   },
   {
     name: 'win',
-    why: 'hero on Fred holding the cash, then in on the glowing $27,000',
+    why: 'hero on Fred + the cash, then in on the glowing $27,000 sign',
     keys: [
-      K(R.win, ['goldman', 'prop:cash'], 'MS', 8, 6, 44, {push: 1.05}),
-      K(T('win', 'tujuh'), 'prop:cash', 'MCU', 0, 18, 40, {move: 'dolly', lead: 0.2, dur: 0.7, push: 1.07}),
+      K(R.win, ['goldman', 'prop:cash'], 'MS', 10, 6, 46, {push: 1.05}),
+      K(T('win', 'tujuh'), 'prop:sign27', 'MCU', -6, 6, 40, {move: 'pan', lead: 0.2, dur: 0.7, push: 1.06}),
     ],
   },
   {

@@ -25,7 +25,7 @@ export const INTERIOR = {
 export const MOOD = (f: number) => {
   const t = f / 30;
   const cl = (x: number) => Math.min(1, Math.max(0, x));
-  const nightHook = 0.85 * (1 - cl((t - (R.dream - 0.6)) / 1.0));                    // hook night fades to day at dream
+  const nightHook = 0.72 * (1 - cl((t - (R.dream - 0.6)) / 1.0));                    // hook night fades to day at dream
   const cold = 0.4 * cl((t - (R.panic - 0.3)) / 0.6) * (1 - cl((t - (R.vegas - 0.6)) / 1.4));  // cold gloom during the panic
   const nightVegas = 0.72 * cl((t - (R.vegas - 0.6)) / 0.6) * (1 - cl((t - (R.monday - 0.6)) / 1.2));  // neon night in Vegas/casino
   return Math.max(nightHook, cold, nightVegas);

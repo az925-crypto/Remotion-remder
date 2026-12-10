@@ -114,7 +114,7 @@ export const CASINO = {
 export const CASINO_EXIT = {
   cx: LOC_CX.casinoExit, backZ: -0.7, w: 13, frontZ: 14,
   fred: [0, 0, 5.6] as V3,
-  cash: [0, 1.35, 4.9] as V3,
+  cash: [0.55, 1.12, 5.75] as V3,
   sign27: [1.9, 1.7, 3.4] as V3,
   door: [-3.2, 0, 3.4] as V3,
 };

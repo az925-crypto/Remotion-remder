@@ -71,7 +71,7 @@ jobs:
           npx remotion bundle src/index.ts --out-dir=out/bundle
           # One representative frame per beat (total 3105 frames @30fps)
           FRAMES=(
-            "01_hook:150"
+            "01_hook:330"
             "02_dream:450"
             "03_fleet:620"
             "04_burn:800"
@@ -109,6 +109,6 @@ jobs:
           COMP: ${{ github.event.inputs.composition || 'Preview' }}
         run: |
           TAG="fedex-preview-${LOOK}-${COMP}-run-${GITHUB_RUN_NUMBER}"
-          gh release create "$TAG" fedex/out/stills/contact_sheet.jpg \
+          gh release create "$TAG" fedex/out/stills/*.png fedex/out/stills/contact_sheet.jpg \
             --title "FedEx preview stills (${LOOK} / ${COMP}, run #${GITHUB_RUN_NUMBER})" \
-            --notes "16-beat contact sheet for the Fred Smith / Las Vegas blackjack story, 4x4."
+            --notes "16 individual beat stills + a 4x4 contact sheet for the Fred Smith / Las Vegas blackjack story."

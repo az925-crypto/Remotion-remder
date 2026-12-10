@@ -20,6 +20,7 @@ const cyl = new THREE.CylinderGeometry(1, 1, 1, 20);
 const sph = new THREE.SphereGeometry(1, 20, 14);
 const plane = new THREE.PlaneGeometry(1, 1);
 const circ = new THREE.CircleGeometry(1, 28);
+const cone = new THREE.ConeGeometry(1, 1, 16);
 
 const tubeBetween = (a: V3, b: V3, r: number, mat: THREE.Material, key?: React.Key) => {
   const va = new THREE.Vector3(...a), vb = new THREE.Vector3(...b), d = vb.clone().sub(va), len = d.length();
@@ -88,10 +89,23 @@ const usaMapTex = () => {
   return tex(c);
 };
 const worldTex = () => {
-  const c = cv(1024, 512), g = c.getContext('2d')!; g.fillStyle = '#173a5e'; g.fillRect(0, 0, 1024, 512);
-  g.fillStyle = '#3f8f5a';
-  const blob = (cx: number, cy: number, r: number) => { g.beginPath(); for (let i = 0; i <= 24; i++) { const a = i / 24 * Math.PI * 2, rr = r * (0.7 + 0.3 * Math.sin(i * 1.7 + cx)); g.lineTo(cx + Math.cos(a) * rr, cy + Math.sin(a) * rr * 0.7); } g.closePath(); g.fill(); };
-  blob(180, 170, 90); blob(300, 300, 70); blob(520, 160, 120); blob(560, 320, 90); blob(760, 200, 110); blob(830, 350, 70); blob(880, 300, 60);
+  const c = cv(1024, 512), g = c.getContext('2d')!;
+  const og = g.createLinearGradient(0, 0, 0, 512); og.addColorStop(0, '#12304e'); og.addColorStop(0.5, '#1a4a74'); og.addColorStop(1, '#12304e');
+  g.fillStyle = og; g.fillRect(0, 0, 1024, 512);
+  const land = (cx: number, cy: number, rx: number, ry: number, seed: number) => {
+    g.beginPath();
+    for (let i = 0; i <= 60; i++) { const a = (i / 60) * Math.PI * 2; const w = 1 + 0.22 * Math.sin(i * 1.7 + seed) + 0.12 * Math.sin(i * 3.3 + seed * 2); g.lineTo(cx + Math.cos(a) * rx * w, cy + Math.sin(a) * ry * w); }
+    g.closePath(); g.fillStyle = '#3f8f5a'; g.fill(); g.strokeStyle = '#2f6f46'; g.lineWidth = 3; g.stroke();
+  };
+  land(175, 150, 75, 62, 1.1);   // North America
+  land(215, 300, 42, 72, 2.3);   // South America
+  land(305, 120, 28, 20, 0.7);   // Greenland
+  land(505, 150, 42, 34, 1.9);   // Europe
+  land(535, 300, 58, 78, 3.1);   // Africa
+  land(760, 165, 120, 74, 2.7);  // Asia
+  land(840, 335, 46, 30, 1.3);   // Australia
+  land(892, 178, 26, 16, 0.9);   // Japan
+  g.fillStyle = 'rgba(240,248,255,.75)'; g.fillRect(0, 0, 1024, 22); g.fillRect(0, 490, 1024, 22);
   return tex(c);
 };
 const neonTex = (t: string, col: string, bg = '#0a0620') => {
@@ -246,7 +260,8 @@ export const HookSet: React.FC<{m: FedexMats; f: number; tod?: Tod}> = ({m, tod 
       <mesh geometry={circ} material={m.blob} rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.02, 0]} scale={[1.9, 1.3, 1]} />
       <M m={m.felt} p={[0, 0.75, 0]} s={[2.2, 0.16, 1.6]} />
       <M m={m.purpleD} p={[0, 0.36, 0]} s={[2.0, 0.72, 1.4]} />
-      <mesh geometry={plane} material={m.neonCasino} position={[0, 2.4, -1.4]} scale={[2.4, 0.8, 1]} />
+      <mesh geometry={plane} material={m.neonCasino} position={[0, 2.7, -1.4]} scale={[3.0, 1.0, 1]} />
+      <mesh geometry={plane} material={m.lampGlow} rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.84, 0]} scale={[2.6, 1.9, 1]} />
       <CashCase m={m} p={[HOOK.case5k[0] - HOOK.table[0], 0.92, HOOK.case5k[2] - HOOK.table[2]]} />
       {[-0.7, -0.2, 0.5].map((x, i) => <ChipStack key={i} m={m} p={[x, 0.84, 0.4]} n={4 + i} />)}
     </group>
@@ -381,6 +396,13 @@ export const VegasSet: React.FC<{m: FedexMats; f: number; tod?: Tod}> = ({m, tod
   <group position={[VEGAS.cx, 0, 0]}>
     <Ground m={m} w={60} d={50} z={8} mat={m.asphalt} />
     <SkyDome m={m} tod={tod} night />
+    {/* hotel towers with lit windows behind the strip */}
+    {[[-16, 11, 3.2], [-8, 15, 3.6], [2, 10, 3.0], [11, 14, 3.4], [20, 9, 3.0], [27, 12, 3.2]].map(([x, h, w], i) => (
+      <group key={i} position={[x, 0, -3.6]}>
+        <M m={m.night} p={[0, h / 2, 0]} s={[w, h, 2.4]} />
+        {Array.from({length: Math.max(2, Math.floor(h / 1.4))}, (_, r) => <mesh key={r} geometry={plane} material={m.lampGlow} position={[0, 0.9 + r * 1.4, 1.21]} scale={[w * 0.62, 0.5, 1]} />)}
+      </group>
+    ))}
     {/* strip building wall BEHIND the subject (small z) with neon signs on its front face */}
     <M m={m.night} p={[0, 4.0, -1.6]} s={[40, 8, 2]} />
     <mesh geometry={plane} material={m.neonVegas} position={VEGAS.signMain} scale={[6.0, 2.0, 1]} />
@@ -405,7 +427,7 @@ export const CasinoSet: React.FC<{m: FedexMats; f: number; shot?: string}> = ({m
       <mesh geometry={circ} material={m.blob} rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.02, 0]} scale={[1.9, 1.0, 1]} />
       <mesh geometry={cyl} material={m.felt} position={[0, 0.86, 0]} scale={[1.5, 0.14, 1.0]} />
       <M m={m.purpleD} p={[0, 0.42, 0]} s={[2.9, 0.84, 1.9]} />
-      <mesh geometry={plane} material={m.sign([{t: 'BLACKJACK', col: FX.gold, k: 1}, {t: 'PAYS 3 : 2', col: FX.cream, k: 0.7}], {bg: FX.felt, bd: FX.felt, w: 512, h: 200})} position={[0, 0.94, 0.35]} rotation={[-Math.PI / 2, 0, 0]} scale={[1.6, 0.7, 1]} />
+      <mesh geometry={plane} material={m.sign([{t: 'BLACKJACK', col: FX.gold, k: 1}, {t: 'PAYS 3 : 2', col: FX.cream, k: 0.7}], {bg: FX.felt, bd: FX.felt, w: 512, h: 200})} position={[0, 0.94, 0.55]} rotation={[-Math.PI / 2, 0, 0]} scale={[0.9, 0.42, 1]} />
       {/* cards (always) + chip stacks that grow through the night on the [bet] beat */}
       <CardFan m={m} p={[CASINO.cards[0] - CASINO.table[0], CASINO.cards[1], CASINO.cards[2] - CASINO.table[2]]} />
       {shot === 'bet'
@@ -424,9 +446,9 @@ export const CasinoSet: React.FC<{m: FedexMats; f: number; shot?: string}> = ({m
         : <ChipStack m={m} p={[CASINO.chips[0] - CASINO.table[0], 0.93, CASINO.chips[2] - CASINO.table[2]]} n={6} />}
     </group>
     {/* low hanging lamp over the table */}
-    <M m={m.dark} p={[CASINO.lamp[0], CASINO.lamp[1], CASINO.lamp[2]]} s={[0.06, 1.2, 0.06]} />
-    <M m={m.gold} p={[CASINO.lamp[0], CASINO.lamp[1] - 0.72, CASINO.lamp[2]]} s={[0.7, 0.4, 0.7]} r={[Math.PI, 0, 0]} />
-    <Bulb m={m} p={[CASINO.lamp[0], CASINO.lamp[1] - 0.95, CASINO.lamp[2]]} s={0.13} />
+    <M m={m.dark} p={[CASINO.lamp[0], CASINO.lamp[1], CASINO.lamp[2]]} s={[0.05, 1.2, 0.05]} />
+    <mesh geometry={cone} material={m.gold} position={[CASINO.lamp[0], CASINO.lamp[1] - 0.7, CASINO.lamp[2]]} scale={[0.5, 0.52, 0.5]} />
+    <Bulb m={m} p={[CASINO.lamp[0], CASINO.lamp[1] - 0.98, CASINO.lamp[2]]} s={0.12} />
     <mesh geometry={plane} material={m.lampGlow} rotation={[-Math.PI / 2, 0, 0]} position={[CASINO.table[0], 0.93, CASINO.table[2]]} scale={[2.6, 1.8, 1]} />
   </group>
 );
