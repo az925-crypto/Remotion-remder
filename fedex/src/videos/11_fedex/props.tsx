@@ -6,6 +6,8 @@ import * as THREE from 'three';
 import {LOOK_RAMP as ramp, lookToon, type Tod} from '../../engine/look/look';
 import {drawWood, drawAsphalt, drawSidewalk, drawBrick} from '../../engine/look/draw';
 import type {V3} from '../../engine/core/clock';
+import {cl} from '../../engine/core/clock';
+import {charPts} from '../../engine/camera/camera';
 import {SHOT_REAL as R} from './timeline';
 import {LightRig, Glow, NeonPanel} from './lighting';
 import {FX, TOP, ROOM, AIRPORT, OFFICE, BANK, VEGAS, CASINO, MEETING, HQ} from './layout';
@@ -16,8 +18,7 @@ const cv = (w: number, h: number) => { const c = document.createElement('canvas'
 const tex = (c: HTMLCanvasElement, rep = false) => { const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; if (rep) t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; };
 
 // ---------- geometry ----------
-const box = new THREE.BoxGeometry(1, 1, 1);
-const cyl = new THREE.CylinderGeometry(1, 1, 1, 24);
+const box = new THREE.BoxGeometry(1, 1, 1);const cyl = new THREE.CylinderGeometry(1, 1, 1, 24);
 const cyl6 = new THREE.CylinderGeometry(1, 1, 1, 6);
 const sph = new THREE.SphereGeometry(1, 22, 16);
 const plane = new THREE.PlaneGeometry(1, 1);
@@ -111,21 +112,28 @@ const cashChartTex = () => {
   return tex(c);
 };
 const worldTex = () => {
-  const c = cv(1024, 512), g = c.getContext('2d')!;
-  const og = g.createLinearGradient(0, 0, 0, 512); og.addColorStop(0, '#12304e'); og.addColorStop(0.5, '#1a4a74'); og.addColorStop(1, '#12304e');
-  g.fillStyle = og; g.fillRect(0, 0, 1024, 512);
-  const land = (cx: number, cy: number, rx: number, ry: number, seed: number) => {
+  const W = 1024, H = 512, c = cv(W, H), g = c.getContext('2d')!;
+  const og = g.createLinearGradient(0, 0, 0, H); og.addColorStop(0, '#1b4a74'); og.addColorStop(0.5, '#2a6a9a'); og.addColorStop(1, '#1b4a74');
+  g.fillStyle = og; g.fillRect(0, 0, W, H);
+  // equirectangular projection: x = (lon+180)/360, y = (90-lat)/180
+  const P = (lon: number, lat: number): [number, number] => [(lon + 180) / 360 * W, (90 - lat) / 180 * H];
+  const land = (pts: [number, number][], col: string) => {
     g.beginPath();
-    for (let i = 0; i <= 60; i++) { const a = (i / 60) * Math.PI * 2; const w = 1 + 0.22 * Math.sin(i * 1.7 + seed) + 0.12 * Math.sin(i * 3.3 + seed * 2); g.lineTo(cx + Math.cos(a) * rx * w, cy + Math.sin(a) * ry * w); }
-    g.closePath(); g.fillStyle = '#3f8f5a'; g.fill(); g.strokeStyle = '#2f6f46'; g.lineWidth = 3; g.stroke();
+    pts.forEach(([lon, lat], i) => { const [x, y] = P(lon, lat); if (i) g.lineTo(x, y); else g.moveTo(x, y); });
+    g.closePath(); g.fillStyle = col; g.fill(); g.strokeStyle = '#2c6f45'; g.lineWidth = 2; g.stroke();
   };
-  land(175, 150, 75, 62, 1.1); land(215, 300, 42, 72, 2.3); land(305, 120, 28, 20, 0.7);
-  land(505, 150, 42, 34, 1.9); land(535, 300, 58, 78, 3.1); land(760, 165, 120, 74, 2.7);
-  land(840, 335, 46, 30, 1.3); land(892, 178, 26, 16, 0.9);
-  g.strokeStyle = 'rgba(200,225,255,0.18)'; g.lineWidth = 1.5;
-  for (let i = 1; i < 8; i++) { g.beginPath(); g.moveTo(0, i * 64); g.lineTo(1024, i * 64); g.stroke(); }
-  for (let i = 1; i < 16; i++) { g.beginPath(); g.moveTo(i * 64, 0); g.lineTo(i * 64, 512); g.stroke(); }
-  g.fillStyle = 'rgba(240,248,255,.75)'; g.fillRect(0, 0, 1024, 20); g.fillRect(0, 492, 1024, 20);
+  const GREEN = '#3f9a5e';
+  land([[-168, 65], [-140, 70], [-118, 70], [-95, 73], [-75, 70], [-60, 55], [-55, 47], [-66, 44], [-71, 42], [-76, 35], [-81, 25], [-97, 26], [-105, 20], [-115, 30], [-125, 40], [-125, 49], [-136, 58], [-152, 60]], GREEN);   // N America
+  land([[-55, 82], [-20, 82], [-18, 72], [-30, 66], [-45, 60], [-58, 68]], '#e6f0f6');                                                                                                                    // Greenland
+  land([[-80, 10], [-60, 11], [-50, 1], [-35, -5], [-38, -22], [-48, -30], [-58, -38], [-66, -46], [-71, -53], [-76, -50], [-72, -35], [-70, -20], [-80, -5]], GREEN);                                    // S America
+  land([[-17, 15], [-6, 36], [10, 37], [32, 32], [43, 12], [51, 12], [42, -2], [40, -16], [35, -25], [25, -34], [18, -34], [12, -18], [8, 4], [-8, 5]], GREEN);                                              // Africa
+  land([[-10, 36], [0, 44], [12, 45], [30, 45], [42, 42], [52, 46], [62, 56], [92, 62], [122, 56], [140, 50], [152, 60], [172, 66], [180, 64], [180, 44], [140, 34], [122, 22], [108, 10], [100, 6], [95, 16], [80, 8], [70, 22], [58, 26], [48, 30], [40, 36], [28, 36], [18, 38], [8, 38], [0, 36]], GREEN);  // Europe + Asia
+  land([[113, -22], [131, -12], [145, -10], [153, -25], [150, -38], [140, -38], [128, -32], [115, -34]], GREEN);                                                                                              // Australia
+  land([[-180, -68], [-120, -72], [-60, -70], [0, -70], [60, -68], [120, -70], [180, -68], [180, -90], [-180, -90]], '#e6f0f6');                                                                              // Antarctica
+  g.strokeStyle = 'rgba(220,240,255,0.12)'; g.lineWidth = 1.5;
+  for (let i = 1; i < 8; i++) { const y = i * H / 8; g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); }
+  for (let i = 1; i < 16; i++) { const x = i * W / 16; g.beginPath(); g.moveTo(x, 0); g.lineTo(x, H); g.stroke(); }
+  g.fillStyle = 'rgba(240,248,255,.8)'; g.fillRect(0, 0, W, 9); g.fillRect(0, H - 9, W, 9);
   return tex(c);
 };
 const neonTex = (t: string, col: string, bg = '#0a0620') => {
@@ -192,6 +200,7 @@ function useFedexMats() {
       glass: new THREE.MeshBasicMaterial({color: '#bcd6ea', transparent: true, opacity: 0.26, depthWrite: false, side: THREE.DoubleSide}),
       windGlass: new THREE.MeshBasicMaterial({color: '#9fc0e0', transparent: true, opacity: 0.4, depthWrite: false, side: THREE.DoubleSide}),
       darkGlass: new THREE.MeshBasicMaterial({color: '#0c1428', transparent: true, opacity: 0.75, depthWrite: false, side: THREE.DoubleSide}),
+      winGlass: new THREE.MeshBasicMaterial({color: '#122238', transparent: true, opacity: 0.34, depthWrite: false, side: THREE.DoubleSide}),
       dayGlass: new THREE.MeshBasicMaterial({color: '#cfe6f5', transparent: true, opacity: 0.6, depthWrite: false, side: THREE.DoubleSide}),
       bulb: new THREE.MeshBasicMaterial({color: new THREE.Color(1.8, 1.55, 1.0), toneMapped: false}),
       blob: new THREE.MeshBasicMaterial({color: '#000', transparent: true, opacity: 0.26, depthWrite: false}),
@@ -240,6 +249,13 @@ const M = ({g = box, m, p, s, r = [0, 0, 0] as V3, sh = true, rc = true}: {g?: T
   <mesh geometry={g} material={m} position={p} scale={s} rotation={r} castShadow={sh} receiveShadow={rc} />;
 const on = (top: number, h: number) => top + h / 2 + 0.01;
 
+/** hand world positions of a staged character at frame f (same forward kinematics the camera/rig use) */
+const handsOf = (people: any[] | undefined, who: string, f: number): {L: THREE.Vector3; R: THREE.Vector3} | null => {
+  const p = people?.find((q) => q.who === who); if (!p) return null;
+  const q = charPts(p, f, new THREE.Vector3(p.p[0], 1.7, p.p[2] + 6));
+  return {L: q.handL, R: q.handR};
+};
+
 /** full room: floor + back wall + 2 side walls + ceiling + baseboard + wall panel band. Sized big (ROOM) so the 9:16
  *  frustum never reaches an edge (anti void-leak). */
 export const Room: React.FC<{m: FedexMats; w?: number; d?: number; h?: number; floor: THREE.Material; wall: THREE.Material; wainscot?: THREE.Material; trim?: THREE.Material; ceil?: THREE.Material; openBack?: boolean}> =
@@ -275,8 +291,8 @@ export const Cloud: React.FC<{p: V3; s?: number; f?: number; col?: THREE.Materia
 const cloudMat = () => new THREE.MeshToonMaterial({gradientMap: ramp, color: '#ffffff'});
 
 /** proportional FedEx cargo plane: tapered fuselage, swept wings, 2 under-wing turbofans, tail fin + logo, gear, nav lights */
-export const Plane: React.FC<{m: FedexMats; p: V3; ry?: number; s?: number; climb?: number; ground?: boolean; lights?: boolean; cloud?: THREE.Material}> = ({m, p, ry = 0, s = 1, climb = 0, ground = true, lights = true, cloud}) => (
-  <group position={[p[0], p[1] + climb, p[2]]} rotation={[0, ry, 0]} scale={s}>
+export const Plane: React.FC<{m: FedexMats; p: V3; ry?: number; s?: number; climb?: number; pitch?: number; ground?: boolean; lights?: boolean; cloud?: THREE.Material}> = ({m, p, ry = 0, s = 1, climb = 0, pitch = 0, ground = true, lights = true, cloud}) => (
+  <group position={[p[0], p[1] + climb, p[2]]} rotation={[0, ry, pitch]} scale={s}>
     {ground && <mesh geometry={circ} material={m.blob} rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.02, 0]} scale={[2.7, 1.2, 1]} />}
     {/* fuselage (tapered at nose + tail) */}
     <mesh geometry={cyl} material={m.white} rotation={[0, 0, Math.PI / 2]} position={[0, 1.0, 0]} scale={[0.48, 4.2, 0.48]} />
@@ -295,8 +311,8 @@ export const Plane: React.FC<{m: FedexMats; p: V3; ry?: number; s?: number; clim
     {/* tail fin + horizontal stabiliser + logo */}
     <M m={m.purple} p={[-2.5, 1.9, 0]} s={[1.0, 1.7, 0.14]} r={[0, 0, -0.3]} />
     <M m={m.steel} p={[-2.6, 1.0, 0]} s={[0.55, 0.12, 2.6]} />
-    <mesh geometry={plane} material={m.fedex} position={[-2.82, 2.05, 0.1]} rotation={[0, 0, -0.3]} scale={[1.0, 0.4, 1]} />
-    <mesh geometry={plane} material={m.fedex} position={[-2.82, 2.05, -0.1]} rotation={[0, Math.PI, -0.3]} scale={[1.0, 0.4, 1]} />
+    <mesh geometry={plane} material={m.fedex} position={[-2.447, 2.07, 0.08]} rotation={[0, 0, -0.3]} scale={[0.66, 0.25, 1]} />
+    <mesh geometry={plane} material={m.fedex} position={[-2.447, 2.07, -0.08]} rotation={[0, Math.PI, -0.3]} scale={[0.66, 0.25, 1]} />
     <mesh geometry={plane} material={m.fedex} position={[0.4, 1.15, 0.5]} scale={[1.6, 0.5, 1]} />
     <mesh geometry={plane} material={m.fedex} position={[0.4, 1.15, -0.5]} rotation={[0, Math.PI, 0]} scale={[1.6, 0.5, 1]} />
     {/* landing gear */}
@@ -334,11 +350,37 @@ const Plant: React.FC<{m: FedexMats; p: V3; s?: number}> = ({m, p, s = 1}) => (
 // =====================================================================================================
 // AIRPORT — living world (Scene 01 · 03 · 12 · 16)
 // =====================================================================================================
+/** fuel TANKER (cab + barrel) — monday refuel beat */
+const Tanker: React.FC<{m: FedexMats; p: V3; ry?: number}> = ({m, p, ry = 0}) => (
+  <group position={p} rotation={[0, ry, 0]}>
+    <mesh geometry={circ} material={m.blob} rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.02, 0]} scale={[1.9, 0.9, 1]} />
+    <M m={m.steel} p={[-1.35, 0.72, 0]} s={[1.5, 1.44, 1.5]} />
+    <M m={m.windGlass} p={[-0.72, 1.05, 0]} s={[0.3, 0.52, 1.32]} />
+    <mesh geometry={cyl} material={m.white} rotation={[0, 0, Math.PI / 2]} position={[0.95, 1.25, 0]} scale={[0.76, 3.1, 0.76]} />
+    <M m={m.orange} p={[0.95, 0.66, 0]} s={[3.1, 0.16, 1.54]} />
+    <M m={m.dark} p={[2.5, 1.25, 0]} s={[0.3, 0.5, 1.0]} />
+    {[[-1.7, 0.78], [0.2, 0.78], [1.8, 0.78], [-1.7, -0.78], [0.2, -0.78], [1.8, -0.78]].map(([x, z], i) => <M key={i} m={m.dark} p={[x, 0.36, z]} s={[0.42, 0.42, 0.26]} r={[Math.PI / 2, 0, 0]} />)}
+  </group>
+);
+/** fuel hose between two world points */
+const Hose: React.FC<{m: FedexMats; a: V3; b: V3; r?: number}> = ({m, a, b, r = 0.055}) => {
+  const q = useMemo(() => {
+    const va = new THREE.Vector3(...a), vb = new THREE.Vector3(...b), d = vb.clone().sub(va), len = d.length();
+    return {pos: va.clone().add(vb).multiplyScalar(0.5).toArray() as V3, len, quat: new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize())};
+  }, [a, b]);
+  return <mesh geometry={cyl} material={m.dark} position={q.pos} scale={[r, q.len, r]} quaternion={q.quat} />;
+};
+
 export const AirportSet: React.FC<{m: FedexMats; f: number; mode?: 'night' | 'morning' | 'sunrise' | 'golden'}> = ({m, f, mode = 'morning'}) => {
   const cloud = useMemo(cloudMat, []);
   const sky = mode === 'night' ? m.skyNight : mode === 'morning' ? m.skyMorning : mode === 'sunrise' ? m.skySunrise : m.skyGolden;
   const cap = mode === 'night' ? m.skyCapNight : m.skyCap;
-  const heroClimb = mode === 'golden' ? Math.sin(f / 30 * 0.5) * 0.6 + 2.2 : 0;
+  // 12 monday: the hero ship refuels, then rotates tail-down and climbs out. Everything else is unchanged.
+  const tu = mode === 'sunrise' ? cl((f / 30 - R.monday - 1.6) / 3.2) : 0;
+  const te = tu * tu * (3 - 2 * tu);
+  const heroClimb = mode === 'golden' ? Math.sin(f / 30 * 0.5) * 0.6 + 2.2 : mode === 'sunrise' ? te * 6.0 : 0;
+  const heroPitch = mode === 'sunrise' ? te * 0.42 : 0;
+  const gearDown = mode === 'golden' ? false : mode === 'sunrise' ? tu < 0.1 : true;
   return (
   <group position={[AIRPORT.cx, 0, 0]}>
     <mesh geometry={plane} material={m.runway} rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, 6]} scale={[90, 60, 1]} receiveShadow />
@@ -374,7 +416,10 @@ export const AirportSet: React.FC<{m: FedexMats; f: number; mode?: 'night' | 'mo
     {Array.from({length: 12}, (_, i) => <M key={'f' + i} m={m.steelD} p={[-30 + i * 5.4, 0.7, -2.0]} s={[0.08, 1.4, 0.08]} />)}
     {/* fleet: 3 parked FedEx planes (background) + hero plane (midground) */}
     {AIRPORT.planes.map((q, i) => <Plane key={'p' + i} m={m} p={q} ry={-0.35 + i * 0.5} s={0.8} />)}
-    <Plane m={m} p={AIRPORT.planeHero} ry={-0.35} s={AIRPORT.planeHeroS} climb={heroClimb} ground={mode !== 'golden'} />
+    <Plane m={m} p={AIRPORT.planeHero} ry={-0.35} s={AIRPORT.planeHeroS} climb={heroClimb} pitch={heroPitch} ground={gearDown} />
+    {/* monday: fuel tanker beside the parked ship + black hose, until the take-off run starts */}
+    {mode === 'sunrise' && <Tanker m={m} p={AIRPORT.tanker} ry={-0.35} />}
+    {mode === 'sunrise' && tu < 0.12 && <Hose m={m} a={[AIRPORT.tanker[0] - 1.3, 1.08, AIRPORT.tanker[2] - 0.2]} b={[0.1, 0.62 + heroClimb, 4.9]} />}
     {/* fuel truck + tug (foreground) */}
     {mode === 'golden' ? null : <Van m={m} p={AIRPORT.fuelTruck} ry={-1.1} />}
     <group position={AIRPORT.tug}>
@@ -448,9 +493,9 @@ export const OfficeSet: React.FC<{m: FedexMats; f: number; shot?: string}> = ({m
       </group>
       <mesh geometry={cyl} material={m.cream} position={[1.1, on(OFFICE.deskTop, 0.2), 3.4]} scale={[0.11, 0.2, 0.11]} />
       <mesh geometry={cyl} material={m.dark} position={[1.45, on(OFFICE.deskTop, 0.22), 3.7]} scale={[0.1, 0.22, 0.1]} />
-      {[[-0.9, 0.1], [-0.6, 0.2]].map(([x, r], i) => <mesh key={i} geometry={plane} material={m.paper} position={[x, OFFICE.deskTop + 0.012, 3.9 + i * 0.1]} rotation={[-Math.PI / 2, 0, r]} scale={[0.55, 0.4, 1]} />)}
+      {!zero && [[-0.9, 0.1], [-0.6, 0.2]].map(([x, r], i) => <mesh key={i} geometry={plane} material={m.paper} position={[x, OFFICE.deskTop + 0.012, 3.9 + i * 0.1]} rotation={[-Math.PI / 2, 0, r]} scale={[0.55, 0.4, 1]} />)}
       {/* chairs */}
-      <Chair m={m} p={OFFICE.chair} ry={0.1} exec />
+      <Chair m={m} p={zero ? OFFICE.chairZero : OFFICE.chair} ry={0.1} exec />
       <Chair m={m} p={OFFICE.guest} ry={Math.PI + 0.2} />
       {/* trash basket */}
       <mesh geometry={cyl} material={m.dark} position={[-3.4, 0.3, 4.4]} scale={[0.3, 0.6, 0.3]} />
@@ -463,12 +508,10 @@ export const OfficeSet: React.FC<{m: FedexMats; f: number; shot?: string}> = ({m
           <M m={m.red} p={[0.05, 0.0, 0.1]} s={[0.03, 0.4, 0.02]} r={[0, 0, 2.1]} />
         </group>
       </>}
-      {zero && <>
-        <group position={[OFFICE.desk[0], 0, OFFICE.desk[2] + 0.12]} rotation={[-1.16, 0, 0]}>
-          <mesh geometry={box} material={m.darkWood} position={[0, 0.86, -0.04]} scale={[1.72, 2.26, 0.06]} />
-          <mesh geometry={plane} material={m.invoice} position={[0, 0.86, 0]} scale={[1.6, 2.12, 1]} />
-        </group>
-      </>}
+      {zero && (
+        /* the $24k invoice LIES ON THE DESK TOP (y = deskTop + 0.03), 15 deg toward the camera */
+        <mesh geometry={plane} material={m.invoice} position={[OFFICE.desk[0], OFFICE.deskTop + 0.03, OFFICE.desk[2]]} rotation={[-Math.PI / 2 + 0.26, 0, 0]} scale={[1.15, 1.53, 1]} />
+      )}
     </group>
   </group>
   );
@@ -506,18 +549,18 @@ export const BankSet: React.FC<{m: FedexMats; f: number}> = ({m}) => (
     {Array.from({length: 24}, (_, i) => <M key={'bx' + i} m={i % 2 ? m.steelD : m.steel} p={[-9.0 + (i % 6) * 0.8, 1.2 + Math.floor(i / 6) * 0.8, -11.6]} s={[0.72, 0.7, 0.24]} />)}
     {/* vault: thick round door + spinning wheel + hinges + indicator light */}
     <group position={BANK.vault}>
-      <M m={m.steel} p={[0, 2.6, -0.6]} s={[7.0, 5.2, 0.6]} />
-      <group position={[0, 2.6, -0.2]}>
-        <mesh geometry={cyl} material={m.steelD} rotation={[Math.PI / 2, 0, 0]} scale={[2.0, 0.5, 2.0]} />
-        <mesh geometry={cyl} material={m.steel} rotation={[Math.PI / 2, 0, 0]} scale={[1.75, 0.54, 1.75]} />
-        <mesh geometry={torus} material={m.brass} scale={1.1} />
-        <mesh geometry={torus} material={m.steelD} scale={0.6} />
-        <M m={m.brass} p={[0, 0, 0.3]} s={[2.4, 0.22, 0.08]} />
-        <M m={m.brass} p={[0, 0, 0.3]} s={[0.22, 2.4, 0.08]} />
-        {[[1.0, 1.0], [-1.0, 1.0], [1.0, -1.0], [-1.0, -1.0]].map(([x, y], i) => <mesh key={i} geometry={cyl} material={m.brass} position={[x, y, 0.34]} rotation={[Math.PI / 2, 0, 0]} scale={[0.16, 0.1, 0.16]} />)}
+      <M m={m.steel} p={[0, 2.4, -0.6]} s={[5.2, 4.8, 0.6]} />
+      <group position={[0, 2.4, -0.2]}>
+        <mesh geometry={cyl} material={m.steelD} rotation={[Math.PI / 2, 0, 0]} scale={[1.8, 0.5, 1.8]} />
+        <mesh geometry={cyl} material={m.steel} rotation={[Math.PI / 2, 0, 0]} scale={[1.55, 0.54, 1.55]} />
+        <mesh geometry={torus} material={m.brass} scale={0.98} />
+        <mesh geometry={torus} material={m.steelD} scale={0.54} />
+        <M m={m.brass} p={[0, 0, 0.3]} s={[2.1, 0.2, 0.08]} />
+        <M m={m.brass} p={[0, 0, 0.3]} s={[0.2, 2.1, 0.08]} />
+        {[[0.9, 0.9], [-0.9, 0.9], [0.9, -0.9], [-0.9, -0.9]].map(([x, y], i) => <mesh key={i} geometry={cyl} material={m.brass} position={[x, y, 0.34]} rotation={[Math.PI / 2, 0, 0]} scale={[0.14, 0.1, 0.14]} />)}
       </group>
-      <mesh geometry={sph} material={m.green} position={[2.7, 3.4, 0.1]} scale={0.16} />
-      <mesh geometry={plane} material={m.sign([{t: 'VAULT', col: FX.cream, k: 1}], {bg: FX.purple, bd: FX.gold, w: 256, h: 96})} position={[0, 5.0, 0.4]} scale={[2.2, 0.7, 1]} />
+      <mesh geometry={sph} material={m.green} position={[2.3, 3.1, 0.1]} scale={0.15} />
+      <mesh geometry={plane} material={m.sign([{t: 'VAULT', col: FX.cream, k: 1}], {bg: FX.purple, bd: FX.gold, w: 256, h: 96})} position={[0, 4.6, 0.4]} scale={[2.0, 0.64, 1]} />
     </group>
     {/* velour rope stanchions + big plant + info board */}
     {[-3.2, -1.2, 0.8].map((x, i) => <group key={i} position={[x, 0, 6.4]}><mesh geometry={cyl} material={m.brass} position={[0, 0.5, 0]} scale={[0.05, 1.0, 0.05]} /><mesh geometry={sph} material={m.brass} position={[0, 1.0, 0]} scale={0.08} /><mesh geometry={cyl} material={m.brass} position={[0, 0.04, 0]} scale={[0.16, 0.08, 0.16]} /></group>)}
@@ -529,11 +572,14 @@ export const BankSet: React.FC<{m: FedexMats; f: number}> = ({m}) => (
       <M m={m.marble} p={[BANK.counter[0], BANK.counterTop - 0.06, BANK.counter[2]]} s={[BANK.counterW, 0.12, 1.2]} />
       <M m={m.marble} p={[BANK.counter[0] - 1.7, 0.46, BANK.counter[2]]} s={[0.5, 0.92, 1.0]} />
       <M m={m.marble} p={[BANK.counter[0] + 1.7, 0.46, BANK.counter[2]]} s={[0.5, 0.92, 1.0]} />
-      <group position={[BANK.passbook[0], 0, BANK.passbook[2] - 0.1]} rotation={[-1.05, 0, 0]}>
-        <mesh geometry={box} material={m.dark} position={[0, 0.5, -0.03]} scale={[1.36, 0.98, 0.05]} />
-        <mesh geometry={plane} material={m.passbook} position={[0, 0.5, 0]} scale={[1.32, 0.94, 1]} />
+      {/* $5,000 balance monitor standing ON the counter top, facing the camera */}
+      <group position={[BANK.counter[0] + 0.6, BANK.counterTop + 0.01, BANK.counter[2] - 0.15]} rotation={[-0.21, 0, 0]}>
+        <M m={m.dark} p={[0, 0.03, 0]} s={[0.72, 0.06, 0.52]} />
+        <M m={m.dark} p={[0, 0.19, -0.06]} s={[0.12, 0.36, 0.12]} />
+        <mesh geometry={box} material={m.dark} position={[0, 0.8, -0.1]} scale={[1.52, 1.04, 0.1]} />
+        <mesh geometry={plane} material={m.passbook} position={[0, 0.8, -0.04]} scale={[1.44, 0.96, 1]} />
       </group>
-      <Glow c="#5fff9a" p={[BANK.counter[0], BANK.counterTop + 0.8, BANK.counter[2] + 0.4]} s={1.5} o={0.16} />
+      <Glow c="#5fff9a" p={[BANK.counter[0] + 0.6, BANK.counterTop + 1.1, BANK.counter[2] + 0.2]} s={1.8} o={0.22} />
       <mesh geometry={cyl} material={m.dark} position={[0.7, on(BANK.counterTop, 0.14), 3.5]} scale={[0.09, 0.14, 0.09]} />
       {[[-0.6, 0.2], [-0.3, 0.5]].map(([x, r], i) => <mesh key={i} geometry={plane} material={m.paper} position={[x, BANK.counterTop + 0.012, 3.8 + i * 0.12]} rotation={[-Math.PI / 2, 0, r]} scale={[0.5, 0.38, 1]} />)}
     </group>
@@ -543,7 +589,8 @@ export const BankSet: React.FC<{m: FedexMats; f: number}> = ({m}) => (
 // =====================================================================================================
 // VEGAS — living strip at night (Scene 08)
 // =====================================================================================================
-export const VegasSet: React.FC<{m: FedexMats; f: number}> = ({m, f}) => {
+export const VegasSet: React.FC<{m: FedexMats; f: number; people?: any[]}> = ({m, f, people}) => {
+  const hands = handsOf(people, 'goldman', f);
   const car = (p: V3, ry: number, col: string, moving = false) => (
     <group position={[p[0] + (moving ? Math.sin(f / 30 * 0.12 + p[0]) * 3 : 0), 0, p[2]]} rotation={[0, ry, 0]}>
       <mesh geometry={circ} material={m.blob} rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.02, 0]} scale={[1.3, 0.7, 1]} />
@@ -577,8 +624,13 @@ export const VegasSet: React.FC<{m: FedexMats; f: number}> = ({m, f}) => {
     {/* palms + street lamps */}
     {[VEGAS.palmL, VEGAS.palmR].map((p, i) => <Palm key={i} m={m} p={p} s={1.3} />)}
     {[VEGAS.lampL, VEGAS.lampR].map((p, i) => <group key={i}><M m={m.dark} p={[p[0], 2.0, p[2]]} s={[0.1, 4.0, 0.1]} /><M m={m.dark} p={[p[0], 3.9, p[2] - 0.4]} s={[0.7, 0.08, 0.08]} /><Bulb m={m} p={[p[0], 3.82, p[2] - 0.7]} s={0.15} /><Glow c="#ffe6b0" p={[p[0], 3.82, p[2] - 0.7]} s={1.0} o={0.2} /></group>)}
-    {/* "LAS VEGAS" arch sign + vertical neon signs */}
-    <NeonPanel mat={m.neonVegas} color={FX.neonGold} p={VEGAS.signMain} s={[7.0, 2.3]} glow={0.3} />
+    {/* "LAS VEGAS" gateway arch (sign pulled clear of the facade bulbs -> no z-fighting) + vertical neon signs */}
+    <group>
+      {[-6.0, 6.0].map((x, i) => <M key={'ap' + i} m={m.steelD} p={[x, 2.4, 0.4]} s={[0.5, 4.8, 0.5]} />)}
+      <M m={m.purpleD} p={[0, 5.0, 0.4]} s={[13.2, 0.7, 0.7]} />
+      {Array.from({length: 9}, (_, i) => <mesh key={'ab' + i} geometry={sph} material={m.bulb} position={[-5.4 + i * 1.35, 5.0, 0.82]} scale={0.09} />)}
+      <NeonPanel mat={m.neonVegas} color={FX.neonGold} p={VEGAS.signMain} s={[4.6, 1.35]} glow={0.3} />
+    </group>
     <NeonPanel mat={m.neonCasino} color={FX.neonBlue} p={[-20.5, 5.0, VEGAS.stripZ + 2.4]} s={[1.6, 4.0]} glow={0.28} rot={[0, 0, Math.PI / 2]} />
     <NeonPanel mat={m.neonHotel} color={FX.neonPink} p={[15.5, 5.4, VEGAS.stripZ + 2.4]} s={[1.6, 4.2]} glow={0.28} rot={[0, 0, Math.PI / 2]} />
     <NeonPanel mat={m.neonJackpot} color={FX.neonGold} p={[21.5, 4.4, VEGAS.stripZ + 2.4]} s={[1.6, 2.6]} glow={0.26} rot={[0, 0, Math.PI / 2]} />
@@ -586,6 +638,8 @@ export const VegasSet: React.FC<{m: FedexMats; f: number}> = ({m, f}) => {
     {car(VEGAS.carL, Math.PI / 2 + 0.05, 'red', true)}
     {car(VEGAS.carR, Math.PI / 2 - 0.05, 'blue', false)}
     {car(VEGAS.carPark, Math.PI + 0.02, 'cream', false)}
+    {/* Fred's $5,000 leather briefcase, held in his right hand */}
+    {hands && <Briefcase m={m} p={[hands.R.x - VEGAS.cx, hands.R.y - 0.02, hands.R.z]} ry={0.35} />}
   </group>
   );
 };
@@ -601,8 +655,9 @@ const Palm: React.FC<{m: FedexMats; p: V3; s?: number}> = ({m, p, s = 1}) => (
 // =====================================================================================================
 // CASINO — living luxury room (Scene 01 hook-part · 09 table · 10 bet · 11 win)
 // =====================================================================================================
-export const CasinoSet: React.FC<{m: FedexMats; f: number; shot?: string}> = ({m, f, shot = 'table'}) => {
-  const bet = shot === 'bet';
+export const CasinoSet: React.FC<{m: FedexMats; f: number; shot?: string; people?: any[]}> = ({m, f, shot = 'table', people}) => {
+  const bet = shot === 'bet', win = shot === 'win';
+  const h = win ? handsOf(people, 'goldman', f) : null;
   return (
   <group position={[CASINO.cx, 0, 0]}>
     <Room m={m} floor={m.casinoCarpet} wall={m.panelWood} wainscot={m.panelWood} trim={m.gold} ceil={m.purpleD} />
@@ -647,11 +702,11 @@ export const CasinoSet: React.FC<{m: FedexMats; f: number; shot?: string}> = ({m
       <M m={m.dark} p={[1.0, on(0.98, 0.08), -0.6]} s={[0.9, 0.08, 0.4]} />
       {Array.from({length: 8}, (_, i) => <mesh key={i} geometry={cyl} material={[m.chipR, m.chipG, m.chipB, m.chipW][i % 4]} position={[0.65 + (i % 4) * 0.16, 1.02, -0.62 + Math.floor(i / 4) * 0.2]} scale={[0.07, 0.03, 0.07]} />)}
       <mesh geometry={cyl} material={m.glass} position={[1.4, on(0.98, 0.3), 0.5]} scale={[0.11, 0.3, 0.11]} />
-      {/* chips (grow in 3 stages on [bet]) */}
+      {/* chips (grow in 3 stages on [bet]: red -> gold -> black) */}
       {bet
         ? (() => { const local = f / 30 - R.bet, g1 = Math.min(1, Math.max(0, local / 2)), g2 = Math.min(1, Math.max(0, (local - 1.6) / 2)), g3 = Math.min(1, Math.max(0, (local - 3.2) / 2));
-            const bx = CASINO.chips[0] - CASINO.table[0], bz = CASINO.chips[2] - CASINO.table[2];
-            return <><Chip m={m} p={[bx - 0.5, 1.0, bz]} n={Math.max(1, Math.round(5 * g1))} /><Chip m={m} p={[bx, 1.0, bz + 0.28]} n={Math.max(1, Math.round(8 * g2))} /><Chip m={m} p={[bx + 0.5, 1.0, bz - 0.05]} n={Math.max(1, Math.round(12 * g3))} /></>; })()
+            const bx = CASINO.chipsBet[0] - CASINO.table[0], bz = CASINO.chipsBet[2] - CASINO.table[2];
+            return <><Chip m={m} p={[bx - 0.34, 1.0, bz]} n={Math.max(1, Math.round(6 * g1))} mat={m.chipR} /><Chip m={m} p={[bx, 1.0, bz + 0.22]} n={Math.max(1, Math.round(9 * g2))} mat={m.gold} /><Chip m={m} p={[bx + 0.34, 1.0, bz - 0.14]} n={Math.max(1, Math.round(14 * g3))} mat={m.chipB} /></>; })()
         : <><Chip m={m} p={[CASINO.chips[0] - CASINO.table[0] - 0.35, 1.0, CASINO.chips[2] - CASINO.table[2]]} n={5} /><Chip m={m} p={[CASINO.chips[0] - CASINO.table[0], 1.0, CASINO.chips[2] - CASINO.table[2] + 0.22]} n={8} /></>}
       {/* the two cards side by side, flat on the felt */}
       <group position={[CASINO.cards[0] - CASINO.table[0] - 0.1, 0.99, CASINO.cards[2] - CASINO.table[2] - 0.1]}>
@@ -663,11 +718,36 @@ export const CasinoSet: React.FC<{m: FedexMats; f: number; shot?: string}> = ({m
     <mesh geometry={cone} material={m.brass} position={[CASINO.lamp[0], CASINO.lamp[1] - 0.9, CASINO.lamp[2]]} scale={[0.6, 0.6, 0.6]} />
     <Bulb m={m} p={[CASINO.lamp[0], CASINO.lamp[1] - 1.2, CASINO.lamp[2]]} s={0.14} />
     <Glow c="#ffcf8a" p={[CASINO.lamp[0], CASINO.lamp[1] - 1.25, CASINO.lamp[2]]} s={2.2} o={0.2} />
+    {/* [win] the $27,000 plaque floats above Fred's head, under the lamp; a banded cash bundle in each raised hand */}
+    {win && <>
+      <mesh geometry={plane} material={m.gold27} position={[CASINO.sign27[0], CASINO.sign27[1], CASINO.sign27[2]]} scale={[1.62, 0.81, 1]} />
+      <Glow c="#ffd24a" p={[CASINO.sign27[0], CASINO.sign27[1], CASINO.sign27[2] - 0.25]} s={2.0} o={0.22} />
+      {h && <>
+        <CashBundle m={m} p={[h.R.x - CASINO.cx, h.R.y - 0.02, h.R.z]} ry={0.3} />
+        <CashBundle m={m} p={[h.L.x - CASINO.cx, h.L.y - 0.02, h.L.z]} ry={-0.3} />
+      </>}
+    </>}
   </group>
   );
 };
-export const Chip: React.FC<{m: FedexMats; p: V3; n: number; sc?: number}> = ({m, p, n, sc = 1}) => (
-  <group position={p} scale={sc}>{Array.from({length: n}, (_, i) => <mesh key={i} geometry={cyl} material={i % 3 === 0 ? m.chipR : i % 3 === 1 ? m.chipB : m.chipW} position={[0, 0.03 + i * 0.045, 0]} scale={[0.16, 0.045, 0.16]} />)}</group>
+export const Chip: React.FC<{m: FedexMats; p: V3; n: number; sc?: number; mat?: THREE.Material}> = ({m, p, n, sc = 1, mat}) => (
+  <group position={p} scale={sc}>{Array.from({length: n}, (_, i) => <mesh key={i} geometry={cyl} material={mat ?? (i % 3 === 0 ? m.chipR : i % 3 === 1 ? m.chipB : m.chipW)} position={[0, 0.03 + i * 0.045, 0]} scale={[0.16, 0.045, 0.16]} />)}</group>
+);
+/** leather cash briefcase (handle at the origin, body hanging below) */
+const Briefcase: React.FC<{m: FedexMats; p: V3; ry?: number}> = ({m, p, ry = 0}) => (
+  <group position={p} rotation={[0, ry, 0]}>
+    <M m={m.darkWood} p={[0, -0.23, 0]} s={[0.46, 0.36, 0.16]} />
+    <M m={m.brass} p={[0, -0.05, 0]} s={[0.12, 0.06, 0.05]} />
+    <M m={m.brass} p={[0, -0.22, 0.085]} s={[0.34, 0.03, 0.02]} />
+    <mesh geometry={plane} material={m.sign([{t: '$5,000', col: '#2a1a05', k: 1}], {bg: '#efe6d0', bd: '#8a5a12', w: 256, h: 128})} position={[0, -0.23, 0.088]} scale={[0.3, 0.15, 1]} />
+  </group>
+);
+/** banded stack of green banknotes */
+const CashBundle: React.FC<{m: FedexMats; p: V3; ry?: number}> = ({m, p, ry = 0}) => (
+  <group position={p} rotation={[0, ry, 0]}>
+    {[0, 1, 2, 3].map((i) => <M key={i} m={m.cash} p={[0, i * 0.042, 0]} s={[0.36, 0.04, 0.21]} />)}
+    <M m={m.dark} p={[0, 0.06, 0]} s={[0.1, 0.2, 0.23]} />
+  </group>
 );
 
 // =====================================================================================================
@@ -702,16 +782,16 @@ export const MeetingSet: React.FC<{m: FedexMats; f: number; shot?: string}> = ({
       <M m={m.darkWood} p={[MEETING.credenza[0], 0.6, MEETING.credenza[2]]} s={[3.4, 1.2, 1.0]} />
       {[0.4, 0.9].map((y, i) => <M key={i} m={m.brass} p={[MEETING.credenza[0], y, MEETING.credenza[2] + 0.5]} s={[3.0, 0.06, 0.06]} />)}
       <Plant m={m} p={MEETING.plant} s={1.5} />
-      <M m={m.darkWood} p={[MEETING.door[0], 1.3, MEETING.door[2]]} s={[1.5, 2.6, 0.16]} />
+      <M m={m.darkWood} p={[MEETING.door[0], 1.3, MEETING.door[2]]} s={[1.5, 2.6, 0.16]} r={[0, Math.PI / 2, 0]} />
     </group>
     {/* MIDGROUND: long table + water glasses + papers + exec chairs */}
     <M m={m.darkWood} p={[MEETING.table[0], MEETING.tableTop - 0.05, MEETING.table[2]]} s={[MEETING.tableW, 0.1, MEETING.tableD]} />
     <M m={m.brass} p={[MEETING.table[0], MEETING.tableTop - 0.12, MEETING.table[2]]} s={[MEETING.tableW + 0.1, 0.04, MEETING.tableD + 0.1]} />
     {[-2.4, -0.8, 0.8, 2.4].map((x) => [-0.8, 0.8].map((z) => <M key={`${x}_${z}`} m={m.darkWood} p={[x, 0.39, MEETING.table[2] + z]} s={[0.16, 0.78, 0.16]} />))}
     {[-2.0, -0.7, 0.6, 1.9].map((x, i) => <Chair key={i} m={m} p={[x, 0, MEETING.table[2] - 1.7]} ry={0} exec />)}
-    {[-2.0, -0.7, 0.6, 1.9].map((x, i) => <Chair key={'b' + i} m={m} p={[x, 0, MEETING.table[2] + 1.7]} ry={Math.PI} exec />)}
     {[-1.8, 0, 1.8].map((x, i) => <mesh key={i} geometry={cyl} material={m.glass} position={[x, on(MEETING.tableTop, 0.24), MEETING.table[2] - 0.2]} scale={[0.09, 0.24, 0.09]} />)}
-    {invest && [0, 1, 2].map((i) => <mesh key={i} geometry={plane} material={m.sign([{t: i === 1 ? 'FEDEX SAVED' : 'THE JOURNAL', col: i === 1 ? '#b2391f' : INK, k: 1}], {bg: '#efe6d0', bd: INK, w: 300, h: 220})} position={[-1.2 + i * 1.2, MEETING.tableTop + 0.008, MEETING.table[2] + 0.2]} rotation={[-Math.PI / 2, 0, 0.1 * i]} scale={[0.62, 0.46, 1]} />)}
+    {/* [invest] each investor holds a paper up (face still clear) */}
+    {invest && [MEETING.invA, MEETING.invB, MEETING.invC].map((p, i) => <mesh key={'np' + i} geometry={plane} material={m.sign([{t: i === 1 ? 'FEDEX SAVED' : 'THE JOURNAL', col: i === 1 ? '#b2391f' : INK, k: 1}], {bg: '#efe6d0', bd: INK, w: 300, h: 400})} position={[p[0] - 0.34, 1.02, p[2] + 0.42]} rotation={[-0.45, 0.2, 0.06]} scale={[0.46, 0.6, 1]} />)}
   </group>
   );
 };
@@ -729,30 +809,41 @@ export const HQSet: React.FC<{m: FedexMats; f: number; mode?: 'boom' | 'empire'}
   ];
   return (
   <group position={[HQ.cx, 0, 0]}>
-    <Room m={m} floor={m.meetCarpet} wall={m.night} wainscot={m.panelWood} trim={m.steelD} ceil={m.nightL} />
+    <Room m={m} floor={m.meetCarpet} wall={m.night} wainscot={m.panelWood} trim={m.steelD} ceil={m.nightL} openBack />
     <LightRig p={{hemi: {sky: '#2a3560', ground: '#12161f', i: 0.3}, key: {c: '#8fb6ff', i: 36, pos: [HQ.globe[0] + 1, 7.5, HQ.globe[2] + 5], target: [0, 3.0, 2.4], angle: 0.9, penumbra: 0.9, dist: 18, shadow: true}, rim: {c: '#ff8a3d', i: 16, pos: [HQ.globe[0] - 6, 4, HQ.globe[2] - 3], dist: 22}}} />
-    {/* panoramic window wall (both sides) with skyline + planes/trucks outside */}
+    {/* panoramic glass on the side walls */}
     <M m={m.darkGlass} p={[-13.6, 4.5, 2.0]} s={[0.2, 9, 22]} /><M m={m.darkGlass} p={[13.6, 4.5, 2.0]} s={[0.2, 9, 22]} />
-    <M m={m.darkGlass} p={[0, 4.5, -11.6]} s={[28, 9, 0.2]} />
-    {/* bg: wall control screens + FedEx wordmark on the back wall (both modes) */}
-    {[[-8.6, 3.7, -11.35], [-4.6, 3.7, -11.35], [7.6, 3.7, -11.35]].map((q, i) => <mesh key={'scr' + i} geometry={plane} material={m.sign(i === 2 ? [{t: 'REVENUE', col: '#7fe0ff', k: 1}, {t: '$B ▲', col: '#ffd24a', k: 0.9}] : i === 1 ? [{t: 'RADAR', col: '#7fe0ff', k: 1}, {t: '▲▲▲', col: '#7fff9a', k: 0.7}] : [{t: 'GLOBAL', col: '#7fe0ff', k: 1}, {t: 'ROUTES 128', col: '#bfe', k: 0.6}], {bg: '#0a1826', bd: '#2a6a9a', w: 384, h: 256})} position={q as V3} scale={[2.6, 1.72, 1]} />)}
-    <mesh geometry={plane} material={m.fedex} position={[-1.2, 6.5, -11.35]} scale={[3.6, 1.3, 1]} />
-    {[[-12, 5.5, 3.0], [-8.6, 8.0, 3.6], [12, 6.5, 3.2]].map(([x, h, w], i) => <group key={'tw' + i} position={[x, 0, -11.6]}><M m={m.nightL} p={[0, h / 2, 0]} s={[w, h, 1.2]} />{Array.from({length: Math.floor(h / 1.5)}, (_, r) => <mesh key={r} geometry={plane} material={m.bulb} position={[0, 1.2 + r * 1.5, 0.63]} scale={[w * 0.45, 0.14, 1]} />)}</group>)}
-    {/* desk + cheque (boom) */}
+    {/* BACK WALL = big glass window onto the apron: FedEx planes + trucks outside */}
+    <M m={m.night} p={[-10.9, 4.7, -12]} s={[8.2, 9.4, 0.4]} />
+    <M m={m.night} p={[10.9, 4.7, -12]} s={[8.2, 9.4, 0.4]} />
+    <M m={m.night} p={[0, 9.1, -12]} s={[13.6, 1.0, 0.4]} />
+    <M m={m.night} p={[0, 0.3, -12]} s={[13.6, 0.6, 0.4]} />
+    <mesh geometry={plane} material={m.winGlass} position={[0, 4.7, -11.86]} scale={[12.8, 7.6, 1]} />
+    {[-4.2, 0, 4.2].map((x) => <M key={'mull' + x} m={m.steelD} p={[x, 4.7, -11.82]} s={[0.14, 7.6, 0.14]} />)}
+    {/* outside: lit apron, two FedEx freighters + two trucks, dark sky backdrop */}
+    <mesh geometry={plane} material={m.steelFloor} rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.04, -17]} scale={[54, 22, 1]} />
+    <mesh geometry={plane} material={m.nightL} position={[0, 9, -30]} scale={[90, 40, 1]} />
+    <Plane m={m} p={[-5.0, 0, -17.0]} ry={-0.45} s={0.72} />
+    <Plane m={m} p={[5.4, 0, -18.0]} ry={0.5} s={0.66} />
+    <Van m={m} p={[-1.6, 0, -14.6]} ry={0.12} />
+    <Van m={m} p={[2.0, 0, -14.9]} ry={-0.14} />
+    {/* wall screens + FedEx wordmark on the side segments (the RADAR panel is now the window) */}
+    <mesh geometry={plane} material={m.sign([{t: 'GLOBAL', col: '#7fe0ff', k: 1}, {t: 'ROUTES 128', col: '#bfe', k: 0.6}], {bg: '#0a1826', bd: '#2a6a9a', w: 384, h: 256})} position={[-10.4, 3.5, -11.72]} scale={[2.4, 1.6, 1]} />
+    <mesh geometry={plane} material={m.sign([{t: 'REVENUE', col: '#7fe0ff', k: 1}, {t: '$B ▲', col: '#ffd24a', k: 0.9}], {bg: '#0a1826', bd: '#2a6a9a', w: 384, h: 256})} position={[10.4, 3.5, -11.72]} scale={[2.4, 1.6, 1]} />
+    <mesh geometry={plane} material={m.fedex} position={[-10.2, 5.9, -11.72]} scale={[3.0, 1.1, 1]} />
+    {/* desk (boom only — empire is the open globe room) */}
+    {mode === 'boom' && (
     <group>
       <M m={m.darkWood} p={[HQ.desk[0], HQ.deskTop - 0.05, HQ.desk[2]]} s={[3.0, 0.1, 1.6]} />
       <M m={m.darkWood} p={[HQ.desk[0] - 1.2, 0.4, HQ.desk[2]]} s={[0.14, 0.8, 1.4]} /><M m={m.darkWood} p={[HQ.desk[0] + 1.2, 0.4, HQ.desk[2]]} s={[0.14, 0.8, 1.4]} />
-      {mode === 'boom' && <>
-        <group position={[HQ.desk[0], 0, HQ.desk[2] + 0.14]} rotation={[-1.12, 0, 0]}>
-          <mesh geometry={box} material={m.dark} position={[0, 0.5, -0.03]} scale={[2.24, 1.06, 0.05]} />
-          <mesh geometry={plane} material={m.check} position={[0, 0.5, 0]} scale={[2.16, 1.0, 1]} />
-        </group>
-        {/* trophy + FedEx box shelf */}
-        <M m={m.darkWood} p={[3.6, 1.4, HQ.desk[2] - 1.0]} s={[2.0, 2.8, 0.5]} />
-        {[0.6, 1.5, 2.4].map((y, i) => <mesh key={i} geometry={cyl} material={m.gold} position={[3.2 + i * 0.4, y, HQ.desk[2] - 0.6]} scale={[0.14, 0.4, 0.14]} />)}
-        {Array.from({length: 20}, (_, i) => <Coin m={m} key={i} i={i} t={f / 30} />)}
-      </>}
+      {/* the $11,000,000 cheque LIES ON THE DESK TOP (y = deskTop + 0.02) */}
+      <mesh geometry={plane} material={m.check} position={[HQ.desk[0], HQ.deskTop + 0.02, HQ.desk[2] - 0.3]} rotation={[-Math.PI / 2 + 0.3, 0, 0]} scale={[2.2, 1.03, 1]} />
+      {/* trophy + FedEx box shelf */}
+      <M m={m.darkWood} p={[3.6, 1.4, HQ.desk[2] - 1.0]} s={[2.0, 2.8, 0.5]} />
+      {[0.6, 1.5, 2.4].map((y, i) => <mesh key={i} geometry={cyl} material={m.gold} position={[3.2 + i * 0.4, y, HQ.desk[2] - 0.6]} scale={[0.14, 0.4, 0.14]} />)}
+      {Array.from({length: 20}, (_, i) => <Coin m={m} key={i} i={i} t={f / 30} />)}
     </group>
+    )}
     {/* globe on a lit pedestal (empire) */}
     {mode === 'empire' && (
       <group position={HQ.globe}>
@@ -769,8 +860,16 @@ export const HQSet: React.FC<{m: FedexMats; f: number; mode?: 'boom' | 'empire'}
 };
 const Coin: React.FC<{m: FedexMats; i: number; t: number}> = ({m, i, t}) => { const ph = (t * 0.9 + i * 0.27) % 1, y = 5.4 - ph * 4.6; const a = i * 2.399, r = 0.5 + ((i * 7) % 10) * 0.26; return <mesh geometry={cyl} material={m.gold} position={[Math.cos(a) * r, Math.max(0.05, y), 5.6 + Math.sin(a) * r * 0.55]} rotation={[t * 4 + i, 0, Math.PI / 2]} scale={[0.13, 0.03, 0.13]} />; };
 const RouteArc: React.FC<{m: FedexMats; a: V3; mid: V3; b: V3}> = ({m, a, mid, b}) => {
-  const pts = useMemo(() => { const va = new THREE.Vector3(...a).multiplyScalar(HQ.globeR), vb = new THREE.Vector3(...b).multiplyScalar(HQ.globeR), vm = new THREE.Vector3(...mid).multiplyScalar(HQ.globeR); return new THREE.QuadraticBezierCurve3(va, vm, vb).getPoints(16); }, [a, b, mid]);
-  const geo = useMemo(() => new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 18, 0.03, 6, false), [pts]);
+  // both ends are normalised onto the globe surface (r = globeR) so each arc lands exactly on the sphere,
+  // only the middle control point bulges out.
+  const pts = useMemo(() => {
+    const R0 = HQ.globeR;
+    const va = new THREE.Vector3(...a).normalize().multiplyScalar(R0 * 1.004);
+    const vb = new THREE.Vector3(...b).normalize().multiplyScalar(R0 * 1.004);
+    const vm = new THREE.Vector3(...mid).normalize().multiplyScalar(R0 * 1.34);
+    return new THREE.QuadraticBezierCurve3(va, vm, vb).getPoints(20);
+  }, [a, b, mid]);
+  const geo = useMemo(() => new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 20, 0.032, 6, false), [pts]);
   const mp = pts[Math.floor(pts.length / 2)];
   return (<><mesh geometry={geo} material={m.orange} /><Glow c="#ff8a3d" p={[mp.x, mp.y, mp.z]} s={0.4} o={0.4} /></>);
 };

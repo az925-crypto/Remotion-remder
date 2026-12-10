@@ -20,8 +20,8 @@ const Env: React.FC<{d: FedexMats; f: number; st: Stage; tod: Tod; shot: string}
       return <AirportSet m={d} f={f} mode="golden" />;                       // end
     case 'office': return <OfficeSet m={d} f={f} shot={shot} />;
     case 'bank': return <BankSet m={d} f={f} />;
-    case 'vegas': return <VegasSet m={d} f={f} />;
-    case 'casino': return <CasinoSet m={d} f={f} shot={shot} />;
+    case 'vegas': return <VegasSet m={d} f={f} people={st.people} />;
+    case 'casino': return <CasinoSet m={d} f={f} shot={shot} people={st.people} />;
     case 'meeting': return <MeetingSet m={d} f={f} shot={shot} />;
     case 'hq': return <HQSet m={d} f={f} mode={shot === 'boom' ? 'boom' : 'empire'} />;
     default: return <OfficeSet m={d} f={f} shot={shot} />;

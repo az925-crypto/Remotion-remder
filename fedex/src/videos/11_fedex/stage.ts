@@ -83,7 +83,7 @@ export function stage(f: number): Stage {
     case 'bank': {
       loc = 'bank';
       P.push(
-        {who: FRED, p: [BANK.fred[0], 0, BANK.fred[2]], ...seq(lf, [[0, 'cross', 'surprised'], [W('bank', 'lima'), 'think', 'shock'], [W('bank', 'dolar'), 'slump', 'sad']]), gaze: [BANK.counter[0], 0.9, BANK.counter[2]]},
+        {who: FRED, p: [BANK.fred[0], 0, BANK.fred[2]], ...seq(lf, [[0, 'think', 'shock'], [W('bank', 'dolar'), 'slump', 'sad']]), gaze: [BANK.counter[0], 0.9, BANK.counter[2]]},
       );
       break;
     }
@@ -133,7 +133,7 @@ export function stage(f: number): Stage {
     case 'win': {
       loc = 'casino';
       P.push(
-        {who: FRED, p: [CASINO.fred[0] + 1.8, 0, CASINO.fred[2] + 0.2], ...seq(lf, [[0, 'present', 'grin'], [W('win', 'tujuh'), 'cheer', 'grin']]), gaze: 'cam'},
+        {who: FRED, p: [CASINO.fred[0] + 1.8, 0, CASINO.fred[2] + 0.2], ...seq(lf, [[0, 'cheer', 'grin']]), gaze: 'cam'},
         {who: 'woman', p: [CASINO.fred[0] + 4.4, 0, CASINO.fred[2] + 0.4], act: 'cheer', expr: 'happy', gaze: [CASINO.fred[0] + 1.8, 1.2, CASINO.fred[2]]},
       );
       break;
@@ -144,7 +144,7 @@ export function stage(f: number): Stage {
       loc = 'airport';
       P.push(
         {who: FRED, p: [AIRPORT.fred[0], 0, AIRPORT.fred[2]], ...seq(lf, [[0, 'present', 'happy'], [W('monday', 'mengudara'), 'cheer', 'grin']]), gaze: [AIRPORT.planeHero[0], 3.0, AIRPORT.planeHero[2]]},
-        {who: 'mechanic', p: [AIRPORT.fuelTruck[0] + 1.8, 0, AIRPORT.fuelTruck[2] - 1.2], act: 'pull', expr: 'neutral', gaze: [AIRPORT.planeHero[0], 1.2, AIRPORT.planeHero[2]]},
+        {who: 'mechanic', p: [AIRPORT.tanker[0] + 1.6, 0, AIRPORT.tanker[2] - 1.0], act: 'pull', expr: 'neutral', gaze: [AIRPORT.planeHero[0], 1.2, AIRPORT.planeHero[2]]},
       );
       break;
     }
@@ -176,7 +176,6 @@ export function stage(f: number): Stage {
       loc = 'hq';
       P.push(
         {who: FRED, p: [HQ.fred[0], 0, HQ.fred[2]], ...seq(lf, [[0, 'present', 'proud'], [W('empire', 'miliaran'), 'flex', 'grin']]), gaze: [HQ.globe[0], HQ.globe[1], HQ.globe[2]]},
-        {who: 'woman', p: [HQ.fred[0] + 2.6, 0, HQ.fred[2] - 0.4], act: 'cheer', expr: 'happy', gaze: [HQ.globe[0], HQ.globe[1], HQ.globe[2]]},
       );
       break;
     }
