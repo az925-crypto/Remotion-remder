@@ -43,6 +43,8 @@ jobs:
         run: npm ci
       - working-directory: fedex
         run: npx tsx --tsconfig src/videos/11_fedex/tsconfig.json src/engine/check/gates.ts
+      - working-directory: fedex
+        run: npx tsx --tsconfig src/videos/11_fedex/tsconfig.json src/videos/11_fedex/tools/check_safe.ts
       - name: Create draft release for shard transfer (no artifacts)
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

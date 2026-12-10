@@ -57,6 +57,10 @@ jobs:
         working-directory: fedex
         run: npx tsx --tsconfig src/videos/11_fedex/tsconfig.json src/engine/check/gates.ts
 
+      - name: Run safe-zone check (important texts inside 9:16)
+        working-directory: fedex
+        run: npx tsx --tsconfig src/videos/11_fedex/tsconfig.json src/videos/11_fedex/tools/check_safe.ts
+
       - name: Ensure Remotion headless Chrome
         working-directory: fedex
         run: npx remotion browser ensure

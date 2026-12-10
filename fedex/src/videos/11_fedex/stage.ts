@@ -1,5 +1,6 @@
-// Staging for 11_fedex — one custom 3D diorama per beat (loc), so the story moves through distinct locations.
-// Fred Smith = 'goldman' (fedora + glasses, the founder). Investor room, couriers and bystanders fill the world.
+// Staging for 11_fedex — one modular 3D diorama per beat (loc). Story files use LOCAL diorama coordinates; the sets are
+// rendered inside their own `<group position={[LOC_CX[loc],0,0]}>`, so every staged person (and gaze target) is shifted
+// by the same offset at the end. Fred Smith = 'goldman' (fedora + glasses, the founder).
 import {cl, ease, shotAt, TOTAL, W, type V3} from '../../engine/core/clock';
 import {autoGaze} from '../../engine/core/staging';
 import {PersonP, seq} from '../../engine/chars/rig';
@@ -29,18 +30,18 @@ export function stage(f: number): Stage {
   const bgp = (who: any, x: number, z: number, dir: 1 | -1, sp = 0.02): PersonP => ({who, p: [x + lf * sp * dir, 0, z], act: 'walk', expr: 'neutral', dir, bg: true});
 
   switch (s.name) {
-    // 1 ── hook: split visual (dark runway + neon blackjack table with the $5k case)
+    // 1 ── hook: split teaser (dark cargo runway · green-neon blackjack table with the $5,000 case)
     case 'hook': {
       loc = 'hook';
       P.push(
-        {who: FRED, p: [5.2, 0, 6.6], ...seq(lf, [[0, 'present', 'smug'], [W('hook', 'kasino'), 'wink', 'smug']]), gaze: 'cam'},
-        {who: 'banker', p: [8.0, 0, 3.6], act: 'idle', expr: 'fake', gaze: [5.2, 1.2, 6.6]},
+        {who: FRED, p: [HOOK.fred[0], 0, HOOK.fred[2]], ...seq(lf, [[0, 'present', 'smug'], [W('hook', 'kasino'), 'wink', 'smug']]), gaze: 'cam'},
+        {who: 'banker', p: [HOOK.dealer[0], 0, HOOK.dealer[2]], act: 'idle', expr: 'fake', gaze: [HOOK.fred[0], 1.2, HOOK.fred[2]]},
       );
-      P.push(bgp('mechanic', -12.0, 6.2, 1, 0.015));
+      P.push(bgp('mechanic', -13.0, 6.4, 1, 0.015));
       break;
     }
 
-    // 2 ── dream: 1973 office, Fred presents the route map
+    // 2 ── dream: 1973 office, Fred presents the US route map
     case 'dream': {
       loc = 'office';
       P.push(
@@ -50,15 +51,15 @@ export function stage(f: number): Stage {
       break;
     }
 
-    // 3 ── fleet: bright apron with cargo planes + couriers carrying parcels
+    // 3 ── fleet: bright apron, cargo planes + couriers carrying parcels
     case 'fleet': {
       loc = 'airfield';
       P.push(
-        {who: FRED, p: [AIRFIELD.planeA[0] + 3.4, 0, 7.0], ...seq(lf, [[0, 'present', 'proud'], [W('fleet', 'sampai'), 'flex', 'grin']]), gaze: 'cam'},
+        {who: FRED, p: [AIRFIELD.fred[0], 0, AIRFIELD.fred[2]], ...seq(lf, [[0, 'present', 'proud'], [W('fleet', 'paket'), 'flex', 'grin']]), gaze: 'cam'},
         {who: 'man', p: [AIRFIELD.courierL[0], 0, AIRFIELD.courierL[2]], act: 'walk', expr: 'happy', dir: 1, gaze: [AIRFIELD.van[0], 1.0, AIRFIELD.van[2]]},
-        {who: 'paperboy', p: [AIRFIELD.courierR[0], 0, AIRFIELD.courierR[2]], ...seq(lf, [[0, 'walk', 'grin'], [W('fleet', 'paket'), 'present', 'happy']]), dir: -1, gaze: 'cam'},
+        {who: 'paperboy', p: [AIRFIELD.courierR[0], 0, AIRFIELD.courierR[2]], ...seq(lf, [[0, 'walk', 'grin'], [W('fleet', 'sampai'), 'present', 'happy']]), dir: -1, gaze: 'cam'},
       );
-      P.push(bgp('woman', 10.5, 5.6, 1, 0.012));
+      P.push(bgp('woman', 11.0, 5.6, 1, 0.012));
       break;
     }
 
@@ -66,8 +67,8 @@ export function stage(f: number): Stage {
     case 'burn': {
       loc = 'office';
       P.push(
-        {who: FRED, p: [OFFICE.fred[0] + 0.2, 0, OFFICE.fred[2]], ...seq(lf, [[0, 'cross', 'worried'], [W('burn', 'membengkak'), 'shrug', 'worried'], [W('burn', 'menipis'), 'slump', 'sad']]), gaze: [OFFICE.billsLeft[0], 0.6, OFFICE.billsLeft[2]]},
-        {who: 'banker', p: [OFFICE.fred[0] + 2.2, 0, OFFICE.fred[2] + 0.6], act: 'point', expr: 'smug', gaze: [OFFICE.billsLeft[0], 0.6, OFFICE.billsLeft[2]]},
+        {who: FRED, p: [OFFICE.fred[0] + 0.2, 0, OFFICE.fred[2]], ...seq(lf, [[0, 'cross', 'worried'], [W('burn', 'membengkak'), 'shrug', 'worried'], [W('burn', 'menipis'), 'slump', 'sad']]), gaze: [OFFICE.bills[0], 0.8, OFFICE.bills[2]]},
+        {who: 'banker', p: [OFFICE.fred[0] + 2.2, 0, OFFICE.fred[2] + 0.6], act: 'point', expr: 'smug', gaze: [OFFICE.bills[0], 0.8, OFFICE.bills[2]]},
       );
       break;
     }
@@ -76,7 +77,7 @@ export function stage(f: number): Stage {
     case 'zero': {
       loc = 'invoice';
       P.push(
-        {who: FRED, p: [INVOICE.fred[0], 0, INVOICE.fred[2]], ...seq(lf, [[0, 'cross', 'shock'], [W('zero', 'tagihan'), 'slump', 'worried']]), gaze: [INVOICE.invoice[0], 0.84, INVOICE.invoice[2]]},
+        {who: FRED, p: [INVOICE.fred[0], 0, INVOICE.fred[2]], ...seq(lf, [[0, 'cross', 'shock'], [W('zero', 'tagihan'), 'slump', 'worried']]), gaze: [INVOICE.desk[0], 0.9, INVOICE.desk[2]]},
       );
       break;
     }
@@ -85,7 +86,7 @@ export function stage(f: number): Stage {
     case 'bank': {
       loc = 'bank';
       P.push(
-        {who: FRED, p: [BANK.fred[0], 0, BANK.fred[2]], ...seq(lf, [[0, 'cross', 'surprised'], [W('bank', 'lima'), 'think', 'shock'], [W('bank', 'dolar'), 'slump', 'sad']]), gaze: [BANK.passbook[0], BANK.passbook[1], BANK.passbook[2]]},
+        {who: FRED, p: [BANK.fred[0], 0, BANK.fred[2]], ...seq(lf, [[0, 'cross', 'surprised'], [W('bank', 'lima'), 'think', 'shock'], [W('bank', 'dolar'), 'slump', 'sad']]), gaze: [BANK.counter[0], 0.7, BANK.counter[2]]},
       );
       break;
     }
@@ -95,9 +96,9 @@ export function stage(f: number): Stage {
       loc = 'boardroom';
       const leave = ease(cl((lf - W('panic', 'Investor')) / 60));
       P.push(
-        {who: 'banker', p: [-1.4 + leave * 6.2, 0, 2.9 + leave * 0.4], ...seq(lf, [[0, 'cross', 'angry'], [W('panic', 'Investor'), 'walk', 'smug']]), dir: 1, gaze: [BOARDROOM.door[0], 1.2, BOARDROOM.door[2]]},
-        {who: 'preacher', p: [0.4 + leave * 6.0, 0, 2.9 + leave * 0.2], ...seq(lf, [[0, 'cross', 'smug'], [W('panic', 'menolak'), 'walk', 'smug']]), dir: 1, gaze: [BOARDROOM.door[0], 1.2, BOARDROOM.door[2]]},
-        {who: 'shopper2', p: [2.2 + leave * 5.0, 0, 2.6 + leave * 0.9], act: 'walk', expr: 'smug', dir: 1, gaze: [BOARDROOM.door[0], 1.2, BOARDROOM.door[2]]},
+        {who: 'banker', p: [BOARDROOM.invA[0] + leave * 6.4, 0, 3.0 + leave * 0.4], ...seq(lf, [[0, 'cross', 'angry'], [W('panic', 'Investor'), 'walk', 'smug']]), dir: 1, gaze: [BOARDROOM.door[0], 1.2, BOARDROOM.door[2]]},
+        {who: 'preacher', p: [BOARDROOM.invB[0] - 0.5 + leave * 6.2, 0, 3.0 + leave * 0.2], ...seq(lf, [[0, 'cross', 'smug'], [W('panic', 'menolak'), 'walk', 'smug']]), dir: 1, gaze: [BOARDROOM.door[0], 1.2, BOARDROOM.door[2]]},
+        {who: 'shopper2', p: [BOARDROOM.invC[0] - 0.7 + leave * 5.2, 0, 2.7 + leave * 0.9], act: 'walk', expr: 'smug', dir: 1, gaze: [BOARDROOM.door[0], 1.2, BOARDROOM.door[2]]},
         {who: FRED, p: [BOARDROOM.fred[0], 0, BOARDROOM.fred[2]], ...seq(lf, [[0, 'slump', 'worried'], [W('panic', 'menolak'), 'cross', 'sad']]), gaze: [BOARDROOM.door[0], 1.2, BOARDROOM.door[2]]},
       );
       break;
@@ -109,7 +110,7 @@ export function stage(f: number): Stage {
       P.push(
         {who: FRED, p: [VEGAS.fred[0], 0, VEGAS.fred[2]], ...seq(lf, [[0, 'walk', 'proud'], [W('vegas', 'Las'), 'idle', 'proud']]), dir: 1, gaze: 'cam'},
       );
-      P.push(bgp('woman', -9, 6.8, 1, 0.018), bgp('youngman', 9, 7.2, -1, 0.018));
+      P.push(bgp('woman', -10, 6.8, 1, 0.018), bgp('youngman', 10, 7.2, -1, 0.018));
       break;
     }
 
@@ -127,18 +128,18 @@ export function stage(f: number): Stage {
     case 'bet': {
       loc = 'casino';
       P.push(
-        {who: FRED, p: [CASINO.fred[0], 0, CASINO.fred[2]], ...seq(lf, [[0, 'think', 'worried'], [W('bet', 'menang'), 'bounce', 'happy'], [W('bet', 'malam'), 'flex', 'grin']]), gaze: [CASINO.chips[0], CASINO.chips[1], CASINO.chips[2]]},
+        {who: FRED, p: [CASINO.fred[0], 0, CASINO.fred[2]], ...seq(lf, [[0, 'think', 'worried'], [W('bet', 'menang'), 'bounce', 'happy'], [W('bet', 'menggunung'), 'flex', 'grin']]), gaze: [CASINO.chips[0], CASINO.chips[1], CASINO.chips[2]]},
         {who: 'banker', p: [CASINO.dealer[0], 0, CASINO.dealer[2]], act: 'present', expr: 'surprised', gaze: [CASINO.chips[0], CASINO.chips[1], CASINO.chips[2]]},
       );
       break;
     }
 
-    // 11 ── win: Fred stands with $27,000
+    // 11 ── win: Fred stands with the cash + glowing $27,000
     case 'win': {
       loc = 'casinoExit';
       P.push(
         {who: FRED, p: [CASINO_EXIT.fred[0], 0, CASINO_EXIT.fred[2]], ...seq(lf, [[0, 'present', 'grin'], [W('win', 'tujuh'), 'cheer', 'grin']]), gaze: 'cam'},
-        {who: 'woman', p: [CASINO_EXIT.fred[0] + 2.6, 0, CASINO_EXIT.fred[2] + 0.4], act: 'cheer', expr: 'happy', gaze: [CASINO_EXIT.fred[0], 1.2, CASINO_EXIT.fred[2]]},
+        {who: 'woman', p: [CASINO_EXIT.fred[0] + 2.8, 0, CASINO_EXIT.fred[2] + 0.4], act: 'cheer', expr: 'happy', gaze: [CASINO_EXIT.fred[0], 1.2, CASINO_EXIT.fred[2]]},
       );
       break;
     }
@@ -148,7 +149,7 @@ export function stage(f: number): Stage {
       loc = 'runwayMorning';
       P.push(
         {who: FRED, p: [RUNWAY_M.fred[0], 0, RUNWAY_M.fred[2]], ...seq(lf, [[0, 'present', 'happy'], [W('monday', 'mengudara'), 'cheer', 'grin']]), gaze: [RUNWAY_M.plane[0], 3.0, RUNWAY_M.plane[2]]},
-        {who: 'mechanic', p: [RUNWAY_M.fuelTruck[0] + 1.6, 0, RUNWAY_M.fuelTruck[2] - 1.0], act: 'pull', expr: 'neutral', gaze: [RUNWAY_M.plane[0], 1.2, RUNWAY_M.plane[2]]},
+        {who: 'mechanic', p: [RUNWAY_M.fuelTruck[0] + 1.8, 0, RUNWAY_M.fuelTruck[2] - 1.2], act: 'pull', expr: 'neutral', gaze: [RUNWAY_M.plane[0], 1.2, RUNWAY_M.plane[2]]},
       );
       break;
     }
@@ -160,7 +161,7 @@ export function stage(f: number): Stage {
         {who: 'banker', p: [BOARDROOM.invA[0], 0, BOARDROOM.invA[2]], ...seq(lf, [[0, 'idle', 'surprised'], [W('invest', 'menyerah'), 'present', 'happy']]), gaze: [BOARDROOM.fred[0], 1.2, BOARDROOM.fred[2]]},
         {who: 'preacher', p: [BOARDROOM.invB[0], 0, BOARDROOM.invB[2]], ...seq(lf, [[0, 'idle', 'neutral'], [W('invest', 'investor'), 'proud', 'happy']]), gaze: [BOARDROOM.fred[0], 1.2, BOARDROOM.fred[2]]},
         {who: 'shopper2', p: [BOARDROOM.invC[0], 0, BOARDROOM.invC[2]], act: 'present', expr: 'happy', gaze: [BOARDROOM.worldMap[0], BOARDROOM.worldMap[1], BOARDROOM.worldMap[2]]},
-        {who: FRED, p: [BOARDROOM.fred[0], 0, BOARDROOM.fred[2]], act: 'present', expr: 'proud', gaze: 'cam'},
+        {who: FRED, p: [BOARDROOM.fredInvest[0], 0, BOARDROOM.fredInvest[2]], act: 'present', expr: 'proud', gaze: 'cam'},
       );
       break;
     }
@@ -170,13 +171,13 @@ export function stage(f: number): Stage {
       loc = 'cargoHub';
       P.push(
         {who: FRED, p: [CARGO.fred[0], 0, CARGO.fred[2]], ...seq(lf, [[0, 'present', 'grin'], [W('boom', 'sebelas'), 'cheer', 'grin']]), gaze: 'cam'},
-        {who: 'man', p: [CARGO.vanL[0] - 1.6, 0, CARGO.vanL[2] - 1.2], act: 'walk', expr: 'happy', dir: 1, gaze: [CARGO.fred[0], 1.2, CARGO.fred[2]]},
-        {who: 'mechanic', p: [CARGO.vanR[0] + 1.6, 0, CARGO.vanR[2] - 1.2], act: 'walk', expr: 'happy', dir: -1, gaze: [CARGO.fred[0], 1.2, CARGO.fred[2]]},
+        {who: 'man', p: [CARGO.vanL[0] - 1.6, 0, CARGO.vanL[2] - 1.4], act: 'walk', expr: 'happy', dir: 1, gaze: [CARGO.fred[0], 1.2, CARGO.fred[2]]},
+        {who: 'mechanic', p: [CARGO.vanR[0] + 1.6, 0, CARGO.vanR[2] - 1.4], act: 'walk', expr: 'happy', dir: -1, gaze: [CARGO.fred[0], 1.2, CARGO.fred[2]]},
       );
       break;
     }
 
-    // 15 ── empire: the globe of FedEx routes
+    // 15 ── empire: the floating FedEx globe
     case 'empire': {
       loc = 'worldMap';
       P.push(
@@ -197,8 +198,7 @@ export function stage(f: number): Stage {
   }
 
   autoGaze(P, Mt);
-  // the dioramas are rendered inside a <group position={[LOC_CX[loc],0,0]}> (see props.tsx), so shift every staged
-  // character AND its gaze target by the same offset — the story files are authored in local diorama coordinates.
+  // the dioramas render inside `<group position={[LOC_CX[loc],0,0]}>`, so shift every staged person + gaze by the same offset.
   const dx = LOC_CX[loc];
   for (const p of P) {
     p.p = [p.p[0] + dx, p.p[1], p.p[2]];

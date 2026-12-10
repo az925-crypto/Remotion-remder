@@ -20,6 +20,26 @@ export const INTERIOR = {
   warm: [0, 3.0, 4.4] as [number, number, number],
 };
 
+/** per-scene exposure multiplier on the global light rig (cinematic: night scenes a touch darker, golden act brighter) */
+export const EV = (f: number) => {
+  const t = f / 30;
+  if (t < R.fleet) return 0.95;        // hook (night runway) + dream
+  if (t < R.vegas) return 1.0;         // offices / airfield / bank / boardroom
+  if (t < R.monday) return 0.93;       // vegas + casino (night)
+  if (t < R.invest) return 1.06;       // golden monday takeoff
+  return 1.0;
+};
+
+/** per-scene fog override {near, far} (linear; keeps the engine ink pass compatible) — gives the wide outdoor /
+ *  night scenes a deeper haze falloff. Returns null to use the engine's time-of-day fog. */
+export const FOG = (f: number): {near: number; far: number} | null => {
+  const t = f / 30;
+  if (t < R.fleet) return {near: 10, far: 90};          // hook: dark runway
+  if (t >= R.vegas - 0.5 && t < R.monday) return {near: 6, far: 78};   // vegas + casino night
+  if (t >= R.monday - 0.5) return {near: 22, far: 165}; // airfield dawn + finale
+  return null;
+};
+
 /** 0 = day, 0.85 = dark night runway, 0.72 = neon Las Vegas / casino night, 0.4 = cold panic gloom.
  *  Continuous everywhere (no jumps mid-shot). */
 export const MOOD = (f: number) => {
