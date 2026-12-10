@@ -614,11 +614,9 @@ export const RiverValleySet: React.FC<{m: AdiMats; golden?: boolean; bridge?: bo
       <mesh geometry={sph} material={m.smoke} position={[-1.35, 6.3, -0.8]} scale={0.36} />
       <mesh geometry={sph} material={m.smoke} position={[-1.65, 6.75, -0.8]} scale={0.44} />
     </group>
-    {/* dockside crates, small loading crane, benches, trees & cargo barges */}
-    <CrateStack m={m} p={[-2.5, 0, 4.6]} brand="adidas" />
-    <CrateStack m={m} p={[2.1, 0, 4.6]} brand="puma" />
-    <CrateStack m={m} p={[-2.4, 0, 8.6]} brand="adidas" />
-    <CrateStack m={m} p={[2.0, 0, 8.6]} brand="puma" />
+    {/* dockside crates (tucked safely beside factories, never blocking brands camera), small loading crane, benches, trees & cargo barges */}
+    <CrateStack m={m} p={[-3.6, 0, 4.6]} brand="adidas" />
+    <CrateStack m={m} p={[3.2, 0, 4.6]} brand="puma" />
     <group position={[-2.1, 0, 3.6]}>
       <mesh geometry={cyl} material={m.dark} position={[0, 1.1, 0]} scale={[0.08, 2.2, 0.08]} />
       <mesh geometry={box} material={m.gold} position={[0.45, 2.1, 0]} rotation={[0, 0, -0.25]} scale={[1.1, 0.09, 0.09]} />
@@ -863,11 +861,11 @@ export const ModernCitySet: React.FC<{m: AdiMats}> = ({m}) => (
 export const AerialCitySet: React.FC<{m: AdiMats}> = ({m}) => {
   const cols = [m.cream, m.blueFacade, m.redFacade, m.white, m.stone];
   const houses: React.ReactElement[] = [];
-  for (let i = 0; i < 4; i++) for (let j = 0; j < 5; j++) {
-    const z = 1.4 + j * 2.15;
-    const h = 1.9 + ((i + j) % 4) * 0.55;
-    houses.push(<House key={'hl' + i + j} m={m} p={[-4.2 - i * 1.55, 0, z]} w={1.45} h={h} d={1.45} col={cols[(i + j) % cols.length]} ry={0.06 * (((i + j) % 3) - 1)} />);
-    houses.push(<House key={'hr' + i + j} m={m} p={[4.2 + i * 1.55, 0, z]} w={1.45} h={h} d={1.45} col={cols[(i + j + 2) % cols.length]} ry={-0.06 * (((i + j) % 3) - 1)} />);
+  for (let i = 0; i < 3; i++) for (let j = 0; j < 4; j++) {
+    const z = 1.9 + j * 2.7;
+    const h = 2.0 + ((i + j) % 4) * 0.6;
+    houses.push(<House key={'hl' + i + j} m={m} p={[-5.4 - i * 1.95, 0, z]} w={1.5} h={h} d={1.5} col={cols[(i + j) % cols.length]} ry={0.06 * (((i + j) % 3) - 1)} />);
+    houses.push(<House key={'hr' + i + j} m={m} p={[5.4 + i * 1.95, 0, z]} w={1.5} h={h} d={1.5} col={cols[(i + j + 2) % cols.length]} ry={-0.06 * (((i + j) % 3) - 1)} />);
   }
   return (
     <group>
@@ -895,21 +893,20 @@ export const AerialCitySet: React.FC<{m: AdiMats}> = ({m}) => {
       <mesh geometry={plane} material={m.water} rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.02, 6.2]} scale={[1.6, 17, 1]} />
       {[-0.95, 0.95].map((x) => <mesh key={'bk' + x} geometry={box} material={m.stone} position={[x, 0.09, 6.2]} scale={[0.32, 0.18, 17]} />)}
       {[-0.82, 0.82].map((x, i) => <mesh key={'pier' + i} geometry={box} material={m.wood} position={[x, 0.12, 4.5 + i * 4.5]} scale={[0.45, 0.1, 0.95]} />)}
-      {/* central stone bridge with railings, 4 lamps & car crossing */}
-      <group position={[0, 0, 7.35]}>
-        <mesh geometry={box} material={m.stone} position={[0, 0.22, 0]} scale={[3.6, 0.24, 1.75]} castShadow />
-        {[-0.82, 0.82].map((bz) => <mesh key={bz} geometry={box} material={m.stone} position={[0, 0.44, bz]} scale={[3.6, 0.24, 0.12]} />)}
-        {[-1.5, 1.5].map((lx) => [-0.8, 0.8].map((lz) => <LampP key={'abl' + lx + lz} m={m} p={[lx, 0.4, lz]} />))}
-        <CarSmall m={m} p={[0.3, 0.34, 0]} ry={Math.PI / 2} col={m.gold} />
+      {/* central stone bridge with railings & corner lamps (clear of foreground characters & unobstructed) */}
+      <group position={[0, 0, 7.55]}>
+        <mesh geometry={box} material={m.stone} position={[0, 0.22, 0]} scale={[3.6, 0.24, 1.55]} castShadow />
+        {[-0.72, 0.72].map((bz) => <mesh key={bz} geometry={box} material={m.stone} position={[0, 0.42, bz]} scale={[3.6, 0.2, 0.12]} />)}
+        {[-1.6, 1.6].map((lx) => <LampP key={'abl' + lx} m={m} p={[lx, 0.36, 0.72]} />)}
       </group>
       {houses}
-      {/* hero ADIDAS (left) & PUMA (right) factories pulled right into the 9:16 portrait corridor with BIG roof & facade signs + chimneys */}
+      {/* hero ADIDAS (left) & PUMA (right) factories pulled right into the 9:16 portrait corridor with BIG readable roof & facade signs + chimneys */}
       <group position={[-2.35, 0, 3.35]}>
         <mesh geometry={box} material={m.adiBlue} position={[0, 1.45, 0]} scale={[2.1, 2.9, 2.3]} castShadow />
         <mesh geometry={box} material={m.blueFacade} position={[0, 3.05, 0]} scale={[2.3, 0.28, 2.5]} />
         {[1.0, 1.9].map((y) => <mesh key={y} geometry={box} material={m.bulb} position={[0, y, 1.18]} scale={[1.6, 0.34, 0.04]} />)}
         <mesh geometry={plane} material={m.board('adidas')} rotation={[-Math.PI / 2, 0, 0]} position={[0, 3.22, 0]} scale={[2.05, 1.15, 1]} />
-        <mesh geometry={plane} material={m.board('adidas')} position={[0, 2.45, 1.19]} scale={[1.95, 0.88, 1]} />
+        <mesh geometry={plane} material={m.board('adidas')} position={[0.45, 2.45, 1.2]} rotation={[0, 0.35, 0]} scale={[1.85, 0.9, 1]} />
         <mesh geometry={cyl} material={m.brick} position={[0.65, 3.8, -0.55]} scale={[0.16, 1.4, 0.16]} />
         <mesh geometry={sph} material={m.smoke} position={[0.78, 4.65, -0.55]} scale={0.3} />
         <mesh geometry={sph} material={m.smoke} position={[1.02, 5.05, -0.55]} scale={0.38} />
@@ -920,7 +917,7 @@ export const AerialCitySet: React.FC<{m: AdiMats}> = ({m}) => {
         <mesh geometry={box} material={m.redFacade} position={[0, 3.05, 0]} scale={[2.3, 0.28, 2.5]} />
         {[1.0, 1.9].map((y) => <mesh key={y} geometry={box} material={m.bulb} position={[0, y, 1.18]} scale={[1.6, 0.34, 0.04]} />)}
         <mesh geometry={plane} material={m.board('puma')} rotation={[-Math.PI / 2, 0, 0]} position={[0, 3.22, 0]} scale={[2.05, 1.15, 1]} />
-        <mesh geometry={plane} material={m.board('puma')} position={[0, 2.45, 1.19]} scale={[1.95, 0.88, 1]} />
+        <mesh geometry={plane} material={m.board('puma')} position={[-0.45, 2.45, 1.2]} rotation={[0, -0.35, 0]} scale={[1.85, 0.9, 1]} />
         <mesh geometry={cyl} material={m.brick} position={[-0.65, 3.8, -0.55]} scale={[0.16, 1.4, 0.16]} />
         <mesh geometry={sph} material={m.smoke} position={[-0.78, 4.65, -0.55]} scale={0.3} />
         <mesh geometry={sph} material={m.smoke} position={[-1.02, 5.05, -0.55]} scale={0.38} />
@@ -931,8 +928,8 @@ export const AerialCitySet: React.FC<{m: AdiMats}> = ({m}) => {
       <House m={m} p={[3.3, 0, 9.2]} w={1.35} h={2.2} d={1.35} col={m.cream} />
       <House m={m} p={[-3.3, 0, 11.0]} w={1.35} h={2.5} d={1.35} col={m.blueFacade} />
       <House m={m} p={[3.3, 0, 11.0]} w={1.35} h={2.5} d={1.35} col={m.redFacade} />
-      {/* riverside market stalls, benches, flower pots, park trees, lamps, cars & boats */}
-      {[[-1.45, 5.0, m.adiBlue], [1.45, 5.0, m.pumaRed], [-1.45, 8.9, m.adiBlue], [1.45, 8.9, m.pumaRed], [-1.45, 10.6, m.gold], [1.45, 10.6, m.gold]].map(([x, z, c], i) => (
+      {/* riverside market stalls, benches, flower pots, park trees, lamps (clear of z=6.2), cars & boats */}
+      {[[-1.45, 5.0, m.adiBlue], [1.45, 5.0, m.pumaRed], [-1.45, 9.0, m.adiBlue], [1.45, 9.0, m.pumaRed], [-1.45, 10.6, m.gold], [1.45, 10.6, m.gold]].map(([x, z, c], i) => (
         <group key={'mk' + i} position={[x as number, 0, z as number]}>
           <mesh geometry={box} material={m.wood} position={[0, 0.36, 0]} scale={[0.68, 0.48, 0.85]} />
           <mesh geometry={box} material={c as THREE.Material} position={[0, 0.76, 0]} scale={[0.82, 0.12, 1.0]} />
@@ -940,7 +937,7 @@ export const AerialCitySet: React.FC<{m: AdiMats}> = ({m}) => {
       ))}
       <CrateStack m={m} p={[-1.55, 0, 4.1]} brand="adidas" />
       <CrateStack m={m} p={[1.25, 0, 4.1]} brand="puma" />
-      {[2.4, 4.6, 6.2, 8.5, 10.3].map((z) => [-1.18, 1.18].map((x) => <LampP key={'lm' + x + z} m={m} p={[x, 0.05, z]} />))}
+      {[2.4, 4.5, 8.8, 10.5].map((z) => [-1.25, 1.25].map((x) => <LampP key={'lm' + x + z} m={m} p={[x, 0.05, z]} />))}
       {[[-1.45, 2.2], [1.45, 2.2], [-3.2, 5.6], [3.2, 5.6], [-1.5, 9.8], [1.5, 9.8], [-3.2, 7.6], [3.2, 7.6]].map(([x, z], i) => <Tree key={'t' + i} m={m} p={[x, 0, z]} sc={0.8} />)}
       <CarSmall m={m} p={[-2.45, 0, 5.0]} ry={0} col={m.adiBlue} />
       <CarSmall m={m} p={[-2.45, 0, 8.8]} ry={Math.PI} col={m.white} />

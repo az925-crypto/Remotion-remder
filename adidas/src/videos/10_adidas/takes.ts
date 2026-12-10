@@ -19,16 +19,15 @@ export const PROPS: Props = {
   pumaTower: [[3.4, 6.0, 3.0], [1.5, 5.5, 1.3]],
   shoesLow: [[0, 0.4, 6.6], [0.9, 0.4, 0.5]],
   bakeryL: [[-4.6, 1.8, 3.0], [1.7, 1.9, 1.3]],
-  city: [[0, 1.6, 6.0], [10.8, 3.2, 8.5]],
 };
 
 export const TAKES: Take[] = [
   {
     name: 'hook',
-    why: 'start on the two brothers, then rise into a wide, dramatic bird\'s-eye of the whole split town',
+    why: 'v11 framing: two-shot then rise over the split town — but with wider spacing between objects (not top-down)',
     keys: [
-      K(R.hook, ['goldman', 'shopper2'], 'FS', 0, 12, 52, {push: 1.04}),
-      K(T('hook', 'Adidas'), 'prop:city', 'FS', 0, 46, 50, {move: 'dolly', lead: 0.35, dur: 1.6, fov1: 56}),
+      K(R.hook, ['goldman', 'shopper2'], 'FS', 0, 8, 44, {push: 1.05}),
+      K(T('hook', 'Adidas'), ['goldman', 'shopper2'], 'FS', 0, 62, 50, {move: 'dolly', lead: 0.3, dur: 1.2, fov1: 76}),
     ],
   },
   {

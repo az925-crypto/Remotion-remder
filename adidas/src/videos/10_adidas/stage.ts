@@ -49,7 +49,11 @@ export function stage(f: number): Stage {
         {who: 'shopper2', p: [1.1, 0, 6.2], act: 'point', expr: 'angry', dir: -1, gaze: [-1.1, 1.1, 6.2]},
       );
       shoes.push({p: [-1.5, 0, 6.0], ry: -1.05, sc: 1.0, brand: 'adidas', t: lf / 30}, {p: [1.5, 0, 6.0], ry: 1.05, sc: 1.0, brand: 'puma', t: lf / 30});
-      P.push(bgp('man', -2.6, 4.6, 1, 0.014), bgp('woman', 2.6, 5.35, -1, 0.014), bgp('shopper', -2.8, 3.6, 1, 0.012), bgp('banker', 2.8, 2.8, -1, 0.012));
+      // Stroll strictly along the left/right river promenades (along Z, never crossing the river water!)
+      P.push(
+        {who: 'man', p: [-1.55, 0, 3.4 + lf * 0.01], act: 'walk', expr: 'neutral', dir: 1, bg: true},
+        {who: 'woman', p: [1.55, 0, 5.4 - lf * 0.01], act: 'walk', expr: 'neutral', dir: -1, bg: true},
+      );
       break;
     }
     case 'origin': {
