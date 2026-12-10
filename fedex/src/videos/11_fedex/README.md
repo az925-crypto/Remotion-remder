@@ -32,8 +32,23 @@ empty box, and grounded strictly (`y = surfaceTop + h/2 + 0.01`).
 - **Safe zone teks** — semua teks penting (invoice $24k, passbook $5k, LAS VEGAS, kartu A+10,
   chip, $27k, cek $11jt) ada di dalam 15–85% x dan 15–72% y.
 
-## Perintah
+## Prop kunci per adegan (dijaga gate + safe-zone)
 
+| # | adegan | prop wajib |
+|---|---|---|
+| 05 | zero | faktur *JET FUEL INVOICE — $24,000 DUE MONDAY* di atas meja, teks utuh |
+| 06 | bank | Fred panik + monitor **$5,000** di atas meja teller + pintu **VAULT** (satu frame medium-wide) |
+| 08 | vegas | neon **LAS VEGAS** utuh (di gapura, bebas z-fight) + Fred jalan bawa koper **$5,000** |
+| 10 | bet | 3 tumpuk chip (merah/emas/hitam) tumbuh 3 tahap + kartu A♠ / 10♦ |
+| 11 | win | uang kertas hijau di kedua tangan + plakat **$27,000** melayang di atas kepala |
+| 12 | monday | truk tangki + selang di awal → pesawat lepas landas (pitch 24°, naik 6 unit) |
+| 13 | invest | 3 investor menghadap kamera sambil memegang koran/laporan |
+| 14 | boom | cek **$11,000,000** di atas meja + jendela kaca dengan pesawat & truk FedEx di luar |
+| 15 | empire | globe dengan peta bumi + busur rute oranye menempel di permukaan bola |
+
+Ekor pesawat: decal "FedEx" dipusatkan & diperkecil (66% lebar fin) agar tidak terpotong jadi "Fe Ex".
+
+## Perintah
 ```bash
 cd fedex
 npx tsc --noEmit -p src/videos/11_fedex/tsconfig.json                                   # typecheck
