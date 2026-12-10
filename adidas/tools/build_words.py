@@ -1,55 +1,54 @@
 #!/usr/bin/env python3
-"""Build exact clause-anchored words.json from ffmpeg silencedetect intervals of voice.wav,
+"""Build clause-anchored words.json from ffmpeg silencedetect intervals of the ENGLISH voice.wav,
 then run engine's timeline.py to generate src/videos/10_adidas/timeline.ts."""
 import json, re
 
 CLAUSES = [
     # [hook]
-    (0.05, 3.921, "Pertengkaran dua saudara kandung membelah satu kota menjadi dua kubu,"),
-    (4.278, 7.254, "dan melahirkan dua raksasa sepatu terbesar di dunia: Adidas dan Puma."),
+    (0.187, 3.531, "A bitter sibling feud split an entire town in two,"),
+    (3.713, 6.696, "and gave birth to two of the biggest shoe giants on Earth:"),
+    (7.055, 8.234, "Adidas and Puma."),
     # [origin]
-    (9.586, 12.042, "Semuanya bermula di sebuah kota kecil di Jerman,"),
-    (12.306, 15.651, "saat Adi dan Rudolf Dassler membuka pabrik sepatu bersama."),
+    (8.967, 11.066, "It all started in a small German town,"),
+    (11.256, 14.619, "when brothers Adi and Rudolf Dassler opened a shoe factory together."),
     # [team]
-    (16.126, 18.573, "Adi adalah desainer pendiam yang jenius,"),
-    (18.851, 21.805, "sementara Rudolf adalah penjual ulung yang karismatik."),
+    (15.203, 17.372, "Adi was the quiet, brilliant designer,"),
+    (17.607, 20.260, "while Rudolf was the charismatic master salesman."),
     # [success]
-    (22.278, 24.277, "Sepatu buatan mereka sukses besar,"),
-    (24.522, 28.167, "bahkan dipakai atlet lari memenangkan empat medali emas Olimpiade."),
+    (20.790, 22.700, "Their shoes became a massive hit,"),
+    (22.943, 25.813, "even helping a track star win four Olympic gold medals."),
     # [crack]
-    (28.631, 30.521, "Tapi di balik kesuksesan itu,"),
-    (30.727, 35.428, "hubungan kedua saudara kandung ini perlahan retak oleh rasa curiga dan konflik keluarga."),
+    (26.311, 27.573, "But behind the success,"),
+    (27.761, 31.466, "their brotherhood slowly cracked under suspicion and family tension."),
     # [split]
-    (35.914, 41.999, "Puncaknya di tahun empat puluh delapan, mereka resmi pecah kongsi dan tidak pernah bertegur sapa lagi."),
+    (32.224, 32.656, "In nineteen forty-eight,"),
+    (32.949, 37.186, "they officially split up and never spoke to each other again."),
     # [river]
-    (42.616, 43.934, "Pabrik mereka dibelah dua,"),
-    (44.211, 46.413, "dipisahkan oleh sebuah sungai di tengah kota."),
+    (37.830, 39.576, "Their business was torn in half,"),
+    (39.757, 42.163, "separated by a river right down the middle of town."),
     # [brands]
-    (46.841, 47.718, "Di sisi utara,"),
-    (47.938, 50.759, "Adi mendirikan Adidas dari singkatan namanya sendiri."),
-    (51.068, 51.972, "Di sisi selatan,"),
-    (52.164, 53.614, "Rudolf mendirikan Puma."),
+    (42.701, 43.517, "On the north bank,"),
+    (43.753, 45.740, "Adi founded Adidas from his own name."),
+    (46.233, 47.058, "On the south bank,"),
+    (47.328, 48.460, "Rudolf founded Puma."),
     # [town]
-    (54.070, 58.316, "Perseteruan mereka begitu panas sampai seluruh penduduk kota ikut terbelah dua."),
+    (49.023, 52.775, "Their rivalry grew so fierce that the entire town chose sides."),
     # [divide]
-    (58.698, 63.741, "Karyawan Adidas dan Puma punya toko roti terpisah, tukang cukur terpisah,"),
-    (63.960, 65.628, "bahkan klub bola yang bermusuhan."),
+    (53.159, 58.607, "Adidas and Puma workers went to separate bakeries, separate barbershops, and even rival football clubs."),
     # [nick]
-    (66.045, 69.801, 'Saking parahnya, kota itu dijuluki "Kota Leher Menunduk".'),
+    (58.982, 62.578, 'It got so bad that the town was nicknamed "The Town of Bent Necks."'),
     # [look]
-    (70.225, 76.418, "Karena setiap bertemu orang asing, warga selalu melirik ke bawah dulu untuk mengecek merek sepatunya"),
-    (76.848, 77.811, "sebelum mau mengobrol."),
+    (62.819, 67.539, "Because before speaking to a stranger, people always glanced down to check their shoes first."),
     # [world]
-    (78.011, 82.545, "Di saat yang sama, persaingan sengit itu mendorong keduanya berebut mensponsori atlet terbesar dunia."),
+    (68.112, 73.407, "Meanwhile, their war pushed both brothers to fight over sponsoring the world's greatest athletes."),
     # [grave]
-    (83.097, 86.013, "Kedua saudara ini tidak pernah berdamai seumur hidup,"),
-    (86.439, 89.401, "bahkan dimakamkan di dua ujung kuburan yang berlawanan."),
+    (73.854, 75.569, "Neither brother ever made peace,"),
+    (75.770, 78.262, "and they were even buried at opposite ends of the cemetery."),
     # [karma]
-    (90.038, 92.282, "Dari satu konflik keluarga yang paling pahit,"),
-    (92.582, 95.954, "justru lahir dua merek olahraga bernilai miliaran dolar."),
+    (78.972, 83.496, "Out of the bitterest family feud came two billion-dollar sportswear empires."),
     # [end]
-    (96.386, 98.580, "Mereka memang gagal rukun sebagai saudara,"),
-    (98.955, 102.478, "tapi persaingan mereka mengubah dunia olahraga selamanya."),
+    (83.968, 85.631, "They failed to get along as brothers,"),
+    (85.856, 88.150, "yet their rivalry changed sports forever."),
 ]
 
 def weight(w: str) -> float:
@@ -71,4 +70,4 @@ for s, e, txt in CLAUSES:
 
 out = "src/videos/10_adidas/words.json"
 json.dump(W, open(out, "w"), ensure_ascii=False, indent=0)
-print(f"Wrote {len(W)} words to {out} (0.05s .. {W[-1]['e']}s)")
+print(f"Wrote {len(W)} words to {out} (0.187s .. {W[-1]['e']}s)")

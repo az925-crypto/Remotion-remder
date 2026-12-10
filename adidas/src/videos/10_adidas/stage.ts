@@ -70,8 +70,8 @@ export function stage(f: number): Stage {
     case 'team': {
       loc = 'workshop';
       P.push(
-        {who: 'goldman', p: [-2.4, 0, 5.7], ...seq(lf, [[0, 'think', 'neutral'], [W('team', 'jenius'), 'proud', 'smug']]), gaze: [-2.4, 1.0, 5.2]},
-        {who: 'shopper2', p: [3.1, 0, 5.7], ...seq(lf, [[0, 'talk', 'happy'], [W('team', 'karismatik'), 'present', 'grin']]), talk: true, gaze: [2.2, 1.2, 6.2]},
+        {who: 'goldman', p: [-2.4, 0, 5.7], ...seq(lf, [[0, 'think', 'neutral'], [W('team', 'brilliant'), 'proud', 'smug']]), gaze: [-2.4, 1.0, 5.2]},
+        {who: 'shopper2', p: [3.1, 0, 5.7], ...seq(lf, [[0, 'talk', 'happy'], [W('team', 'charismatic'), 'present', 'grin']]), talk: true, gaze: [2.2, 1.2, 6.2]},
         {who: 'woman', p: [2.2, 0, 6.4], act: 'idle', expr: 'happy', gaze: [3.1, 1.2, 5.7]},
         {who: 'shopper', p: [4.0, 0, 6.4], act: 'bounce', expr: 'happy', gaze: [3.1, 1.2, 5.7]},
       );
@@ -86,14 +86,14 @@ export function stage(f: number): Stage {
         {who: 'goldman', p: [-2.4, 0, 5.3], act: 'cheer', expr: 'grin', gaze: 'cam'},
         {who: 'shopper2', p: [-1.3, 0, 5.3], act: 'cheer', expr: 'grin', gaze: 'cam'},
       );
-      medal = {p: [-2.4, 1.7, 5.6], k: ease(cl((lf - W('success', 'Olimpiade')) / 18))};
+      medal = {p: [-2.4, 1.7, 5.6], k: ease(cl((lf - W('success', 'Olympic')) / 18))};
       break;
     }
     case 'crack': {
       loc = 'office';
       P.push(
-        {who: 'goldman', p: [-1.4, 0, 6.1], ...seq(lf, [[0, 'cross', 'worried'], [W('crack', 'curiga'), 'lookSide', 'smug']]), dir: -1, gaze: [-1.4, 1.0, 5.3]},
-        {who: 'shopper2', p: [1.4, 0, 6.1], ...seq(lf, [[0, 'cross', 'smug'], [W('crack', 'curiga'), 'lookSide', 'worried']]), dir: 1, gaze: [1.4, 1.0, 5.3]},
+        {who: 'goldman', p: [-1.4, 0, 6.1], ...seq(lf, [[0, 'cross', 'worried'], [W('crack', 'suspicion'), 'lookSide', 'smug']]), dir: -1, gaze: [-1.4, 1.0, 5.3]},
+        {who: 'shopper2', p: [1.4, 0, 6.1], ...seq(lf, [[0, 'cross', 'smug'], [W('crack', 'suspicion'), 'lookSide', 'worried']]), dir: 1, gaze: [1.4, 1.0, 5.3]},
       );
       break;
     }
@@ -103,7 +103,7 @@ export function stage(f: number): Stage {
         {who: 'goldman', p: [-1.4, 0, 6.0], act: 'cross', expr: 'angry', dir: -1, gaze: [-4.2, 1.1, 2.0]},
         {who: 'shopper2', p: [1.4, 0, 6.0], act: 'cross', expr: 'angry', dir: 1, gaze: [4.2, 1.1, 2.0]},
       );
-      contract = {p: [0, 0.82, 5.3], tear: ease(cl((lf - W('split', 'bertegur')) / 22))};
+      contract = {p: [0, 0.82, 5.3], tear: ease(cl((lf - W('split', 'spoke')) / 22))};
       break;
     }
     case 'river': {
@@ -168,8 +168,8 @@ export function stage(f: number): Stage {
       loc = 'stadiumNight';
       P.push(
         {who: 'youngman', p: [0, 0, 6.0], act: 'idle', expr: 'worried', look: 0.2, gaze: 'cam'},
-        {who: 'goldman', p: [-2.0, 0, 6.1], ...seq(lf, [[0, 'present', 'proud'], [W('world', 'dunia'), 'point', 'proud']]), gaze: [0, 1.2, 6.0]},
-        {who: 'shopper2', p: [2.0, 0, 6.1], ...seq(lf, [[0, 'present', 'proud'], [W('world', 'dunia'), 'point', 'proud']]), gaze: [0, 1.2, 6.0]},
+        {who: 'goldman', p: [-2.0, 0, 6.1], ...seq(lf, [[0, 'present', 'proud'], [W('world', 'athletes'), 'point', 'proud']]), gaze: [0, 1.2, 6.0]},
+        {who: 'shopper2', p: [2.0, 0, 6.1], ...seq(lf, [[0, 'present', 'proud'], [W('world', 'athletes'), 'point', 'proud']]), gaze: [0, 1.2, 6.0]},
       );
       shoes.push({p: [-1.1, 0, 6.7], ry: -1.0, sc: 0.55, brand: 'adidas'}, {p: [1.1, 0, 6.7], ry: 1.0, sc: 0.55, brand: 'puma'});
       P.push(bgp('woman', -5.5, 6.6, 1), bgp('man', 5.5, 6.6, -1));

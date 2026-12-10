@@ -1,16 +1,16 @@
-[hook] Pertengkaran dua saudara kandung membelah satu kota menjadi dua kubu, dan melahirkan dua raksasa sepatu terbesar di dunia: Adidas dan Puma.
-[origin] Semuanya bermula di sebuah kota kecil di Jerman, saat Adi dan Rudolf Dassler membuka pabrik sepatu bersama.
-[team] Adi adalah desainer pendiam yang jenius, sementara Rudolf adalah penjual ulung yang karismatik.
-[success] Sepatu buatan mereka sukses besar, bahkan dipakai atlet lari memenangkan empat medali emas Olimpiade.
-[crack] Tapi di balik kesuksesan itu, hubungan kedua saudara kandung ini perlahan retak oleh rasa curiga dan konflik keluarga.
-[split] Puncaknya di tahun empat puluh delapan, mereka resmi pecah kongsi dan tidak pernah bertegur sapa lagi.
-[river] Pabrik mereka dibelah dua, dipisahkan oleh sebuah sungai di tengah kota.
-[brands] Di sisi utara, Adi mendirikan Adidas dari singkatan namanya sendiri. Di sisi selatan, Rudolf mendirikan Puma.
-[town] Perseteruan mereka begitu panas sampai seluruh penduduk kota ikut terbelah dua.
-[divide] Karyawan Adidas dan Puma punya toko roti terpisah, tukang cukur terpisah, bahkan klub bola yang bermusuhan.
-[nick] Saking parahnya, kota itu dijuluki "Kota Leher Menunduk".
-[look] Karena setiap bertemu orang asing, warga selalu melirik ke bawah dulu untuk mengecek merek sepatunya sebelum mau mengobrol.
-[world] Di saat yang sama, persaingan sengit itu mendorong keduanya berebut mensponsori atlet terbesar dunia.
-[grave] Kedua saudara ini tidak pernah berdamai seumur hidup, bahkan dimakamkan di dua ujung kuburan yang berlawanan.
-[karma] Dari satu konflik keluarga yang paling pahit, justru lahir dua merek olahraga bernilai miliaran dolar.
-[end] Mereka memang gagal rukun sebagai saudara, tapi persaingan mereka mengubah dunia olahraga selamanya.
+[hook] A bitter sibling feud split an entire town in two, and gave birth to two of the biggest shoe giants on Earth: Adidas and Puma.
+[origin] It all started in a small German town, when brothers Adi and Rudolf Dassler opened a shoe factory together.
+[team] Adi was the quiet, brilliant designer, while Rudolf was the charismatic master salesman.
+[success] Their shoes became a massive hit, even helping a track star win four Olympic gold medals.
+[crack] But behind the success, their brotherhood slowly cracked under suspicion and family tension.
+[split] In nineteen forty-eight, they officially split up and never spoke to each other again.
+[river] Their business was torn in half, separated by a river right down the middle of town.
+[brands] On the north bank, Adi founded Adidas from his own name. On the south bank, Rudolf founded Puma.
+[town] Their rivalry grew so fierce that the entire town chose sides.
+[divide] Adidas and Puma workers went to separate bakeries, separate barbershops, and even rival football clubs.
+[nick] It got so bad that the town was nicknamed "The Town of Bent Necks."
+[look] Because before speaking to a stranger, people always glanced down to check their shoes first.
+[world] Meanwhile, their war pushed both brothers to fight over sponsoring the world's greatest athletes.
+[grave] Neither brother ever made peace, and they were even buried at opposite ends of the cemetery.
+[karma] Out of the bitterest family feud came two billion-dollar sportswear empires.
+[end] They failed to get along as brothers, yet their rivalry changed sports forever.

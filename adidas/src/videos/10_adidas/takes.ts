@@ -40,7 +40,7 @@ export const TAKES: Take[] = [
     why: 'horizontal travel from the designer\'s bench (left) to the showroom salesman (right)',
     keys: [
       K(R.team, 'goldman', 'MS', 6, 5, 44, {push: 1.04}),
-      K(T('team', 'karismatik'), ['shopper2', 'woman', 'shopper'], 'MS', -8, 5, 46, {move: 'dolly', lead: 0.2, dur: 1.0, push: 1.04}),
+      K(T('team', 'charismatic'), ['shopper2', 'woman', 'shopper'], 'MS', -8, 5, 46, {move: 'dolly', lead: 0.2, dur: 1.0, push: 1.04}),
     ],
   },
   {
@@ -48,7 +48,7 @@ export const TAKES: Take[] = [
     why: 'low-angle tracking on the runner\'s feet, then tilt up to the podium and gold medal',
     keys: [
       K(R.success, 'youngman', 'FS', 6, 0, 50, {push: 1.02}),
-      K(T('success', 'Olimpiade'), 'prop:medal', 'MS', -6, 8, 46, {move: 'dolly', lead: 0.25, dur: 0.9, push: 1.06}),
+      K(T('success', 'Olympic'), 'prop:medal', 'MS', -6, 8, 46, {move: 'dolly', lead: 0.25, dur: 0.9, push: 1.06}),
     ],
   },
   {
@@ -61,7 +61,7 @@ export const TAKES: Take[] = [
     why: 'top-down on the torn contract, then a hard whip to the brothers back-to-back',
     keys: [
       K(R.split, 'prop:contract', 'FS', 0, 80, 44, {push: 1.02}),
-      K(T('split', 'bertegur'), ['goldman', 'shopper2'], 'FS', 0, 6, 54, {move: 'whip', lead: 0.12, dur: 0.35, push: 1.04}),
+      K(T('split', 'spoke'), ['goldman', 'shopper2'], 'FS', 0, 6, 54, {move: 'whip', lead: 0.12, dur: 0.35, push: 1.04}),
     ],
   },
   {
@@ -69,7 +69,7 @@ export const TAKES: Take[] = [
     why: 'high-angle travel along the flowing river from above the stone bridge',
     keys: [
       K(R.river, 'prop:bridge', 'FS', 0, 34, 54, {push: 1.04}),
-      K(T('river', 'sungai'), ['man', 'mechanic'], 'MS', 6, 10, 46, {move: 'dolly', lead: 0.2, dur: 1.0, push: 1.04}),
+      K(T('river', 'river'), ['man', 'mechanic'], 'MS', 6, 10, 46, {move: 'dolly', lead: 0.2, dur: 1.0, push: 1.04}),
     ],
   },
   {
@@ -77,7 +77,7 @@ export const TAKES: Take[] = [
     why: 'whip-pan from the ADIDAS facade across the river to the PUMA facade',
     keys: [
       K(R.brands, 'goldman', 'MS', 6, 8, 44, {push: 1.03}),
-      K(T('brands', 'selatan'), 'shopper2', 'MS', -6, 8, 44, {move: 'whip', lead: 0.12, dur: 0.35, push: 1.05}),
+      K(T('brands', 'south'), 'shopper2', 'MS', -6, 8, 44, {move: 'whip', lead: 0.12, dur: 0.35, push: 1.05}),
     ],
   },
   {
@@ -85,7 +85,7 @@ export const TAKES: Take[] = [
     why: 'elevated wide travel along the centre line of the divided main street',
     keys: [
       K(R.town, ['man', 'mechanic'], 'FS', 0, 20, 56, {push: 1.03}),
-      K(T('town', 'terbelah'), ['shopper', 'youngwoman'], 'FS', 0, 20, 56, {move: 'dolly', lead: 0.2, dur: 1.1, push: 1.04}),
+      K(T('town', 'sides'), ['shopper', 'youngwoman'], 'FS', 0, 20, 56, {move: 'dolly', lead: 0.2, dur: 1.1, push: 1.04}),
     ],
   },
   {
@@ -93,8 +93,8 @@ export const TAKES: Take[] = [
     why: 'three rapid whips: rival bakeries, rival barber poles, then the two football teams',
     keys: [
       K(R.divide, 'prop:bakeryL', 'FS', 0, 6, 52, {push: 1.03}),
-      K(T('divide', 'tukang'), 'prop:barber', 'MS', 0, 6, 40, {move: 'whip', lead: 0.12, dur: 0.3, push: 1.04}),
-      K(T('divide', 'bermusuhan'), 'prop:pitch', 'FS', 0, 16, 54, {move: 'whip', lead: 0.12, dur: 0.3, push: 1.04}),
+      K(T('divide', 'barbershops'), 'prop:barber', 'MS', 0, 6, 40, {move: 'whip', lead: 0.12, dur: 0.3, push: 1.04}),
+      K(T('divide', 'rival'), 'prop:pitch', 'FS', 0, 16, 54, {move: 'whip', lead: 0.12, dur: 0.3, push: 1.04}),
     ],
   },
   {
@@ -102,7 +102,7 @@ export const TAKES: Take[] = [
     why: 'side-tracking along the line of townsfolk all bowing their heads at each other\'s shoes',
     keys: [
       K(R.nick, ['man', 'woman', 'shopper', 'youngwoman'], 'FS', 0, 4, 58, {push: 1.03}),
-      K(T('nick', 'Menunduk'), ['youngwoman', 'banker'], 'FS', 0, 4, 58, {move: 'dolly', lead: 0.2, dur: 1.1, push: 1.03}),
+      K(T('nick', 'Necks'), ['youngwoman', 'banker'], 'FS', 0, 4, 58, {move: 'dolly', lead: 0.2, dur: 1.1, push: 1.03}),
     ],
   },
   {
@@ -110,8 +110,8 @@ export const TAKES: Take[] = [
     why: 'medium two-shot, rapid tilt-down to the shoes, then tilt-up to the annoyed faces',
     keys: [
       K(R.look, ['shopper2', 'goldman'], 'MS', 0, 6, 42, {push: 1.03}),
-      K(T('look', 'sepatunya'), 'prop:shoesLow', 'MCU', 0, 30, 40, {move: 'dolly', lead: 0.2, dur: 0.7, push: 1.05}),
-      K(T('look', 'mengobrol'), ['shopper2', 'goldman'], 'MCU', 0, 8, 40, {move: 'dolly', lead: 0.2, dur: 0.7, push: 1.04}),
+      K(T('look', 'shoes'), 'prop:shoesLow', 'MCU', 0, 30, 40, {move: 'dolly', lead: 0.2, dur: 0.7, push: 1.05}),
+      K(T('look', 'first'), ['shopper2', 'goldman'], 'MCU', 0, 8, 40, {move: 'dolly', lead: 0.2, dur: 0.7, push: 1.04}),
     ],
   },
   {
@@ -124,7 +124,7 @@ export const TAKES: Take[] = [
     why: 'start close on RUDOLF\'s grave, then a slow pull-back/pan across the wide grass to ADI\'s grave',
     keys: [
       K(R.grave, 'prop:graveL', 'WS', -4, 8, 50, {push: 1.03}),
-      K(T('grave', 'dimakamkan'), 'prop:graveR', 'WS', 4, 8, 50, {move: 'dolly', lead: 0.25, dur: 1.2, fov1: 80}),
+      K(T('grave', 'buried'), 'prop:graveR', 'WS', 4, 8, 50, {move: 'dolly', lead: 0.25, dur: 1.2, fov1: 80}),
     ],
   },
   {
@@ -132,7 +132,7 @@ export const TAKES: Take[] = [
     why: 'dramatic low-angle tilt-up the two glass towers as the billions rise',
     keys: [
       K(R.karma, ['goldman', 'shopper2'], 'FS', -6, 2, 66, {push: 1.03}),
-      K(T('karma', 'miliaran'), ['goldman', 'shopper2'], 'FS', 6, 30, 66, {move: 'dolly', lead: 0.2, dur: 1.1, fov1: 74}),
+      K(T('karma', 'billion-dollar'), ['goldman', 'shopper2'], 'FS', 6, 30, 66, {move: 'dolly', lead: 0.2, dur: 1.1, fov1: 74}),
     ],
   },
   {
@@ -140,7 +140,7 @@ export const TAKES: Take[] = [
     why: 'silhouettes at both ends of the bridge, majestic slow pull-back, hold at the end',
     keys: [
       K(R.end, ['goldman', 'shopper2'], 'FS', 0, 6, 50, {push: 1.03}),
-      K(T('end', 'selamanya'), ['goldman', 'shopper2'], 'FS', 0, 8, 46, {move: 'dolly', lead: 0.25, dur: 1.3, fov1: 76}),
+      K(T('end', 'forever'), ['goldman', 'shopper2'], 'FS', 0, 8, 46, {move: 'dolly', lead: 0.25, dur: 1.3, fov1: 76}),
     ],
   },
 ];

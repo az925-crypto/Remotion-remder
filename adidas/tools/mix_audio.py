@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Mix ElevenLabs voiceover + Public Domain 1920s Charleston ("Charleston", Edison 1925, PD) + synced
-procedural SFX into a broadcast-ready -14 LUFS master (public/adidas/master.wav)."""
+"""Mix the ENGLISH ElevenLabs voiceover + Public Domain 1920s Charleston + synced procedural SFX
+into a broadcast-ready -14 LUFS master (public/adidas/master.mp3)."""
 import subprocess, wave, numpy as np
 
 SR = 48000
-DUR = 102.687
+DUR = 88.607
 N = int(round(DUR * SR))
 BGM_SRC = '/tmp/charleston.ogg'   # Wikimedia Commons, Public domain. Fetch with:
 #   curl -sL -o /tmp/charleston.ogg "https://upload.wikimedia.org/wikipedia/commons/7/76/Charleston_%281925%29_-_Edison_51542-R.ogg"
@@ -19,7 +19,6 @@ def load_wav_mono(path):
 
 vo = load_wav_mono('public/adidas/voice.wav')
 
-# public-domain 1920s Charleston bed, voice-carved (cut 2.2 kHz) and normalised
 subprocess.check_call(['ffmpeg', '-y', '-loglevel', 'error', '-i', BGM_SRC,
     '-t', str(DUR),
     '-af', 'highpass=f=90,lowpass=f=7000,equalizer=f=2200:t=q:w=1.2:g=-5,loudnorm=I=-14:TP=-1.5:LRA=11',
@@ -31,14 +30,14 @@ def ramp(t0, t1, v0, v1):
     u = np.clip((t - t0) / max(1e-4, t1 - t0), 0, 1)
     return v0 + (v1 - v0) * u
 
-# story-aware bed: lively early, dips under the bitter split years (crack 28.6 -> look 78), swells for legacy
+# lively early, dips under the bitter split years (crack 26.3 -> world 68.1), swells for the legacy
 env = np.full(N, 0.15, dtype=np.float32)
 env = np.where(t < 0.5, ramp(0.0, 0.5, 0.0, 0.15), env)
-env = np.where((t >= 28.2) & (t < 29.0), ramp(28.2, 29.0, 0.15, 0.07), env)
-env = np.where((t >= 29.0) & (t < 77.6), 0.07, env)
-env = np.where((t >= 77.6) & (t < 78.4), ramp(77.6, 78.4, 0.07, 0.175), env)
-env = np.where((t >= 78.4) & (t < 101.8), 0.175, env)
-env = np.where(t >= 101.8, ramp(101.8, DUR, 0.175, 0.0), env)
+env = np.where((t >= 26.0) & (t < 26.8), ramp(26.0, 26.8, 0.15, 0.07), env)
+env = np.where((t >= 26.8) & (t < 67.8), 0.07, env)
+env = np.where((t >= 67.8) & (t < 68.6), ramp(67.8, 68.6, 0.07, 0.175), env)
+env = np.where((t >= 68.6) & (t < 83.6), 0.175, env)
+env = np.where(t >= 83.6, ramp(83.6, DUR, 0.175, 0.0), env)
 bgm *= env
 
 sfx = np.zeros(N, dtype=np.float32)
@@ -78,20 +77,20 @@ def make_whoosh(dur=0.32):
     soft = np.convolve(rng.standard_normal(n), np.ones(18) / 18.0, mode='same')
     return soft * np.sin(np.pi * tt / dur) ** 1.5
 
-# story SFX
-add_sfx(0.10, make_thud(0.55, 90.0), 0.26)        # hook impact
-add_sfx(9.55, make_whoosh(0.30), 0.14)            # factory reveal
-add_sfx(22.3, make_pop(0.05, 300), 0.12)          # success start
-add_sfx(27.57, make_ding(), 0.14)                 # Olympic gold
-add_sfx(35.91, make_thud(0.6, 80.0), 0.30)        # 1948 split
-add_sfx(42.6, make_whoosh(0.35), 0.16)            # river split
-for ct in [46.84, 50.76, 52.16]:                  # brand boards pop in
+# story SFX (English VO)
+add_sfx(0.12, make_thud(0.55, 90.0), 0.26)     # hook impact
+add_sfx(8.90, make_whoosh(0.30), 0.14)         # factory reveal
+add_sfx(20.70, make_pop(0.05, 300), 0.12)      # success start
+add_sfx(24.40, make_ding(), 0.14)              # Olympic gold
+add_sfx(32.90, make_thud(0.6, 80.0), 0.30)     # 1948 split
+add_sfx(37.80, make_whoosh(0.35), 0.16)        # river split
+for ct in [42.70, 46.20, 47.30]:               # brand boards pop in
     add_sfx(ct, make_pop(0.05, 340), 0.11)
-add_sfx(66.04, make_pop(0.05, 300), 0.10)         # nickname board
-add_sfx(83.1, make_thud(0.5, 85.0), 0.24)         # graves
-for ct in [90.0, 93.9, 95.1]:                     # billions
+add_sfx(58.98, make_pop(0.05, 300), 0.10)      # nickname
+add_sfx(73.85, make_thud(0.5, 85.0), 0.24)     # graves
+for ct in [79.00, 81.40, 83.00]:               # billions
     add_sfx(ct, make_coin(), 0.12)
-add_sfx(96.4, make_ding(), 0.12)                  # legacy finale
+add_sfx(83.97, make_ding(), 0.12)              # legacy finale
 
 mix = vo + bgm + sfx
 peak = float(np.max(np.abs(mix)))

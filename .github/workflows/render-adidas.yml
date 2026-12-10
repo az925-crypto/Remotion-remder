@@ -90,7 +90,7 @@ jobs:
           REMOTION_LOOK: ${{ github.event.inputs.look || 'full' }}
           SHARD: ${{ matrix.shard }}
           TOTAL_SHARDS: "8"
-          TOTAL_FRAMES: "3081"
+          TOTAL_FRAMES: "2659"
         run: |
           mkdir -p out/shards
           CHUNK=$(( (TOTAL_FRAMES + TOTAL_SHARDS - 1) / TOTAL_SHARDS ))
