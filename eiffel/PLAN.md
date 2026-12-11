@@ -15,7 +15,8 @@ Format: 9:16, 1080×1920 @ 30fps · 16 beat · audio master -14 LUFS + outro Zmo
 - [x] Rombak round-2: kamera env-beat dilebarkan (WS/FS), semua diorama didandani
       (mesin cetak, lukisan+sconce suite, balai stasiun + papan GARE DE LYON, dermaga + van polisi,
       jendela malam + rak buku kantor)
-- [ ] GATES pass → preview 16 still → ACC user → render 8-shard + outro
+- [x] ACC user (preview 16 still round-5, server inspeksi :8766)
+- [ ] Render HD 8-shard + outro Zmotion (workflow `Render Eiffel Con (Parallel Shards)`, run #48722900027)
 
 ## Set 3D yang tersedia (referensi Three.js, origin 0,0,0)
 | # | id | Isi utama | Mood |
