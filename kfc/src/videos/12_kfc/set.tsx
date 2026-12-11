@@ -1,11 +1,12 @@
 // Set for 12_kfc: renders the user's GLB environment for the beat's loc (+ story hero props) + the voice master.
 import React from 'react';
+import {getInputProps} from 'remotion';
 import * as THREE from 'three';
 import type {Tod} from '../../engine/look/look';
 import {Car} from '../../engine/kits/downtown/street';
 import {
   useKfcMats, EnvNode, DoorsSet, StageSet, GoldenBucket, RejectStamp, CountBoard, CabangBoard, KfcStorefront,
-  Cheque2M, WhiteJacket, RainCurtain, MapRays, PressureCooker, ChickenPlate, Sparkles, OverpassCars, type KfcMats,
+  Cheque2M, WhiteJacket, RainCurtain, MapRays, PressureCooker, ChickenPlate, Sparkles, OverpassCars, DebugHUD, type KfcMats,
 } from './props';
 import type {Stage} from './stage';
 
@@ -22,7 +23,8 @@ const Env: React.FC<{d: KfcMats; f: number; st: Stage; tod: Tod}> = ({d, f, st, 
   const t = f / 30;
   const has = (k: string) => st.extra.includes(k);
   const sp = st.shotT;   // seconds into the current beat
-  console.log(`[env] Env f=${f.toFixed(0)} loc=${st.loc} extra=${st.extra.join(',')}`);
+  console.warn(`[env] Env f=${f.toFixed(0)} loc=${st.loc} extra=${st.extra.join(',')}`);
+  const DBG = !!(getInputProps() as {debug?: boolean} | null)?.debug;
   switch (st.loc) {
     case 'home':
       return (<>
@@ -84,6 +86,7 @@ const Env: React.FC<{d: KfcMats; f: number; st: Stage; tod: Tod}> = ({d, f, st, 
 
 export const SetBefore: React.FC<P> = ({d, f, st, tod}) => (<>
   <Env d={d} f={f} st={st} tod={tod} />
+  {!!(getInputProps() as {debug?: boolean} | null)?.debug && <DebugHUD loc={st.loc} />}
   {st.cars.map((c, i) => <Car key={i} c={c} />)}
 </>);
 export const SetAfter: React.FC<P> = () => null;

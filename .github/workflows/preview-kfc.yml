@@ -101,11 +101,12 @@ jobs:
             NAME="${item%%:*}"
             FR="${item##*:}"
             echo "=== Rendering $NAME (frame $FR) ==="
+            if [ "$NAME" = "00_probe" ]; then PROPS='{"voice":false,"debug":true}'; else PROPS='{"voice":false}'; fi
             npx remotion still out/bundle "$COMP" "out/stills/${NAME}_f${FR}.png" \
               --frame="$FR" \
               --gl=swangle \
               --log=verbose \
-              --props='{"voice":false}' > "out/stills/${NAME}.log" 2>&1 || { echo "STILL FAILED: $NAME"; tail -40 "out/stills/${NAME}.log"; exit 1; }
+              --props="$PROPS" > "out/stills/${NAME}.log" 2>&1 || { echo "STILL FAILED: $NAME"; tail -40 "out/stills/${NAME}.log"; exit 1; }
             grep -E "^\[env\]" "out/stills/${NAME}.log" | head -3 || echo "(no [env] log for $NAME)" 
           done
           ffmpeg -y -pattern_type glob -i "out/stills/*.png" \

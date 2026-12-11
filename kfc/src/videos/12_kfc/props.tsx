@@ -6,6 +6,7 @@ import React, {useEffect, useRef, useState} from 'react';
 import {delayRender, continueRender, staticFile} from 'remotion';
 import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js';
 import * as THREE from 'three';
+import {useThree} from '@react-three/fiber';
 import {LOOK_RAMP as ramp, lookToon, type Tod} from '../../engine/look/look';
 import type {V3} from '../../engine/core/clock';
 import {Car} from '../../engine/kits/downtown/street';
@@ -157,6 +158,8 @@ export const ENV_FILES: Record<EnvLoc, string> = {
 };
 
 const SCENES = new Map<string, THREE.Group>();
+/** diagnostics filled by the loader (read by the debug HUD) */
+export const envStatus: {msg: string} = {msg: 'no GLB loaded yet'};
 const JOBS = new Map<string, Promise<THREE.Group>>();
 
 /** convert every GLB material to the kit's toon look, keeping the embedded PNG textures */
@@ -174,16 +177,20 @@ function toToon(src: THREE.Material): THREE.Material {
 }
 function convert(root: THREE.Object3D) {
   const seen = new Map<THREE.Material, THREE.Material>();
+  let meshes = 0, maps = 0;
   root.traverse((o) => {
     const m = o as THREE.Mesh;
     if (!(m as any).isMesh) return;
+    meshes++;
     m.castShadow = true; m.receiveShadow = true;
     const src = (Array.isArray(m.material) ? m.material[0] : m.material) as THREE.Material;
     if (!src) return;
     let out = seen.get(src);
     if (!out) { out = toToon(src); seen.set(src, out); }
     m.material = out;
+    if ((out as THREE.MeshToonMaterial).map) maps++;
   });
+  return {meshes, maps};
 }
 function loadEnv(loc: EnvLoc): Promise<THREE.Group> {
   const file = ENV_FILES[loc];
@@ -193,9 +200,12 @@ function loadEnv(loc: EnvLoc): Promise<THREE.Group> {
   if (!job) {
     job = new Promise<THREE.Group>((res, rej) => {
       new GLTFLoader().load(staticFile(`kfc/env/${file}`), (gltf) => {
-        const g = gltf.scene; convert(g); g.name = `env:${loc}`;
-        SCENES.set(file, g); res(g);
-      }, undefined, (e) => rej(e));
+        const g = gltf.scene; const st = convert(g); g.name = `env:${loc}`;
+        SCENES.set(file, g);
+        const bb = new THREE.Box3().setFromObject(g);
+        envStatus.msg = `${file} meshes=${st.meshes} maps=${st.maps} bbox=${bb.min.toArray().map((v) => v.toFixed(1)).join(',')}..${bb.max.toArray().map((v) => v.toFixed(1)).join(',')}`;
+        res(g);
+      }, undefined, (e: unknown) => { envStatus.msg = `${file} LOAD FAILED: ${e instanceof Error ? e.message : String(e)}`; rej(e); });
     });
     JOBS.set(file, job);
   }
@@ -220,11 +230,11 @@ export function useEnvModel(loc: EnvLoc): THREE.Group | null {
       if (DEBUG_ENV) {
         let n = 0, mats = 0; g.traverse((o) => { if ((o as THREE.Mesh).isMesh) { n++; mats++; } });
         const bb = new THREE.Box3().setFromObject(g);
-        console.log(`[env] ${loc} loaded meshes=${n} bbox=${bb.min.toArray().map((v) => v.toFixed(2))}..${bb.max.toArray().map((v) => v.toFixed(2))} mats=${mats}`);
+        console.warn(`[env] ${loc} loaded meshes=${n} bbox=${bb.min.toArray().map((v) => v.toFixed(2))}..${bb.max.toArray().map((v) => v.toFixed(2))} mats=${mats}`);
       }
       setState({g, h: state.h});
     }).catch((e) => {
-      console.log(`[env] ${loc} FAILED ${file}: ${e && e.message ? e.message : e}`);
+      console.warn(`[env] ${loc} FAILED ${file}: ${e && e.message ? e.message : e}`);
       setState({g: null, h: state.h});
     });
     return () => { alive = false; };
@@ -237,7 +247,7 @@ export function useEnvModel(loc: EnvLoc): THREE.Group | null {
 
 /** the loaded environment as a renderable node (shared instance; one loc renders per frame) */
 export const EnvNode: React.FC<{loc: EnvLoc; clones?: number; cloneGap?: number}> = ({loc, clones = 0, cloneGap = 0}) => {
-  console.log(`[env] EnvNode render ${loc}`);
+  console.warn(`[env] EnvNode render ${loc}`);
   const grp = useEnvModel(loc);
   const [copies, setCopies] = useState<THREE.Group[]>([]);
   useEffect(() => {
@@ -438,6 +448,24 @@ export const MapRays: React.FC<{m: KfcMats; p: V3; f: number; targets: [number, 
         </group>); })}
       <mesh geometry={G.sph} material={m.glowRed} position={[0, 0, 0]} scale={0.16 + 0.04 * Math.sin(t * 4)} />
     </group>
+  );
+};
+
+/** on-screen diagnostic panel (rendered only when the still is rendered with --props '{"debug":true}') */
+export const DebugHUD: React.FC<{loc: string}> = ({loc}) => {
+  const {camera} = useThree();
+  const info = [`loc=${loc}`, `cam=${camera.position.toArray().map((v) => v.toFixed(2)).join(',')} fov=${(camera as THREE.PerspectiveCamera).fov.toFixed(1)}`, envStatus.msg];
+  const t = React.useMemo(() => {
+    const c = cv(1024, 360), g = c.getContext('2d')!;
+    g.fillStyle = '#000'; g.fillRect(0, 0, 1024, 360);
+    g.fillStyle = '#0f0'; g.font = '28px monospace';
+    info.forEach((line, i) => g.fillText(line.slice(0, 74), 14, 46 + i * 40));
+    const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace; return tx;
+  }, [info.join('|')]);
+  return (
+    <mesh geometry={G.plane} position={[0, 2.8, 3.2]} scale={[2.6, 0.92, 1]}>
+      <meshBasicMaterial map={t} toneMapped={false} side={THREE.DoubleSide} />
+    </mesh>
   );
 };
 
