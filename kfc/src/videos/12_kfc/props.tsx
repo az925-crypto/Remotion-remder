@@ -3,11 +3,10 @@
 // (deret pintu restoran, panggung koin) dalam gaya toon+ink kit.
 // Semua material GLB dikonversi ke lookToon (pertahankan tekstur PNG yang tertanam).
 import React, {useEffect, useRef, useState} from 'react';
-import {delayRender, continueRender, staticFile} from 'remotion';
-import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js';
 import * as THREE from 'three';
 import {useThree} from '@react-three/fiber';
 import {LOOK_RAMP as ramp, lookToon, type Tod} from '../../engine/look/look';
+import {getEnv, envStatus, envCount, type EnvLoc} from './assets';
 import type {V3} from '../../engine/core/clock';
 import {Car} from '../../engine/kits/downtown/street';
 
@@ -146,114 +145,18 @@ const Face: React.FC<{mat: M; p: V3; s: [number, number]; ry?: number}> = ({mat,
   <mesh geometry={G.plane} material={mat} position={p} rotation={[0, ry, 0]} scale={[s[0], s[1], 1]} />;
 
 // ============================================================ GLB environments (user pack)
-export type EnvLoc = 'resto' | 'home' | 'kitchen' | 'highway' | 'carnight' | 'resto1010' | 'branch';
-export const ENV_FILES: Record<EnvLoc, string> = {
-  resto: 'kfc-lokasi-01-restoran-tutup.glb',
-  home: 'kfc-lokasi-02-rumah-sederhana.glb',
-  kitchen: 'kfc-lokasi-04-dapur-kecil.glb',
-  highway: 'kfc-lokasi-03-jalan-raya-sedan.glb',
-  carnight: 'kfc-lokasi-05-mobil-malam-hujan.glb',
-  resto1010: 'kfc-lokasi-06-restoran-1010.glb',
-  branch: 'kfc-lokasi-07-gerai-kfc-peta.glb',
-};
-
-const SCENES = new Map<string, THREE.Group>();
-/** diagnostics filled by the loader (read by the debug HUD) */
-export const envStatus: {msg: string} = {msg: 'no GLB loaded yet'};
-const JOBS = new Map<string, Promise<THREE.Group>>();
-
-/** convert every GLB material to the kit's toon look, keeping the embedded PNG textures */
-function toToon(src: THREE.Material): THREE.Material {
-  const s = src as THREE.MeshStandardMaterial & {isMeshToonMaterial?: boolean};
-  if (s.isMeshToonMaterial) return s;
-  const map = (s.map as THREE.Texture | null) ?? null;
-  if (map) { map.colorSpace = THREE.SRGBColorSpace; map.needsUpdate = true; }
-  const emis = s.emissive && !(s.emissive.r === 0 && s.emissive.g === 0 && s.emissive.b === 0);
-  const t = lookToon({
-    map, color: s.color ? s.color.clone() : '#ffffff', side: s.side, transparent: s.transparent, opacity: s.opacity ?? 1,
-    ...(emis ? {emissive: s.emissive.clone(), emissiveMap: map, emissiveIntensity: 0.9} : {}),
-  });
-  return t;
-}
-function convert(root: THREE.Object3D) {
-  const seen = new Map<THREE.Material, THREE.Material>();
-  let meshes = 0, maps = 0;
-  root.traverse((o) => {
-    const m = o as THREE.Mesh;
-    if (!(m as any).isMesh) return;
-    meshes++;
-    m.castShadow = true; m.receiveShadow = true;
-    const src = (Array.isArray(m.material) ? m.material[0] : m.material) as THREE.Material;
-    if (!src) return;
-    let out = seen.get(src);
-    if (!out) { out = toToon(src); seen.set(src, out); }
-    m.material = out;
-    if ((out as THREE.MeshToonMaterial).map) maps++;
-  });
-  return {meshes, maps};
-}
-function loadEnv(loc: EnvLoc): Promise<THREE.Group> {
-  const file = ENV_FILES[loc];
-  const hit = SCENES.get(file);
-  if (hit) return Promise.resolve(hit);
-  let job = JOBS.get(file);
-  if (!job) {
-    job = new Promise<THREE.Group>((res, rej) => {
-      new GLTFLoader().load(staticFile(`kfc/env/${file}`), (gltf) => {
-        const g = gltf.scene; const st = convert(g); g.name = `env:${loc}`;
-        SCENES.set(file, g);
-        const bb = new THREE.Box3().setFromObject(g);
-        envStatus.msg = `${file} meshes=${st.meshes} maps=${st.maps} bbox=${bb.min.toArray().map((v) => v.toFixed(1)).join(',')}..${bb.max.toArray().map((v) => v.toFixed(1)).join(',')}`;
-        res(g);
-      }, undefined, (e: unknown) => { envStatus.msg = `${file} LOAD FAILED: ${e instanceof Error ? e.message : String(e)}`; rej(e); });
-    });
-    JOBS.set(file, job);
-  }
-  return job;
-}
-
-/** load one environment GLB and hand it to R3F.
- *  The delay handle is created DURING render (Remotion only guarantees to wait for those), and it is
- *  continued after React committed the group, so the captured frame always contains the environment. */
-const DEBUG_ENV = true;
-export function useEnvModel(loc: EnvLoc): THREE.Group | null {
-  const file = ENV_FILES[loc];
-  const hit = SCENES.get(file) ?? null;
-  const [state, setState] = useState<{g: THREE.Group | null; h: number | null}>(() => (
-    hit ? {g: hit, h: null} : {g: null, h: delayRender(`env:${loc}`)}
-  ));
-  useEffect(() => {
-    if (state.g) return;
-    let alive = true;
-    loadEnv(loc).then((g) => {
-      if (!alive) return;
-      if (DEBUG_ENV) {
-        let n = 0, mats = 0; g.traverse((o) => { if ((o as THREE.Mesh).isMesh) { n++; mats++; } });
-        const bb = new THREE.Box3().setFromObject(g);
-        console.warn(`[env] ${loc} loaded meshes=${n} bbox=${bb.min.toArray().map((v) => v.toFixed(2))}..${bb.max.toArray().map((v) => v.toFixed(2))} mats=${mats}`);
-      }
-      setState({g, h: state.h});
-    }).catch((e) => {
-      console.warn(`[env] ${loc} FAILED ${file}: ${e && e.message ? e.message : e}`);
-      setState({g: null, h: state.h});
-    });
-    return () => { alive = false; };
-  }, [loc, state.g, state.h]);
-  useEffect(() => {
-    if (state.g && state.h !== null) { continueRender(state.h); }
-  }, [state.g, state.h]);
-  return state.g;
-}
+// Loading happens in ./assets (composition level, before the canvas mounts) — here we only read the cache.
+export type {EnvLoc} from './assets';
+export {ENV_FILES} from './assets';
 
 /** the loaded environment as a renderable node (shared instance; one loc renders per frame) */
 export const EnvNode: React.FC<{loc: EnvLoc; clones?: number; cloneGap?: number}> = ({loc, clones = 0, cloneGap = 0}) => {
-  console.warn(`[env] EnvNode render ${loc}`);
-  const grp = useEnvModel(loc);
-  const [copies, setCopies] = useState<THREE.Group[]>([]);
-  useEffect(() => {
-    if (!grp || clones <= 0) { setCopies([]); return; }
-    setCopies(Array.from({length: clones}, (_, i) => { const c = grp.clone(true); c.position.x = (i + 1) * cloneGap; return c; }));
+  const grp = getEnv(loc);
+  const copies = React.useMemo(() => {
+    if (!grp || clones <= 0) return [] as THREE.Group[];
+    return Array.from({length: clones}, (_, i) => { const c = grp.clone(true); c.position.x = (i + 1) * cloneGap; return c; });
   }, [grp, clones, cloneGap]);
+  envCount.node++;
   if (!grp) return null;
   return (<>
     <primitive object={grp} />
@@ -454,7 +357,11 @@ export const MapRays: React.FC<{m: KfcMats; p: V3; f: number; targets: [number, 
 /** on-screen diagnostic panel (rendered only when the still is rendered with --props '{"debug":true}') */
 export const DebugHUD: React.FC<{loc: string}> = ({loc}) => {
   const {camera} = useThree();
-  const info = [`loc=${loc}`, `cam=${camera.position.toArray().map((v) => v.toFixed(2)).join(',')} fov=${(camera as THREE.PerspectiveCamera).fov.toFixed(1)}`, envStatus.msg];
+  const dir = camera.getWorldDirection(new THREE.Vector3());
+  const pos = camera.position.clone().add(dir.multiplyScalar(0.9));
+  const info = [`loc=${loc} env=${envCount.env} node=${envCount.node} load=${envCount.load} first=${envCount.firstLoc}`,
+    `cam=${camera.position.toArray().map((v) => v.toFixed(2)).join(',')} fov=${(camera as THREE.PerspectiveCamera).fov.toFixed(1)}`,
+    envStatus.msg];
   const t = React.useMemo(() => {
     const c = cv(1024, 360), g = c.getContext('2d')!;
     g.fillStyle = '#000'; g.fillRect(0, 0, 1024, 360);
@@ -463,8 +370,8 @@ export const DebugHUD: React.FC<{loc: string}> = ({loc}) => {
     const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace; return tx;
   }, [info.join('|')]);
   return (
-    <mesh geometry={G.plane} position={[0, 2.8, 3.2]} scale={[2.6, 0.92, 1]}>
-      <meshBasicMaterial map={t} toneMapped={false} side={THREE.DoubleSide} />
+    <mesh geometry={G.plane} position={pos} quaternion={camera.quaternion} scale={[-0.95, 0.34, 1]}>
+      <meshBasicMaterial map={t} toneMapped={false} side={THREE.DoubleSide} depthTest={false} />
     </mesh>
   );
 };
