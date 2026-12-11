@@ -1,0 +1,16 @@
+[hook] Di usia enam puluh lima tahun dia bangkrut total dan cuma punya uang pensiun kecil, tapi setelah ditolak seribu sembilan kali, resep ayamnya melahirkan KFC.
+[crash] Sepanjang hidupnya, Harland Sanders bekerja keras membangun restoran kecil, sampai akhirnya jalan tol baru membuat tempatnya sepi dan bangkrut.
+[check] Di usia enam puluh lima tahun, semua asetnya habis terjual untuk membayar utang. Yang tersisa cuma mobil tua dan cek pensiun seratus lima dolar.
+[choice] Kebanyakan orang di usia itu pasti memilih menyerah dan pensiun.
+[recipe] Tapi Sanders menatap satu-satunya harta yang tersisa: panci presto tua dan resep ayam goreng rahasianya.
+[road] Dengan setelan jas putih ikoniknya, dia memasukkan panci itu ke bagasi mobil dan berkeliling dari kota ke kota.
+[pitch] Di setiap restoran yang dia temui, dia menawarkan memasak ayam gorengnya gratis untuk dicicipi sang pemilik.
+[no] Hasilnya? Satu pemilik restoran mengusirnya. Lalu dua. Lalu ratusan lainnya membanting pintu di depan wajahnya.
+[sleep] Karena tidak punya uang hotel, kakek enam puluh lima tahun itu sering tidur meringkuk di kursi belakang mobilnya sendiri.
+[count] Penolakan terus menumpuk: seratus kali, lima ratus kali, sampai genap seribu sembilan kali ditolak mentah-mentah.
+[turn] Tapi di pintu restoran yang ke seribu sepuluh, pemiliknya menggigit potongan ayam itu... dan matanya langsung terbelalak.
+[yes] "Ini enak sekali! Ayo kita jual di sini!" serunya sambil langsung berjabat tangan.
+[boom] Dari satu restoran itu, kabar kelezatannya menyebar cepat ke seluruh Amerika.
+[empire] Satu gerai KFC buka. Lalu seratus. Lalu enam ratus cabang berdiri hanya dalam beberapa tahun.
+[sell] Di usia tujuh puluh tiga tahun, pria yang dulu tidur di dalam mobil itu menjual perusahaannya seharga dua juta dolar dan menjadi ikon dunia.
+[end] Kamu tidak pernah terlalu tua untuk mulai lagi—kadang satu-satunya hal yang memisahkanmu dari sukses cuma satu kata "ya" setelah seribu penolakan.
