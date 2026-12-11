@@ -37,6 +37,26 @@ Format: 9:16, 1080×1920 @ 30fps · 16 beat · 109.24s · audio master −14 LUF
 - Variasi sudut: low-angle heroik (sell/end), crane/dolly, whip pada 3 cut pintu, pullpush pada shock
   rasa di restoran ke-1010, slow pull-back hold 1.6 s di penutup.
 
+## Pelajaran penting: GLB + `<ThreeCanvas>` (riset dokumentasi, bukan tebakan)
+Dokumentasi `@remotion/three` (`/docs/three-canvas`, bagian *frameloop behavior during rendering*):
+`<ThreeCanvas>` merender dengan `frameloop="never"` dan **hanya draw sekali per frame Remotion setelah
+children commit**. Draw ulang otomatis saat scene berubah (mis. model mount setelah async load) baru ada
+**sejak remotion v4.0.550** — sedangkan versi terbaru di npm sekarang adalah **4.0.549**. Akibatnya:
+
+- `GLTFLoader` async **di dalam** canvas ⇒ model ter-load tapi **tidak pernah digambar** (frame sudah
+  di-capture dari commit pertama). Inilah penyebab 16 still preview v1-v4 terlihat kosong.
+- `delayRender()` di dalam root R3F (root React terpisah) bukan jalur resmi untuk menahan frame.
+
+**Solusi yang dipakai** (`src/Root.tsx` + `src/videos/12_kfc/assets.ts`):
+1. Semua 7 GLB diparse di **level komposisi** (root React Remotion), bukan di dalam canvas.
+2. `WithAssets` menahan frame dengan `delayRender()` **saat render** dan melepasnya setelah state `ready`
+   commit (pola resmi delayRender) — `<Video/>` tidak di-mount sebelum itu.
+3. Di dalam canvas (`EnvNode`) hanya baca cache `getEnv(loc)` sinkron; clone untuk beat `empire` dibuat
+   dengan `useMemo` dari instance yang sudah ada.
+
+Berlaku untuk iterasi berikutnya: asset async yang harus tampil di dalam canvas lewat jalur ini, atau
+upgrade ke remotion ≥ 4.0.550 lalu panggil `invalidate()` setelah model mount.
+
 ## Catatan teknis
 - Mobil tol layang pada beat `crash` = prop set (`OverpassCars`), bukan `st.cars` — checker FLOOR/LOGIC
   menganggap `st.cars` harus di y=0.

@@ -8,8 +8,8 @@ import {SHOT_REAL as R} from './timeline';
 
 export const PROPS: Props = {
   // 01 restoran tutup
-  restoSig: [[0, 1.90, 0.58], [1.05, 0.52, 0.10]],
-  cafeSign: [[-5.00, 4.60, -1.60], [1.80, 1.06, 0.10]],
+  restoSig: [[0, 1.90, 0.58], [1.05, 0.52, 0.04]],
+  cafeSign: [[0, 3.95, 0.45], [1.90, 0.44, 0.06]],
   overpass: [[-4.0, 5.40, -9.00], [6.0, 0.50, 1.40]],
   oldCar: [[-3.60, 0.70, 3.90], [2.20, 0.80, 0.90]],
   stamp: [[-2.15, 2.35, 3.35], [0.95, 0.48, 0.10]],
@@ -23,6 +23,7 @@ export const PROPS: Props = {
   kitchenCounter: [[0, 0.92, -0.35], [2.20, 0.10, 0.72]],
   cooker: [[-1.05, 1.16, -0.35], [0.35, 0.25, 0.35]],
   jars: [[0.20, 0.98, -0.25], [0.75, 0.15, 0.35]],
+  bumbu: [[0.15, 2.25, -3.46], [0.95, 0.29, 0.05]],
   plate: [[-0.55, 1.00, 0.35], [0.40, 0.10, 0.40]],
   // 04 jalan raya + sedan
   road: [[0, 0.02, 0], [4.30, 0.10, 17.0]],
@@ -33,11 +34,12 @@ export const PROPS: Props = {
   carSeat: [[-0.38, 0.95, 0.20], [0.45, 0.20, 0.75]],
   // 06 restoran ke-1010
   counter1010: [[0.20, 1.00, -0.70], [3.00, 0.06, 0.60]],
+  open: [[3.40, 2.55, -4.02], [0.70, 0.34, 0.05]],
   plate1010: [[0.20, 1.10, -0.20], [0.40, 0.10, 0.40]],
   // 07 gerai KFC + peta
   branchStore: [[-1.60, 1.80, -4.80], [4.50, 1.80, 2.60]],
-  map: [[-4.80, 2.45, 1.20], [1.15, 1.15, 0.25]],
-  cabang: [[-1.60, 5.50, -3.60], [2.70, 1.35, 0.10]],
+  map: [[5.40, 3.20, -4.26], [2.43, 1.53, 0.05]],
+  cabang: [[-1.60, 4.25, -1.92], [2.20, 0.63, 0.08]],
   podium: [[4.00, 1.35, 2.20], [1.10, 0.60, 0.50]],
   // 08 deret pintu restoran (prosedural)
   doorsMid: [[0, 1.60, -0.30], [1.60, 1.20, 0.40]],
@@ -93,7 +95,7 @@ export const TAKES: Take[] = [
       K(R.recipe, 'prop:kitchenCounter', 'WS', -14, 16, 52),
       K(T('recipe', 'menatap'), 'colonel', 'MS', 8, 6, 42, {move: 'dolly', lead: 0.2, dur: 0.7, push: 1.06}),
       K(T('recipe', 'presto'), 'prop:cooker', 'MCU', -10, 22, 38, {move: 'arc', lead: 0.2, dur: 0.7, push: 1.08}),
-      K(T('recipe', 'rahasianya'), 'prop:jars', 'MCU', 6, 24, 38, {move: 'pan', lead: 0.2, dur: 0.7, push: 1.06}),
+      K(T('recipe', 'rahasianya'), 'prop:bumbu', 'MCU', 4, 18, 40, {move: 'pan', lead: 0.2, dur: 0.7, push: 1.06}),
     ],
   },
   {
@@ -118,9 +120,9 @@ export const TAKES: Take[] = [
     name: 'no',
     why: 'three quick doors: one owner points him out, the next shoves the plate away, the third slams the door.',
     keys: [
-      K(R.no, 'cook', 'FS', 16, 10, 50),
-      K(T('no', 'dua'), 'man', 'FS', -12, 8, 50, {move: 'whip', lead: 0.12, dur: 0.35, push: 1.05}),
-      K(T('no', 'membanting'), 'banker', 'FS', 10, 8, 48, {move: 'whip', lead: 0.12, dur: 0.35, push: 1.06}),
+      K(R.no, 'cook', 'MS', 16, 10, 46),
+      K(R.no + 88 / 30, 'man', 'MS', -12, 8, 46, {move: 'whip', lead: 0.12, dur: 0.4, push: 1.05}),
+      K(R.no + 141 / 30, 'banker', 'MS', 10, 8, 46, {move: 'whip', lead: 0.12, dur: 0.4, push: 1.06}),
     ],
   },
   {
@@ -147,6 +149,7 @@ export const TAKES: Take[] = [
     keys: [
       K(R.turn, ['cook', 'colonel'], 'WS', -16, 12, 52),
       K(T('turn', 'menggigit'), 'cook', 'MS', 10, 6, 44, {move: 'dolly', lead: 0.2, dur: 0.7, push: 1.06}),
+      K(T('turn', 'matanya'), 'prop:open', 'MS', 8, 12, 44, {move: 'pan', lead: 0.2, dur: 0.6, push: 1.05}),
       K(T('turn', 'terbelalak'), 'cook', 'MCU', 6, 4, 40, {move: 'pullpush', lead: 0.15, dur: 0.6, push: 1.12}),
     ],
   },
@@ -201,7 +204,7 @@ export const KICKS: Kick[] = [
   {t: R.boom, a: 0.7, z: 0.03},
 ];
 export const WHIPS: Whip[] = [
-  {t: R.no + 2.79, s: 0.5},
-  {t: R.no + 4.58, s: 0.5},
+  {t: R.no + 88 / 30 - 0.12, s: 0.35},
+  {t: R.no + 141 / 30 - 0.12, s: 0.35},
 ];
 export const FLASHES: Flash[] = [{t: T('turn', 'terbelalak'), a: 0.2}];

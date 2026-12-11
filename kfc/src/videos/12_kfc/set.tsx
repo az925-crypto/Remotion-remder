@@ -61,9 +61,8 @@ const Env: React.FC<{d: KfcMats; f: number; st: Stage; tod: Tod}> = ({d, f, st, 
     case 'branch':
       return (<>
         <EnvNode loc="branch" clones={has('row') ? 4 : 0} cloneGap={9.2} />
-        {has('rays') && <MapRays m={d} p={[-4.8, 2.45, 1.42]} f={f} targets={[[-1.05, 0.75], [-0.5, -0.85], [0.55, -0.55], [0.9, 0.4], [0.1, 1.0], [-0.85, -0.2], [0.65, 0.85]]} sc={1} />}
-        {has('cabang') && <CabangBoard m={d} p={[-1.6, 5.5, -3.6]} s={[5.4, 2.7]} />}
-        {has('cabang') && <CabangBoard m={d} p={[10.0, 2.4, -3.9]} s={[2.7, 1.35]} />}
+        {has('rays') && <MapRays m={d} p={[5.40, 3.20, -4.18]} f={f} targets={[[-1.9, 1.0], [-1.1, -1.15], [0.3, -1.3], [1.5, 0.7], [2.0, -0.3], [-0.4, 1.25], [0.9, 1.35]]} sc={1} />}
+        {has('cabang') && <CabangBoard m={d} p={[-1.6, 5.6, -3.4]} s={[5.4, 2.7]} />}
       </>);
     case 'doors':
       return (<>

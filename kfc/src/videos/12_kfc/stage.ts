@@ -126,7 +126,7 @@ export function stage(f: number): Stage {
       const owner = [{who: COOK, x: 7.4, act: 'point', ex: 'angry'}, {who: O2, x: 0, act: 'cross', ex: 'smug'}, {who: O1, x: -7.4, act: 'point', ex: 'rage'}][noSeg] as {who: any; x: number; act: any; ex: any};
       P.push(
         {who: owner.who, p: [owner.x, 0, 1.6], ...seq(lf, [[0, 'idle', 'neutral'], [W('no', 'mengusirnya'), owner.act, owner.ex], [W('no', 'wajahnya'), owner.act, owner.ex]]), gaze: [SEG(noSeg), 1.2, 0.4]},
-        {who: COL, p: [SEG(noSeg), 0, 0.4], ...seq(lf, [[0, 'present', 'happy'], [W('no', 'mengusirnya'), 'shrug', 'surprised'], [W('no', 'wajahnya'), 'idle', 'sad']]), gaze: [SEG(noSeg) + 1.4, 1.3, 1.6]},
+        {who: COL, p: [SEG(noSeg), 0, 0.4], ...seq(lf, [[0, 'present', 'happy'], [W('no', 'mengusirnya'), 'shrug', 'surprised'], [W('no', 'wajahnya'), 'idle', 'sad']]), gaze: [[7.4, 0, -7.4][noSeg], 1.3, 1.6]},
       );
       break;
     }
