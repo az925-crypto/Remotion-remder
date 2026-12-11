@@ -85,7 +85,7 @@ export const TAKES: Take[] = [
     keys: [
       K(R.choice, ['colonel', 'prop:homeWindow'], 'WS', -14, 12, 54),
       K(T('choice', 'menyerah'), 'colonel', 'MS', 10, 6, 42, {move: 'arc', lead: 0.2, dur: 0.7, push: 1.06}),
-      K(T('choice', 'pensiun'), 'prop:jacket', 'MS', -20, 16, 46, {move: 'dolly', lead: 0.2, dur: 0.7, push: 1.05}),
+      K(T('choice', 'pensiun'), 'colonel', 'FS', -26, 8, 48, {move: 'dolly', lead: 0.2, dur: 0.7, push: 1.05}),
     ],
   },
   {
@@ -130,8 +130,8 @@ export const TAKES: Take[] = [
     why: 'cold dark lot, rain on the old car; he curls up on the back seat beside the cooker.',
     keys: [
       K(R.sleep, 'prop:carNight', 'WS', -30, 16, 54, {move: 'dolly', lead: 0.3, dur: 1.0, push: 1.04}),
-      K(T('sleep', 'hotel'), 'prop:carNight', 'MS', -58, 12, 48, {move: 'arc', lead: 0.25, dur: 0.9, push: 1.05}),
-      K(T('sleep', 'sendiri'), 'colonel', 'MS', -54, 6, 44, {move: 'dolly', lead: 0.3, dur: 1.0, push: 1.08}),
+      K(T('sleep', 'hotel'), 'prop:carNight', 'MS', -62, 14, 50, {move: 'arc', lead: 0.25, dur: 0.9, push: 1.05}),
+      K(T('sleep', 'sendiri'), 'colonel', 'MS', -92, 2, 46, {move: 'dolly', lead: 0.3, dur: 1.0, push: 1.08}),
     ],
   },
   {
