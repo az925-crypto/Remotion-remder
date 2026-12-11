@@ -16,7 +16,8 @@ Format: 9:16, 1080×1920 @ 30fps · 16 beat · audio master -14 LUFS + outro Zmo
       (mesin cetak, lukisan+sconce suite, balai stasiun + papan GARE DE LYON, dermaga + van polisi,
       jendela malam + rak buku kantor)
 - [x] ACC user (preview 16 still round-5, server inspeksi :8766)
-- [ ] Render HD 8-shard + outro Zmotion (workflow `Render Eiffel Con (Parallel Shards)`, run #48722900027)
+- [x] Render HD 8-shard + outro Zmotion — run #48722900027 sukses; final 1080x1920@30fps, 107.05s (102.53 + 4.52 outro), audio stereo −14.5 LUFS
+      → Release `eiffel-full-Video-run-1` / file `penjual-menara-eiffel-full-Video.mp4`
 
 ## Set 3D yang tersedia (referensi Three.js, origin 0,0,0)
 | # | id | Isi utama | Mood |
