@@ -20,7 +20,9 @@ Format: 9:16, 1080×1920 @ 30fps · 16 beat · 109.24s · audio master −14 LUF
       (`/root/yt/tools/glb_probe.py`); kaca samping mobil opak → cutaway khusus lokasi parkiran
 - [x] ACC user (16 still preview + audit QA subagent: cacat QA sudah diperbaiki — sleep, turn, yes, sell,
       check, count, hook; plus bug "kolonel berdiri di dalam podium" yang ketahuan dari inspeksi mata)
-- [ ] Render HD 8-shard + outro Zmotion + publish release (workflow `Render KFC 3D Short (Parallel Shards)`)
+- [x] Render HD 8-shard + outro Zmotion + publish release — run **#48774140804** (semua 8 shard + merge success).
+      Final: `kfc-kolonel-sanders-full-Video.mp4` · 1080×1920 @30fps · **113,75 s** (109,24 cerita + 4,51 outro)
+      · h264 + AAC stereo 48 kHz · **−14,4 LUFS** · 73,5 MB → Release **`kfc-full-Video-run-1`**
 
 ## 9 lokasi (max 2 beat per lokasi)
 | lok | sumber | beat |
