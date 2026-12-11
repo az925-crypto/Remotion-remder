@@ -22,6 +22,7 @@ const Env: React.FC<{d: KfcMats; f: number; st: Stage; tod: Tod}> = ({d, f, st, 
   const t = f / 30;
   const has = (k: string) => st.extra.includes(k);
   const sp = st.shotT;   // seconds into the current beat
+  console.log(`[env] Env f=${f.toFixed(0)} loc=${st.loc} extra=${st.extra.join(',')}`);
   switch (st.loc) {
     case 'home':
       return (<>

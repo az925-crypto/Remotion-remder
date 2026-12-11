@@ -237,6 +237,7 @@ export function useEnvModel(loc: EnvLoc): THREE.Group | null {
 
 /** the loaded environment as a renderable node (shared instance; one loc renders per frame) */
 export const EnvNode: React.FC<{loc: EnvLoc; clones?: number; cloneGap?: number}> = ({loc, clones = 0, cloneGap = 0}) => {
+  console.log(`[env] EnvNode render ${loc}`);
   const grp = useEnvModel(loc);
   const [copies, setCopies] = useState<THREE.Group[]>([]);
   useEffect(() => {
