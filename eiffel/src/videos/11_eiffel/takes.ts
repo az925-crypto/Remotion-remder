@@ -40,7 +40,7 @@ export const TAKES: Take[] = [
     why: 'Open on the telling "DIJUAL" tag, then the con man pitching in front of the tower he will sell.',
     keys: [
       K(R.hook, 'prop:tag', 'MS', 0, 8, 42),
-      K(T('hook', 'menjual'), 'shopper2', 'FS', -12, 6, 46, {move: 'dolly', lead: 0.2, dur: 0.8, push: 1.06}),
+      K(T('hook', 'menjual'), 'shopper2', 'FS', 16, 6, 46, {move: 'dolly', lead: 0.2, dur: 0.8, push: 1.06}),
       K(T('hook', 'kembali'), 'shopper2', 'MS', -8, 8, 42, {move: 'arc', lead: 0.25, dur: 0.9, push: 1.05}),
     ],
   },
@@ -144,7 +144,7 @@ export const TAKES: Take[] = [
     why: 'Poisson alone in his office, too ashamed to call the police (phone untouched on the desk).',
     keys: [
       K(R.shame, 'banker', 'WS', 10, 24, 54, {push: 1.05}),
-      K(T('shame', 'malu'), 'banker', 'MS', 8, 12, 44, {move: 'dolly', lead: 0.3, dur: 1.1, push: 1.08}),
+      K(T('shame', 'malu'), 'banker', 'FS', 10, 16, 48, {move: 'dolly', lead: 0.3, dur: 1.1, push: 1.08}),
       K(T('shame', 'polisi'), 'prop:officeDesk', 'MS', 4, 26, 44, {move: 'pan', lead: 0.3, dur: 1.0}),
     ],
   },
