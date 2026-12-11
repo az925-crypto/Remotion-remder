@@ -12,6 +12,9 @@ Format: 9:16, 1080×1920 @ 30fps · 16 beat · audio master -14 LUFS + outro Zmo
 - [x] Port set 3D → `src/videos/11_eiffel/props.tsx` (10 set, gaya toon+ink kit)
 - [x] `stage.ts` / `takes.ts` / `set.tsx` / `look.ts` / `solids.ts`
 - [x] Audio master `public/eiffel/master.mp3` (VO + Charleston 1925 public domain + SFX, −14.5 LUFS)
+- [x] Rombak round-2: kamera env-beat dilebarkan (WS/FS), semua diorama didandani
+      (mesin cetak, lukisan+sconce suite, balai stasiun + papan GARE DE LYON, dermaga + van polisi,
+      jendela malam + rak buku kantor)
 - [ ] GATES pass → preview 16 still → ACC user → render 8-shard + outro
 
 ## Set 3D yang tersedia (referensi Three.js, origin 0,0,0)

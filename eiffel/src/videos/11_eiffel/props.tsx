@@ -319,8 +319,8 @@ export const TamanEiffelSet: React.FC<{m: EiffelMats; f: number; golden?: boolea
   const t = f / 30;
   return (
     <group>
-      <Mesh mat={m.grass} p={[0, -0.12, 0]} s={[28, 0.24, 30]} rec />
-      <Mesh mat={m.gravel} p={[0, -0.11, 0]} s={[7.2, 0.26, 28]} rec />
+      <Mesh mat={m.grass} p={[0, -0.12, 6]} s={[28, 0.24, 46]} rec />
+      <Mesh mat={m.gravel} p={[0, -0.11, 4]} s={[7.2, 0.26, 40]} rec />
       <EiffelTower m={m} scale={1.1} pos={[0, 0, -7.2]} f={f} />
       {[-5.2, 5.2].map((lx) => (<React.Fragment key={lx}>
         <ParisLamp m={m} p={[lx, 0, 3.2]} /><ParisLamp m={m} p={[lx, 0, -2.5]} />
@@ -347,7 +347,7 @@ export const TamanEiffelSet: React.FC<{m: EiffelMats; f: number; golden?: boolea
 // ============================================================ 2. KAFE TROTOAR
 export const KafeParisSet: React.FC<{m: EiffelMats; f: number}> = ({m, f}) => (
   <group>
-    <Mesh mat={m.cobble} p={[0, -0.12, 0]} s={[14, 0.24, 12]} rec />
+    <Mesh mat={m.cobble} p={[0, -0.12, 4]} s={[14, 0.24, 24]} rec />
     <Mesh mat={m.stoneWarm} p={[0, 2.8, -3.8]} s={[12, 5.6, 0.8]} />
     <Mesh mat={m.stone} p={[0, 5.6, -3.8]} s={[12.2, 0.35, 1.0]} />
     <mesh geometry={G.box} material={m.awning} position={[0, 3.15, -2.55]} rotation={[0.26, 0, 0]} scale={[9.8, 0.14, 2.2]} castShadow />
@@ -358,7 +358,7 @@ export const KafeParisSet: React.FC<{m: EiffelMats; f: number}> = ({m, f}) => (
     <Mesh mat={m.woodDark} p={[0, 1.25, -3.38]} s={[1.5, 2.5, 0.14]} />
     <ParisLamp m={m} p={[-4.8, 0, 1.6]} /><ParisLamp m={m} p={[4.8, 0, 1.6]} />
     {([[0, 0.3], [-2.9, -0.4], [2.9, -0.4]] as [number, number][]).map(([tx, tz], i) => (<React.Fragment key={i}>
-      <Mesh g={G.cyl} mat={m.marble} p={[tx, 0.78, tz]} s={[0.68, 0.06, 0.68]} />
+      <Mesh g={G.cyl} mat={m.marble} p={[tx, 0.76, tz]} s={[0.9, 0.07, 0.9]} />
       <Mesh g={G.cyl} mat={m.ironDark} p={[tx, 0.38, tz]} s={[0.1, 0.76, 0.1]} />
       <Mesh g={G.cyl} mat={m.ironDark} p={[tx, 0.02, tz]} s={[0.58, 0.04, 0.58]} />
       {[-0.96, 0.96].map((dx) => (<group key={dx} position={[tx + dx, 0, tz]} rotation={[0, Math.atan2(-dx, 0), 0]}>
@@ -397,7 +397,7 @@ export const PercetakanSet: React.FC<{m: EiffelMats; f: number}> = ({m, f}) => {
   const stamp = ((t * 0.45) % 1); const lift = Math.sin(stamp * Math.PI);
   return (
     <group>
-      <Mesh mat={m.woodFloor} p={[0, -0.12, 0]} s={[18, 0.24, 12]} rec />
+      <Mesh mat={m.woodFloor} p={[0, -0.12, 4]} s={[18, 0.24, 24]} rec />
       <Mesh mat={m.darkWall} p={[-2.6, 2.3, -3.6]} s={[9.5, 4.6, 0.24]} />
       <Mesh mat={m.darkWall} p={[-7.2, 2.3, 0.4]} s={[0.24, 4.6, 8.2]} />
       <Mesh mat={m.woodDark} p={[-5.2, 1.6, -3.2]} s={[2.4, 3.2, 0.55]} />
@@ -454,10 +454,10 @@ export const SuiteHotelSet: React.FC<{m: EiffelMats; f: number}> = ({m, f}) => {
   const t = f / 30;
   return (
     <group>
-      <Mesh mat={m.carpet} p={[0, -0.12, 0]} s={[12, 0.24, 11]} rec />
+      <Mesh mat={m.carpet} p={[0, -0.12, 6]} s={[12, 0.24, 28]} rec />
       <Mesh mat={m.creamWall} p={[0, 2.7, -5.2]} s={[12, 5.4, 0.24]} />
-      <Mesh mat={m.creamWall} p={[-5.9, 2.7, 0]} s={[0.24, 5.4, 11]} />
-      <Mesh mat={m.creamWall} p={[5.9, 2.7, 0]} s={[0.24, 5.4, 11]} />
+      <Mesh mat={m.creamWall} p={[-5.9, 2.7, 6]} s={[0.24, 5.4, 28]} />
+      <Mesh mat={m.creamWall} p={[5.9, 2.7, 6]} s={[0.24, 5.4, 28]} />
       <Mesh mat={m.gold} p={[0, 1.35, -5.06]} s={[11.6, 0.14, 0.08]} />
       <Mesh mat={m.gold} p={[0, 4.85, -5.06]} s={[11.6, 0.18, 0.08]} />
       {[-3.2, 0, 3.2].map((px) => (<React.Fragment key={px}>
@@ -537,7 +537,7 @@ export const BawahMenaraSet: React.FC<{m: EiffelMats; f: number}> = ({m, f}) => 
 // ============================================================ 6A. STASIUN MALAM
 export const StasiunSet: React.FC<{m: EiffelMats; f: number}> = ({m, f}) => (
   <group>
-    <Mesh mat={m.stone} p={[0, -0.28, 2.6]} s={[22, 0.56, 5.2]} rec />
+    <Mesh mat={m.stone} p={[0, -0.28, 3.2]} s={[24, 0.56, 10.4]} rec />
     <Mesh mat={m.ironDark} p={[0, -0.62, -3.2]} s={[24, 0.14, 7.0]} rec />
     <Mesh mat={m.stone} p={[0, -0.5, -1.4]} s={[24, 0.1, 0.1]} />
     <Mesh mat={m.stone} p={[0, -0.5, -3.2]} s={[24, 0.1, 0.1]} />
@@ -624,7 +624,7 @@ export const KantorPoissonSet: React.FC<{m: EiffelMats; f: number}> = ({m, f}) =
   const t = f / 30;
   return (
     <group>
-      <Mesh mat={m.woodFloor} p={[0, -0.12, 0]} s={[11, 0.24, 10]} rec />
+      <Mesh mat={m.woodFloor} p={[0, -0.12, 3]} s={[11, 0.24, 20]} rec />
       <Mesh mat={m.carpet} p={[0, 0.015, 0.2]} s={[5.6, 0.03, 4.4]} rec />
       <Mesh mat={m.darkWall} p={[0, 2.4, -4.4]} s={[11, 4.8, 0.24]} />
       <Mesh mat={m.darkWall} p={[-5.4, 2.4, 0]} s={[0.24, 4.8, 10]} />

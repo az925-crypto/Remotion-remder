@@ -33,6 +33,6 @@ export const MOOD = (f: number) => {
   if (t >= R.target && t < R.flee) return 0.14;
   if (t >= R.flee && t < R.shame) return 0.85;
   if (t >= R.shame && t < R.repeat) return 0.8;
-  if (t >= R.bust && t < R.end) return 0.9;
+  if (t >= R.bust && t < R.end) return 0.78;
   return 0;
 };

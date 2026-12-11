@@ -86,8 +86,8 @@ export function stage(f: number): Stage {
     case 'forge': {
       loc = 'percetakan';
       P.push(
-        {who: L, p: [-1.6, 0, 1.9], ...seq(lf, [[0, 'think', 'smug'], [W('forge', 'mencetak'), 'present', 'smug'], [W('forge', 'menyewa'), 'proud', 'grin']]), gaze: [-2.35, 0.95, 0.12]},
-        {who: 'mechanic', p: [0.9, 0, 0.9], act: 'idle', expr: 'neutral', gaze: [-2.35, 0.95, 0.12]},
+        {who: L, p: [-1.5, 0, 2.2], ...seq(lf, [[0, 'think', 'smug'], [W('forge', 'mencetak'), 'present', 'smug'], [W('forge', 'menyewa'), 'proud', 'grin']]), gaze: [-2.35, 0.95, 0.12]},
+        {who: 'mechanic', p: [2.1, 0, 0.3], act: 'idle', expr: 'neutral', gaze: [-2.35, 0.95, 0.12]},
       );
       break;
     }
