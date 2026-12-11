@@ -64,6 +64,10 @@ jobs:
         working-directory: kfc
         run: npx tsx --tsconfig src/videos/12_kfc/tsconfig.json tools/check_keys.ts
 
+      - name: Check preview frames land inside their beat
+        working-directory: kfc
+        run: python3 tools/check_frames.py
+
       - name: Ensure Remotion headless Chrome
         working-directory: kfc
         run: npx remotion browser ensure
@@ -82,12 +86,12 @@ jobs:
             "01_hook:255"
             "02_crash:348"
             "03_check:742"
-            "04_choice:920"
+            "04_choice:910"
             "05_recipe:1097"
             "06_road:1221"
             "07_pitch:1456"
             "08_no:1638"
-            "09_sleep:1958"
+            "09_sleep:1940"
             "10_count:2118"
             "11_turn:2313"
             "12_yes:2453"
