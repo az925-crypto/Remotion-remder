@@ -57,6 +57,20 @@ function convert(root: THREE.Object3D) {
   return {meshes, maps};
 }
 
+/** CUTAWAY (khusus lokasi parkiran malam): kaca samping mobil diekspor sebagai panel OPAK, jadi orang yang
+ *  tidur di kursi belakang tidak pernah terlihat. Sama seperti diorama kit yang tanpa dinding depan, dua panel
+ *  kaca samping itu disembunyikan supaya interior mobil terbaca. Dimensi panel: ±0.12-0.16 x 0.62 x 1.62 m. */
+function cutawaySidePanes(g: THREE.Object3D) {
+  g.updateMatrixWorld(true);
+  const bb = new THREE.Box3(), sz = new THREE.Vector3();
+  g.traverse((o) => {
+    const m = o as THREE.Mesh;
+    if (!(m as unknown as {isMesh?: boolean}).isMesh) return;
+    bb.setFromObject(m); bb.getSize(sz);
+    if (sz.x <= 0.25 && sz.y > 0.45 && sz.y < 0.85 && sz.z > 1.3 && sz.z < 1.9) m.visible = false;
+  });
+}
+
 let job: Promise<void> | null = null;
 /** parse every environment GLB once; resolves when all scenes are in the cache */
 export function preloadEnvs(): Promise<void> {
@@ -66,6 +80,7 @@ export function preloadEnvs(): Promise<void> {
       loader.load(staticFile(`kfc/env/${file}`), (gltf) => {
         try {
           const g = gltf.scene; const st = convert(g); g.name = `env:${loc}`;
+          if (loc === 'carnight') cutawaySidePanes(g);
           SCENES.set(file, g);
           const bb = new THREE.Box3().setFromObject(g);
           envStatus.msg = `${file} meshes=${st.meshes} maps=${st.maps} bbox=${bb.min.toArray().map((v) => v.toFixed(1)).join(',')}..${bb.max.toArray().map((v) => v.toFixed(1)).join(',')}`;
