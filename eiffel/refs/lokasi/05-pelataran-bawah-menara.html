@@ -1,0 +1,1889 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Lokasi 5 — Pelataran Bawah Menara Eiffel — 3D Three.js</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/exporters/GLTFExporter.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      --bg-0: #0f0f10;
+      --bg-1: #141415;
+      --bg-2: #19191b;
+      --bg-3: #232325;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.14);
+      --text-1: #f4f4f5;
+      --text-2: #a1a1aa;
+      --text-3: #71717a;
+      --accent: #f4f4f5;
+      --accent-fg: #0f0f10;
+      --ok: #4cc38a;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg-0);
+      color: var(--text-1);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 13px;
+      line-height: 1.4;
+      user-select: none;
+    }
+
+    #canvas-wrap {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+      touch-action: none;
+    }
+
+    #canvas-wrap:active { cursor: grabbing; }
+
+    /* 9:16 Safe Frame Guide */
+    .frame-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 160ms var(--ease);
+    }
+
+    .frame-overlay.hidden { opacity: 0; }
+
+    .frame-9-16 {
+      height: calc(100vh - 124px);
+      aspect-ratio: 9 / 16;
+      max-width: calc(100vw - 24px);
+      border: 1px solid rgba(244, 244, 245, 0.24);
+      border-radius: 6px;
+      position: relative;
+      box-shadow: 0 0 0 9999px rgba(9, 10, 12, 0.42);
+    }
+
+    .frame-tag {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      padding: 2px 6px;
+      background: rgba(15, 15, 16, 0.84);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      color: var(--text-2);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .fc {
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      border-color: rgba(244, 244, 245, 0.72);
+      border-style: solid;
+    }
+    .fc-tl { top: -1px; left: -1px; border-width: 2px 0 0 2px; border-top-left-radius: 4px; }
+    .fc-tr { top: -1px; right: -1px; border-width: 2px 2px 0 0; border-top-right-radius: 4px; }
+    .fc-bl { bottom: -1px; left: -1px; border-width: 0 0 2px 2px; border-bottom-left-radius: 4px; }
+    .fc-br { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; border-bottom-right-radius: 4px; }
+
+    /* Top Header */
+    .hud-header {
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      z-index: 25;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 12px;
+      background: rgba(20, 20, 21, 0.92);
+      border: 1px solid var(--border);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      max-width: calc(100vw - 188px);
+    }
+
+    .loc-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 500;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: var(--bg-3);
+      color: var(--text-1);
+      border: 1px solid var(--border);
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    .hud-titles {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .hud-title {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-1);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .hud-meta {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--text-3);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Top Right Actions */
+    .top-actions {
+      position: fixed;
+      top: 12px;
+      right: 12px;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-primary, .btn-secondary {
+      height: 36px;
+      padding: 0 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 140ms var(--ease), border-color 140ms var(--ease), transform 140ms var(--ease);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-fg);
+      border: 1px solid var(--accent);
+    }
+
+    .btn-primary:hover { opacity: 0.92; }
+    .btn-primary:active { transform: scale(0.97); }
+
+    .btn-secondary {
+      background: rgba(20, 20, 21, 0.92);
+      color: var(--text-1);
+      border: 1px solid var(--border);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-2);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary.active {
+      background: var(--accent);
+      color: var(--accent-fg);
+      border-color: var(--accent);
+    }
+
+    /* Right Mini Control Drawer */
+    .control-panel {
+      position: fixed;
+      top: 56px;
+      right: 12px;
+      z-index: 25;
+      width: 244px;
+      background: rgba(20, 20, 21, 0.94);
+      border: 1px solid var(--border);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: opacity 160ms var(--ease), transform 160ms var(--ease);
+      transform-origin: top right;
+    }
+
+    .control-panel.collapsed {
+      opacity: 0;
+      transform: translateY(-6px) scale(0.98);
+      pointer-events: none;
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-2);
+      margin-bottom: 6px;
+    }
+
+    .segmented {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      padding: 3px;
+      background: var(--bg-0);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    .seg-btn {
+      height: 28px;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--text-2);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .seg-btn.active {
+      background: var(--accent);
+      color: var(--accent-fg);
+    }
+
+    .action-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    .action-btn {
+      height: 30px;
+      padding: 0 8px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-2);
+      color: var(--text-1);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    .action-btn:hover { background: var(--bg-3); }
+    .action-btn.active { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+
+    .loc-desc {
+      font-size: 11px;
+      color: var(--text-2);
+      line-height: 1.45;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Bottom Location Selector Bar */
+    .bottom-bar {
+      position: fixed;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 25;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px;
+      background: rgba(20, 20, 21, 0.94);
+      border: 1px solid var(--border);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      max-width: calc(100vw - 24px);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .bottom-bar::-webkit-scrollbar { display: none; }
+
+    .loc-pill {
+      height: 32px;
+      padding: 0 10px;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--text-2);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      white-space: nowrap;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+      transition: background 140ms var(--ease), color 140ms var(--ease);
+    }
+
+    .loc-pill:hover { background: var(--bg-2); color: var(--text-1); }
+    .loc-pill.active { background: var(--accent); color: var(--accent-fg); }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 58px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-6px);
+      z-index: 40;
+      padding: 8px 12px;
+      background: rgba(20, 20, 21, 0.96);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      font-size: 12px;
+      color: var(--text-1);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 180ms var(--ease), transform 180ms var(--ease);
+    }
+
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 640px) {
+      .btn-secondary span, .btn-primary span { display: none; }
+      .btn-secondary, .btn-primary { padding: 0 10px; }
+      .hud-header { max-width: calc(100vw - 150px); padding: 6px 10px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="canvas-wrap" aria-label="7 lokasi 3D environment Penjual Menara Eiffel"></div>
+
+  <!-- 9:16 Vertical Framing Guide -->
+  <div class="frame-overlay" id="frame-overlay">
+    <div class="frame-9-16">
+      <span class="frame-tag" id="frame-tag">9:16 · Environment Only</span>
+      <span class="fc fc-tl"></span>
+      <span class="fc fc-tr"></span>
+      <span class="fc fc-bl"></span>
+      <span class="fc fc-br"></span>
+    </div>
+  </div>
+
+  <!-- Quiet Header -->
+  <header class="hud-header">
+    <span class="loc-badge" id="loc-badge">01/08</span>
+    <div class="hud-titles">
+      <div class="hud-title" id="loc-title">Taman & Menara Eiffel Paris</div>
+      <div class="hud-meta" id="loc-meta">Origin (0, 0, 0) · Tanpa karakter</div>
+    </div>
+  </header>
+
+  <!-- Top Right Controls -->
+  <div class="top-actions">
+    <button class="btn-secondary active" id="btn-frame" type="button" title="Panduan 9:16" aria-pressed="true">
+      <i data-lucide="smartphone" width="14" height="14"></i>
+      <span>9:16</span>
+    </button>
+    <button class="btn-primary" id="btn-export-glb" type="button" title="Ekspor lokasi aktif ke .glb">
+      <i data-lucide="download" width="14" height="14"></i>
+      <span>Export .glb</span>
+    </button>
+    <button class="btn-secondary" id="btn-panel" type="button" aria-expanded="true" aria-controls="control-panel">
+      <i data-lucide="sliders-horizontal" width="14" height="14"></i>
+    </button>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <i data-lucide="check" width="14" height="14" style="color: var(--ok);"></i>
+    <span id="toast-text">GLB diekspor</span>
+  </div>
+
+  <!-- Mini Environment Control Drawer -->
+  <aside class="control-panel" id="control-panel" aria-label="Kontrol lingkungan">
+    <div>
+      <div class="section-label">Pencahayaan suasana</div>
+      <div class="segmented" role="group" aria-label="Pilih waktu pencahayaan">
+        <button class="seg-btn active" data-mood="default" type="button">Default</button>
+        <button class="seg-btn" data-mood="sunset" type="button">Sunset</button>
+        <button class="seg-btn" data-mood="night" type="button">Malam</button>
+      </div>
+    </div>
+    <div>
+      <div class="section-label">Kamera & animasi</div>
+      <div class="action-grid">
+        <button class="action-btn active" id="btn-loop" type="button" aria-pressed="true">
+          <i data-lucide="sparkles" width="12" height="12"></i>
+          <span>Loop aktif</span>
+        </button>
+        <button class="action-btn" id="btn-rotate" type="button" aria-pressed="false">
+          <i data-lucide="rotate-cw" width="12" height="12"></i>
+          <span>Putar</span>
+        </button>
+        <button class="action-btn" id="btn-reset" type="button" style="grid-column: span 2;">
+          <i data-lucide="scan" width="12" height="12"></i>
+          <span>Reset kamera</span>
+        </button>
+      </div>
+    </div>
+    <p class="loc-desc" id="loc-desc"></p>
+  </aside>
+
+  <!-- Bottom Location Switcher (7 Lokasi — Stasiun & Pelabuhan dipisah jadi 8 set bersih) -->
+  <nav class="bottom-bar" id="loc-bar" aria-label="Pilih lokasi 3D"></nav>
+
+  <script>
+    (function () {
+      'use strict';
+
+      if (window.lucide) window.lucide.createIcons();
+
+      const wrap = document.getElementById('canvas-wrap');
+      const frameOverlay = document.getElementById('frame-overlay');
+      const frameTag = document.getElementById('frame-tag');
+      const locBadge = document.getElementById('loc-badge');
+      const locTitle = document.getElementById('loc-title');
+      const locMeta = document.getElementById('loc-meta');
+      const locDesc = document.getElementById('loc-desc');
+      const locBar = document.getElementById('loc-bar');
+      const controlPanel = document.getElementById('control-panel');
+      const btnPanel = document.getElementById('btn-panel');
+      const toast = document.getElementById('toast');
+      const toastText = document.getElementById('toast-text');
+
+      if (window.innerWidth < 768) {
+        controlPanel.classList.add('collapsed');
+        btnPanel.setAttribute('aria-expanded', 'false');
+      }
+
+      btnPanel.addEventListener('click', () => {
+        const collapsed = controlPanel.classList.toggle('collapsed');
+        btnPanel.setAttribute('aria-expanded', String(!collapsed));
+      });
+
+      let toastTimer = null;
+      function showToast(msg) {
+        toastText.textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
+      }
+
+      // =========================================================================
+      // LOCATIONS CATALOG (Environment-only, NO characters, Origin 0,0,0)
+      // =========================================================================
+      const LOCATIONS = [
+        {
+          id: 'taman-eiffel',
+          label: '1. Taman Eiffel',
+          title: 'Taman & Menara Eiffel Paris (1925)',
+          desc: 'Champ de Mars, jalan kerikil, bangku taman besi, lampu jalan Paris, pepohonan, siluet gedung Haussmann, Menara Eiffel utuh, label "DIJUAL", dan 2 koper uang.',
+          cam: { theta: 0.08, phi: 1.32, radius: 13.5, target: [0, 3.2, -3.5] },
+          defaultMood: 'day'
+        },
+        {
+          id: 'kafe-paris',
+          label: '2. Kafe Trotoar',
+          title: 'Kafe Trotoar Paris (1925)',
+          desc: 'Trotoar cobblestone, fasad kafe Haussmann, kanopi bistro merah marun, meja bundar marmer, kursi besi tempa, cangkir kopi, koran "BIAYA MENARA EIFFEL TERLALU MAHAL", dan tiket Paris.',
+          cam: { theta: 0.24, phi: 1.24, radius: 6.4, target: [0, 1.25, -0.5] },
+          defaultMood: 'day'
+        },
+        {
+          id: 'ruang-percetakan',
+          label: '3. Percetakan Palsu',
+          title: 'Ruang Kerja Percetakan Palsu & Fasad Hotel',
+          desc: 'Ruang kerja remang berpanel kayu gelap, meja cetak, lampu meja hijau bankir, surat palsu berkop pemerintah Prancis + stempel merah, rak buku, dan fasad Hotel de Crillon di sisi kanan.',
+          cam: { theta: -0.18, phi: 1.18, radius: 7.2, target: [-0.8, 1.35, -0.4] },
+          defaultMood: 'night'
+        },
+        {
+          id: 'suite-hotel',
+          label: '4. Suite Hotel',
+          title: 'Kamar Suite Hotel Mewah (Hotel de Crillon)',
+          desc: 'Karpet merah mewah, dinding krem berlist emas, lampu gantung kristal, meja rapat bundar mahoni, 7 kursi beludru, cetak biru "7.300 TON BESI", cek bank, dan gepokan uang.',
+          cam: { theta: 0.22, phi: 1.20, radius: 7.4, target: [0, 1.45, -0.4] },
+          defaultMood: 'warm'
+        },
+        {
+          id: 'bawah-menara',
+          label: '5. Bawah Menara',
+          title: 'Pelataran Bawah Kaki Besi Menara Eiffel',
+          desc: 'Pelataran batu tepat di bawah 4 kaki besi raksasa dan lengkungan baja Menara Eiffel skala penuh, lengkap dengan pagar besi, lampu pelataran, dan sudut pandang low-angle mendongak.',
+          cam: { theta: 0.10, phi: 1.48, radius: 10.5, target: [0, 4.6, -1.5] },
+          defaultMood: 'day'
+        },
+        {
+          id: 'stasiun-malam',
+          label: '6A. Stasiun Malam',
+          title: 'Stasiun Kereta Malam Paris (1925)',
+          desc: 'Peron batu klasik, kanopi baja melengkung, rel besi, lentera peron hangat, gerbong kereta cepat 1925 berjendela menyala, dan 2 koper kulit di peron.',
+          cam: { theta: 0.36, phi: 1.28, radius: 11.2, target: [0, 1.9, -0.6] },
+          defaultMood: 'night'
+        },
+        {
+          id: 'pelabuhan-kapal',
+          label: '6B. Pelabuhan',
+          title: 'Pelabuhan Kapal Malam & Sirene Polisi',
+          desc: 'Dermaga kayu gelap, perairan pelabuhan malam, kapal uap berkapasitas besar dengan tangga naik, lampu dermaga, serta lampu sirene polisi merah-biru di latar belakang.',
+          cam: { theta: -0.22, phi: 1.26, radius: 12.6, target: [0.5, 2.0, -1.2] },
+          defaultMood: 'night'
+        },
+        {
+          id: 'kantor-poisson',
+          label: '7. Kantor Poisson',
+          title: 'Ruang Kerja Andre Poisson (Sepi)',
+          desc: 'Ruang kerja eksekutif sunyi berpanel kayu, karpet gelap, meja mahoni besar, kursi kulit, lampu meja hangat, surat palsu tergeletak, telepon 1925 tak terangkat, dan jendela berbayang.',
+          cam: { theta: 0.20, phi: 1.22, radius: 6.2, target: [0, 1.2, -0.4] },
+          defaultMood: 'night'
+        }
+      ];
+
+      // =========================================================================
+      // PROCEDURAL TEXTURES (All paper/sign texts cleanly padded inside margins)
+      // =========================================================================
+      function makeTex(w, h, fn, repeatX, repeatY) {
+        const c = document.createElement('canvas');
+        c.width = w;
+        c.height = h;
+        fn(c.getContext('2d'), w, h);
+        const t = new THREE.CanvasTexture(c);
+        t.encoding = THREE.sRGBEncoding;
+        t.anisotropy = 4;
+        if (repeatX || repeatY) {
+          t.wrapS = t.wrapT = THREE.RepeatWrapping;
+          t.repeat.set(repeatX || 1, repeatY || 1);
+        }
+        return t;
+      }
+
+      const TEX = {
+        cobble: makeTex(256, 256, (ctx, w, h) => {
+          ctx.fillStyle = '#313339';
+          ctx.fillRect(0, 0, w, h);
+          for (let r = 0; r < 8; r++) {
+            for (let c = 0; c < 6; c++) {
+              const x = c * 44 + (r % 2) * 20;
+              const y = r * 32;
+              const v = 60 + ((r * 17 + c * 29) % 28);
+              ctx.fillStyle = `rgb(${v},${v},${v + 5})`;
+              ctx.fillRect(x, y, 38, 26);
+            }
+          }
+        }, 6, 6),
+
+        woodPlank: makeTex(512, 512, (ctx, w, h) => {
+          ctx.fillStyle = '#523622';
+          ctx.fillRect(0, 0, w, h);
+          for (let i = 0; i < 8; i++) {
+            ctx.fillStyle = i % 2 === 0 ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.08)';
+            ctx.fillRect(0, i * 64, w, 64);
+            ctx.fillStyle = 'rgba(18,10,4,0.35)';
+            ctx.fillRect(0, i * 64, w, 2);
+          }
+        }, 3, 3),
+
+        carpet: makeTex(512, 512, (ctx, w, h) => {
+          ctx.fillStyle = '#731920';
+          ctx.fillRect(0, 0, w, h);
+          ctx.strokeStyle = '#c9a24b';
+          ctx.lineWidth = 10;
+          ctx.strokeRect(24, 24, w - 48, h - 48);
+          ctx.lineWidth = 3;
+          ctx.strokeRect(44, 44, w - 88, h - 88);
+          ctx.strokeStyle = 'rgba(201,162,75,0.25)';
+          for (let y = 96; y < w - 80; y += 64) {
+            for (let x = 96; x < h - 80; x += 64) {
+              ctx.strokeRect(x - 16, y - 16, 32, 32);
+            }
+          }
+        }),
+
+        dijualTag: makeTex(512, 256, (ctx, w, h) => {
+          ctx.fillStyle = '#f3ebd8';
+          ctx.fillRect(0, 0, w, h);
+          ctx.strokeStyle = '#9e2620';
+          ctx.lineWidth = 14;
+          ctx.strokeRect(18, 18, w - 36, h - 36);
+          ctx.fillStyle = '#232325';
+          ctx.beginPath(); ctx.arc(54, h / 2, 16, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#b91c1c';
+          ctx.font = '700 94px Inter, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('DIJUAL', w / 2 + 18, h / 2 - 10);
+          ctx.fillStyle = '#3f3f46';
+          ctx.font = '600 26px monospace';
+          ctx.fillText('70.000 FRANC · NEGO', w / 2 + 18, h / 2 + 56);
+        }),
+
+        newsEiffel: makeTex(512, 640, (ctx, w, h) => {
+          ctx.fillStyle = '#e8dfc9';
+          ctx.fillRect(0, 0, w, h);
+          ctx.strokeStyle = '#2c2924';
+          ctx.lineWidth = 4;
+          ctx.strokeRect(24, 24, w - 48, h - 48);
+          ctx.fillStyle = '#181614';
+          ctx.font = '700 34px Georgia, serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('LE JOURNAL DE PARIS', w / 2, 68);
+          ctx.font = '500 16px monospace';
+          ctx.fillText('EDISI MEI 1925 · HARIAN NASIONAL', w / 2, 94);
+          ctx.fillRect(36, 108, w - 72, 4);
+          ctx.font = '700 38px Inter, sans-serif';
+          ctx.fillText('BIAYA MENARA', w / 2, 164);
+          ctx.fillText('EIFFEL TERLALU', w / 2, 212);
+          ctx.fillStyle = '#9e1c1c';
+          ctx.fillText('MAHAL', w / 2, 260);
+          ctx.fillStyle = '#2c2924';
+          ctx.fillRect(36, 286, w - 72, 2);
+          ctx.fillStyle = '#4a453c';
+          for (let y = 312; y < 580; y += 18) {
+            ctx.fillRect(46, y, 190, 7);
+            ctx.fillRect(268, y, 196, 7);
+          }
+        }),
+
+        forgedLetter: makeTex(512, 640, (ctx, w, h) => {
+          ctx.fillStyle = '#f2ead9';
+          ctx.fillRect(0, 0, w, h);
+          ctx.strokeStyle = '#3a342c';
+          ctx.lineWidth = 3;
+          ctx.strokeRect(26, 26, w - 52, h - 52);
+          ctx.fillStyle = '#1d2b44';
+          ctx.font = '700 26px Georgia, serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('REPUBLIQUE FRANCAISE', w / 2, 76);
+          ctx.font = '600 18px Inter, sans-serif';
+          ctx.fillStyle = '#3a342c';
+          ctx.fillText('KEMENTERIAN POS & TELEGRAF', w / 2, 106);
+          ctx.fillRect(72, 122, w - 144, 3);
+          ctx.fillStyle = '#2c2824';
+          ctx.font = '700 22px Inter, sans-serif';
+          ctx.fillText('UNDANGAN TENDER RAHASIA', w / 2, 168);
+          ctx.fillStyle = '#4f4940';
+          for (let y = 210; y < 430; y += 22) {
+            ctx.fillRect(58, y, w - 116 - (y % 44 === 0 ? 48 : 0), 8);
+          }
+          ctx.strokeStyle = '#b91c1c';
+          ctx.lineWidth = 6;
+          ctx.beginPath(); ctx.arc(364, 512, 56, 0, Math.PI * 2); ctx.stroke();
+          ctx.fillStyle = '#b91c1c';
+          ctx.font = '700 18px monospace';
+          ctx.fillText('RESMI', 364, 508);
+          ctx.font = '600 14px monospace';
+          ctx.fillText('PARIS 1925', 364, 528);
+        }),
+
+        blueprintScrap: makeTex(640, 448, (ctx, w, h) => {
+          ctx.fillStyle = '#163b66';
+          ctx.fillRect(0, 0, w, h);
+          ctx.strokeStyle = 'rgba(210, 232, 255, 0.16)';
+          ctx.lineWidth = 1;
+          for (let x = 0; x < w; x += 28) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
+          for (let y = 0; y < h; y += 28) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
+          ctx.strokeStyle = '#e0f0ff';
+          ctx.lineWidth = 4;
+          ctx.strokeRect(20, 20, w - 40, h - 40);
+          ctx.beginPath();
+          ctx.moveTo(165, 56); ctx.lineTo(86, 392);
+          ctx.moveTo(165, 56); ctx.lineTo(244, 392);
+          ctx.moveTo(106, 304); ctx.lineTo(224, 304);
+          ctx.moveTo(128, 210); ctx.lineTo(202, 210);
+          ctx.stroke();
+          ctx.fillStyle = '#ffffff';
+          ctx.textAlign = 'center';
+          ctx.font = '700 54px Inter, sans-serif';
+          ctx.fillText('7.300 TON', 432, 168);
+          ctx.fillStyle = '#fde047';
+          ctx.font = '700 60px Inter, sans-serif';
+          ctx.fillText('BESI', 432, 236);
+          ctx.fillStyle = '#bfdbfe';
+          ctx.font = '500 20px monospace';
+          ctx.fillText('STRUKTUR MENARA EIFFEL', 432, 296);
+        }),
+
+        checkPaper: makeTex(512, 256, (ctx, w, h) => {
+          ctx.fillStyle = '#e7efe5';
+          ctx.fillRect(0, 0, w, h);
+          ctx.strokeStyle = '#2d4a3a';
+          ctx.lineWidth = 6;
+          ctx.strokeRect(14, 14, w - 28, h - 28);
+          ctx.fillStyle = '#1f362a';
+          ctx.font = '700 26px Georgia, serif';
+          ctx.fillText('BANQUE DE PARIS', 36, 56);
+          ctx.font = '700 38px monospace';
+          ctx.fillStyle = '#111827';
+          ctx.fillText('70.000 FR', 290, 62);
+          ctx.fillStyle = '#374151';
+          ctx.font = '500 18px Inter, sans-serif';
+          ctx.fillText('BAYAR KEPADA: VICTOR LUSTIG', 36, 126);
+          ctx.fillRect(36, 144, 440, 2);
+          ctx.font = '600 20px Georgia, serif';
+          ctx.fillText('Andre Poisson', 310, 206);
+        }),
+
+        hotelSign: makeTex(512, 128, (ctx, w, h) => {
+          ctx.fillStyle = '#1f232b';
+          ctx.fillRect(0, 0, w, h);
+          ctx.strokeStyle = '#d4af37';
+          ctx.lineWidth = 5;
+          ctx.strokeRect(8, 8, w - 16, h - 16);
+          ctx.fillStyle = '#f4e4b6';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.font = '700 44px Georgia, serif';
+          ctx.fillText('HOTEL DE CRILLON', w / 2, h / 2 + 2);
+        }),
+
+        awningStripes: makeTex(256, 256, (ctx, w, h) => {
+          for (let x = 0; x < w; x += 32) {
+            ctx.fillStyle = (x / 32) % 2 === 0 ? '#7d2024' : '#ece4d4';
+            ctx.fillRect(x, 0, 32, h);
+          }
+        }, 3, 1)
+      };
+
+      // =========================================================================
+      // SHARED MATERIALS
+      // =========================================================================
+      const M = {
+        iron: new THREE.MeshStandardMaterial({ color: 0x3f3730, roughness: 0.60, metalness: 0.58 }),
+        ironDark: new THREE.MeshStandardMaterial({ color: 0x24211f, roughness: 0.52, metalness: 0.68 }),
+        grass: new THREE.MeshStandardMaterial({ color: 0x3b5739, roughness: 0.92 }),
+        foliage: new THREE.MeshStandardMaterial({ color: 0x2f4b2f, roughness: 0.85 }),
+        gravel: new THREE.MeshStandardMaterial({ color: 0xa29787, roughness: 0.90 }),
+        cobble: new THREE.MeshStandardMaterial({ map: TEX.cobble, roughness: 0.86 }),
+        woodFloor: new THREE.MeshStandardMaterial({ map: TEX.woodPlank, roughness: 0.62 }),
+        stone: new THREE.MeshStandardMaterial({ color: 0xc9beab, roughness: 0.82 }),
+        stoneWarm: new THREE.MeshStandardMaterial({ color: 0xd9ccb5, roughness: 0.80 }),
+        woodDark: new THREE.MeshStandardMaterial({ color: 0x452b1b, roughness: 0.55 }),
+        woodMid: new THREE.MeshStandardMaterial({ color: 0x734a2e, roughness: 0.60 }),
+        carpet: new THREE.MeshStandardMaterial({ map: TEX.carpet, roughness: 0.92 }),
+        creamWall: new THREE.MeshStandardMaterial({ color: 0xe7decb, roughness: 0.85 }),
+        darkWall: new THREE.MeshStandardMaterial({ color: 0x262930, roughness: 0.88 }),
+        velvetRed: new THREE.MeshStandardMaterial({ color: 0x6e1b22, roughness: 0.90 }),
+        gold: new THREE.MeshStandardMaterial({ color: 0xd4af37, roughness: 0.28, metalness: 0.82 }),
+        crystal: new THREE.MeshStandardMaterial({ color: 0xfff8e6, emissive: 0xffd28a, emissiveIntensity: 1.5, roughness: 0.15 }),
+        moneyGreen: new THREE.MeshStandardMaterial({ color: 0x3b7a4c, roughness: 0.78 }),
+        leather: new THREE.MeshStandardMaterial({ color: 0x5c341d, roughness: 0.52 }),
+        blackMetal: new THREE.MeshStandardMaterial({ color: 0x1a1c20, roughness: 0.40, metalness: 0.75 }),
+        lampGreen: new THREE.MeshStandardMaterial({ color: 0x1e6b44, emissive: 0x1b663f, emissiveIntensity: 0.85, roughness: 0.25 }),
+        warmGlow: new THREE.MeshStandardMaterial({ color: 0xffe8b8, emissive: 0xffbd59, emissiveIntensity: 1.9 }),
+        ceramic: new THREE.MeshStandardMaterial({ color: 0xf2eee6, roughness: 0.30 }),
+        awning: new THREE.MeshStandardMaterial({ map: TEX.awningStripes, roughness: 0.85 }),
+        trainBlue: new THREE.MeshStandardMaterial({ color: 0x1d2e47, roughness: 0.55, metalness: 0.35 }),
+        waterNight: new THREE.MeshStandardMaterial({ color: 0x0b192c, roughness: 0.22, metalness: 0.65 }),
+        shipHull: new THREE.MeshStandardMaterial({ color: 0x1b2029, roughness: 0.60 }),
+        shipWhite: new THREE.MeshStandardMaterial({ color: 0xe6e1d7, roughness: 0.65 }),
+        funnelRed: new THREE.MeshStandardMaterial({ color: 0x992420, roughness: 0.55 }),
+        sirenRed: new THREE.MeshStandardMaterial({ color: 0xff2a2a, emissive: 0xff1e1e, emissiveIntensity: 2.5 }),
+        sirenBlue: new THREE.MeshStandardMaterial({ color: 0x2a7fff, emissive: 0x1e6eff, emissiveIntensity: 2.5 }),
+        inkRed: new THREE.MeshStandardMaterial({ color: 0xa61c1c, roughness: 0.55 }),
+        steam: new THREE.MeshStandardMaterial({ color: 0xe6e8ee, roughness: 0.95, transparent: true, opacity: 0.42 }),
+        smokeDark: new THREE.MeshStandardMaterial({ color: 0x3b4048, roughness: 0.95, transparent: true, opacity: 0.48 }),
+        cloud: new THREE.MeshStandardMaterial({ color: 0xf4f1ea, roughness: 0.96, transparent: true, opacity: 0.55 }),
+        curtainGold: new THREE.MeshStandardMaterial({ color: 0xc29e68, roughness: 0.85, side: THREE.DoubleSide }),
+        dustMote: new THREE.MeshBasicMaterial({ color: 0xffe4a8, transparent: true, opacity: 0.65 }),
+        lampHalo: new THREE.MeshBasicMaterial({ color: 0xffcf7a, transparent: true, opacity: 0.22 })
+      };
+
+      // =========================================================================
+      // GEOMETRY HELPERS
+      // =========================================================================
+      function box(w, h, d, mat, x, y, z) {
+        const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+        m.position.set(x || 0, y || 0, z || 0);
+        m.castShadow = true;
+        m.receiveShadow = true;
+        return m;
+      }
+
+      function cyl(rt, rb, h, seg, mat, x, y, z) {
+        const m = new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, h, seg || 14), mat);
+        m.position.set(x || 0, y || 0, z || 0);
+        m.castShadow = true;
+        m.receiveShadow = true;
+        return m;
+      }
+
+      function buildEiffelTower(scale) {
+        const g = new THREE.Group();
+        g.name = 'EiffelTower';
+        const s = scale || 1;
+        g.scale.set(s, s, s);
+
+        const legOffsets = [[-1, -1], [1, -1], [-1, 1], [1, 1]];
+        legOffsets.forEach(([sx, sz]) => {
+          const l1 = box(0.68, 3.9, 0.68, M.iron, sx * 1.98, 1.85, sz * 1.98);
+          l1.rotation.z = sx * 0.28;
+          l1.rotation.x = -sz * 0.28;
+          g.add(l1);
+
+          const l2 = box(0.48, 3.6, 0.48, M.iron, sx * 1.15, 5.15, sz * 1.15);
+          l2.rotation.z = sx * 0.18;
+          l2.rotation.x = -sz * 0.18;
+          g.add(l2);
+
+          g.add(box(1.25, 0.5, 1.25, M.stone, sx * 2.48, 0.25, sz * 2.48));
+        });
+
+        for (let i = 0; i < 4; i++) {
+          const arch = new THREE.Mesh(new THREE.TorusGeometry(1.78, 0.18, 8, 22, Math.PI), M.ironDark);
+          arch.position.set(i < 2 ? 0 : (i === 2 ? -1.98 : 1.98), 0.72, i === 0 ? 1.98 : (i === 1 ? -1.98 : 0));
+          if (i >= 2) arch.rotation.y = Math.PI / 2;
+          g.add(arch);
+        }
+
+        g.add(box(3.8, 0.36, 3.8, M.ironDark, 0, 3.55, 0));
+        g.add(box(4.0, 0.14, 4.0, M.iron, 0, 3.80, 0));
+        g.add(box(2.25, 0.32, 2.25, M.ironDark, 0, 6.75, 0));
+        g.add(box(2.45, 0.12, 2.45, M.iron, 0, 6.96, 0));
+
+        const spire = cyl(0.28, 0.88, 6.3, 4, M.iron, 0, 10.15, 0);
+        spire.rotation.y = Math.PI / 4;
+        g.add(spire);
+        // Cross-bracing lattice ribs on upper spire
+        [8.2, 9.6, 11.0, 12.2].forEach((ry, i) => {
+          const w = 1.65 - i * 0.28;
+          g.add(box(w, 0.10, w, M.ironDark, 0, ry, 0));
+        });
+        g.add(box(0.88, 0.30, 0.88, M.ironDark, 0, 13.3, 0));
+        g.add(cyl(0.04, 0.24, 1.45, 8, M.iron, 0, 14.1, 0));
+        g.add(cyl(0.02, 0.04, 1.15, 6, M.ironDark, 0, 15.3, 0));
+        const topBeacon = new THREE.Mesh(new THREE.SphereGeometry(0.11, 10, 10), M.warmGlow);
+        topBeacon.position.set(0, 15.88, 0);
+        g.add(topBeacon);
+        return g;
+      }
+
+      function buildParisLamp(x, z) {
+        const g = new THREE.Group();
+        g.position.set(x, 0, z);
+        g.add(cyl(0.18, 0.24, 0.35, 10, M.ironDark, 0, 0.18, 0));
+        g.add(cyl(0.05, 0.12, 3.1, 10, M.ironDark, 0, 1.8, 0));
+        g.add(cyl(0.20, 0.14, 0.38, 8, M.warmGlow, 0, 3.45, 0));
+        g.add(cyl(0.04, 0.26, 0.18, 8, M.ironDark, 0, 3.72, 0));
+        const halo = new THREE.Mesh(new THREE.SphereGeometry(0.42, 12, 10), M.lampHalo);
+        halo.position.set(0, 3.45, 0);
+        g.add(halo);
+        return g;
+      }
+
+      function buildCeilingFan(x, y, z) {
+        const g = new THREE.Group();
+        g.position.set(x, y, z);
+        g.add(cyl(0.04, 0.04, 0.65, 8, M.ironDark, 0, 0.32, 0));
+        const rotor = new THREE.Group();
+        rotor.add(cyl(0.16, 0.16, 0.12, 14, M.gold, 0, 0, 0));
+        for (let i = 0; i < 4; i++) {
+          const a = (i / 4) * Math.PI * 2;
+          const blade = box(0.95, 0.025, 0.18, M.woodDark, Math.cos(a) * 0.56, 0, Math.sin(a) * 0.56);
+          blade.rotation.y = -a;
+          blade.rotation.x = 0.12;
+          rotor.add(blade);
+        }
+        g.add(rotor);
+        g.userData.rotor = rotor;
+        return g;
+      }
+
+      function buildCloudCluster(x, y, z, scale) {
+        const g = new THREE.Group();
+        g.position.set(x, y, z);
+        g.scale.setScalar(scale || 1);
+        [[0, 0, 0, 1.3], [1.1, -0.15, 0.2, 0.95], [-1.05, -0.2, -0.1, 0.9], [0.4, 0.35, -0.2, 0.85]].forEach(([cx, cy, cz, r]) => {
+          const puff = new THREE.Mesh(new THREE.SphereGeometry(r, 10, 8), M.cloud);
+          puff.scale.set(1.2, 0.55, 0.85);
+          puff.position.set(cx, cy, cz);
+          g.add(puff);
+        });
+        return g;
+      }
+
+      function buildTree(x, z, scale) {
+        const g = new THREE.Group();
+        g.position.set(x, 0, z);
+        const s = scale || 1;
+        g.scale.set(s, s, s);
+        g.add(cyl(0.14, 0.22, 1.8, 8, M.woodDark, 0, 0.9, 0));
+        const c1 = new THREE.Mesh(new THREE.DodecahedronGeometry(1.15, 1), M.foliage);
+        c1.position.set(0, 2.5, 0);
+        const c2 = new THREE.Mesh(new THREE.DodecahedronGeometry(0.85, 1), M.grass);
+        c2.position.set(0.55, 2.2, 0.35);
+        g.add(c1, c2);
+        return g;
+      }
+
+      function buildBench(x, z, rotY) {
+        const g = new THREE.Group();
+        g.position.set(x, 0, z);
+        g.rotation.y = rotY || 0;
+        g.add(box(1.5, 0.08, 0.45, M.woodMid, 0, 0.46, 0));
+        g.add(box(1.5, 0.42, 0.07, M.woodMid, 0, 0.72, -0.20));
+        [-0.65, 0.65].forEach((lx) => {
+          g.add(box(0.08, 0.46, 0.46, M.ironDark, lx, 0.23, 0));
+        });
+        return g;
+      }
+
+      function buildMoneySuitcase(open) {
+        const g = new THREE.Group();
+        g.add(box(0.68, 0.22, 0.44, M.leather, 0, 0.11, 0));
+        g.add(box(0.18, 0.04, 0.05, M.gold, 0, 0.14, 0.23));
+        if (open) {
+          const lid = box(0.68, 0.06, 0.44, M.leather, 0, 0.42, -0.20);
+          lid.rotation.x = -1.22;
+          g.add(lid);
+          for (let r = 0; r < 2; r++) {
+            for (let c = 0; c < 3; c++) {
+              g.add(box(0.18, 0.10, 0.14, M.moneyGreen, -0.20 + c * 0.20, 0.24, -0.09 + r * 0.18));
+              g.add(box(0.05, 0.105, 0.145, M.gold, -0.20 + c * 0.20, 0.24, -0.09 + r * 0.18));
+            }
+          }
+        }
+        return g;
+      }
+
+      function buildVelvetChair(x, z, lookX, lookZ) {
+        const g = new THREE.Group();
+        g.position.set(x, 0, z);
+        g.lookAt(lookX, 0, lookZ);
+        g.add(box(0.52, 0.09, 0.50, M.velvetRed, 0, 0.48, 0));
+        g.add(box(0.50, 0.56, 0.08, M.velvetRed, 0, 0.78, -0.22));
+        g.add(box(0.54, 0.60, 0.04, M.gold, 0, 0.78, -0.24));
+        [[-0.22, -0.21], [0.22, -0.21], [-0.22, 0.21], [0.22, 0.21]].forEach(([lx, lz]) => {
+          g.add(cyl(0.025, 0.02, 0.46, 8, M.woodDark, lx, 0.23, lz));
+        });
+        return g;
+      }
+
+      // =========================================================================
+      // RENDERER, CAMERA & ORBIT CONTROLLER
+      // =========================================================================
+      const scene = new THREE.Scene();
+      const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(wrap.clientWidth, wrap.clientHeight);
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.08;
+      renderer.outputEncoding = THREE.sRGBEncoding;
+      wrap.appendChild(renderer.domElement);
+
+      const camera = new THREE.PerspectiveCamera(42, wrap.clientWidth / wrap.clientHeight, 0.1, 160);
+
+      const orbit = {
+        target: new THREE.Vector3(0, 2, 0),
+        goalTarget: new THREE.Vector3(0, 2, 0),
+        theta: 0.1,
+        phi: 1.3,
+        radius: 12,
+        goalTheta: 0.1,
+        goalPhi: 1.3,
+        goalRadius: 12,
+        autoRotate: false
+      };
+
+      function applyCam() {
+        const sinP = Math.sin(orbit.phi);
+        camera.position.set(
+          orbit.target.x + orbit.radius * sinP * Math.sin(orbit.theta),
+          orbit.target.y + orbit.radius * Math.cos(orbit.phi),
+          orbit.target.z + orbit.radius * sinP * Math.cos(orbit.theta)
+        );
+        camera.lookAt(orbit.target);
+      }
+
+      // =========================================================================
+      // LIGHTING & LOCATION STAGE MANAGEMENT
+      // =========================================================================
+      let locationRoot = null;
+      let stageLights = [];
+      let loopUpdaters = [];
+      let lightLoopUpdaters = [];
+      let loopEnabled = true;
+      let currentLocIdx = 4;
+      let currentMood = 'default';
+
+      function clearStage() {
+        if (locationRoot) {
+          scene.remove(locationRoot);
+          locationRoot = null;
+        }
+        stageLights.forEach((l) => scene.remove(l));
+        stageLights = [];
+        loopUpdaters = [];
+        lightLoopUpdaters = [];
+        scene.fog = null;
+      }
+
+      function addLight(l) {
+        scene.add(l);
+        stageLights.push(l);
+        return l;
+      }
+
+      function applyMoodLighting(moodKey) {
+        stageLights.forEach((l) => scene.remove(l));
+        stageLights = [];
+        lightLoopUpdaters = [];
+
+        const effective = moodKey === 'default' ? LOCATIONS[currentLocIdx].defaultMood : moodKey;
+
+        if (effective === 'sunset') {
+          scene.background = new THREE.Color(0xcf723c);
+          scene.fog = new THREE.FogExp2(0xdf884e, 0.014);
+          addLight(new THREE.HemisphereLight(0xffcf94, 0x3b241c, 0.68));
+          const sun = addLight(new THREE.DirectionalLight(0xff9f45, 1.55));
+          sun.position.set(0, 8, -18);
+          sun.castShadow = true;
+          sun.shadow.mapSize.set(2048, 2048);
+          sun.shadow.camera.left = -16; sun.shadow.camera.right = 16;
+          sun.shadow.camera.top = 18; sun.shadow.camera.bottom = -14;
+          sun.shadow.bias = -0.0005;
+        } else if (effective === 'night') {
+          scene.background = new THREE.Color(0x090d16);
+          scene.fog = new THREE.FogExp2(0x0b101c, 0.018);
+          addLight(new THREE.HemisphereLight(0x3a527a, 0x161412, 0.45));
+          const moon = addLight(new THREE.DirectionalLight(0x88aee6, 0.85));
+          moon.position.set(10, 16, 10);
+          moon.castShadow = true;
+          moon.shadow.mapSize.set(2048, 2048);
+          moon.shadow.camera.left = -16; moon.shadow.camera.right = 16;
+          moon.shadow.camera.top = 18; moon.shadow.camera.bottom = -14;
+          moon.shadow.bias = -0.0005;
+        } else if (effective === 'warm') {
+          scene.background = new THREE.Color(0x1b1512);
+          scene.fog = new THREE.FogExp2(0x1b1512, 0.02);
+          addLight(new THREE.HemisphereLight(0xffe0b2, 0x3d241b, 0.58));
+          const key = addLight(new THREE.DirectionalLight(0xffd291, 1.15));
+          key.position.set(6, 12, 8);
+          key.castShadow = true;
+          key.shadow.mapSize.set(2048, 2048);
+          key.shadow.bias = -0.0005;
+        } else {
+          // Daylight Paris
+          scene.background = new THREE.Color(0x8bb6dd);
+          scene.fog = new THREE.FogExp2(0xa7c7e3, 0.012);
+          addLight(new THREE.HemisphereLight(0xe0efff, 0x4b5c43, 0.78));
+          const sun = addLight(new THREE.DirectionalLight(0xfff3d8, 1.3));
+          sun.position.set(12, 18, 12);
+          sun.castShadow = true;
+          sun.shadow.mapSize.set(2048, 2048);
+          sun.shadow.camera.left = -16; sun.shadow.camera.right = 16;
+          sun.shadow.camera.top = 18; sun.shadow.camera.bottom = -14;
+          sun.shadow.bias = -0.0005;
+        }
+
+        // Subtle cool-warm atmospheric rim light for 3D depth separation
+        const rim = addLight(new THREE.DirectionalLight(effective === 'sunset' ? 0xffb86c : 0x7da4d8, 0.45));
+        rim.position.set(-10, 9, -14);
+
+        // Location-specific practical lights
+        if (currentLocIdx === 0) {
+          // Streetlamps + warm tower uplights
+          [[-5.2, 3.2], [5.2, 3.2], [-5.2, -2.5], [5.2, -2.5]].forEach(([lx, lz]) => {
+            const pl = addLight(new THREE.PointLight(0xffc778, effective === 'night' ? 1.5 : 0.65, 9, 1.8));
+            pl.position.set(lx, 3.4, lz);
+          });
+          const towerUp = addLight(new THREE.PointLight(0xffb454, effective === 'night' ? 2.4 : 0.8, 16, 1.5));
+          towerUp.position.set(0, 2.2, -6.2);
+        } else if (currentLocIdx === 1) {
+          // Warm cafe interior spill & sidewalk lanterns
+          const cafeWarm = addLight(new THREE.PointLight(0xffc978, 1.8, 10, 1.6));
+          cafeWarm.position.set(0, 2.2, -2.2);
+          [-4.8, 4.8].forEach((lx) => {
+            const lp = addLight(new THREE.PointLight(0xffbe6b, 1.1, 8, 1.8));
+            lp.position.set(lx, 3.4, 1.6);
+          });
+        } else if (currentLocIdx === 2) {
+          // Emerald-gold banker's lamp + warm Hotel de Crillon entrance glow
+          const dl = addLight(new THREE.PointLight(0xffd27a, 2.6, 8.5, 1.5));
+          dl.position.set(-2.5, 1.65, 0.1);
+          const emeraldFill = addLight(new THREE.PointLight(0x38a169, 0.75, 4.5, 1.8));
+          emeraldFill.position.set(-3.4, 1.35, -0.25);
+          const hotelGlow = addLight(new THREE.PointLight(0xffc570, 2.2, 11, 1.5));
+          hotelGlow.position.set(5.4, 2.4, 0.2);
+          lightLoopUpdaters.push((t) => {
+            dl.intensity = 2.45 + Math.sin(t * 7.5) * 0.12 + Math.sin(t * 19.0) * 0.05;
+          });
+        } else if (currentLocIdx === 3) {
+          // Grand crystal chandelier + corner wall sconces
+          const cl = addLight(new THREE.PointLight(0xffd28a, 2.8, 15, 1.4));
+          cl.position.set(0, 4.0, 0);
+          [-4.6, 4.6].forEach((sx) => {
+            const sc = addLight(new THREE.PointLight(0xffb86c, 1.1, 8, 1.7));
+            sc.position.set(sx, 2.8, -4.4);
+          });
+          lightLoopUpdaters.push((t) => {
+            cl.intensity = 2.65 + Math.sin(t * 5.2) * 0.16;
+          });
+        } else if (currentLocIdx === 4) {
+          // Dramatic warm uplighting under the Eiffel Tower ironwork
+          const up = addLight(new THREE.PointLight(0xffb85c, 2.2, 18, 1.4));
+          up.position.set(0, 1.4, -1.8);
+          [[-4.9, 4.5], [4.9, 4.5]].forEach(([lx, lz]) => {
+            const lp = addLight(new THREE.PointLight(0xffc878, 1.1, 9, 1.7));
+            lp.position.set(lx, 3.4, lz);
+          });
+        } else if (currentLocIdx === 5) {
+          // Station platform lanterns + warm train headlight beam
+          [-6.5, -2.0, 2.5, 7.0].forEach((px) => {
+            const pl = addLight(new THREE.PointLight(0xffbe66, 1.7, 9.5, 1.6));
+            pl.position.set(px, 3.5, 1.3);
+          });
+          const trainHead = addLight(new THREE.SpotLight(0xffe6b8, 3.2, 18, Math.PI / 4, 0.5, 1.4));
+          trainHead.position.set(6.8, 1.8, -2.3);
+          trainHead.target.position.set(14.0, 0.4, -2.3);
+          scene.add(trainHead.target);
+          stageLights.push(trainHead.target);
+        } else if (currentLocIdx === 6) {
+          // Dock lamps + ship warm porthole glow + sweeping flashing police sirens
+          [-5.2, 1.8].forEach((lx) => {
+            const dl = addLight(new THREE.PointLight(0xffc470, 1.5, 10, 1.7));
+            dl.position.set(lx, 3.5, 4.0);
+          });
+          const shipGlow = addLight(new THREE.PointLight(0xffca7a, 1.8, 12, 1.6));
+          shipGlow.position.set(5.4, 3.6, -0.5);
+          const sr = addLight(new THREE.PointLight(0xff1e1e, 3.8, 16, 1.4));
+          sr.position.set(-5.8, 2.5, -0.6);
+          const sb = addLight(new THREE.PointLight(0x1e6eff, 3.8, 16, 1.4));
+          sb.position.set(-4.2, 2.5, -0.6);
+          lightLoopUpdaters.push((t) => {
+            const flash = Math.sin(t * 9.5) > 0;
+            sr.intensity = flash ? 4.4 : 0.15;
+            sb.intensity = flash ? 0.15 : 4.4;
+          });
+        } else if (currentLocIdx === 7) {
+          // Lonely warm desk lamp + cool moonlight through window blinds
+          const ol = addLight(new THREE.PointLight(0xffcf88, 2.5, 8.5, 1.5));
+          ol.position.set(-1.1, 1.65, 0.1);
+          const winMoon = addLight(new THREE.SpotLight(0x7ca4de, 1.9, 14, Math.PI / 3.5, 0.6, 1.4));
+          winMoon.position.set(-2.8, 3.1, -4.0);
+          winMoon.target.position.set(-0.5, 0.2, 1.2);
+          scene.add(winMoon.target);
+          stageLights.push(winMoon.target);
+          lightLoopUpdaters.push((t) => {
+            ol.intensity = 2.38 + Math.sin(t * 6.4) * 0.10;
+          });
+        }
+      }
+
+      // =========================================================================
+      // BUILD EACH OF THE 7 LOCATIONS (8 CLEAN ENVIRONMENT SETS, ZERO CHARACTERS)
+      // =========================================================================
+      function buildLocation(idx) {
+        clearStage();
+        const root = new THREE.Group();
+        root.name = `Location_${String(idx + 1).padStart(2, '0')}_${LOCATIONS[idx].id}`;
+        root.position.set(0, 0, 0);
+        scene.add(root);
+        locationRoot = root;
+
+        // 1. TAMAN & MENARA EIFFEL PARIS
+        if (idx === 0) {
+          root.add(box(28, 0.24, 30, M.grass, 0, -0.12, 0));
+          root.add(box(7.2, 0.26, 28, M.gravel, 0, -0.11, 0));
+          const tower = buildEiffelTower(1.1);
+          tower.position.set(0, 0, -7.2);
+          root.add(tower);
+
+          // Park trees, benches & Paris lamps framing the open 9:16 promenade
+          [-5.2, 5.2].forEach((lx) => {
+            root.add(buildParisLamp(lx, 3.2), buildParisLamp(lx, -2.5));
+            root.add(buildTree(lx * 1.45, 1.5, 1.15), buildTree(lx * 1.5, -5.0, 1.25));
+          });
+          root.add(buildBench(-4.2, 1.4, Math.PI / 2), buildBench(4.2, 1.4, -Math.PI / 2));
+
+          // Distant Parisian Haussmann silhouettes
+          [-10.5, 10.5].forEach((hx) => {
+            root.add(box(4.2, 7.5, 14, M.stoneWarm, hx, 3.75, -5.5));
+          });
+
+          // Giant "DIJUAL" Tag prop on front leg + 2 open cash suitcases in foreground
+          const tagMesh = new THREE.Mesh(
+            new THREE.BoxGeometry(2.6, 1.28, 0.08),
+            new THREE.MeshStandardMaterial({ map: TEX.dijualTag, roughness: 0.55 })
+          );
+          tagMesh.position.set(0, 2.55, -3.55);
+          root.add(tagMesh);
+
+          const c1 = buildMoneySuitcase(true);
+          c1.position.set(2.3, 0, 2.2);
+          c1.rotation.y = -0.35;
+          const c2 = buildMoneySuitcase(true);
+          c2.position.set(3.1, 0, 2.7);
+          c2.rotation.y = -0.68;
+          root.add(c1, c2);
+
+          // Drifting Paris clouds + gently swaying "DIJUAL" tag & trees loop
+          const clouds = [buildCloudCluster(-7, 13.5, -13, 1.4), buildCloudCluster(6, 15.2, -15, 1.6), buildCloudCluster(0, 12.2, -16, 1.2)];
+          clouds.forEach((cl) => root.add(cl));
+          loopUpdaters.push((t) => {
+            tagMesh.rotation.z = Math.sin(t * 1.8) * 0.045;
+            clouds.forEach((cl, i) => {
+              cl.position.x = -14 + ((cl.position.x + 14 + 0.012 * (i + 1)) % 28);
+            });
+          });
+        }
+
+        // 2. KAFE TROTOAR PARIS (1925)
+        else if (idx === 1) {
+          root.add(box(14, 0.24, 12, M.cobble, 0, -0.12, 0));
+          // Haussmann Cafe Facade
+          root.add(box(12, 5.6, 0.8, M.stoneWarm, 0, 2.8, -3.8));
+          root.add(box(12.2, 0.35, 1.0, M.stone, 0, 5.6, -3.8));
+          // Striped Bistro Awning
+          const awning = box(9.8, 0.14, 2.2, M.awning, 0, 3.15, -2.55);
+          awning.rotation.x = 0.26;
+          root.add(awning);
+          // Warm lit cafe windows & wood door
+          [-3.0, 3.0].forEach((wx) => {
+            root.add(box(2.6, 2.1, 0.12, M.warmGlow, wx, 1.75, -3.38));
+            root.add(box(2.74, 2.24, 0.08, M.woodDark, wx, 1.75, -3.40));
+          });
+          root.add(box(1.5, 2.5, 0.14, M.woodDark, 0, 1.25, -3.38));
+          root.add(buildParisLamp(-4.8, 1.6), buildParisLamp(4.8, 1.6));
+
+          // 3 Bistro Round Tables & Chairs (center table is the hero prop table!)
+          [[0, 0.3], [-2.9, -0.4], [2.9, -0.4]].forEach(([tx, tz]) => {
+            root.add(cyl(0.68, 0.68, 0.06, 22, M.stone, tx, 0.78, tz));
+            root.add(cyl(0.05, 0.06, 0.76, 10, M.ironDark, tx, 0.38, tz));
+            root.add(cyl(0.28, 0.30, 0.04, 14, M.ironDark, tx, 0.02, tz));
+            // Proper 4-legged Parisian wrought-iron bistro chairs facing the table
+            [-0.96, 0.96].forEach((dx) => {
+              const ch = new THREE.Group();
+              ch.position.set(tx + dx, 0, tz);
+              ch.lookAt(tx, 0, tz);
+              // Round seat cushion + metal rim
+              ch.add(cyl(0.23, 0.23, 0.045, 18, M.woodMid, 0, 0.46, 0));
+              ch.add(cyl(0.24, 0.24, 0.025, 18, M.ironDark, 0, 0.435, 0));
+              // 4 slender wrought-iron legs + support ring
+              [[-0.15, -0.15], [0.15, -0.15], [-0.15, 0.15], [0.15, 0.15]].forEach(([lx, lz]) => {
+                ch.add(cyl(0.016, 0.013, 0.44, 8, M.ironDark, lx, 0.22, lz));
+              });
+              const legRing = new THREE.Mesh(new THREE.TorusGeometry(0.16, 0.012, 8, 18), M.ironDark);
+              legRing.rotation.x = Math.PI / 2;
+              legRing.position.set(0, 0.16, 0);
+              ch.add(legRing);
+              // Proper backrest positioned at -Z (behind seat, facing +Z toward table)
+              ch.add(cyl(0.016, 0.016, 0.44, 8, M.ironDark, -0.17, 0.68, -0.20));
+              ch.add(cyl(0.016, 0.016, 0.44, 8, M.ironDark,  0.17, 0.68, -0.20));
+              ch.add(box(0.38, 0.055, 0.03, M.ironDark, 0, 0.88, -0.20));
+              ch.add(box(0.34, 0.035, 0.024, M.woodMid, 0, 0.72, -0.20));
+              ch.add(cyl(0.011, 0.011, 0.38, 8, M.ironDark, -0.06, 0.67, -0.20));
+              ch.add(cyl(0.011, 0.011, 0.38, 8, M.ironDark,  0.06, 0.67, -0.20));
+              root.add(ch);
+            });
+          });
+
+          // Hero props on center table: Coffee cup + Readable Newspaper "BIAYA MENARA EIFFEL TERLALU MAHAL"
+          root.add(cyl(0.09, 0.08, 0.018, 16, M.ceramic, 0.36, 0.82, 0.34));
+          root.add(cyl(0.055, 0.044, 0.085, 16, M.ceramic, 0.36, 0.87, 0.34));
+          const news = new THREE.Mesh(
+            new THREE.PlaneGeometry(0.62, 0.76),
+            new THREE.MeshStandardMaterial({ map: TEX.newsEiffel, roughness: 0.72, side: THREE.DoubleSide })
+          );
+          news.rotation.x = -Math.PI / 2;
+          news.position.set(-0.16, 0.815, 0.28);
+          root.add(news);
+
+          // Potted bistro hedges flanking doorway + rising coffee steam loop
+          [-1.35, 1.35].forEach((hx) => {
+            root.add(box(0.42, 0.44, 0.42, M.woodDark, hx, 0.22, -3.05));
+            const bush = new THREE.Mesh(new THREE.SphereGeometry(0.28, 10, 8), M.foliage);
+            bush.position.set(hx, 0.62, -3.05);
+            root.add(bush);
+          });
+          const steamPuffs = [];
+          for (let i = 0; i < 6; i++) {
+            const p = new THREE.Mesh(new THREE.SphereGeometry(0.032, 8, 6), M.steam);
+            p.position.set(0.36, 0.94 + i * 0.08, 0.34);
+            root.add(p);
+            steamPuffs.push(p);
+          }
+          loopUpdaters.push((t) => {
+            steamPuffs.forEach((p, i) => {
+              const phase = (t * 0.55 + i / steamPuffs.length) % 1;
+              p.position.y = 0.93 + phase * 0.52;
+              p.position.x = 0.36 + Math.sin(phase * Math.PI * 2 + i) * 0.035;
+              p.scale.setScalar(0.6 + phase * 1.4);
+            });
+          });
+        }
+
+        // 3. RUANG KERJA / PERCETAKAN PALSU + FASAD HOTEL DE CRILLON
+        else if (idx === 2) {
+          root.add(box(18, 0.24, 12, M.woodFloor, 0, -0.12, 0));
+          // Dim wood-paneled forgery room on the left/center
+          root.add(box(9.5, 4.6, 0.24, M.darkWall, -2.6, 2.3, -3.6));
+          root.add(box(0.24, 4.6, 8.2, M.darkWall, -7.2, 2.3, 0.4));
+          // Bookshelf with archival binders
+          root.add(box(2.4, 3.2, 0.55, M.woodDark, -5.2, 1.6, -3.2));
+          for (let sy = 0.6; sy <= 2.6; sy += 0.65) {
+            root.add(box(2.2, 0.06, 0.5, M.woodMid, -5.2, sy, -3.18));
+          }
+          // Heavy forgery worktable
+          root.add(box(3.4, 0.14, 1.8, M.woodDark, -2.4, 0.82, 0));
+          [[-3.9, -0.75], [-0.9, -0.75], [-3.9, 0.75], [-0.9, 0.75]].forEach(([lx, lz]) => {
+            root.add(box(0.14, 0.80, 0.14, M.woodDark, lx, 0.40, lz));
+          });
+          // Green Banker's Lamp
+          root.add(cyl(0.14, 0.16, 0.06, 14, M.gold, -3.45, 0.92, -0.45));
+          root.add(cyl(0.025, 0.025, 0.48, 10, M.gold, -3.45, 1.16, -0.45));
+          root.add(box(0.38, 0.15, 0.22, M.lampGreen, -3.45, 1.42, -0.35));
+          // Forged Official French Letter + Red Ink Pad + Rubber Stamp
+          const letter = new THREE.Mesh(
+            new THREE.PlaneGeometry(0.76, 0.96),
+            new THREE.MeshStandardMaterial({ map: TEX.forgedLetter, roughness: 0.7 })
+          );
+          letter.rotation.x = -Math.PI / 2;
+          letter.position.set(-2.35, 0.895, 0.12);
+          root.add(letter);
+          root.add(box(0.26, 0.04, 0.18, M.inkRed, -1.65, 0.91, -0.25));
+          // Animated rubber stamp group + ceiling fan rotating overhead
+          const stampGroup = new THREE.Group();
+          stampGroup.position.set(-1.65, 0.92, 0.22);
+          stampGroup.add(cyl(0.055, 0.075, 0.22, 12, M.woodMid, 0, 0.13, 0));
+          stampGroup.add(box(0.16, 0.05, 0.16, M.inkRed, 0, 0.02, 0));
+          root.add(stampGroup);
+
+          const forgeFan = buildCeilingFan(-2.4, 3.85, -0.4);
+          root.add(forgeFan);
+          loopUpdaters.push((t) => {
+            forgeFan.userData.rotor.rotation.y = t * 1.8;
+            // Gentle stamp press loop onto letter & back
+            const cyc = (t * 0.45) % 1;
+            const lift = Math.sin(cyc * Math.PI);
+            stampGroup.position.y = 0.92 + lift * 0.26;
+            stampGroup.position.x = -1.65 - lift * 0.48;
+          });
+
+          // Exterior Neoclassical Hotel de Crillon Facade (right side for transition shot)
+          const hotel = new THREE.Group();
+          hotel.position.set(5.4, 0, -2.0);
+          hotel.add(box(6.8, 5.4, 2.4, M.stoneWarm, 0, 2.7, 0));
+          for (let cx = -2.4; cx <= 2.4; cx += 1.2) {
+            hotel.add(cyl(0.20, 0.22, 4.4, 12, M.stone, cx, 2.2, 1.28));
+          }
+          hotel.add(box(7.2, 0.5, 2.8, M.stone, 0, 5.4, 0.1));
+          hotel.add(box(2.0, 2.3, 0.16, M.warmGlow, 0, 1.15, 1.24));
+          const sign = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 0.80), new THREE.MeshStandardMaterial({ map: TEX.hotelSign, roughness: 0.4 }));
+          sign.position.set(0, 4.45, 1.38);
+          hotel.add(sign);
+          root.add(hotel);
+        }
+
+        // 4. KAMAR SUITE HOTEL MEWAH (HOTEL DE CRILLON)
+        else if (idx === 3) {
+          root.add(box(12, 0.24, 11, M.carpet, 0, -0.12, 0));
+          root.add(box(12, 5.4, 0.24, M.creamWall, 0, 2.7, -5.2));
+          root.add(box(0.24, 5.4, 11, M.creamWall, -5.9, 2.7, 0));
+          root.add(box(0.24, 5.4, 11, M.creamWall,  5.9, 2.7, 0));
+          // Gold wall moldings & tall window frames
+          root.add(box(11.6, 0.14, 0.08, M.gold, 0, 1.35, -5.06));
+          root.add(box(11.6, 0.18, 0.08, M.gold, 0, 4.85, -5.06));
+          [-3.2, 0, 3.2].forEach((px) => {
+            root.add(box(2.2, 2.6, 0.05, M.gold, px, 3.05, -5.05));
+            root.add(box(2.02, 2.42, 0.06, M.creamWall, px, 3.05, -5.04));
+          });
+          // Grand Crystal Chandelier
+          const chan = new THREE.Group();
+          chan.position.set(0, 4.4, 0);
+          chan.add(cyl(0.05, 0.05, 0.95, 10, M.gold, 0, 0.48, 0));
+          const ring1 = new THREE.Mesh(new THREE.TorusGeometry(1.05, 0.055, 10, 28), M.gold);
+          ring1.rotation.x = Math.PI / 2;
+          chan.add(ring1);
+          for (let i = 0; i < 10; i++) {
+            const a = (i / 10) * Math.PI * 2;
+            chan.add(cyl(0.04, 0.05, 0.20, 8, M.crystal, Math.cos(a) * 1.05, 0.12, Math.sin(a) * 1.05));
+          }
+          root.add(chan);
+
+          // Grand Round Mahogany Conference Table + 7 Velvet Chairs
+          root.add(cyl(2.0, 2.0, 0.12, 32, M.woodDark, 0, 0.80, 0));
+          root.add(cyl(0.32, 0.62, 0.78, 18, M.woodDark, 0, 0.39, 0));
+          for (let i = 0; i < 7; i++) {
+            const a = (i / 7) * Math.PI * 2 + 0.3;
+            root.add(buildVelvetChair(Math.sin(a) * 2.55, Math.cos(a) * 2.55, 0, 0));
+          }
+
+          // Hero table props: Eiffel Blueprint "7.300 TON BESI", Check "BANQUE DE PARIS", Cash bundle
+          const bp = new THREE.Mesh(
+            new THREE.PlaneGeometry(1.55, 1.08),
+            new THREE.MeshStandardMaterial({ map: TEX.blueprintScrap, roughness: 0.55 })
+          );
+          bp.rotation.x = -Math.PI / 2;
+          bp.position.set(-0.22, 0.865, -0.05);
+          root.add(bp);
+
+          const chk = new THREE.Mesh(
+            new THREE.PlaneGeometry(0.68, 0.34),
+            new THREE.MeshStandardMaterial({ map: TEX.checkPaper, roughness: 0.6 })
+          );
+          chk.rotation.x = -Math.PI / 2;
+          chk.rotation.z = -0.18;
+          chk.position.set(0.95, 0.866, 0.42);
+          root.add(chk);
+
+          root.add(box(0.24, 0.09, 0.14, M.moneyGreen, 0.85, 0.905, -0.45));
+          root.add(box(0.06, 0.094, 0.144, M.gold, 0.85, 0.905, -0.45));
+
+          // Tall gold velvet drapes & subtle swaying chandelier loop
+          const drapeL = box(0.65, 3.8, 0.12, M.curtainGold, -4.6, 2.8, -5.0);
+          const drapeR = box(0.65, 3.8, 0.12, M.curtainGold,  4.6, 2.8, -5.0);
+          root.add(drapeL, drapeR);
+          loopUpdaters.push((t) => {
+            chan.rotation.z = Math.sin(t * 0.9) * 0.028;
+            chan.rotation.y = Math.sin(t * 0.4) * 0.08;
+            drapeL.rotation.y = Math.sin(t * 1.2) * 0.05;
+            drapeR.rotation.y = -Math.sin(t * 1.2) * 0.05;
+          });
+        }
+
+        // 5. PELATARAN BAWAH MENARA EIFFEL (LOW-ANGLE IRONWORK)
+        else if (idx === 4) {
+          root.add(box(26, 0.24, 26, M.gravel, 0, -0.12, 0));
+          // Full-scale monumental Eiffel Tower centered right above the courtyard!
+          const tower = buildEiffelTower(1.85);
+          tower.position.set(0, 0, -1.8);
+          root.add(tower);
+          // Decorative stone border & wrought-iron courtyard railings
+          [-5.8, 5.8].forEach((rx) => {
+            root.add(box(0.16, 1.05, 14, M.ironDark, rx, 0.52, 0));
+            root.add(buildParisLamp(rx * 0.85, 4.5), buildParisLamp(rx * 0.85, -4.5));
+          });
+          root.add(buildBench(-4.8, 3.0, Math.PI / 2), buildBench(4.8, 3.0, -Math.PI / 2));
+
+          // Vintage Eiffel Tower inclined elevator car gliding up & down along the iron leg!
+          const elev = new THREE.Group();
+          elev.add(box(0.85, 1.05, 0.85, M.woodMid, 0, 0, 0));
+          elev.add(box(0.72, 0.55, 0.88, M.warmGlow, 0, 0.12, 0));
+          root.add(elev);
+          const skyCloud = buildCloudCluster(-4, 18, -10, 1.8);
+          root.add(skyCloud);
+          loopUpdaters.push((t) => {
+            const u = 0.5 + 0.5 * Math.sin(t * 0.45);
+            elev.position.set(3.8 - u * 1.65, 1.2 + u * 5.2, 2.0 - u * 1.65);
+            skyCloud.position.x = -12 + ((t * 0.45) % 24);
+          });
+        }
+
+        // 6A. STASIUN KERETA MALAM PARIS (1925)
+        else if (idx === 5) {
+          root.add(box(22, 0.56, 5.2, M.stone, 0, 0.28, 2.6)); // Stone platform
+          root.add(box(24, 0.14, 7.0, M.ironDark, 0, 0.07, -3.2)); // Rail bed
+          // Steel rails
+          root.add(box(24, 0.08, 0.10, M.stone, 0, 0.16, -1.4));
+          root.add(box(24, 0.08, 0.10, M.stone, 0, 0.16, -3.2));
+
+          // Arched station canopy columns & overhead iron beams
+          [-6.5, -2.0, 2.5, 7.0].forEach((px) => {
+            root.add(cyl(0.16, 0.18, 5.2, 10, M.ironDark, px, 2.9, 4.6));
+            root.add(buildParisLamp(px, 1.2));
+          });
+          root.add(box(20, 0.22, 4.6, M.ironDark, 0, 5.5, 3.0));
+
+          // Vintage 1925 Express Train Carriage
+          const train = new THREE.Group();
+          train.position.set(-0.8, 0.22, -2.3);
+          train.add(box(14.5, 2.9, 2.7, M.trainBlue, 0, 1.75, 0));
+          const roof = cyl(1.38, 1.38, 14.5, 16, M.ironDark, 0, 3.15, 0);
+          roof.rotation.z = Math.PI / 2;
+          train.add(roof);
+          for (let wx = -5.6; wx <= 5.6; wx += 1.6) {
+            train.add(box(1.05, 0.95, 0.08, M.warmGlow, wx, 2.05, 1.37));
+          }
+          for (let wx = -5.8; wx <= 5.8; wx += 2.32) {
+            const wh = cyl(0.45, 0.45, 2.9, 14, M.blackMetal, wx, 0.45, 0);
+            wh.rotation.x = Math.PI / 2;
+            train.add(wh);
+          }
+          root.add(train);
+
+          // 2 Cash Suitcases waiting on platform
+          const sc1 = buildMoneySuitcase(false); sc1.position.set(2.4, 0.56, 1.4);
+          const sc2 = buildMoneySuitcase(false); sc2.position.set(3.2, 0.56, 1.55); sc2.rotation.y = 0.28;
+          root.add(sc1, sc2);
+
+          // Continuous billowing steam puffs rising from the 1925 express train!
+          const trainSteams = [];
+          for (let i = 0; i < 12; i++) {
+            const sp = new THREE.Mesh(new THREE.SphereGeometry(0.28, 10, 8), M.steam);
+            root.add(sp);
+            trainSteams.push(sp);
+          }
+          loopUpdaters.push((t) => {
+            trainSteams.forEach((sp, i) => {
+              const phase = (t * 0.35 + i / trainSteams.length) % 1;
+              const side = i % 2 === 0 ? 5.2 : -4.8;
+              sp.position.set(side + phase * 1.4, 0.65 + phase * 3.2, -0.7 + Math.sin(phase * 6 + i) * 0.35);
+              sp.scale.setScalar(0.55 + phase * 1.9);
+            });
+          });
+        }
+
+        // 6B. PELABUHAN KAPAL MALAM & SIRENE POLISI
+        else if (idx === 6) {
+          root.add(box(32, 0.24, 28, M.waterNight, 0, -0.24, -2));
+          // Weathered Timber Pier
+          root.add(box(15, 0.72, 6.4, M.woodFloor, -2.4, 0.36, 2.0));
+          // Pier mooring bollards & dock lamps
+          [-6.5, -2.0, 2.5].forEach((bx) => {
+            root.add(cyl(0.18, 0.20, 0.48, 12, M.ironDark, bx, 0.95, -0.8));
+          });
+          root.add(buildParisLamp(-5.2, 4.0), buildParisLamp(1.8, 4.0));
+
+          // Ocean Steamship Liner docked beside the pier
+          const ship = new THREE.Group();
+          ship.position.set(5.4, 0, -2.8);
+          ship.add(box(11.5, 2.6, 4.0, M.shipHull, 0, 1.0, 0));
+          ship.add(box(8.4, 1.9, 3.1, M.shipWhite, 0.6, 3.2, 0));
+          for (let wx = -2.6; wx <= 3.6; wx += 1.24) {
+            ship.add(box(0.65, 0.52, 0.08, M.warmGlow, wx, 3.25, 1.58));
+          }
+          // Twin iconic ocean liner smokestacks
+          [-0.8, 1.8].forEach((fx) => {
+            ship.add(cyl(0.52, 0.56, 2.5, 16, M.funnelRed, fx, 5.2, 0));
+            ship.add(cyl(0.53, 0.53, 0.52, 16, M.blackMetal, fx, 6.25, 0));
+          });
+          // Wooden boarding gangplank
+          const plank = box(3.4, 0.14, 1.05, M.woodMid, -5.8, 1.25, 2.3);
+          plank.rotation.z = 0.26;
+          ship.add(plank);
+          root.add(ship);
+
+          // Police Siren Beacons in background dockside
+          const srBulb = new THREE.Mesh(new THREE.SphereGeometry(0.20, 12, 10), M.sirenRed);
+          srBulb.position.set(-5.8, 2.5, -0.6);
+          const sbBulb = new THREE.Mesh(new THREE.SphereGeometry(0.20, 12, 10), M.sirenBlue);
+          sbBulb.position.set(-4.2, 2.5, -0.6);
+          root.add(srBulb, sbBulb);
+
+          // Gently bobbing steamship on night waves + rising smokestack smoke puffs
+          const shipSmokes = [];
+          for (let i = 0; i < 10; i++) {
+            const sm = new THREE.Mesh(new THREE.SphereGeometry(0.38, 10, 8), M.smokeDark);
+            root.add(sm);
+            shipSmokes.push(sm);
+          }
+          loopUpdaters.push((t) => {
+            ship.position.y = Math.sin(t * 1.15) * 0.14;
+            ship.rotation.z = Math.sin(t * 0.85) * 0.022;
+            shipSmokes.forEach((sm, i) => {
+              const phase = (t * 0.32 + i / shipSmokes.length) % 1;
+              const fx = i % 2 === 0 ? 4.6 : 7.2;
+              sm.position.set(fx - phase * 2.4, 6.6 + phase * 3.8, -2.8 + Math.sin(phase * 5 + i) * 0.35);
+              sm.scale.setScalar(0.6 + phase * 2.1);
+            });
+          });
+        }
+
+        // 7. RUANG KERJA ANDRE POISSON (KANTOR SEPI)
+        else if (idx === 7) {
+          root.add(box(11, 0.24, 10, M.woodFloor, 0, -0.12, 0));
+          root.add(box(5.6, 0.03, 4.4, M.carpet, 0, 0.015, 0.2));
+          root.add(box(11, 4.8, 0.24, M.darkWall, 0, 2.4, -4.4));
+          root.add(box(0.24, 4.8, 10, M.darkWall, -5.4, 2.4, 0));
+          // Tall recessed window with night blinds on back-left
+          root.add(box(2.2, 2.8, 0.14, M.trainBlue, -2.8, 2.4, -4.25));
+          for (let by = 1.2; by <= 3.6; by += 0.26) {
+            root.add(box(2.1, 0.05, 0.18, M.woodDark, -2.8, by, -4.22));
+          }
+          // Bookshelf & filing cabinet
+          root.add(box(2.2, 3.0, 0.55, M.woodDark, 3.2, 1.5, -3.95));
+          // Heavy Mahogany Executive Desk + Leather Chair
+          root.add(box(3.0, 0.84, 1.45, M.woodDark, 0, 0.42, 0));
+          root.add(buildVelvetChair(0, -1.15, 0, 0));
+          // Desk Lamp
+          root.add(cyl(0.13, 0.16, 0.46, 12, M.gold, -1.15, 1.07, -0.35));
+          root.add(cyl(0.18, 0.25, 0.16, 14, M.lampGreen, -1.15, 1.34, -0.35));
+          // Forged letter lying flat on desk
+          const letter = new THREE.Mesh(
+            new THREE.PlaneGeometry(0.62, 0.78),
+            new THREE.MeshStandardMaterial({ map: TEX.forgedLetter, roughness: 0.7 })
+          );
+          letter.rotation.x = -Math.PI / 2;
+          letter.position.set(-0.1, 0.848, 0.12);
+          root.add(letter);
+          // 1925 Candlestick Telephone sitting untouched beside the letter
+          const phone = new THREE.Group();
+          phone.position.set(0.88, 0.84, 0.08);
+          phone.add(cyl(0.11, 0.13, 0.04, 14, M.blackMetal, 0, 0.02, 0));
+          phone.add(cyl(0.032, 0.045, 0.28, 12, M.blackMetal, 0, 0.18, 0));
+          const mouth = cyl(0.06, 0.02, 0.08, 12, M.gold, 0, 0.30, 0.06);
+          mouth.rotation.x = Math.PI / 2;
+          phone.add(mouth);
+          phone.add(box(0.24, 0.04, 0.05, M.blackMetal, 0, 0.26, 0));
+          root.add(phone);
+
+          // Slow vintage ceiling fan + drifting golden dust motes in the lonely desk lamp beam
+          const officeFan = buildCeilingFan(0, 4.1, -0.5);
+          root.add(officeFan);
+          const motes = [];
+          for (let i = 0; i < 16; i++) {
+            const mt = new THREE.Mesh(new THREE.SphereGeometry(0.018, 6, 6), M.dustMote);
+            mt.userData.base = [-1.4 + (i % 4) * 0.45, 1.0 + Math.floor(i / 4) * 0.32, -0.4 + ((i * 7) % 5) * 0.24];
+            mt.position.set(mt.userData.base[0], mt.userData.base[1], mt.userData.base[2]);
+            root.add(mt);
+            motes.push(mt);
+          }
+          loopUpdaters.push((t) => {
+            officeFan.userData.rotor.rotation.y = t * 1.1;
+            motes.forEach((mt, i) => {
+              const b = mt.userData.base;
+              mt.position.x = b[0] + Math.sin(t * 0.7 + i) * 0.08;
+              mt.position.y = b[1] + Math.cos(t * 0.6 + i * 1.3) * 0.09;
+            });
+          });
+        }
+
+        // Apply lighting & camera preset
+        applyMoodLighting(currentMood);
+        const cam = LOCATIONS[idx].cam;
+        orbit.goalTheta = cam.theta;
+        orbit.goalPhi = cam.phi;
+        orbit.goalRadius = cam.radius;
+        orbit.goalTarget.set(cam.target[0], cam.target[1], cam.target[2]);
+        orbit.theta = cam.theta;
+        orbit.phi = cam.phi;
+        orbit.radius = cam.radius;
+        orbit.target.set(cam.target[0], cam.target[1], cam.target[2]);
+        applyCam();
+
+        // Update HUD & triangle stats
+        let tris = 0;
+        root.traverse((o) => {
+          if (o.isMesh) {
+            const g = o.geometry;
+            tris += g.index ? g.index.count / 3 : g.attributes.position.count / 3;
+          }
+        });
+        locBadge.textContent = `${String(idx + 1).padStart(2, '0')}/08`;
+        locTitle.textContent = LOCATIONS[idx].title;
+        locMeta.textContent = `Origin (0,0,0) · ${Math.round(tris).toLocaleString('id-ID')} tris · Tanpa karakter`;
+        locDesc.textContent = LOCATIONS[idx].desc;
+        frameTag.textContent = `9:16 · ${LOCATIONS[idx].label}`;
+
+        Array.from(locBar.children).forEach((el, i) => {
+          el.classList.toggle('active', i === idx);
+          if (i === idx) el.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+        });
+      }
+
+      // Build bottom location buttons
+      LOCATIONS.forEach((loc, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'loc-pill' + (idx === 0 ? ' active' : '');
+        btn.textContent = loc.label;
+        btn.addEventListener('click', () => {
+          currentLocIdx = idx;
+          currentMood = 'default';
+          document.querySelectorAll('.seg-btn[data-mood]').forEach((b) => {
+            b.classList.toggle('active', b.dataset.mood === 'default');
+          });
+          buildLocation(idx);
+        });
+        locBar.appendChild(btn);
+      });
+
+      // Mood buttons
+      document.querySelectorAll('.seg-btn[data-mood]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          currentMood = btn.dataset.mood;
+          document.querySelectorAll('.seg-btn[data-mood]').forEach((b) => b.classList.toggle('active', b === btn));
+          applyMoodLighting(currentMood);
+        });
+      });
+
+      // 9:16 Guide toggle
+      let showFrame = true;
+      const btnFrame = document.getElementById('btn-frame');
+      btnFrame.addEventListener('click', () => {
+        showFrame = !showFrame;
+        frameOverlay.classList.toggle('hidden', !showFrame);
+        btnFrame.classList.toggle('active', showFrame);
+        btnFrame.setAttribute('aria-pressed', String(showFrame));
+      });
+
+      // Loop animation toggle
+      const btnLoop = document.getElementById('btn-loop');
+      btnLoop.addEventListener('click', () => {
+        loopEnabled = !loopEnabled;
+        btnLoop.classList.toggle('active', loopEnabled);
+        btnLoop.setAttribute('aria-pressed', String(loopEnabled));
+        btnLoop.querySelector('span').textContent = loopEnabled ? 'Loop aktif' : 'Loop jeda';
+      });
+
+      // Auto-rotate & Reset camera
+      const btnRotate = document.getElementById('btn-rotate');
+      btnRotate.addEventListener('click', () => {
+        orbit.autoRotate = !orbit.autoRotate;
+        btnRotate.classList.toggle('active', orbit.autoRotate);
+        btnRotate.setAttribute('aria-pressed', String(orbit.autoRotate));
+      });
+
+      document.getElementById('btn-reset').addEventListener('click', () => {
+        orbit.autoRotate = false;
+        btnRotate.classList.remove('active');
+        btnRotate.setAttribute('aria-pressed', 'false');
+        const cam = LOCATIONS[currentLocIdx].cam;
+        orbit.goalTheta = cam.theta;
+        orbit.goalPhi = cam.phi;
+        orbit.goalRadius = cam.radius;
+        orbit.goalTarget.set(cam.target[0], cam.target[1], cam.target[2]);
+      });
+
+      // Export active location environment to .GLB
+      document.getElementById('btn-export-glb').addEventListener('click', () => {
+        if (typeof THREE.GLTFExporter !== 'function' || !locationRoot) {
+          showToast('GLTFExporter belum siap');
+          return;
+        }
+        try {
+          const exporter = new THREE.GLTFExporter();
+          const loc = LOCATIONS[currentLocIdx];
+          const fname = `lokasi-${String(currentLocIdx + 1).padStart(2, '0')}-${loc.id}.glb`;
+          exporter.parse(
+            locationRoot,
+            (result) => {
+              const blob = new Blob([result], { type: 'model/gltf-binary' });
+              const url = URL.createObjectURL(blob);
+              const a = document.createElement('a');
+              a.href = url;
+              a.download = fname;
+              document.body.appendChild(a);
+              a.click();
+              document.body.removeChild(a);
+              setTimeout(() => URL.revokeObjectURL(url), 1500);
+              showToast(`${fname} diunduh`);
+            },
+            { binary: true, onlyVisible: true }
+          );
+        } catch (err) {
+          showToast('Gagal mengekspor GLB');
+        }
+      });
+
+      // Smooth pointer orbit + touch pinch zoom
+      let dragging = false, prevX = 0, prevY = 0, pinchDist = 0, pinchRad = 10;
+      const pointers = new Map();
+
+      wrap.addEventListener('pointerdown', (e) => {
+        wrap.setPointerCapture(e.pointerId);
+        pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        if (pointers.size === 1) {
+          dragging = true;
+          prevX = e.clientX;
+          prevY = e.clientY;
+        } else if (pointers.size === 2) {
+          dragging = false;
+          const pts = Array.from(pointers.values());
+          pinchDist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+          pinchRad = orbit.goalRadius;
+        }
+      });
+
+      wrap.addEventListener('pointermove', (e) => {
+        if (!pointers.has(e.pointerId)) return;
+        pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        if (pointers.size === 2 && pinchDist > 0) {
+          const pts = Array.from(pointers.values());
+          const d = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+          orbit.goalRadius = THREE.MathUtils.clamp(pinchRad * (pinchDist / d), 2.0, 36.0);
+          return;
+        }
+        if (!dragging) return;
+        const dx = e.clientX - prevX;
+        const dy = e.clientY - prevY;
+        prevX = e.clientX;
+        prevY = e.clientY;
+        orbit.goalTheta -= dx * 0.0068;
+        orbit.goalPhi = THREE.MathUtils.clamp(orbit.goalPhi - dy * 0.0058, 0.25, 1.54);
+      });
+
+      function onUp(e) {
+        pointers.delete(e.pointerId);
+        if (pointers.size < 2) pinchDist = 0;
+        if (pointers.size === 0) dragging = false;
+      }
+      wrap.addEventListener('pointerup', onUp);
+      wrap.addEventListener('pointercancel', onUp);
+
+      wrap.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        orbit.goalRadius = THREE.MathUtils.clamp(orbit.goalRadius + e.deltaY * 0.006, 2.0, 36.0);
+      }, { passive: false });
+
+      window.addEventListener('resize', () => {
+        camera.aspect = wrap.clientWidth / wrap.clientHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(wrap.clientWidth, wrap.clientHeight);
+      });
+
+      buildLocation(4);
+
+      const clock = new THREE.Clock();
+      function animate() {
+        requestAnimationFrame(animate);
+        const dt = Math.min(clock.getDelta(), 0.05);
+        const t = clock.elapsedTime;
+
+        if (orbit.autoRotate && !dragging) {
+          orbit.goalTheta += dt * 0.25;
+        }
+
+        const damp = 1 - Math.exp(-8.5 * dt);
+        orbit.theta += (orbit.goalTheta - orbit.theta) * damp;
+        orbit.phi += (orbit.goalPhi - orbit.phi) * damp;
+        orbit.radius += (orbit.goalRadius - orbit.radius) * damp;
+        orbit.target.lerp(orbit.goalTarget, damp);
+        applyCam();
+
+        // Run per-location ambient looping animations & dynamic lighting
+        if (loopEnabled) {
+          for (let i = 0; i < loopUpdaters.length; i++) {
+            loopUpdaters[i](t);
+          }
+          for (let i = 0; i < lightLoopUpdaters.length; i++) {
+            lightLoopUpdaters[i](t);
+          }
+        }
+
+        renderer.render(scene, camera);
+      }
+
+      animate();
+    })();
+  </script>
+</body>
+</html>

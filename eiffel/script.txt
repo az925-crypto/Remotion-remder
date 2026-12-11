@@ -1,0 +1,16 @@
+[hook] Pria ini berhasil menjual Menara Eiffel ke pengusaha besi tua, kabur membawa jutaan franc, lalu nekat kembali ke Paris untuk menjualnya lagi.
+[paris] Tahun dua puluh lima, seorang penipu ulung bernama Victor Lustig tiba di Paris dan menatap Menara Eiffel.
+[news] Pagi itu, dia membaca berita di koran bahwa biaya perawatan menara besi tersebut sudah terlalu mahal bagi pemerintah.
+[idea] Di kepalanya, muncul rencana penipuan paling nekat sepanjang sejarah.
+[forge] Dia mencetak surat resmi palsu memakai kop kementerian pemerintah Prancis dan menyewa kamar di hotel paling mewah di Paris.
+[invite] Lustig lalu mengundang enam pengusaha besi tua paling kaya untuk pertemuan rahasia.
+[pitch] Dengan jas mahal dan gaya meyakinkan, dia berbisik bahwa pemerintah diam-diam akan membongkar Menara Eiffel.
+[scrap] "Tujuh ribu tiga ratus ton besi tua itu akan kami jual ke penawar tertinggi," ujarnya.
+[tour] Mereka bahkan diajak berkeliling melihat langsung Menara Eiffel, membuat semua orang makin percaya.
+[target] Satu pengusaha bernama Andre Poisson tergoda dan langsung menyerahkan cek pembelian bernilai jutaan.
+[bribe] Untuk makin meyakinkan, Lustig bahkan pura-pura meminta uang suap kecil layaknya pejabat korup—dan korban langsung membayarnya tunai!
+[flee] Begitu uang masuk, Lustig langsung mengemas koper dan kabur ke luar negeri.
+[shame] Saat sadar tertipu, korban ternyata terlalu malu menanggung aib sehingga memilih diam dan tidak melapor polisi.
+[repeat] Melihat koran tetap sepi tanpa berita, Lustig malah nekat kembali ke Paris dan menjual Menara Eiffel untuk kedua kalinya.
+[bust] Kali ini, calon pembeli kedua curiga dan diam-diam melapor ke polisi, membuat Lustig nyaris tertangkap sebelum kabur ke Amerika.
+[end] Dia tidak pernah memiliki satu baut pun dari Menara Eiffel, tapi berhasil menjualnya dua kali hanya bermodalkan cerita yang ingin dipercaya orang.

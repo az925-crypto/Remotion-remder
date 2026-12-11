@@ -1,0 +1,1771 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Airport Tarmac Night Diorama 3D — Three.js</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/exporters/GLTFExporter.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      --bg-0: #0f0f10;
+      --bg-1: #141415;
+      --bg-2: #19191b;
+      --bg-3: #232325;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.14);
+      --text-1: #f4f4f5;
+      --text-2: #a1a1aa;
+      --text-3: #71717a;
+      --accent: #f4f4f5;
+      --accent-fg: #0f0f10;
+      --ok: #4cc38a;
+      --amber: #e5a94c;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg-0);
+      color: var(--text-1);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 13px;
+      line-height: 1.4;
+      user-select: none;
+    }
+
+    #canvas-wrap {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+      touch-action: none;
+    }
+
+    #canvas-wrap:active {
+      cursor: grabbing;
+    }
+
+    /* 9:16 Vertical Framing Guide Overlay */
+    .frame-guide-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 180ms var(--ease);
+    }
+
+    .frame-guide-overlay.hidden {
+      opacity: 0;
+    }
+
+    .frame-9-16 {
+      height: calc(100vh - 112px);
+      aspect-ratio: 9 / 16;
+      max-width: calc(100vw - 32px);
+      border: 1px solid rgba(244, 244, 245, 0.28);
+      border-radius: 6px;
+      position: relative;
+      box-shadow: 0 0 0 9999px rgba(9, 10, 13, 0.42);
+    }
+
+    .frame-label {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      padding: 2px 6px;
+      background: rgba(15, 15, 16, 0.82);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      color: var(--text-2);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .frame-corner {
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      border-color: rgba(244, 244, 245, 0.72);
+      border-style: solid;
+    }
+    .fc-tl { top: -1px; left: -1px; border-width: 2px 0 0 2px; border-top-left-radius: 4px; }
+    .fc-tr { top: -1px; right: -1px; border-width: 2px 2px 0 0; border-top-right-radius: 4px; }
+    .fc-bl { bottom: -1px; left: -1px; border-width: 0 0 2px 2px; border-bottom-left-radius: 4px; }
+    .fc-br { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; border-bottom-right-radius: 4px; }
+
+    /* Top-left compact title bar */
+    .hud-header {
+      position: fixed;
+      top: 16px;
+      left: 16px;
+      z-index: 25;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 12px;
+      background: rgba(20, 20, 21, 0.9);
+      border: 1px solid var(--border);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+    }
+
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--amber);
+      flex-shrink: 0;
+    }
+
+    .hud-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .hud-title {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-1);
+    }
+
+    .hud-meta {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--text-3);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Top-right action cluster */
+    .top-actions {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-primary, .btn-secondary {
+      height: 36px;
+      padding: 0 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 140ms var(--ease), border-color 140ms var(--ease), opacity 140ms var(--ease), transform 140ms var(--ease);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-fg);
+      border: 1px solid var(--accent);
+    }
+
+    .btn-primary:hover { opacity: 0.92; }
+    .btn-primary:active { transform: scale(0.97); }
+
+    .btn-secondary {
+      background: rgba(20, 20, 21, 0.9);
+      color: var(--text-1);
+      border: 1px solid var(--border);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-2);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:active { transform: scale(0.97); }
+
+    /* Control drawer */
+    .control-panel {
+      position: fixed;
+      top: 60px;
+      right: 16px;
+      z-index: 25;
+      width: 264px;
+      max-height: calc(100vh - 140px);
+      overflow-y: auto;
+      background: rgba(20, 20, 21, 0.94);
+      border: 1px solid var(--border);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      transition: opacity 180ms var(--ease), transform 180ms var(--ease);
+      transform-origin: top right;
+    }
+
+    .control-panel.collapsed {
+      opacity: 0;
+      transform: translateY(-6px) scale(0.98);
+      pointer-events: none;
+    }
+
+    .panel-section {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .section-label {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-2);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .toggle-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .toggle-row {
+      width: 100%;
+      height: 34px;
+      padding: 0 10px;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      background: var(--bg-2);
+      color: var(--text-1);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 400;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background 140ms var(--ease), border-color 140ms var(--ease);
+    }
+
+    .toggle-row:hover {
+      background: var(--bg-3);
+      border-color: var(--border);
+    }
+
+    .toggle-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .toggle-left svg {
+      color: var(--text-2);
+    }
+
+    .switch-pill {
+      width: 30px;
+      height: 18px;
+      border-radius: 999px;
+      background: var(--bg-0);
+      border: 1px solid var(--border-strong);
+      position: relative;
+      transition: background 150ms var(--ease), border-color 150ms var(--ease);
+      flex-shrink: 0;
+    }
+
+    .switch-pill::after {
+      content: '';
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--text-3);
+      transition: transform 150ms var(--ease), background 150ms var(--ease);
+    }
+
+    .toggle-row[aria-pressed="true"] .switch-pill {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .toggle-row[aria-pressed="true"] .switch-pill::after {
+      transform: translateX(12px);
+      background: var(--accent-fg);
+    }
+
+    .action-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    .action-btn {
+      height: 32px;
+      padding: 0 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-2);
+      color: var(--text-1);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 140ms var(--ease), border-color 140ms var(--ease), transform 140ms var(--ease);
+    }
+
+    .action-btn:hover {
+      background: var(--bg-3);
+      border-color: var(--border-strong);
+    }
+
+    .action-btn:active { transform: scale(0.97); }
+
+    .action-btn.active {
+      background: var(--accent);
+      color: var(--accent-fg);
+      border-color: var(--accent);
+    }
+
+    /* Bottom camera bar */
+    .camera-bar {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 25;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px;
+      background: rgba(20, 20, 21, 0.92);
+      border: 1px solid var(--border);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      max-width: calc(100vw - 32px);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .camera-bar::-webkit-scrollbar { display: none; }
+
+    .cam-btn {
+      height: 32px;
+      padding: 0 12px;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--text-2);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      white-space: nowrap;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 140ms var(--ease), color 140ms var(--ease);
+    }
+
+    .cam-btn:hover {
+      color: var(--text-1);
+      background: var(--bg-2);
+    }
+
+    .cam-btn.active {
+      background: var(--accent);
+      color: var(--accent-fg);
+    }
+
+    /* Inspector card */
+    .inspector-card {
+      position: fixed;
+      bottom: 68px;
+      left: 16px;
+      z-index: 25;
+      width: 268px;
+      max-width: calc(100vw - 32px);
+      background: rgba(20, 20, 21, 0.94);
+      border: 1px solid var(--border-strong);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: opacity 160ms var(--ease), transform 160ms var(--ease);
+    }
+
+    .inspector-card.hidden {
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+    }
+
+    .inspector-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .inspector-name {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-1);
+    }
+
+    .inspector-dim {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--text-3);
+      font-variant-numeric: tabular-nums;
+      margin-top: 2px;
+    }
+
+    .icon-close {
+      width: 24px;
+      height: 24px;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--text-2);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .icon-close:hover {
+      background: var(--bg-3);
+      color: var(--text-1);
+    }
+
+    .inspector-desc {
+      font-size: 12px;
+      color: var(--text-2);
+      line-height: 1.45;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 64px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-6px);
+      z-index: 40;
+      padding: 8px 12px;
+      background: rgba(20, 20, 21, 0.96);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      font-size: 12px;
+      color: var(--text-1);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 180ms var(--ease), transform 180ms var(--ease);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 640px) {
+      .hud-header { top: 12px; left: 12px; padding: 6px 10px; }
+      .top-actions { top: 12px; right: 12px; }
+      .btn-secondary span { display: none; }
+      .control-panel { top: 56px; right: 12px; width: calc(100vw - 24px); max-width: 288px; }
+      .camera-bar { bottom: 12px; max-width: calc(100vw - 24px); }
+      .inspector-card { bottom: 60px; left: 12px; width: calc(100vw - 24px); }
+      .frame-9-16 { height: calc(100vh - 128px); }
+    }
+  </style>
+</head>
+<body>
+  <div id="canvas-wrap" aria-label="Diorama 3D bandara malam hari"></div>
+
+  <!-- 9:16 Vertical Framing Guide -->
+  <div class="frame-guide-overlay" id="frame-guide">
+    <div class="frame-9-16">
+      <span class="frame-label">9:16 · 1080×1920</span>
+      <span class="frame-corner fc-tl"></span>
+      <span class="frame-corner fc-tr"></span>
+      <span class="frame-corner fc-bl"></span>
+      <span class="frame-corner fc-br"></span>
+    </div>
+  </div>
+
+  <!-- Quiet Header -->
+  <header class="hud-header">
+    <span class="brand-dot" aria-hidden="true"></span>
+    <div class="hud-title-group">
+      <div class="hud-title">Airport tarmac diorama</div>
+      <div class="hud-meta" id="mesh-stats">Night PBR · Open front 9:16</div>
+    </div>
+  </header>
+
+  <!-- Top-Right Actions -->
+  <div class="top-actions">
+    <button class="btn-primary" id="btn-export-glb" type="button">
+      <i data-lucide="download" width="14" height="14"></i>
+      <span>Export .glb</span>
+    </button>
+    <button class="btn-secondary" id="panel-toggle" type="button" aria-expanded="true" aria-controls="control-panel">
+      <i data-lucide="sliders-horizontal" width="15" height="15"></i>
+      <span>Kontrol</span>
+    </button>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <i data-lucide="check" width="14" height="14" style="color: var(--ok);"></i>
+    <span id="toast-text">File .glb berhasil diekspor</span>
+  </div>
+
+  <!-- Control Drawer -->
+  <aside class="control-panel" id="control-panel" aria-label="Kontrol diorama bandara">
+    <div class="panel-section">
+      <div class="section-label">
+        <span>Framing video</span>
+      </div>
+      <div class="toggle-list">
+        <button class="toggle-row" id="toggle-frame" type="button" aria-pressed="true">
+          <span class="toggle-left">
+            <i data-lucide="smartphone" width="15" height="15"></i>
+            <span>Panduan 9:16 vertikal</span>
+          </span>
+          <span class="switch-pill" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="panel-section">
+      <div class="section-label">
+        <span>Pencahayaan malam</span>
+      </div>
+      <div class="toggle-list">
+        <button class="toggle-row" id="toggle-edge-lights" type="button" aria-pressed="true">
+          <span class="toggle-left">
+            <i data-lucide="lightbulb" width="15" height="15"></i>
+            <span>Lampu tepi runway</span>
+          </span>
+          <span class="switch-pill" aria-hidden="true"></span>
+        </button>
+        <button class="toggle-row" id="toggle-hangar-lights" type="button" aria-pressed="true">
+          <span class="toggle-left">
+            <i data-lucide="lamp-wall-down" width="15" height="15"></i>
+            <span>Lampu sorot hangar</span>
+          </span>
+          <span class="switch-pill" aria-hidden="true"></span>
+        </button>
+        <button class="toggle-row" id="toggle-pump-screen" type="button" aria-pressed="true">
+          <span class="toggle-left">
+            <i data-lucide="fuel" width="15" height="15"></i>
+            <span>Layar merah pompa</span>
+          </span>
+          <span class="switch-pill" aria-hidden="true"></span>
+        </button>
+        <button class="toggle-row" id="toggle-beacons" type="button" aria-pressed="true">
+          <span class="toggle-left">
+            <i data-lucide="radio-tower" width="15" height="15"></i>
+            <span>Suar merah ATC</span>
+          </span>
+          <span class="switch-pill" aria-hidden="true"></span>
+        </button>
+        <button class="toggle-row" id="toggle-fog" type="button" aria-pressed="true">
+          <span class="toggle-left">
+            <i data-lucide="cloud-fog" width="15" height="15"></i>
+            <span>Kabut malam tarmac</span>
+          </span>
+          <span class="switch-pill" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="panel-section">
+      <div class="section-label">
+        <span>Kamera</span>
+      </div>
+      <div class="action-grid">
+        <button class="action-btn" id="btn-orbit" type="button" aria-pressed="false">
+          <i data-lucide="rotate-cw" width="13" height="13"></i>
+          <span>Putar</span>
+        </button>
+        <button class="action-btn" id="btn-reset" type="button">
+          <i data-lucide="scan" width="13" height="13"></i>
+          <span>Reset</span>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Object Inspector Card -->
+  <section class="inspector-card hidden" id="inspector-card" aria-live="polite">
+    <div class="inspector-head">
+      <div>
+        <div class="inspector-name" id="inspector-name">Jet fuel dispenser</div>
+        <div class="inspector-dim" id="inspector-dim">PBR weathered metal</div>
+      </div>
+      <button class="icon-close" id="inspector-close" type="button" aria-label="Tutup detail">
+        <i data-lucide="x" width="14" height="14"></i>
+      </button>
+    </div>
+    <p class="inspector-desc" id="inspector-desc"></p>
+  </section>
+
+  <!-- Camera Preset Bar -->
+  <nav class="camera-bar" aria-label="Sudut kamera">
+    <button class="cam-btn active" data-cam="hook916" type="button">
+      <i data-lucide="smartphone" width="13" height="13"></i>
+      <span>9:16 Hook</span>
+    </button>
+    <button class="cam-btn" data-cam="overview" type="button">
+      <i data-lucide="box" width="13" height="13"></i>
+      <span>Isometrik</span>
+    </button>
+    <button class="cam-btn" data-cam="pump" type="button">
+      <i data-lucide="fuel" width="13" height="13"></i>
+      <span>Pompa avtur</span>
+    </button>
+    <button class="cam-btn" data-cam="hangar" type="button">
+      <i data-lucide="warehouse" width="13" height="13"></i>
+      <span>Hangar & ATC</span>
+    </button>
+    <button class="cam-btn" data-cam="runway" type="button">
+      <i data-lucide="plane" width="13" height="13"></i>
+      <span>Runway</span>
+    </button>
+  </nav>
+
+  <script>
+    (function () {
+      'use strict';
+
+      if (window.lucide) {
+        window.lucide.createIcons();
+      }
+
+      const wrap = document.getElementById('canvas-wrap');
+      const panel = document.getElementById('control-panel');
+      const panelToggle = document.getElementById('panel-toggle');
+      const frameGuide = document.getElementById('frame-guide');
+      const toast = document.getElementById('toast');
+      const toastText = document.getElementById('toast-text');
+      const meshStats = document.getElementById('mesh-stats');
+
+      if (window.innerWidth < 768) {
+        panel.classList.add('collapsed');
+        panelToggle.setAttribute('aria-expanded', 'false');
+      }
+
+      panelToggle.addEventListener('click', () => {
+        const isCollapsed = panel.classList.toggle('collapsed');
+        panelToggle.setAttribute('aria-expanded', String(!isCollapsed));
+      });
+
+      let toastTimer = null;
+      function showToast(msg) {
+        toastText.textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 2800);
+      }
+
+      // =========================================================================
+      // PROCEDURAL PBR TEXTURES (Export-safe CanvasTextures baked into GLB)
+      // =========================================================================
+      function createAsphaltTexture() {
+        const c = document.createElement('canvas');
+        c.width = 1024;
+        c.height = 1024;
+        const ctx = c.getContext('2d');
+
+        // Dark weathered asphalt base
+        ctx.fillStyle = '#1b1d22';
+        ctx.fillRect(0, 0, 1024, 1024);
+
+        // Fine aggregate grain
+        for (let i = 0; i < 24000; i++) {
+          const x = Math.random() * 1024;
+          const y = Math.random() * 1024;
+          const v = 22 + Math.floor(Math.random() * 34);
+          ctx.fillStyle = `rgb(${v},${v + 1},${v + 4})`;
+          ctx.fillRect(x, y, 2, 2);
+        }
+
+        // Subtle oil stains & tire rubber streaks
+        for (let i = 0; i < 18; i++) {
+          const x = 140 + Math.random() * 740;
+          const y = Math.random() * 1024;
+          const grd = ctx.createRadialGradient(x, y, 8, x, y, 42 + Math.random() * 65);
+          grd.addColorStop(0, 'rgba(7, 8, 10, 0.42)');
+          grd.addColorStop(1, 'rgba(7, 8, 10, 0)');
+          ctx.fillStyle = grd;
+          ctx.beginPath();
+          ctx.arc(x, y, 100, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Subtle tar cracks
+        ctx.strokeStyle = 'rgba(10, 11, 13, 0.65)';
+        ctx.lineWidth = 2;
+        for (let i = 0; i < 8; i++) {
+          let x = Math.random() * 1024;
+          let y = Math.random() * 1024;
+          ctx.beginPath();
+          ctx.moveTo(x, y);
+          for (let s = 0; s < 6; s++) {
+            x += (Math.random() - 0.5) * 90;
+            y += (Math.random() - 0.5) * 90;
+            ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+        }
+
+        // Painted yellow taxiway / runway markings (with slight weathering)
+        const yellow = '#d8a62a';
+        const yellowFade = 'rgba(216, 166, 42, 0.88)';
+
+        // Left & right full-size apron edge solid double yellow lines
+        ctx.fillStyle = yellowFade;
+        ctx.fillRect(78, 0, 12, 1024);
+        ctx.fillRect(98, 0, 8, 1024);
+        ctx.fillRect(934, 0, 12, 1024);
+        ctx.fillRect(918, 0, 8, 1024);
+
+        // Centerline lead-in yellow stripe running through origin (0,0,0) for 9:16 perspective
+        ctx.fillStyle = yellow;
+        for (let y = 24; y < 1000; y += 112) {
+          ctx.fillRect(500, y, 24, 68);
+        }
+
+        // Aircraft parking bay T-stop bar & stand box centered at (512, 512) -> world (0,0,0)
+        ctx.fillRect(432, 488, 160, 14);
+        ctx.fillRect(466, 518, 92, 10);
+        ctx.strokeStyle = 'rgba(216, 166, 42, 0.55)';
+        ctx.lineWidth = 6;
+        ctx.setLineDash([28, 22]);
+        ctx.strokeRect(230, 310, 564, 380);
+        ctx.setLineDash([]);
+
+        // Horizontal hold-short double yellow line toward the open front runway approach
+        ctx.fillRect(106, 804, 812, 10);
+        ctx.fillRect(106, 824, 812, 10);
+        for (let x = 124; x < 896; x += 56) {
+          ctx.fillRect(x, 844, 32, 8);
+        }
+
+        // Paint wear / scuff scratches over yellow markings
+        ctx.fillStyle = 'rgba(24, 26, 31, 0.34)';
+        for (let i = 0; i < 650; i++) {
+          ctx.fillRect(Math.random() * 1024, Math.random() * 1024, 4 + Math.random() * 10, 2);
+        }
+
+        const tex = new THREE.CanvasTexture(c);
+        tex.encoding = THREE.sRGBEncoding;
+        tex.anisotropy = 8;
+        return tex;
+      }
+
+      function createCorrugatedMetalTexture() {
+        const c = document.createElement('canvas');
+        c.width = 512;
+        c.height = 512;
+        const ctx = c.getContext('2d');
+
+        ctx.fillStyle = '#48515c';
+        ctx.fillRect(0, 0, 512, 512);
+
+        // Corrugated ribs
+        for (let x = 0; x < 512; x += 12) {
+          const grad = ctx.createLinearGradient(x, 0, x + 12, 0);
+          grad.addColorStop(0.0, '#2d333b');
+          grad.addColorStop(0.35, '#626d7a');
+          grad.addColorStop(0.65, '#49525e');
+          grad.addColorStop(1.0, '#272c33');
+          ctx.fillStyle = grad;
+          ctx.fillRect(x, 0, 12, 512);
+        }
+
+        // Horizontal sheet panel seams
+        ctx.fillStyle = 'rgba(15, 18, 22, 0.55)';
+        for (let y = 128; y < 512; y += 128) {
+          ctx.fillRect(0, y, 512, 3);
+        }
+
+        // Weathered rust & rain streaks
+        for (let i = 0; i < 36; i++) {
+          const x = Math.random() * 512;
+          const y = Math.random() * 400;
+          const h = 40 + Math.random() * 120;
+          const grd = ctx.createLinearGradient(0, y, 0, y + h);
+          grd.addColorStop(0, 'rgba(98, 58, 36, 0.24)');
+          grd.addColorStop(1, 'rgba(98, 58, 36, 0)');
+          ctx.fillStyle = grd;
+          ctx.fillRect(x, y, 6 + Math.random() * 10, h);
+        }
+
+        const tex = new THREE.CanvasTexture(c);
+        tex.wrapS = THREE.RepeatWrapping;
+        tex.wrapT = THREE.RepeatWrapping;
+        tex.repeat.set(3, 2);
+        tex.encoding = THREE.sRGBEncoding;
+        return tex;
+      }
+
+      function createWeatheredPumpTexture() {
+        const c = document.createElement('canvas');
+        c.width = 512;
+        c.height = 512;
+        const ctx = c.getContext('2d');
+
+        // Retro industrial faded teal-slate & cream lower/upper split
+        ctx.fillStyle = '#c8b99c'; // Vintage cream-tan
+        ctx.fillRect(0, 0, 512, 512);
+
+        // Lower industrial red-rust band
+        ctx.fillStyle = '#8b3228';
+        ctx.fillRect(0, 310, 512, 202);
+
+        // Hazard stripe band
+        ctx.fillStyle = '#d4a029';
+        ctx.fillRect(0, 294, 512, 18);
+
+        // Weathering, grime, and chipped edges
+        for (let i = 0; i < 1800; i++) {
+          const x = Math.random() * 512;
+          const y = Math.random() * 512;
+          ctx.fillStyle = Math.random() > 0.5 ? 'rgba(42, 32, 24, 0.14)' : 'rgba(130, 62, 32, 0.12)';
+          ctx.fillRect(x, y, 2 + Math.random() * 6, 2 + Math.random() * 5);
+        }
+
+        // Rivets along borders
+        ctx.fillStyle = 'rgba(30, 25, 22, 0.55)';
+        for (let y = 24; y < 490; y += 44) {
+          ctx.beginPath(); ctx.arc(18, y, 3, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(494, y, 3, 0, Math.PI * 2); ctx.fill();
+        }
+
+        // Subtle stencil label "JET A-1" on lower band
+        ctx.fillStyle = 'rgba(240, 232, 214, 0.72)';
+        ctx.font = '600 34px monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText('JET A-1', 256, 396);
+        ctx.font = '500 18px monospace';
+        ctx.fillStyle = 'rgba(240, 232, 214, 0.52)';
+        ctx.fillText('AVGAS DISPENSER', 256, 430);
+
+        const tex = new THREE.CanvasTexture(c);
+        tex.encoding = THREE.sRGBEncoding;
+        return tex;
+      }
+
+      function createHazardCurbTexture() {
+        const c = document.createElement('canvas');
+        c.width = 256;
+        c.height = 64;
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#cf9c24';
+        ctx.fillRect(0, 0, 256, 64);
+        ctx.fillStyle = '#1a1b1f';
+        for (let x = -64; x < 320; x += 48) {
+          ctx.beginPath();
+          ctx.moveTo(x, 0);
+          ctx.lineTo(x + 22, 0);
+          ctx.lineTo(x + 42, 64);
+          ctx.lineTo(x + 20, 64);
+          ctx.closePath();
+          ctx.fill();
+        }
+        const tex = new THREE.CanvasTexture(c);
+        tex.wrapS = THREE.RepeatWrapping;
+        tex.repeat.set(3, 1);
+        tex.encoding = THREE.sRGBEncoding;
+        return tex;
+      }
+
+      function createHangarSignTexture() {
+        const c = document.createElement('canvas');
+        c.width = 512;
+        c.height = 128;
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#242930';
+        ctx.fillRect(0, 0, 512, 128);
+        ctx.strokeStyle = '#d4a029';
+        ctx.lineWidth = 6;
+        ctx.strokeRect(8, 8, 496, 112);
+        ctx.fillStyle = '#e5e0d5';
+        ctx.font = '600 54px monospace';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('CARGO HANGAR 04', 256, 68);
+        const tex = new THREE.CanvasTexture(c);
+        tex.encoding = THREE.sRGBEncoding;
+        return tex;
+      }
+
+      function createEmptyRedScreenTexture() {
+        // Bright glowing red LED display screen with crisp "EMPTY" text
+        const c = document.createElement('canvas');
+        c.width = 512;
+        c.height = 256;
+        const ctx = c.getContext('2d');
+        const grd = ctx.createRadialGradient(256, 128, 24, 256, 128, 250);
+        grd.addColorStop(0, '#4f080b');
+        grd.addColorStop(0.7, '#2a0406');
+        grd.addColorStop(1, '#120203');
+        ctx.fillStyle = grd;
+        ctx.fillRect(0, 0, 512, 256);
+
+        // Bright glowing red "EMPTY" readout
+        ctx.save();
+        ctx.font = '700 116px "JetBrains Mono", monospace';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.shadowColor = '#ff1a1a';
+        ctx.shadowBlur = 32;
+        ctx.fillStyle = '#ff3838';
+        ctx.fillText('EMPTY', 256, 134);
+        ctx.shadowBlur = 12;
+        ctx.fillStyle = '#ff8a8a';
+        ctx.fillText('EMPTY', 256, 134);
+        ctx.restore();
+
+        // Subtle LED scanlines & inner bezel frame
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.24)';
+        for (let y = 0; y < 256; y += 6) {
+          ctx.fillRect(0, y, 512, 2);
+        }
+        ctx.strokeStyle = 'rgba(0, 0, 0, 0.78)';
+        ctx.lineWidth = 16;
+        ctx.strokeRect(0, 0, 512, 256);
+
+        const tex = new THREE.CanvasTexture(c);
+        tex.encoding = THREE.sRGBEncoding;
+        return tex;
+      }
+
+      // =========================================================================
+      // SCENE, RENDERER & CAMERA
+      // =========================================================================
+      const scene = new THREE.Scene();
+      scene.background = new THREE.Color(0x07090f);
+      const nightFog = new THREE.FogExp2(0x090d16, 0.015);
+      scene.fog = nightFog;
+
+      const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(wrap.clientWidth, wrap.clientHeight);
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.12;
+      renderer.outputEncoding = THREE.sRGBEncoding;
+      wrap.appendChild(renderer.domElement);
+
+      const camera = new THREE.PerspectiveCamera(42, wrap.clientWidth / wrap.clientHeight, 0.1, 160);
+
+      // =========================================================================
+      // SMOOTH ORBIT CONTROLLER
+      // =========================================================================
+      const orbit = {
+        target: new THREE.Vector3(0.0, 2.2, -1.2),
+        goalTarget: new THREE.Vector3(0.0, 2.2, -1.2),
+        theta: 0.14,
+        phi: 1.34,
+        radius: 22.5,
+        goalTheta: 0.14,
+        goalPhi: 1.34,
+        goalRadius: 22.5,
+        minRadius: 2.2,
+        maxRadius: 42.0,
+        minPhi: 0.32,
+        maxPhi: 1.53,
+        autoRotate: false
+      };
+
+      const CAM_PRESETS = {
+        hook916:  { theta: 0.14,  phi: 1.34, radius: 22.5, target: [0.0, 2.2, -1.2] },
+        overview: { theta: 0.62,  phi: 1.06, radius: 31.0, target: [0.0, 1.4, -0.5] },
+        pump:     { theta: 0.36,  phi: 1.32, radius: 3.2,  target: [-4.15, 1.02, 5.55] },
+        hangar:   { theta: -0.18, phi: 1.26, radius: 16.5, target: [0.6, 3.6, -8.2] },
+        runway:   { theta: -0.03, phi: 1.45, radius: 15.5, target: [0.0, 0.8, 2.0] }
+      };
+
+      function applyCameraImmediate() {
+        const sinP = Math.sin(orbit.phi);
+        camera.position.set(
+          orbit.target.x + orbit.radius * sinP * Math.sin(orbit.theta),
+          orbit.target.y + orbit.radius * Math.cos(orbit.phi),
+          orbit.target.z + orbit.radius * sinP * Math.cos(orbit.theta)
+        );
+        camera.lookAt(orbit.target);
+      }
+      applyCameraImmediate();
+
+      // =========================================================================
+      // MATERIALS
+      // =========================================================================
+      const asphaltTex = createAsphaltTexture();
+      const corrugatedTex = createCorrugatedMetalTexture();
+      const pumpTex = createWeatheredPumpTexture();
+      const hazardTex = createHazardCurbTexture();
+      const hangarSignTex = createHangarSignTexture();
+      const redScreenTex = createEmptyRedScreenTexture();
+
+      const MAT = {
+        asphalt: new THREE.MeshStandardMaterial({ map: asphaltTex, roughness: 0.82, metalness: 0.08 }),
+        baseSlab: new THREE.MeshStandardMaterial({ color: 0x16181e, roughness: 0.92, metalness: 0.06 }),
+        concrete: new THREE.MeshStandardMaterial({ color: 0x5c6066, roughness: 0.9, metalness: 0.04 }),
+        hazardCurb: new THREE.MeshStandardMaterial({ map: hazardTex, roughness: 0.78, metalness: 0.05 }),
+        corrugated: new THREE.MeshStandardMaterial({ map: corrugatedTex, roughness: 0.58, metalness: 0.45 }),
+        hangarDoor: new THREE.MeshStandardMaterial({ color: 0x2c333d, roughness: 0.62, metalness: 0.42 }),
+        hangarTrim: new THREE.MeshStandardMaterial({ color: 0x1f242c, roughness: 0.5, metalness: 0.62 }),
+        hangarSign: new THREE.MeshStandardMaterial({ map: hangarSignTex, roughness: 0.55, metalness: 0.2 }),
+        pumpBody: new THREE.MeshStandardMaterial({ map: pumpTex, roughness: 0.62, metalness: 0.32 }),
+        pumpDarkMetal: new THREE.MeshStandardMaterial({ color: 0x25282e, roughness: 0.45, metalness: 0.72 }),
+        pumpChrome: new THREE.MeshStandardMaterial({ color: 0xbac2cc, roughness: 0.25, metalness: 0.88 }),
+        pumpRustAccent: new THREE.MeshStandardMaterial({ color: 0x7d3224, roughness: 0.7, metalness: 0.35 }),
+        redScreenOn: new THREE.MeshStandardMaterial({
+          map: redScreenTex,
+          emissive: 0xff2626,
+          emissiveMap: redScreenTex,
+          emissiveIntensity: 1.85,
+          roughness: 0.16,
+          metalness: 0.08
+        }),
+        hangarInteriorWall: new THREE.MeshStandardMaterial({ color: 0x262930, roughness: 0.85, metalness: 0.2 }),
+        hangarInteriorFloor: new THREE.MeshStandardMaterial({ color: 0x3b3e44, roughness: 0.82, metalness: 0.08 }),
+        hangarInteriorGlow: new THREE.MeshStandardMaterial({ color: 0xffe8ba, emissive: 0xffb347, emissiveIntensity: 2.6, roughness: 0.2 }),
+        cargoCrate: new THREE.MeshStandardMaterial({ color: 0x7a5b3c, roughness: 0.84, metalness: 0.05 }),
+        redScreenOff: new THREE.MeshStandardMaterial({ color: 0x26080a, roughness: 0.22, metalness: 0.15 }),
+        rubberHose: new THREE.MeshStandardMaterial({ color: 0x151619, roughness: 0.78, metalness: 0.12 }),
+        edgeLightBody: new THREE.MeshStandardMaterial({ color: 0xc29224, roughness: 0.5, metalness: 0.45 }),
+        edgeLightGlow: new THREE.MeshStandardMaterial({ color: 0xffe4a8, emissive: 0xffae3d, emissiveIntensity: 2.2, roughness: 0.15 }),
+        hangarBulb: new THREE.MeshStandardMaterial({ color: 0xfff0cc, emissive: 0xffca7a, emissiveIntensity: 2.0, roughness: 0.2 }),
+        atcConcrete: new THREE.MeshStandardMaterial({ color: 0x1a202c, roughness: 0.85, metalness: 0.15 }),
+        atcGlass: new THREE.MeshStandardMaterial({ color: 0x203244, emissive: 0x3b6e6c, emissiveIntensity: 0.55, roughness: 0.18, metalness: 0.65 }),
+        beaconRed: new THREE.MeshStandardMaterial({ color: 0xff3b30, emissive: 0xff2218, emissiveIntensity: 2.5, roughness: 0.2 }),
+        coneOrange: new THREE.MeshStandardMaterial({ color: 0xd95f24, roughness: 0.6 }),
+        coneStripe: new THREE.MeshStandardMaterial({ color: 0xebeae4, roughness: 0.45 })
+      };
+
+      // =========================================================================
+      // EXPORTABLE DIORAMA ROOT (Everything inside dioramaRoot gets exported to .GLB!)
+      // =========================================================================
+      const dioramaRoot = new THREE.Group();
+      dioramaRoot.name = 'AirportTarmacNightDiorama';
+      scene.add(dioramaRoot);
+
+      const interactiveMeshes = [];
+      function registerInteractive(group, meta) {
+        group.userData.propMeta = meta;
+        group.traverse((obj) => {
+          if (obj.isMesh) {
+            obj.castShadow = obj.userData.noCast ? false : true;
+            obj.receiveShadow = true;
+            obj.userData.propRoot = group;
+            interactiveMeshes.push(obj);
+          }
+        });
+      }
+
+      function box(w, h, d, mat, x, y, z) {
+        const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+        m.position.set(x || 0, y || 0, z || 0);
+        return m;
+      }
+
+      function cyl(rt, rb, h, seg, mat, x, y, z) {
+        const m = new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, h, seg || 16), mat);
+        m.position.set(x || 0, y || 0, z || 0);
+        return m;
+      }
+
+      // =========================================================================
+      // 1. DARK ASPHALT RUNWAY / TARMAC BASE (Open Front for 9:16 Camera)
+      // =========================================================================
+      const tarmacGroup = new THREE.Group();
+      tarmacGroup.name = 'RunwayAsphaltBase';
+
+      const tarmacTop = box(26.0, 0.24, 30.0, MAT.asphalt, 0, -0.12, 0);
+      tarmacTop.userData.noCast = true;
+      const tarmacPlinth = box(26.6, 0.36, 30.6, MAT.baseSlab, 0, -0.42, 0);
+      tarmacPlinth.userData.noCast = true;
+      tarmacGroup.add(tarmacTop, tarmacPlinth);
+
+      registerInteractive(tarmacGroup, {
+        name: 'Full-size asphalt apron & runway',
+        dim: '26 × 30 m · Origin (0, 0, 0)',
+        desc: 'Alas aspal apron bandara skala penuh berpusat tepat di (0, 0, 0) dengan area parkir pesawat kargo lapang di tengah, garis kuning runway, dan sisi depan terbuka untuk kamera 9:16.'
+      });
+      dioramaRoot.add(tarmacGroup);
+
+      // =========================================================================
+      // 2. WARM GLOWING RUNWAY EDGE LIGHTS (Left & Right Rows)
+      // =========================================================================
+      const edgeLightsGroup = new THREE.Group();
+      edgeLightsGroup.name = 'RunwayEdgeLights';
+      const edgePointLights = [];
+
+      const edgePositions = [
+        [-10.8, 12.6], [-10.8, 8.8], [-10.8, 5.0], [-10.8, 1.2], [-10.8, -2.6], [-10.8, -6.4], [-10.8, -10.2],
+        [ 10.8, 12.6], [ 10.8, 8.8], [ 10.8, 5.0], [ 10.8, 1.2], [ 10.8, -2.6], [ 10.8, -6.4], [ 10.8, -10.2]
+      ];
+
+      edgePositions.forEach(([ex, ez], idx) => {
+        const fixture = new THREE.Group();
+        fixture.name = `EdgeLight_${idx + 1}`;
+        fixture.position.set(ex, 0, ez);
+
+        fixture.add(cyl(0.14, 0.16, 0.05, 12, MAT.pumpDarkMetal, 0, 0.025, 0)); // Mounting plate
+        fixture.add(cyl(0.04, 0.048, 0.28, 10, MAT.edgeLightBody, 0, 0.19, 0)); // Yellow stalk
+        fixture.add(cyl(0.085, 0.085, 0.06, 12, MAT.pumpDarkMetal, 0, 0.34, 0)); // Collar
+        const lens = cyl(0.072, 0.075, 0.14, 12, MAT.edgeLightGlow, 0, 0.43, 0);
+        lens.userData.noCast = true;
+        fixture.add(lens);
+        fixture.add(cyl(0.082, 0.082, 0.028, 12, MAT.pumpDarkMetal, 0, 0.51, 0)); // Cap
+
+        edgeLightsGroup.add(fixture);
+
+        if (idx % 2 === 0) {
+          const pl = new THREE.PointLight(0xffb44c, 0.85, 5.8, 1.8);
+          pl.position.set(ex, 0.56, ez);
+          scene.add(pl);
+          edgePointLights.push(pl);
+        }
+      });
+
+      registerInteractive(edgeLightsGroup, {
+        name: 'Runway edge lights (14×)',
+        dim: 'Warm amber LED · 52 cm',
+        desc: 'Deretan 14 lampu tepi landasan sepanjang apron 30 meter yang memancarkan cahaya hangat di aspal malam.'
+      });
+      dioramaRoot.add(edgeLightsGroup);
+
+      // =========================================================================
+      // 3. RETRO WEATHERED JET FUEL DISPENSER PUMP + EMPTY RED DISPLAY SCREEN
+      // =========================================================================
+      const pumpGroup = new THREE.Group();
+      pumpGroup.name = 'RetroJetFuelPump';
+      pumpGroup.position.set(-4.2, 0, 5.6);
+      pumpGroup.rotation.y = 0.34;
+
+      // Concrete safety island with hazard stripes
+      pumpGroup.add(box(1.36, 0.14, 0.94, MAT.concrete, 0, 0.07, 0));
+      pumpGroup.add(box(1.38, 0.10, 0.96, MAT.hazardCurb, 0, 0.05, 0));
+
+      // Protective yellow-black steel bollards flanking the island
+      [-0.56, 0.56].forEach((bx) => {
+        pumpGroup.add(cyl(0.045, 0.045, 0.56, 12, MAT.edgeLightBody, bx, 0.42, 0.34));
+        pumpGroup.add(cyl(0.047, 0.047, 0.08, 12, MAT.pumpDarkMetal, bx, 0.56, 0.34));
+      });
+
+      // Main weathered steel dispenser cabinet
+      pumpGroup.add(box(0.84, 1.54, 0.56, MAT.pumpBody, 0, 0.91, -0.02));
+      // Retro rounded/stepped crown top
+      pumpGroup.add(box(0.90, 0.12, 0.62, MAT.pumpRustAccent, 0, 1.72, -0.02));
+      pumpGroup.add(box(0.76, 0.14, 0.50, MAT.pumpDarkMetal, 0, 1.84, -0.02));
+      // Top vapor vent pipe
+      pumpGroup.add(cyl(0.032, 0.032, 0.34, 10, MAT.pumpChrome, -0.24, 2.04, -0.10));
+      pumpGroup.add(cyl(0.055, 0.045, 0.06, 10, MAT.pumpDarkMetal, -0.24, 2.22, -0.10));
+
+      // Recessed bezel for the EMPTY RED DISPLAY SCREEN (front face)
+      pumpGroup.add(box(0.64, 0.34, 0.05, MAT.pumpDarkMetal, 0, 1.34, 0.26));
+      const redScreenMesh = new THREE.Mesh(new THREE.PlaneGeometry(0.56, 0.26), MAT.redScreenOn);
+      redScreenMesh.name = 'EmptyRedDisplayScreen';
+      redScreenMesh.position.set(0, 1.34, 0.288);
+      redScreenMesh.userData.noCast = true;
+      pumpGroup.add(redScreenMesh);
+
+      // Secondary analog pressure gauge dial next to small switches
+      const gaugeRim = cyl(0.065, 0.065, 0.035, 16, MAT.pumpChrome, -0.22, 1.00, 0.27);
+      gaugeRim.rotation.x = Math.PI / 2;
+      pumpGroup.add(gaugeRim);
+      pumpGroup.add(box(0.28, 0.12, 0.03, MAT.pumpDarkMetal, 0.12, 1.00, 0.27));
+      // Small toggle levers
+      [0.04, 0.12, 0.20].forEach((lx) => {
+        pumpGroup.add(cyl(0.012, 0.012, 0.045, 8, MAT.pumpChrome, lx, 1.00, 0.295));
+      });
+
+      // Side recessed nozzle holster & fuel nozzle (right side of pump)
+      pumpGroup.add(box(0.08, 0.42, 0.22, MAT.pumpDarkMetal, 0.43, 1.12, 0.04));
+      // Fuel nozzle body + spout
+      const nozzleBody = box(0.07, 0.18, 0.14, MAT.pumpChrome, 0.49, 1.12, 0.04);
+      nozzleBody.rotation.x = -0.35;
+      const nozzleSpout = cyl(0.014, 0.018, 0.22, 10, MAT.pumpChrome, 0.49, 1.25, 0.09);
+      nozzleSpout.rotation.x = -0.55;
+      pumpGroup.add(nozzleBody, nozzleSpout);
+
+      // Side hose reel drum + hand valve wheel (left side of pump)
+      const reelDrum = cyl(0.20, 0.20, 0.16, 18, MAT.pumpDarkMetal, -0.49, 0.72, 0.0);
+      reelDrum.rotation.z = Math.PI / 2;
+      pumpGroup.add(reelDrum);
+
+      // Coiled Black Fuel Hose (smooth 3D helical TubeGeometry coiled on tarmac & looping to pump)
+      const hosePoints = [];
+      // Start at pump right-side lower outlet
+      hosePoints.push(new THREE.Vector3(0.45, 0.98, 0.04));
+      hosePoints.push(new THREE.Vector3(0.60, 0.72, 0.18));
+      hosePoints.push(new THREE.Vector3(0.68, 0.34, 0.32));
+      hosePoints.push(new THREE.Vector3(0.72, 0.055, 0.42));
+      // 3 neat flat coils resting on the asphalt beside the island
+      const coilCx = 0.96;
+      const coilCz = 0.26;
+      const turns = 2.6;
+      const steps = 46;
+      for (let i = 0; i <= steps; i++) {
+        const t = i / steps;
+        const ang = t * Math.PI * 2 * turns + 0.6;
+        const r = 0.34 - t * 0.14;
+        const y = 0.036 + t * 0.055;
+        hosePoints.push(new THREE.Vector3(coilCx + Math.cos(ang) * r, y, coilCz + Math.sin(ang) * r));
+      }
+      const hoseCurve = new THREE.CatmullRomCurve3(hosePoints);
+      const hoseGeo = new THREE.TubeGeometry(hoseCurve, 84, 0.026, 10, false);
+      const hoseMesh = new THREE.Mesh(hoseGeo, MAT.rubberHose);
+      hoseMesh.name = 'CoiledBlackFuelHose';
+      pumpGroup.add(hoseMesh);
+
+      registerInteractive(pumpGroup, {
+        name: 'Retro jet fuel dispenser (EMPTY)',
+        dim: '136 × 94 × 222 cm · Layar merah EMPTY',
+        desc: 'Pompa avtur JET A-1 retro weathered dengan layar merah menyala bertuliskan EMPTY, pengukur tekanan, nozzle logam, dan gulungan selang hitam.'
+      });
+      dioramaRoot.add(pumpGroup);
+
+      // Bright red light cast by the "EMPTY" display screen
+      const pumpScreenLight = new THREE.PointLight(0xff2424, 0.95, 3.6, 1.8);
+      pumpScreenLight.position.set(-4.02, 1.34, 6.08);
+      scene.add(pumpScreenLight);
+
+      // =========================================================================
+      // 4. CURVED CORRUGATED METAL CARGO HANGAR FACADE (Full-size, Pushed Back, Half-Open Lit Interior)
+      // =========================================================================
+      const hangarGroup = new THREE.Group();
+      hangarGroup.name = 'CurvedCargoHangarFacade';
+      hangarGroup.position.set(-1.4, 0, -11.4);
+
+      const hangarW = 11.6;
+      const hangarD = 4.8;
+      const wallH = 3.2;
+      const archR = hangarW / 2;
+      const doorOpeningW = 8.4;
+      const doorOpeningH = 4.6;
+
+      // Hollow hangar shell so half-open sliding doors reveal real warm-lit interior bay
+      const sideWallW = (hangarW - doorOpeningW) / 2;
+      hangarGroup.add(box(sideWallW, wallH, hangarD, MAT.corrugated, -hangarW / 2 + sideWallW / 2, wallH / 2, 0)); // Left wall
+      hangarGroup.add(box(sideWallW, wallH, hangarD, MAT.corrugated,  hangarW / 2 - sideWallW / 2, wallH / 2, 0)); // Right wall
+      hangarGroup.add(box(hangarW, wallH + archR * 0.65, 0.24, MAT.hangarInteriorWall, 0, (wallH + archR * 0.65) / 2, -hangarD / 2 + 0.12)); // Back interior wall
+      // Interior concrete bay floor
+      const hangarFloor = box(hangarW - 0.4, 0.06, hangarD - 0.2, MAT.hangarInteriorFloor, 0, 0.03, 0);
+      hangarFloor.userData.noCast = true;
+      hangarGroup.add(hangarFloor);
+
+      // Interior industrial depth: structural steel columns, overhead warm bay lamps & cargo crates
+      [-3.6, 3.6].forEach((ix) => {
+        hangarGroup.add(box(0.24, 4.4, 0.24, MAT.hangarTrim, ix, 2.2, -1.2));
+      });
+      [-2.2, 0, 2.2].forEach((ix) => {
+        const bayLight = box(1.3, 0.09, 0.34, MAT.hangarInteriorGlow, ix, 4.55, -0.5);
+        bayLight.userData.noCast = true;
+        hangarGroup.add(bayLight);
+      });
+      // Stacked wooden cargo crates inside hangar for silhouette depth
+      hangarGroup.add(box(1.35, 1.15, 1.15, MAT.cargoCrate, -2.55, 0.62, -1.35));
+      hangarGroup.add(box(0.95, 0.85, 0.95, MAT.cargoCrate, -2.45, 1.62, -1.42));
+      hangarGroup.add(box(1.45, 1.25, 1.20, MAT.cargoCrate,  2.65, 0.66, -1.25));
+
+      // Curved Quonset / Arched Corrugated Roof (half cylinder along Z, curving over +Y)
+      const roofGeo = new THREE.CylinderGeometry(archR, archR, hangarD + 0.26, 32, 1, false, Math.PI / 2, Math.PI);
+      const roofMesh = new THREE.Mesh(roofGeo, MAT.corrugated);
+      roofMesh.rotation.x = Math.PI / 2;
+      roofMesh.position.set(0, wallH, 0);
+      hangarGroup.add(roofMesh);
+
+      // Front upper gable header (above the 4.6m door opening) & solid back gable
+      const gableBack = new THREE.Mesh(new THREE.CircleGeometry(archR, 32, 0, Math.PI), MAT.corrugated);
+      gableBack.rotation.y = Math.PI;
+      gableBack.position.set(0, wallH, -hangarD / 2 - 0.02);
+      hangarGroup.add(gableBack);
+
+      // Front facade surround above doorway (built with ShapeGeometry with rectangular doorway cutout)
+      const frontArchShape = new THREE.Shape();
+      frontArchShape.absarc(0, wallH, archR, 0, Math.PI, false);
+      frontArchShape.lineTo(-archR, 0);
+      frontArchShape.lineTo(-doorOpeningW / 2, 0);
+      frontArchShape.lineTo(-doorOpeningW / 2, doorOpeningH);
+      frontArchShape.lineTo(doorOpeningW / 2, doorOpeningH);
+      frontArchShape.lineTo(doorOpeningW / 2, 0);
+      frontArchShape.lineTo(archR, 0);
+      frontArchShape.closePath();
+      const frontFacadeMesh = new THREE.Mesh(new THREE.ShapeGeometry(frontArchShape, 32), MAT.corrugated);
+      frontFacadeMesh.position.set(0, 0, hangarD / 2 + 0.01);
+      hangarGroup.add(frontFacadeMesh);
+
+      // Front arched steel fascia rim
+      const archTrim = new THREE.Mesh(new THREE.TorusGeometry(archR, 0.14, 10, 32, Math.PI), MAT.hangarTrim);
+      archTrim.position.set(0, wallH, hangarD / 2 + 0.05);
+      hangarGroup.add(archTrim);
+
+      // Half-Open Sliding Cargo Hangar Doors (leaving ~4.6m wide glowing central opening!)
+      const doorLeafW = 3.2;
+      hangarGroup.add(box(doorLeafW, doorOpeningH - 0.08, 0.16, MAT.hangarDoor, -3.9, (doorOpeningH - 0.08) / 2, hangarD / 2 + 0.08));
+      hangarGroup.add(box(doorLeafW, doorOpeningH - 0.08, 0.16, MAT.hangarDoor,  3.9, (doorOpeningH - 0.08) / 2, hangarD / 2 + 0.08));
+      // Vertical steel ribs on half-open sliding doors
+      [-5.1, -4.3, -3.5, -2.7, 2.7, 3.5, 4.3, 5.1].forEach((rx) => {
+        hangarGroup.add(box(0.08, doorOpeningH - 0.12, 0.21, MAT.hangarTrim, rx, (doorOpeningH - 0.12) / 2, hangarD / 2 + 0.09));
+      });
+      // Door track rail & side hazard stripes
+      hangarGroup.add(box(11.2, 0.20, 0.26, MAT.hangarTrim, 0, doorOpeningH + 0.08, hangarD / 2 + 0.12));
+      hangarGroup.add(box(sideWallW + 0.1, 0.26, 0.10, MAT.hazardCurb, -hangarW / 2 + sideWallW / 2, 0.13, hangarD / 2 + 0.08));
+      hangarGroup.add(box(sideWallW + 0.1, 0.26, 0.10, MAT.hazardCurb,  hangarW / 2 - sideWallW / 2, 0.13, hangarD / 2 + 0.08));
+
+      // Hangar Signboard ("CARGO HANGAR 04")
+      hangarGroup.add(box(4.6, 1.12, 0.14, MAT.hangarTrim, 0, 5.65, hangarD / 2 + 0.08));
+      const signFace = new THREE.Mesh(new THREE.PlaneGeometry(4.36, 0.96), MAT.hangarSign);
+      signFace.position.set(0, 5.65, hangarD / 2 + 0.16);
+      hangarGroup.add(signFace);
+
+      // 3 Exterior Industrial Gooseneck Floodlights + Warm Interior Hangar Spill Lights
+      const hangarSpotLights = [];
+      [-3.6, 0, 3.6].forEach((lx) => {
+        hangarGroup.add(box(0.12, 0.12, 0.56, MAT.hangarTrim, lx, 4.95, hangarD / 2 + 0.30));
+        hangarGroup.add(cyl(0.10, 0.24, 0.18, 12, MAT.hangarTrim, lx, 4.86, hangarD / 2 + 0.52));
+        const bulb = cyl(0.18, 0.18, 0.04, 12, MAT.hangarBulb, lx, 4.76, hangarD / 2 + 0.52);
+        bulb.userData.noCast = true;
+        hangarGroup.add(bulb);
+
+        const sl = new THREE.PointLight(0xffcb82, 1.2, 11.0, 1.6);
+        sl.position.set(-1.4 + lx, 4.6, -11.4 + hangarD / 2 + 0.65);
+        scene.add(sl);
+        hangarSpotLights.push(sl);
+      });
+
+      // Warm interior glow radiating out from the half-open hangar onto the dark tarmac
+      const hangarInteriorLight = new THREE.PointLight(0xffae42, 3.2, 15.0, 1.4);
+      hangarInteriorLight.position.set(-1.4, 3.2, -11.6);
+      scene.add(hangarInteriorLight);
+      hangarSpotLights.push(hangarInteriorLight);
+
+      const hangarSpillLight = new THREE.SpotLight(0xffb85c, 2.8, 22.0, Math.PI / 3.4, 0.55, 1.3);
+      hangarSpillLight.position.set(-1.4, 3.8, -10.8);
+      hangarSpillLight.target.position.set(-1.4, 0.0, -3.5);
+      scene.add(hangarSpillLight);
+      scene.add(hangarSpillLight.target);
+      hangarSpotLights.push(hangarSpillLight);
+
+      // Red obstruction beacon on hangar apex
+      const hangarBeaconBulb = new THREE.Mesh(new THREE.SphereGeometry(0.12, 10, 10), MAT.beaconRed);
+      hangarBeaconBulb.position.set(0, wallH + archR + 0.26, hangarD / 2 - 0.2);
+      hangarBeaconBulb.userData.noCast = true;
+      hangarGroup.add(cyl(0.04, 0.04, 0.26, 8, MAT.hangarTrim, 0, wallH + archR + 0.12, hangarD / 2 - 0.2));
+      hangarGroup.add(hangarBeaconBulb);
+
+      registerInteractive(hangarGroup, {
+        name: 'Curved corrugated cargo hangar',
+        dim: '11,6 × 4,8 × 9,0 m · Pintu terbuka separuh',
+        desc: 'Hangar kargo lengkung skala penuh dengan pintu geser terbuka separuh yang memancarkan cahaya interior hangat ke arah apron pesawat.'
+      });
+      dioramaRoot.add(hangarGroup);
+
+      // =========================================================================
+      // 5. ATC CONTROL TOWER SILHOUETTE (Background Right)
+      // =========================================================================
+      const atcGroup = new THREE.Group();
+      atcGroup.name = 'ATCControlTower';
+      atcGroup.position.set(7.6, 0, -11.8);
+
+      // Base podium
+      atcGroup.add(box(2.8, 1.7, 2.8, MAT.atcConcrete, 0, 0.85, 0));
+      // Tapered concrete shaft
+      atcGroup.add(cyl(0.90, 1.22, 8.2, 8, MAT.atcConcrete, 0, 5.8, 0));
+      // Observation deck collar
+      atcGroup.add(cyl(1.9, 1.12, 0.84, 8, MAT.atcConcrete, 0, 10.3, 0));
+      // Slanted glass ATC cab (inverted frustum silhouette)
+      atcGroup.add(cyl(2.25, 1.76, 1.45, 8, MAT.atcGlass, 0, 11.4, 0));
+      // Mullion struts around cab
+      for (let i = 0; i < 8; i++) {
+        const a = (i / 8) * Math.PI * 2 + Math.PI / 8;
+        const strut = box(0.10, 1.52, 0.10, MAT.atcConcrete, Math.cos(a) * 1.96, 11.4, Math.sin(a) * 1.96);
+        strut.rotation.y = -a;
+        atcGroup.add(strut);
+      }
+      // Roof overhang cap
+      atcGroup.add(cyl(2.45, 2.28, 0.32, 8, MAT.atcConcrete, 0, 12.25, 0));
+      // Radar dome + antenna mast + blinking red aviation beacon
+      const radome = new THREE.Mesh(new THREE.SphereGeometry(0.56, 14, 12), MAT.concrete);
+      radome.position.set(-0.64, 12.68, -0.24);
+      atcGroup.add(radome);
+      atcGroup.add(cyl(0.05, 0.08, 2.1, 8, MAT.pumpDarkMetal, 0.56, 13.42, 0.16));
+      atcGroup.add(cyl(0.03, 0.04, 1.3, 8, MAT.pumpDarkMetal, -0.10, 13.02, 0.50));
+      const atcBeaconBulb = new THREE.Mesh(new THREE.SphereGeometry(0.16, 12, 10), MAT.beaconRed);
+      atcBeaconBulb.position.set(0.56, 14.52, 0.16);
+      atcBeaconBulb.userData.noCast = true;
+      atcGroup.add(atcBeaconBulb);
+
+      const atcBeaconLight = new THREE.PointLight(0xff2a20, 1.8, 9.5, 1.8);
+      atcBeaconLight.position.set(8.16, 14.58, -11.64);
+      scene.add(atcBeaconLight);
+
+      registerInteractive(atcGroup, {
+        name: 'ATC control tower silhouette',
+        dim: 'Tinggi 14,5 m · Background prop',
+        desc: 'Siluet menara pengawas bandara skala penuh di belakang hangar dengan kabin kaca miring, kubah radar, antena, dan lampu suar merah berkedip.'
+      });
+      dioramaRoot.add(atcGroup);
+
+      // =========================================================================
+      // 6. SUPPORTING TARMAC DETAILS (Safety Cones & Wheel Chocks)
+      // =========================================================================
+      const propsGroup = new THREE.Group();
+      propsGroup.name = 'TarmacSafetyProps';
+
+      [[5.2, 5.8], [6.4, 3.6], [-6.2, 2.4]].forEach(([cx, cz]) => {
+        const cone = new THREE.Group();
+        cone.position.set(cx, 0, cz);
+        cone.add(box(0.32, 0.035, 0.32, MAT.pumpDarkMetal, 0, 0.018, 0));
+        cone.add(cyl(0.04, 0.13, 0.44, 12, MAT.coneOrange, 0, 0.24, 0));
+        cone.add(cyl(0.068, 0.092, 0.10, 12, MAT.coneStripe, 0, 0.28, 0));
+        propsGroup.add(cone);
+      });
+
+      // Pair of yellow aircraft wheel chocks
+      [4.2, 4.6].forEach((wx) => {
+        const chock = box(0.26, 0.14, 0.16, MAT.edgeLightBody, wx, 0.07, -1.8);
+        chock.rotation.y = 0.22;
+        propsGroup.add(chock);
+      });
+
+      registerInteractive(propsGroup, {
+        name: 'Safety cones & wheel chocks',
+        dim: 'Low-poly tarmac props',
+        desc: 'Kerucut keselamatan bandara dan pengganjal roda pesawat kuning sebagai detail pengisi apron.'
+      });
+      dioramaRoot.add(propsGroup);
+
+      // Update mesh & triangle count in header
+      let triCount = 0;
+      let meshCount = 0;
+      dioramaRoot.traverse((obj) => {
+        if (obj.isMesh) {
+          meshCount++;
+          const g = obj.geometry;
+          triCount += g.index ? g.index.count / 3 : g.attributes.position.count / 3;
+        }
+      });
+      meshStats.textContent = `26×30m · Origin (0,0,0) · ${Math.round(triCount).toLocaleString('id-ID')} tris`;
+
+      // =========================================================================
+      // NIGHT LIGHTING RIG (Cool Moonlight Rim + Atmospheric Fill)
+      // =========================================================================
+      const hemiLight = new THREE.HemisphereLight(0x3a527a, 0x161412, 0.48);
+      scene.add(hemiLight);
+
+      const moonLight = new THREE.DirectionalLight(0x88aee6, 0.92);
+      moonLight.position.set(14.0, 22.0, 14.0);
+      moonLight.castShadow = true;
+      moonLight.shadow.mapSize.width = 2048;
+      moonLight.shadow.mapSize.height = 2048;
+      moonLight.shadow.camera.near = 1;
+      moonLight.shadow.camera.far = 65;
+      moonLight.shadow.camera.left = -18;
+      moonLight.shadow.camera.right = 18;
+      moonLight.shadow.camera.top = 18;
+      moonLight.shadow.camera.bottom = -18;
+      moonLight.shadow.bias = -0.0005;
+      scene.add(moonLight);
+
+      // Subtle cool rim from behind ATC/hangar to separate silhouettes from night sky
+      const rimLight = new THREE.DirectionalLight(0x5276b8, 0.55);
+      rimLight.position.set(-4.0, 5.0, -8.5);
+      scene.add(rimLight);
+
+      // =========================================================================
+      // STATE & CONTROLS
+      // =========================================================================
+      const state = {
+        frameGuide: true,
+        edgeLightsOn: true,
+        hangarLightsOn: true,
+        pumpScreenOn: true,
+        beaconsOn: true,
+        fogOn: true
+      };
+
+      function syncSceneState() {
+        frameGuide.classList.toggle('hidden', !state.frameGuide);
+        scene.fog = state.fogOn ? nightFog : null;
+
+        MAT.edgeLightGlow.emissiveIntensity = state.edgeLightsOn ? 2.2 : 0.0;
+        edgePointLights.forEach((l) => { l.intensity = state.edgeLightsOn ? 0.85 : 0; });
+
+        MAT.hangarBulb.emissiveIntensity = state.hangarLightsOn ? 2.0 : 0.0;
+        MAT.hangarInteriorGlow.emissiveIntensity = state.hangarLightsOn ? 2.6 : 0.0;
+        hangarSpotLights.forEach((l, i) => {
+          if (!state.hangarLightsOn) { l.intensity = 0; return; }
+          l.intensity = i === 3 ? 3.2 : (i === 4 ? 2.8 : 1.2);
+        });
+
+        redScreenMesh.material = state.pumpScreenOn ? MAT.redScreenOn : MAT.redScreenOff;
+        pumpScreenLight.intensity = state.pumpScreenOn ? 0.95 : 0;
+
+        if (!state.beaconsOn) {
+          MAT.beaconRed.emissiveIntensity = 0.0;
+          atcBeaconLight.intensity = 0;
+        }
+
+        document.getElementById('toggle-frame').setAttribute('aria-pressed', String(state.frameGuide));
+        document.getElementById('toggle-edge-lights').setAttribute('aria-pressed', String(state.edgeLightsOn));
+        document.getElementById('toggle-hangar-lights').setAttribute('aria-pressed', String(state.hangarLightsOn));
+        document.getElementById('toggle-pump-screen').setAttribute('aria-pressed', String(state.pumpScreenOn));
+        document.getElementById('toggle-beacons').setAttribute('aria-pressed', String(state.beaconsOn));
+        document.getElementById('toggle-fog').setAttribute('aria-pressed', String(state.fogOn));
+      }
+
+      document.getElementById('toggle-frame').addEventListener('click', () => { state.frameGuide = !state.frameGuide; syncSceneState(); });
+      document.getElementById('toggle-edge-lights').addEventListener('click', () => { state.edgeLightsOn = !state.edgeLightsOn; syncSceneState(); });
+      document.getElementById('toggle-hangar-lights').addEventListener('click', () => { state.hangarLightsOn = !state.hangarLightsOn; syncSceneState(); });
+      document.getElementById('toggle-pump-screen').addEventListener('click', () => { state.pumpScreenOn = !state.pumpScreenOn; syncSceneState(); });
+      document.getElementById('toggle-beacons').addEventListener('click', () => { state.beaconsOn = !state.beaconsOn; syncSceneState(); });
+      document.getElementById('toggle-fog').addEventListener('click', () => { state.fogOn = !state.fogOn; syncSceneState(); });
+
+      const btnOrbit = document.getElementById('btn-orbit');
+      btnOrbit.addEventListener('click', () => {
+        orbit.autoRotate = !orbit.autoRotate;
+        btnOrbit.classList.toggle('active', orbit.autoRotate);
+        btnOrbit.setAttribute('aria-pressed', String(orbit.autoRotate));
+      });
+
+      function goToPreset(name) {
+        const p = CAM_PRESETS[name];
+        if (!p) return;
+        orbit.goalTheta = p.theta;
+        orbit.goalPhi = p.phi;
+        orbit.goalRadius = p.radius;
+        orbit.goalTarget.set(p.target[0], p.target[1], p.target[2]);
+        document.querySelectorAll('.cam-btn[data-cam]').forEach((b) => {
+          b.classList.toggle('active', b.dataset.cam === name);
+        });
+      }
+
+      document.querySelectorAll('.cam-btn[data-cam]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          orbit.autoRotate = false;
+          btnOrbit.classList.remove('active');
+          btnOrbit.setAttribute('aria-pressed', 'false');
+          goToPreset(btn.dataset.cam);
+        });
+      });
+
+      document.getElementById('btn-reset').addEventListener('click', () => {
+        orbit.autoRotate = false;
+        btnOrbit.classList.remove('active');
+        btnOrbit.setAttribute('aria-pressed', 'false');
+        goToPreset('hook916');
+      });
+
+      // =========================================================================
+      // GLB BINARY EXPORT (Game-ready .glb directly from dioramaRoot)
+      // =========================================================================
+      document.getElementById('btn-export-glb').addEventListener('click', () => {
+        if (typeof THREE.GLTFExporter !== 'function') {
+          showToast('GLTFExporter belum termuat, coba muat ulang');
+          return;
+        }
+        try {
+          const exporter = new THREE.GLTFExporter();
+          exporter.parse(
+            dioramaRoot,
+            (result) => {
+              const blob = new Blob([result], { type: 'model/gltf-binary' });
+              const url = URL.createObjectURL(blob);
+              const a = document.createElement('a');
+              a.href = url;
+              a.download = 'airport-tarmac-night-diorama.glb';
+              document.body.appendChild(a);
+              a.click();
+              document.body.removeChild(a);
+              setTimeout(() => URL.revokeObjectURL(url), 1500);
+              showToast('airport-tarmac-night-diorama.glb diunduh');
+            },
+            { binary: true, onlyVisible: true }
+          );
+        } catch (err) {
+          showToast('Gagal mengekspor GLB: ' + (err && err.message ? err.message : 'error'));
+        }
+      });
+
+      // =========================================================================
+      // INSPECTOR & POINTER INTERACTION
+      // =========================================================================
+      const inspectorCard = document.getElementById('inspector-card');
+      const inspectorName = document.getElementById('inspector-name');
+      const inspectorDim = document.getElementById('inspector-dim');
+      const inspectorDesc = document.getElementById('inspector-desc');
+
+      document.getElementById('inspector-close').addEventListener('click', () => {
+        inspectorCard.classList.add('hidden');
+      });
+
+      const raycaster = new THREE.Raycaster();
+      const pointer = new THREE.Vector2();
+      let isDragging = false;
+      let dragDistance = 0;
+      let prevX = 0;
+      let prevY = 0;
+      let pinchStartDist = 0;
+      let pinchStartRadius = orbit.goalRadius;
+      const activePointers = new Map();
+
+      wrap.addEventListener('pointerdown', (e) => {
+        wrap.setPointerCapture(e.pointerId);
+        activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+        if (activePointers.size === 1) {
+          isDragging = true;
+          dragDistance = 0;
+          prevX = e.clientX;
+          prevY = e.clientY;
+        } else if (activePointers.size === 2) {
+          isDragging = false;
+          const pts = Array.from(activePointers.values());
+          pinchStartDist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+          pinchStartRadius = orbit.goalRadius;
+        }
+      });
+
+      wrap.addEventListener('pointermove', (e) => {
+        if (!activePointers.has(e.pointerId)) return;
+        activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+        if (activePointers.size === 2) {
+          const pts = Array.from(activePointers.values());
+          const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+          if (pinchStartDist > 0) {
+            orbit.goalRadius = THREE.MathUtils.clamp(pinchStartRadius * (pinchStartDist / dist), orbit.minRadius, orbit.maxRadius);
+          }
+          return;
+        }
+
+        if (!isDragging) return;
+        const dx = e.clientX - prevX;
+        const dy = e.clientY - prevY;
+        dragDistance += Math.hypot(dx, dy);
+        prevX = e.clientX;
+        prevY = e.clientY;
+
+        orbit.goalTheta -= dx * 0.0065;
+        orbit.goalPhi = THREE.MathUtils.clamp(orbit.goalPhi - dy * 0.0055, orbit.minPhi, orbit.maxPhi);
+      });
+
+      function onPointerEnd(e) {
+        const wasClick = activePointers.size === 1 && dragDistance < 6;
+        activePointers.delete(e.pointerId);
+        if (activePointers.size < 2) pinchStartDist = 0;
+        if (activePointers.size === 0) isDragging = false;
+
+        if (wasClick) {
+          const rect = renderer.domElement.getBoundingClientRect();
+          pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+          pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+          raycaster.setFromCamera(pointer, camera);
+          const hits = raycaster.intersectObjects(interactiveMeshes, false);
+          if (hits.length > 0) {
+            const root = hits[0].object.userData.propRoot;
+            if (root && root.userData.propMeta) {
+              inspectorName.textContent = root.userData.propMeta.name;
+              inspectorDim.textContent = root.userData.propMeta.dim;
+              inspectorDesc.textContent = root.userData.propMeta.desc;
+              inspectorCard.classList.remove('hidden');
+            }
+          } else {
+            inspectorCard.classList.add('hidden');
+          }
+        }
+      }
+
+      wrap.addEventListener('pointerup', onPointerEnd);
+      wrap.addEventListener('pointercancel', onPointerEnd);
+
+      wrap.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        orbit.goalRadius = THREE.MathUtils.clamp(orbit.goalRadius + e.deltaY * 0.005, orbit.minRadius, orbit.maxRadius);
+      }, { passive: false });
+
+      window.addEventListener('resize', () => {
+        const w = wrap.clientWidth;
+        const h = wrap.clientHeight;
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+        renderer.setSize(w, h);
+      });
+
+      // =========================================================================
+      // ANIMATION LOOP
+      // =========================================================================
+      const clock = new THREE.Clock();
+      syncSceneState();
+
+      function animate() {
+        requestAnimationFrame(animate);
+        const dt = Math.min(clock.getDelta(), 0.05);
+        const t = clock.elapsedTime;
+
+        if (orbit.autoRotate && !isDragging) {
+          orbit.goalTheta += dt * 0.25;
+        }
+
+        const damp = 1 - Math.exp(-8.5 * dt);
+        orbit.theta += (orbit.goalTheta - orbit.theta) * damp;
+        orbit.phi += (orbit.goalPhi - orbit.phi) * damp;
+        orbit.radius += (orbit.goalRadius - orbit.radius) * damp;
+        orbit.target.lerp(orbit.goalTarget, damp);
+        applyCameraImmediate();
+
+        // Blinking aviation red beacons on ATC tower & hangar apex
+        if (state.beaconsOn) {
+          const pulse = Math.pow(0.5 + 0.5 * Math.sin(t * 3.2), 3);
+          MAT.beaconRed.emissiveIntensity = 0.35 + pulse * 2.8;
+          atcBeaconLight.intensity = 0.2 + pulse * 1.4;
+        }
+
+        renderer.render(scene, camera);
+      }
+
+      animate();
+    })();
+  </script>
+</body>
+</html>
