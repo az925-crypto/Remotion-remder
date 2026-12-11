@@ -14,8 +14,11 @@ Format: 9:16, 1080×1920 @ 30fps · 16 beat · 109.24s · audio master −14 LUF
 - [x] `stage.ts` / `takes.ts` / `set.tsx` / `look.ts` / `solids.ts` · `tools/check_keys.ts` (urutan key)
 - [x] Audio master `public/kfc/master.mp3` = VO + fiddle PD (Wikimedia: *Sallie Johnson & Billy in the
       Lowground*, public domain, voice-carve EQ) + SFX prosedural per beat → −14.4 LUFS
-- [x] GATES pass (`hard=0`) + key-order check pass
-- [ ] Preview 16 still → QA → ACC user → render HD 8-shard + outro
+- [x] GATES pass (`hard=0`) + key-order check + `tools/check_frames.py` (frame preview wajib di dalam beat)
+- [x] Preview iterasi: env GLB awalnya tidak tampil → akar masalah diriset (frameloop canvas) dan diperbaiki
+      (preload di level komposisi + gate `src/Root.tsx`); anchor prop diambil dari geometri GLB
+      (`/root/yt/tools/glb_probe.py`); kaca samping mobil opak → cutaway khusus lokasi parkiran
+- [ ] ACC user → render HD 8-shard + outro
 
 ## 9 lokasi (max 2 beat per lokasi)
 | lok | sumber | beat |

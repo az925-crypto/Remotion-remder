@@ -50,6 +50,9 @@ const Env: React.FC<{d: KfcMats; f: number; st: Stage; tod: Tod}> = ({d, f, st, 
       return (<>
         <EnvNode loc="carnight" />
         <RainCurtain m={d} f={f} />
+        {/* practical: the dome light left on inside the old car */}
+        <mesh material={d.glowWarm} position={[0.15, 1.5, 0.2]} scale={0.3}><sphereGeometry args={[0.5, 14, 10]} /></mesh>
+        <mesh material={d.glowWarm} position={[0.15, 1.5, 0.2]} scale={0.85}><sphereGeometry args={[0.5, 14, 10]} /></mesh>
         {has('jacket') && <WhiteJacket m={d} p={[-0.38, 0.86, 0.22]} ry={1.5} />}
       </>);
     case 'resto1010':

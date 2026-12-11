@@ -136,7 +136,7 @@ export function stage(f: number): Stage {
       loc = 'carnight';
       extra.push('jacket');
       P.push(
-        {who: COL, p: [-0.38, 0, 0.22], sit: true, inCar: true, act: 'slump', expr: 'sad', look: -0.35, gaze: [-0.5, 0.9, -0.4]},
+        {who: COL, p: [-0.30, 0.62, 0.24], sit: true, inCar: true, act: 'slump', expr: 'sad', look: -0.35, gaze: [0.2, 1.6, 0.2]},
       );
       break;
     }

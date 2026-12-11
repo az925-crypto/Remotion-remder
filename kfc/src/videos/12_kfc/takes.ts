@@ -130,8 +130,8 @@ export const TAKES: Take[] = [
     why: 'cold dark lot, rain on the old car; he curls up on the back seat beside the cooker.',
     keys: [
       K(R.sleep, 'prop:carNight', 'WS', -30, 16, 54, {move: 'dolly', lead: 0.3, dur: 1.0, push: 1.04}),
-      K(T('sleep', 'hotel'), 'prop:carNight', 'MS', -62, 14, 50, {move: 'arc', lead: 0.25, dur: 0.9, push: 1.05}),
-      K(T('sleep', 'sendiri'), 'colonel', 'MS', -90, 4, 46, {move: 'dolly', lead: 0.3, dur: 1.0, push: 1.08}),
+      K(T('sleep', 'hotel'), 'prop:carNight', 'MS', -66, 12, 50, {move: 'arc', lead: 0.25, dur: 0.9, push: 1.05}),
+      K(T('sleep', 'sendiri'), 'colonel', 'MS', -72, 6, 46, {move: 'dolly', lead: 0.3, dur: 1.0, push: 1.08}),
     ],
   },
   {

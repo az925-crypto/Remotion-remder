@@ -39,7 +39,7 @@ export const MOOD = (f: number) => {
   if (t >= R.recipe && t < R.road) return 0.12;       // warm kitchen
   if (t >= R.pitch && t < R.no) return 0.12;          // restaurant kitchen
   if (t >= R.no && t < R.sleep) return 0.5;           // grey street of closed doors
-  if (t >= R.sleep && t < R.count) return 0.88;       // cold rain
+  if (t >= R.sleep && t < R.count) return 0.7;       // cold rain (not pitch black: the cabin lamp reads)
   if (t >= R.count && t < R.turn) return 0.42;
   if (t >= R.turn && t < R.boom) return 0.1;          // warm, bright restaurant
   if (t >= R.boom && t < R.sell) return 0.06;
