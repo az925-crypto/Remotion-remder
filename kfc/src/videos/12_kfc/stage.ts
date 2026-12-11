@@ -123,7 +123,7 @@ export function stage(f: number): Stage {
       loc = 'doors';
       // three quick cuts, ONE rejected owner on screen per cut (the other doors stay empty)
       const noSeg = lf < 88 ? 0 : lf < 141 ? 1 : 2;
-      const owner = [{who: COOK, x: 7.4, act: 'point', ex: 'angry'}, {who: O2, x: 0, act: 'cross', ex: 'smug'}, {who: O1, x: -7.4, act: 'point', ex: 'rage'}][noSeg] as {who: any; x: number; act: any; ex: any};
+      const owner = [{who: COOK, x: 7.4, act: 'point', ex: 'angry'}, {who: O2, x: 0, act: 'push', ex: 'smug'}, {who: O1, x: -7.4, act: 'point', ex: 'rage'}][noSeg] as {who: any; x: number; act: any; ex: any};
       P.push(
         {who: owner.who, p: [owner.x, 0, 1.6], ...seq(lf, [[0, 'idle', 'neutral'], [W('no', 'mengusirnya'), owner.act, owner.ex], [W('no', 'wajahnya'), owner.act, owner.ex]]), gaze: [SEG(noSeg), 1.2, 0.4]},
         {who: COL, p: [SEG(noSeg), 0, 0.4], ...seq(lf, [[0, 'present', 'happy'], [W('no', 'mengusirnya'), 'shrug', 'surprised'], [W('no', 'wajahnya'), 'idle', 'sad']]), gaze: [[7.4, 0, -7.4][noSeg], 1.3, 1.6]},

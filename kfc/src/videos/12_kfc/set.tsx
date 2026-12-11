@@ -67,7 +67,7 @@ const Env: React.FC<{d: KfcMats; f: number; st: Stage; tod: Tod}> = ({d, f, st, 
     case 'doors':
       return (<>
         <DoorsSet m={d} f={f} />
-        {has('counter') && <CountBoard m={d} p={[0, 3.5, -1.1]} s={[2.0, 1.0]} txt={countTxt(sp)} col={countCol(sp)} />}
+        {has('counter') && <CountBoard m={d} p={[0, 4.85, -0.30]} s={[2.6, 1.3]} txt={countTxt(sp)} col={countCol(sp)} />}
       </>);
     case 'stage':
       return (<>

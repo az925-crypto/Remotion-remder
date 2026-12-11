@@ -43,7 +43,7 @@ export const PROPS: Props = {
   podium: [[4.00, 1.35, 2.20], [1.10, 0.60, 0.50]],
   // 08 deret pintu restoran (prosedural)
   doorsMid: [[0, 1.60, -0.30], [1.60, 1.20, 0.40]],
-  counterBoard: [[0, 3.50, -1.10], [1.00, 0.50, 0.10]],
+  counterBoard: [[0, 4.85, -0.30], [1.30, 0.65, 0.10]],
   // 09 panggung koin (prosedural)
   stagePodium: [[0, 1.20, 3.40], [1.70, 0.70, 0.90]],
   cheque2m: [[0, 1.78, 3.46], [1.30, 0.65, 0.05]],
@@ -75,7 +75,7 @@ export const TAKES: Take[] = [
     why: 'the dim living room, the small $105 pension cheque on the bare table, the glum face.',
     keys: [
       K(R.check, 'prop:homeTable', 'WS', -12, 20, 54),
-      K(T('check', 'utang'), 'prop:cheque105', 'CU', 8, 26, 38, {move: 'dolly', lead: 0.2, dur: 0.7, push: 1.08}),
+      K(T('check', 'utang'), 'prop:cheque105', 'MS', 8, 30, 40, {move: 'dolly', lead: 0.2, dur: 0.7, push: 1.08}),
       K(T('check', 'dolar'), 'colonel', 'MS', 6, 8, 42, {move: 'pullpush', lead: 0.2, dur: 0.7, push: 1.06}),
     ],
   },
@@ -85,7 +85,7 @@ export const TAKES: Take[] = [
     keys: [
       K(R.choice, ['colonel', 'prop:homeWindow'], 'WS', -14, 12, 54),
       K(T('choice', 'menyerah'), 'colonel', 'MS', 10, 6, 42, {move: 'arc', lead: 0.2, dur: 0.7, push: 1.06}),
-      K(T('choice', 'pensiun'), 'prop:jacket', 'CU', -18, 14, 40, {move: 'dolly', lead: 0.2, dur: 0.7, push: 1.06}),
+      K(T('choice', 'pensiun'), 'prop:jacket', 'MS', -20, 16, 46, {move: 'dolly', lead: 0.2, dur: 0.7, push: 1.05}),
     ],
   },
   {
@@ -130,8 +130,8 @@ export const TAKES: Take[] = [
     why: 'cold dark lot, rain on the old car; he curls up on the back seat beside the cooker.',
     keys: [
       K(R.sleep, 'prop:carNight', 'WS', -30, 16, 54, {move: 'dolly', lead: 0.3, dur: 1.0, push: 1.04}),
-      K(T('sleep', 'hotel'), 'prop:carSeat', 'MS', -84, 8, 44, {move: 'arc', lead: 0.25, dur: 0.9, push: 1.05}),
-      K(T('sleep', 'sendiri'), 'colonel', 'MCU', -74, 6, 40, {move: 'dolly', lead: 0.3, dur: 1.0, push: 1.08}),
+      K(T('sleep', 'hotel'), 'prop:carNight', 'MS', -58, 12, 48, {move: 'arc', lead: 0.25, dur: 0.9, push: 1.05}),
+      K(T('sleep', 'sendiri'), 'colonel', 'MS', -54, 6, 44, {move: 'dolly', lead: 0.3, dur: 1.0, push: 1.08}),
     ],
   },
   {
