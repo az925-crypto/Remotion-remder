@@ -202,21 +202,37 @@ function loadEnv(loc: EnvLoc): Promise<THREE.Group> {
   return job;
 }
 
-/** load one environment GLB and hand it to R3F; Remotion waits until React committed the group. */
-export function useEnvModel(loc: EnvLoc, extraKey = ''): THREE.Group | null {
-  const [grp, setGrp] = useState<THREE.Group | null>(() => SCENES.get(ENV_FILES[loc]) ?? null);
-  const handle = useRef<number | null>(null);
+/** load one environment GLB and hand it to R3F.
+ *  The delay handle is created DURING render (Remotion only guarantees to wait for those), and it is
+ *  continued after React committed the group, so the captured frame always contains the environment. */
+const DEBUG_ENV = true;
+export function useEnvModel(loc: EnvLoc): THREE.Group | null {
+  const file = ENV_FILES[loc];
+  const hit = SCENES.get(file) ?? null;
+  const [state, setState] = useState<{g: THREE.Group | null; h: number | null}>(() => (
+    hit ? {g: hit, h: null} : {g: null, h: delayRender(`env:${loc}`)}
+  ));
   useEffect(() => {
-    const hit = SCENES.get(ENV_FILES[loc]);
-    if (hit) { setGrp(hit); return; }
+    if (state.g) return;
     let alive = true;
-    handle.current = delayRender(`env:${loc}`);
-    loadEnv(loc).then((g) => { if (alive) setGrp(g); }).catch(() => { if (handle.current !== null) { continueRender(handle.current); handle.current = null; } });
+    loadEnv(loc).then((g) => {
+      if (!alive) return;
+      if (DEBUG_ENV) {
+        let n = 0, mats = 0; g.traverse((o) => { if ((o as THREE.Mesh).isMesh) { n++; mats++; } });
+        const bb = new THREE.Box3().setFromObject(g);
+        console.log(`[env] ${loc} loaded meshes=${n} bbox=${bb.min.toArray().map((v) => v.toFixed(2))}..${bb.max.toArray().map((v) => v.toFixed(2))} mats=${mats}`);
+      }
+      setState({g, h: state.h});
+    }).catch((e) => {
+      console.log(`[env] ${loc} FAILED ${file}: ${e && e.message ? e.message : e}`);
+      setState({g: null, h: state.h});
+    });
     return () => { alive = false; };
-  }, [loc]);
-  useEffect(() => { if (grp && handle.current !== null) { continueRender(handle.current); handle.current = null; } }, [grp]);
-  void extraKey;
-  return grp;
+  }, [loc, state.g, state.h]);
+  useEffect(() => {
+    if (state.g && state.h !== null) { continueRender(state.h); }
+  }, [state.g, state.h]);
+  return state.g;
 }
 
 /** the loaded environment as a renderable node (shared instance; one loc renders per frame) */
