@@ -414,10 +414,10 @@ export const ChickenPlate: React.FC<{m: KfcMats; p: V3; sc?: number; ry?: number
 export const Sparkles: React.FC<{m: KfcMats; p: V3; f: number; n?: number; r?: number; sc?: number}> = ({m, p, f, n = 6, r = 0.7, sc = 1}) => {
   const t = f / 30;
   return (<group position={p}>
-    {Array.from({length: n}, (_, i) => { const a = (i / n) * TAU + 0.3, rr = r * (0.75 + 0.25 * Math.sin(t * 2 + i));
-      const k = sc * (0.16 + 0.07 * Math.sin(t * 4 + i * 1.7));
-      return <mesh key={i} geometry={G.cone} material={m.glowWarm} position={[Math.cos(a) * rr, 0.1 + Math.sin(t * 2.6 + i) * 0.12, Math.sin(a) * rr * 0.5]} rotation={[Math.PI, 0, a]} scale={[k, k * 2.2, k]} />; })}
+    {Array.from({length: n}, (_, i) => { const a = (i / n) * TAU + 0.3, rr = r * (0.8 + 0.2 * Math.sin(t * 2 + i));
+      const k = sc * (0.12 + 0.05 * Math.sin(t * 4 + i * 1.7));
+      return <mesh key={i} geometry={G.dodeca} material={m.gold} position={[Math.cos(a) * rr, 0.1 + Math.sin(t * 2.6 + i) * 0.1, Math.sin(a) * rr * 0.5]} rotation={[0, a, 0.4]} scale={[k * 0.8, k * 2.0, k * 0.25]} />; })}
     {[0, 1, 2, 3].map((i) => { const a = (i / 4) * TAU + t * 0.6; return (
-      <mesh key={'s' + i} geometry={G.dodeca} material={m.gold} position={[Math.cos(a) * r * 1.05, 0.24 + Math.sin(t * 3 + i) * 0.1, Math.sin(a) * r * 0.6]} scale={sc * 0.09} />); })}
+      <mesh key={'s' + i} geometry={G.dodeca} material={m.coin} position={[Math.cos(a) * r * 1.1, 0.24 + Math.sin(t * 3 + i) * 0.1, Math.sin(a) * r * 0.6]} scale={sc * 0.07} />); })}
   </group>);
 };

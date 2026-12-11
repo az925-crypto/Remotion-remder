@@ -69,6 +69,7 @@ export function stage(f: number): Stage {
     // ---------------------------------------------------------------- 03 check (home)
     case 'check': {
       loc = 'home';
+      extra.push('coins');
       P.push(
         {who: COL, p: [0.35, 0, 1.6], ...seq(lf, [[0, 'idle', 'sad'], [W('check', 'utang'), 'slump', 'sad'], [W('check', 'dolar'), 'present', 'tired']]), gaze: [0.22, 0.83, 0.14]},
       );
@@ -170,8 +171,8 @@ export function stage(f: number): Stage {
     case 'yes': {
       loc = 'resto1010';
       P.push(
-        {who: COOK, p: [1.15, 0, 1.5], ...seq(lf, [[0, 'present', 'happy'], [W('yes', 'jual'), 'present', 'grin'], [W('yes', 'berjabat'), 'proud', 'happy']]), dir: -1, talk: true, gaze: [-1.15, 1.2, 1.5]},
-        {who: COL, p: [-1.15, 0, 1.5], ...seq(lf, [[0, 'present', 'proud'], [0, 'present', 'happy']]), dir: 1, gaze: [1.15, 1.2, 1.5]},
+        {who: COOK, p: [0.95, 0, 1.45], ...seq(lf, [[0, 'present', 'happy'], [W('yes', 'jual'), 'cheer', 'grin'], [W('yes', 'berjabat'), 'present', 'happy']]), dir: -1, talk: true, gaze: [-0.95, 1.2, 1.45]},
+        {who: COL, p: [-0.95, 0, 1.45], ...seq(lf, [[0, 'present', 'proud'], [W('yes', 'berjabat'), 'present', 'grin']]), dir: 1, gaze: [0.95, 1.2, 1.45]},
       );
       break;
     }

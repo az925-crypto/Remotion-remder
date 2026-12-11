@@ -43,7 +43,7 @@ export const PROPS: Props = {
   podium: [[4.00, 1.35, 2.20], [1.10, 0.60, 0.50]],
   // 08 deret pintu restoran (prosedural)
   doorsMid: [[0, 1.60, -0.30], [1.60, 1.20, 0.40]],
-  counterBoard: [[0, 4.85, -0.30], [1.30, 0.65, 0.10]],
+  counterBoard: [[0, 5.25, -0.30], [1.30, 0.65, 0.10]],
   // 09 panggung koin (prosedural)
   stagePodium: [[0, 1.20, 3.40], [1.70, 0.70, 0.90]],
   cheque2m: [[0, 1.78, 3.46], [1.30, 0.65, 0.05]],
@@ -75,7 +75,7 @@ export const TAKES: Take[] = [
     why: 'the dim living room, the small $105 pension cheque on the bare table, the glum face.',
     keys: [
       K(R.check, 'prop:homeTable', 'WS', -12, 20, 54),
-      K(T('check', 'utang'), 'prop:cheque105', 'MS', 8, 30, 40, {move: 'dolly', lead: 0.2, dur: 0.7, push: 1.08}),
+      K(T('check', 'utang'), ['colonel', 'prop:cheque105'], 'MS', 10, 18, 44, {move: 'dolly', lead: 0.2, dur: 0.7, push: 1.06}),
       K(T('check', 'dolar'), 'colonel', 'MS', 6, 8, 42, {move: 'pullpush', lead: 0.2, dur: 0.7, push: 1.06}),
     ],
   },
@@ -150,7 +150,7 @@ export const TAKES: Take[] = [
       K(R.turn, ['cook', 'colonel'], 'WS', -16, 12, 52),
       K(T('turn', 'menggigit'), 'cook', 'MS', 10, 6, 44, {move: 'dolly', lead: 0.2, dur: 0.7, push: 1.06}),
       K(T('turn', 'matanya'), 'prop:open', 'MS', 8, 12, 44, {move: 'pan', lead: 0.2, dur: 0.6, push: 1.05}),
-      K(T('turn', 'terbelalak'), 'cook', 'MCU', 6, 4, 40, {move: 'pullpush', lead: 0.15, dur: 0.6, push: 1.12}),
+      K(T('turn', 'terbelalak'), 'cook', 'MCU', 6, 4, 42, {move: 'pullpush', lead: 0.15, dur: 0.6, push: 1.0}),
     ],
   },
   {
@@ -158,7 +158,7 @@ export const TAKES: Take[] = [
     why: 'the handshake in front of the cash register, the lights blazing.',
     keys: [
       K(R.yes, ['cook', 'colonel'], 'MS', 0, 8, 46),
-      K(T('yes', 'berjabat'), 'colonel', 'MCU', -14, 6, 40, {move: 'arc', lead: 0.2, dur: 0.7, push: 1.08}),
+      K(T('yes', 'berjabat'), ['cook', 'colonel'], 'MS', -8, 6, 48, {move: 'arc', lead: 0.2, dur: 0.7, push: 1.06}),
     ],
   },
   {
@@ -185,7 +185,7 @@ export const TAKES: Take[] = [
     keys: [
       K(R.sell, 'prop:stagePodium', 'WS', -10, 14, 52),
       K(T('sell', 'menjual'), 'colonel', 'MS', 12, 6, 44, {move: 'arc', lead: 0.25, dur: 0.9, push: 1.06}),
-      K(T('sell', 'dunia'), 'prop:cheque2m', 'CU', -6, 8, 38, {move: 'dolly', lead: 0.2, dur: 0.7, push: 1.06}),
+      K(T('sell', 'dunia'), 'prop:cheque2m', 'MS', -6, 8, 44, {move: 'dolly', lead: 0.2, dur: 0.7, push: 1.04}),
     ],
   },
   {

@@ -7,7 +7,7 @@ import type {Tod} from '../../engine/look/look';
 import {Car} from '../../engine/kits/downtown/street';
 import {
   useKfcMats, EnvNode, DoorsSet, StageSet, GoldenBucket, RejectStamp, CountBoard, CabangBoard, KfcStorefront,
-  Cheque2M, WhiteJacket, RainCurtain, MapRays, PressureCooker, ChickenPlate, Sparkles, OverpassCars, DebugHUD, type KfcMats,
+  Cheque2M, WhiteJacket, Coins, RainCurtain, MapRays, PressureCooker, ChickenPlate, Sparkles, OverpassCars, DebugHUD, type KfcMats,
 } from './props';
 import type {Stage} from './stage';
 
@@ -33,6 +33,8 @@ const Env: React.FC<{d: KfcMats; f: number; st: Stage; tod: Tod}> = ({d, f, st, 
       return (<>
         <EnvNode loc="home" />
         {has('jacket') && <WhiteJacket m={d} p={[-2.55, 0.5, -1.25]} ry={0.5} />}
+        {has('coins') && <Coins m={d} n={5} spread={[0.7, 0.5]} y={0.88} seed={5} />}
+        {has('coins') && <mesh material={d.glowWarm} position={[1.5, 1.0, -0.6]} scale={0.5}><sphereGeometry args={[0.5, 14, 10]} /></mesh>}
       </>);
     case 'kitchen':
       return (<>
@@ -70,7 +72,7 @@ const Env: React.FC<{d: KfcMats; f: number; st: Stage; tod: Tod}> = ({d, f, st, 
     case 'doors':
       return (<>
         <DoorsSet m={d} f={f} />
-        {has('counter') && <CountBoard m={d} p={[0, 4.85, -0.30]} s={[2.6, 1.3]} txt={countTxt(sp)} col={countCol(sp)} />}
+        {has('counter') && <CountBoard m={d} p={[0, 5.25, -0.30]} s={[2.6, 1.3]} txt={countTxt(sp)} col={countCol(sp)} />}
       </>);
     case 'stage':
       return (<>
