@@ -315,8 +315,8 @@ export const StageSet: React.FC<{m: KfcMats; f: number}> = ({m, f}) => {
       </group>
       {/* podium */}
       <group position={[0, 0, 3.4]}>
-        <Mesh mat={m.red} p={[0, 0.55, 0]} s={[3.4, 1.1, 1.6]} />
-        <Mesh mat={m.gold} p={[0, 1.13, 0]} s={[3.6, 0.1, 1.8]} />
+        <Mesh mat={m.red} p={[0, 0.55, 0]} s={[3.0, 1.1, 1.5]} />
+        <Mesh mat={m.gold} p={[0, 1.13, 0]} s={[3.2, 0.1, 1.7]} />
         <Cheque2M m={m} p={[0, 1.75, 0.05]} s={[2.6, 1.3]} tilt={-0.35} />
         {[-1.5, 1.5].map((px) => (<group key={px}>
           <Mesh g={G.cyl} mat={m.gold} p={[px, 1.6, 0]} s={[0.1, 1.2, 0.1]} />

@@ -45,7 +45,7 @@ export const PROPS: Props = {
   doorsMid: [[0, 1.60, -0.30], [1.60, 1.20, 0.40]],
   counterBoard: [[0, 5.25, -0.30], [1.30, 0.65, 0.10]],
   // 09 panggung koin (prosedural)
-  stagePodium: [[0, 1.20, 3.40], [1.70, 0.70, 0.90]],
+  stagePodium: [[0, 1.20, 3.40], [1.55, 0.70, 0.75]],
   cheque2m: [[0, 1.78, 3.46], [1.30, 0.65, 0.05]],
   coins: [[0, 0.10, 2.00], [8.0, 0.15, 6.0]],
 };
@@ -184,7 +184,7 @@ export const TAKES: Take[] = [
     why: 'the bright coin-strewn stage: at 73 he holds the $2,000,000 cheque under the glowing KFC logo.',
     keys: [
       K(R.sell, 'prop:stagePodium', 'WS', -10, 14, 52),
-      K(T('sell', 'menjual'), 'colonel', 'MS', 12, 6, 44, {move: 'arc', lead: 0.25, dur: 0.9, push: 1.06}),
+      K(T('sell', 'menjual'), 'colonel', 'MS', 24, 8, 46, {move: 'arc', lead: 0.25, dur: 0.9, push: 1.06}),
       K(T('sell', 'dunia'), 'prop:cheque2m', 'MS', -6, 8, 44, {move: 'dolly', lead: 0.2, dur: 0.7, push: 1.04}),
     ],
   },

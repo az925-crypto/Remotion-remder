@@ -204,7 +204,7 @@ export function stage(f: number): Stage {
       loc = 'stage';
       extra.push('cheque');
       P.push(
-        {who: COL, p: [1.5, 0, 3.1], ...seq(lf, [[0, 'present', 'proud'], [W('sell', 'menjual'), 'proud', 'grin'], [W('sell', 'dunia'), 'cheer', 'happy']]), talk: true, gaze: 'cam'},
+        {who: COL, p: [2.9, 0, 3.0], ...seq(lf, [[0, 'present', 'proud'], [W('sell', 'menjual'), 'present', 'grin'], [W('sell', 'dunia'), 'cheer', 'happy']]), talk: true, gaze: 'cam'},
       );
       break;
     }
