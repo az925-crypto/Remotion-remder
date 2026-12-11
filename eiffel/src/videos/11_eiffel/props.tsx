@@ -645,20 +645,20 @@ export const KantorPoissonSet: React.FC<{m: EiffelMats; f: number}> = ({m, f}) =
       </group>
       <CeilingFan m={m} p={[0, 4.1, -0.5]} f={f} speed={1.2} />
       {/* night window + curtains */}
-      <mesh geometry={G.plane} material={new THREE.MeshBasicMaterial({color: new THREE.Color('#16233f')})} position={[2.6, 2.45, -4.27]} scale={[2.0, 2.6, 1]} />
-      <mesh geometry={G.sph} material={m.warmGlow} position={[2.15, 3.2, -4.24]} scale={0.16} />
-      <Mesh mat={m.woodDark} p={[2.6, 3.78, -4.3]} s={[2.3, 0.14, 0.16]} />
-      <Mesh mat={m.woodDark} p={[2.6, 1.12, -4.3]} s={[2.3, 0.16, 0.22]} />
-      {[-0.95, 0.95].map((bx) => <Mesh key={bx} mat={m.woodDark} p={[2.6 + bx, 2.45, -4.3]} s={[0.1, 2.7, 0.12]} />)}
-      <Mesh mat={m.woodDark} p={[2.6, 2.45, -4.3]} s={[0.06, 2.6, 0.1]} />
-      <mesh geometry={G.box} material={m.curtainGold} position={[1.42, 2.45, -4.2]} scale={[0.42, 2.9, 0.14]} castShadow />
-      <mesh geometry={G.box} material={m.curtainGold} position={[3.78, 2.45, -4.2]} scale={[0.42, 2.9, 0.14]} castShadow />
+      <mesh geometry={G.plane} material={new THREE.MeshBasicMaterial({color: new THREE.Color('#16233f')})} position={[-2.9, 2.45, -4.27]} scale={[2.0, 2.6, 1]} />
+      <mesh geometry={G.sph} material={m.warmGlow} position={[-3.35, 3.2, -4.24]} scale={0.16} />
+      <Mesh mat={m.woodDark} p={[-2.9, 3.78, -4.3]} s={[2.3, 0.14, 0.16]} />
+      <Mesh mat={m.woodDark} p={[-2.9, 1.12, -4.3]} s={[2.3, 0.16, 0.22]} />
+      {[-0.95, 0.95].map((bx) => <Mesh key={bx} mat={m.woodDark} p={[-2.9 + bx, 2.45, -4.3]} s={[0.1, 2.7, 0.12]} />)}
+      <Mesh mat={m.woodDark} p={[-2.9, 2.45, -4.3]} s={[0.06, 2.6, 0.1]} />
+      <mesh geometry={G.box} material={m.curtainGold} position={[-4.08, 2.45, -4.2]} scale={[0.42, 2.9, 0.14]} castShadow />
+      <mesh geometry={G.box} material={m.curtainGold} position={[-1.72, 2.45, -4.2]} scale={[0.42, 2.9, 0.14]} castShadow />
       {/* bookshelf on the left wall + framed portrait */}
       <Mesh mat={m.woodDark} p={[-5.2, 1.45, 0.9]} s={[0.5, 2.9, 3.2]} />
       {[0.55, 1.05, 1.55, 2.05, 2.55].map((by) => <Mesh key={by} mat={m.woodMid} p={[-5.18, by, 0.9]} s={[0.46, 0.05, 2.9]} />)}
       {Array.from({length: 22}, (_, i) => <Mesh key={i} mat={i % 3 === 0 ? m.inkRed : i % 3 === 1 ? m.trainBlue : m.woodMid} p={[-5.16, 0.78 + Math.floor(i / 11) * 1.0, -0.15 + (i % 11) * 0.24]} s={[0.28, 0.36, 0.14]} />)}
-      <Mesh mat={m.gold} p={[-0.9, 3.0, -4.26]} s={[0.9, 1.1, 0.06]} />
-      <mesh geometry={G.plane} material={new THREE.MeshToonMaterial({gradientMap: ramp, map: m.tex.painting})} position={[-0.9, 3.0, -4.22]} scale={[0.76, 0.96, 1]} />
+      <Mesh mat={m.gold} p={[2.4, 3.0, -4.26]} s={[0.9, 1.1, 0.06]} />
+      <mesh geometry={G.plane} material={new THREE.MeshToonMaterial({gradientMap: ramp, map: m.tex.painting})} position={[2.4, 3.0, -4.22]} scale={[0.76, 0.96, 1]} />
       <Top mat={m.creamWall} p={[0, 0.035, 0.2]} s={[4.4, 3.4]} />
       <Top mat={m.velvetRed} p={[0, 0.037, 0.2]} s={[4.1, 3.1]} />
       {Array.from({length: 16}, (_, i) => { const bx = -1.4 + (i % 4) * 0.45, by = 1.0 + Math.floor(i / 4) * 0.32, bz = -0.4 + ((i * 7) % 5) * 0.24;

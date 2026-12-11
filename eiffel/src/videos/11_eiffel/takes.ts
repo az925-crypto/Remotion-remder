@@ -40,8 +40,8 @@ export const TAKES: Take[] = [
     why: 'Open on the telling "DIJUAL" tag, then the con man pitching in front of the tower he will sell.',
     keys: [
       K(R.hook, 'prop:tag', 'MS', 0, 8, 42),
-      K(T('hook', 'menjual'), 'shopper2', 'FS', 16, 6, 46, {move: 'dolly', lead: 0.2, dur: 0.8, push: 1.06}),
-      K(T('hook', 'kembali'), 'shopper2', 'MS', 22, 8, 42, {move: 'arc', lead: 0.25, dur: 0.9, push: 1.05}),
+      K(T('hook', 'menjual'), 'shopper2', 'FS', -12, 6, 46, {move: 'dolly', lead: 0.2, dur: 0.8, push: 1.06}),
+      K(T('hook', 'kembali'), 'shopper2', 'MS', -8, 8, 42, {move: 'arc', lead: 0.25, dur: 0.9, push: 1.05}),
     ],
   },
   {
@@ -57,7 +57,7 @@ export const TAKES: Take[] = [
     why: 'The morning paper on the bistro table — too expensive to maintain.',
     keys: [
       K(R.news, 'shopper2', 'MS', 12, 6, 44, {push: 1.06}),
-      K(T('news', 'membaca'), 'prop:news', 'MS', -8, 22, 40, {move: 'dolly', lead: 0.2, dur: 0.7, push: 1.06}),
+      K(T('news', 'membaca'), 'prop:news', 'MS', -8, 14, 40, {move: 'dolly', lead: 0.2, dur: 0.7, push: 1.06}),
       K(T('news', 'mahal'), 'shopper2', 'MS', 12, 6, 44, {move: 'pullpush', lead: 0.2, dur: 0.7, push: 1.06}),
     ],
   },
@@ -101,7 +101,7 @@ export const TAKES: Take[] = [
     why: 'The blueprint: seven thousand three hundred tons of iron to the highest bidder.',
     keys: [
       K(R.scrap, 'shopper2', 'MS', 10, 8, 46, {push: 1.06}),
-      K(T('scrap', 'jual'), 'prop:blueprint', 'MS', -12, 24, 42, {move: 'dolly', lead: 0.2, dur: 0.7, push: 1.06}),
+      K(T('scrap', 'jual'), 'prop:blueprint', 'MS', -14, 16, 40, {move: 'dolly', lead: 0.2, dur: 0.7, push: 1.06}),
       K(R.scrap + 4.4, 'shopper2', 'MS', 8, 10, 46, {move: 'pullpush', lead: 0.2, dur: 0.7, push: 1.05}),
     ],
   },
@@ -143,8 +143,8 @@ export const TAKES: Take[] = [
     name: 'shame',
     why: 'Poisson alone in his office, too ashamed to call the police (phone untouched on the desk).',
     keys: [
-      K(R.shame, 'banker', 'WS', 8, 22, 54, {push: 1.05}),
-      K(T('shame', 'malu'), 'banker', 'MS', -6, 10, 44, {move: 'dolly', lead: 0.3, dur: 1.1, push: 1.08}),
+      K(R.shame, 'banker', 'WS', 10, 24, 54, {push: 1.05}),
+      K(T('shame', 'malu'), 'banker', 'MS', 8, 12, 44, {move: 'dolly', lead: 0.3, dur: 1.1, push: 1.08}),
       K(T('shame', 'polisi'), 'prop:officeDesk', 'MS', 4, 26, 44, {move: 'pan', lead: 0.3, dur: 1.0}),
     ],
   },
@@ -161,7 +161,7 @@ export const TAKES: Take[] = [
     name: 'bust',
     why: 'The second buyer suspects; the police van and the cop close in at the harbor.',
     keys: [
-      K(R.bust, 'shopper2', 'WS', -22, 8, 56, {push: 1.05}),
+      K(R.bust, 'shopper2', 'FS', -10, 8, 54, {push: 1.05}),
       K(T('bust', 'polisi'), 'cop', 'MS', -16, 8, 48, {move: 'whip', lead: 0.12, dur: 0.35, push: 1.05}),
       K(T('bust', 'tertangkap'), 'shopper2', 'MS', 12, 6, 46, {move: 'dolly', lead: 0.25, dur: 0.9, push: 1.05}),
     ],
