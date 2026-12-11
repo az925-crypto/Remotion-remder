@@ -71,8 +71,8 @@ jobs:
           npx remotion bundle src/index.ts --out-dir=out/bundle
           # One representative frame per beat (total 3076 frames @30fps)
           FRAMES=(
-            "01_hook:70"
-            "02_paris:390"
+            "01_hook:150"
+            "02_paris:330"
             "03_news:500"
             "04_idea:720"
             "05_forge:830"
@@ -84,7 +84,7 @@ jobs:
             "11_bribe:1900"
             "12_flee:2120"
             "13_shame:2270"
-            "14_repeat:2470"
+            "14_repeat:2415"
             "15_bust:2700"
             "16_end:2920"
           )

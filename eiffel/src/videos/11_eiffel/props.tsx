@@ -100,6 +100,30 @@ function makeTextures() {
     awningStripes: (() => { const c = cv(256, 256), g = c.getContext('2d')!;
       for (let x = 0; x < 256; x += 32) { g.fillStyle = (x / 32) % 2 === 0 ? '#7d2024' : '#ece4d4'; g.fillRect(x, 0, 32, 256); }
       return tex(c, 3, 1); })(),
+    cafeSign: (() => { const c = cv(512, 160), g = c.getContext('2d')!;
+      g.fillStyle = '#20242b'; g.fillRect(0, 0, 512, 160);
+      g.strokeStyle = '#c9a24b'; g.lineWidth = 7; g.strokeRect(10, 10, 492, 140);
+      g.fillStyle = '#f3e4bd'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = '700 76px Georgia, serif'; g.fillText('CAFÉ PARIS', 256, 82);
+      return tex(c); })(),
+    stationSign: (() => { const c = cv(640, 128), g = c.getContext('2d')!;
+      g.fillStyle = '#12233f'; g.fillRect(0, 0, 640, 128);
+      g.strokeStyle = '#e8e2d4'; g.lineWidth = 6; g.strokeRect(8, 8, 624, 112);
+      g.fillStyle = '#f6f1e4'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = '700 58px Georgia, serif'; g.fillText('GARE DE LYON', 320, 66);
+      return tex(c); })(),
+    painting: (() => { const c = cv(256, 320), g = c.getContext('2d')!;
+      g.fillStyle = '#2a3b32'; g.fillRect(0, 0, 256, 320);
+      g.fillStyle = '#6f8a70'; g.beginPath(); g.moveTo(0, 240); g.lineTo(90, 140); g.lineTo(180, 250); g.lineTo(256, 180); g.lineTo(256, 320); g.lineTo(0, 320); g.fill();
+      g.fillStyle = '#d9c39a'; g.beginPath(); g.arc(190, 92, 34, 0, TAU); g.fill();
+      g.fillStyle = '#8f5c3d'; g.fillRect(32, 250, 48, 70);
+      return tex(c); })(),
+    menuBoard: (() => { const c = cv(256, 340), g = c.getContext('2d')!;
+      g.fillStyle = '#232720'; g.fillRect(0, 0, 256, 340);
+      g.strokeStyle = '#8a6a43'; g.lineWidth = 10; g.strokeRect(6, 6, 244, 328);
+      g.fillStyle = '#f1e7cf'; g.textAlign = 'center'; g.font = '700 30px Georgia, serif'; g.fillText('MENU', 128, 62);
+      g.strokeStyle = '#d8c9a6'; g.lineWidth = 3; g.beginPath(); g.moveTo(32, 84); g.lineTo(224, 84); g.stroke();
+      g.font = '500 19px Georgia, serif'; g.textAlign = 'left';
+      ['Café noir ..... 1 fr', 'Croissant .... 2 fr', 'Absinthe ..... 3 fr', 'Bordeaux ..... 4 fr'].forEach((s, i) => g.fillText(s, 34, 128 + i * 42));
+      return tex(c); })(),
   };
 }
 type Tex = ReturnType<typeof makeTextures>;
@@ -309,6 +333,13 @@ export const TamanEiffelSet: React.FC<{m: EiffelMats; f: number; golden?: boolea
         position={[0, 2.55, -3.5]} rotation={[0, 0, Math.sin(t * 1.8) * 0.045]} scale={[2.6, 1.28, 1]} castShadow />
       <MoneySuitcase m={m} p={[2.3, 0, 2.2]} ry={-0.35} open /><MoneySuitcase m={m} p={[3.1, 0, 2.7]} ry={-0.68} open />
       {[-7, 6, 0].map((cx, i) => <CloudCluster key={i} m={m} p={[-14 + ((cx + 14 + 0.012 * (i + 1) * t * 30) % 28), 13.5 - i * 0.6, -13 - i]} sc={1.4 + i * 0.1} />)}
+      {/* park hedges + distant Haussmann skyline */}
+      {[-6.8, 6.8].map((hx) => <Mesh key={'h' + hx} mat={m.foliage} p={[hx, 0.55, -4.2]} s={[4.6, 1.1, 1.2]} />)}
+      {[[-13, 5.5, -13, 4.2], [-8.5, 7.2, -16, 3.6], [8.5, 6.4, -15, 3.8], [13, 5.0, -12.5, 4.0], [0.5, 8.4, -19, 6.0]].map(([bx, by, bz, bw], i) => (
+        <React.Fragment key={'b' + i}>
+          <Mesh mat={m.stoneDark} p={[bx, by / 2, bz]} s={[bw, by, 4]} />
+          <Mesh mat={m.stone} p={[bx, by + 0.35, bz]} s={[bw + 0.3, 0.5, 4.2]} />
+        </React.Fragment>))}
     </group>
   );
 };
@@ -347,6 +378,16 @@ export const KafeParisSet: React.FC<{m: EiffelMats; f: number}> = ({m, f}) => (
       <mesh geometry={G.sph} material={m.foliage} position={[hx, 0.62, -3.05]} scale={0.56} castShadow />
     </React.Fragment>))}
     <SteamPuffs m={m} f={f} n={6} base={[0.36, 0.94, 0.34]} spread={[0.035, 0.52, 0.02]} speed={0.55} sc={0.06} />
+    {/* café sign over the awning + menu board + planters */}
+    <mesh geometry={G.plane} material={new THREE.MeshToonMaterial({gradientMap: ramp, map: m.tex.cafeSign, side: THREE.DoubleSide})}
+      position={[0, 4.15, -3.28]} rotation={[0.1, 0, 0]} scale={[3.4, 1.06, 1]} />
+    <mesh geometry={G.plane} material={new THREE.MeshToonMaterial({gradientMap: ramp, map: m.tex.menuBoard, side: THREE.DoubleSide})}
+      position={[2.15, 1.55, -3.3]} rotation={[0, 0, 0]} scale={[0.72, 0.9, 1]} />
+    {[-4.6, 4.6].map((px) => (<React.Fragment key={px}>
+      <Mesh mat={m.stoneWarm} p={[px, 0.32, -2.2]} s={[0.7, 0.64, 0.7]} />
+      <mesh geometry={G.sph} material={m.foliage} position={[px, 0.86, -2.2]} scale={0.62} castShadow />
+    </React.Fragment>))}
+    {[-2.2, 2.2].map((lx) => <mesh key={'hl' + lx} geometry={G.sph} material={m.warmGlow} position={[lx, 2.75, -2.2]} scale={0.18} />)}
   </group>
 );
 
@@ -373,6 +414,29 @@ export const PercetakanSet: React.FC<{m: EiffelMats; f: number}> = ({m, f}) => {
         <Mesh mat={m.inkRed} p={[0, 0.02, 0]} s={[0.16, 0.05, 0.16]} />
       </group>
       <CeilingFan m={m} p={[-2.4, 3.85, -0.4]} f={f} />
+      {/* 1920s platen printing press */}
+      <group position={[-4.7, 0, -0.7]}>
+        <Mesh mat={m.ironDark} p={[0, 0.42, 0]} s={[1.5, 0.84, 1.1]} />
+        <Mesh mat={m.woodDark} p={[0, 0.5, 0.62]} s={[1.3, 0.5, 0.18]} />
+        {[-0.62, 0.62].map((px) => <Mesh key={px} mat={m.iron} p={[px, 1.55, 0]} s={[0.22, 2.1, 0.22]} />)}
+        <Mesh mat={m.iron} p={[0, 2.55, 0]} s={[1.6, 0.24, 0.26]} />
+        <Mesh mat={m.ironDark} p={[0, 1.5, 0]} s={[1.1, 0.9, 0.5]} />
+        <mesh geometry={G.cyl} material={m.ironDark} position={[0.92, 1.15, 0.1]} rotation={[0, 0, Math.PI / 2]} scale={[1.3, 0.18, 1.3]} castShadow />
+        <mesh geometry={G.cyl} material={m.woodMid} position={[0.92, 1.15, 0.1]} rotation={[0, 0, Math.PI / 2]} scale={[0.3, 0.22, 0.3]} />
+        <mesh geometry={G.box} material={m.ironDark} position={[0.15, 1.05, 0.55]} rotation={[0, 0, -0.7]} scale={[0.9, 0.1, 0.1]} castShadow />
+        <Top mat={new THREE.MeshToonMaterial({gradientMap: ramp, map: m.tex.forgedLetter})} p={[0, 1.03, 0.54]} s={[0.46, 0.58]} r={-Math.PI / 2 + 0.35} />
+      </group>
+      {/* type cases + paper stacks */}
+      {[0.9, 1.35, 1.8, 2.25].map((sy) => <Mesh key={sy} mat={m.woodMid} p={[-7.05, sy, 0.2]} s={[0.28, 0.06, 3.4]} />)}
+      {Array.from({length: 10}, (_, i) => <Mesh key={i} mat={m.blackMetal} p={[-7.05, 1.02 + Math.floor(i / 5) * 0.45, -1.2 + (i % 5) * 0.55]} s={[0.34, 0.16, 0.4]} />)}
+      <Mesh mat={m.ceramic} p={[-3.6, 0.93, 0.62]} s={[0.5, 0.14, 0.7]} />
+      <Mesh mat={m.ceramic} p={[-3.55, 1.01, 0.6]} s={[0.46, 0.1, 0.64]} />
+      {/* hanging work bulb */}
+      <group position={[-2.6, 3.6, 0.1]}>
+        <Mesh g={G.cyl} mat={m.ironDark} p={[0, 0.35, 0]} s={[0.03, 0.7, 0.03]} />
+        <mesh geometry={G.cone} material={m.lampGreen} position={[0, -0.02, 0]} rotation={[Math.PI, 0, 0]} scale={[0.34, 0.24, 0.34]} />
+        <mesh geometry={G.sph} material={m.warmGlow} position={[0, -0.16, 0]} scale={0.15} />
+      </group>
       {/* Hotel de Crillon facade on the right */}
       <group position={[5.4, 0, -2.0]}>
         <Mesh mat={m.stoneWarm} p={[0, 2.7, 0]} s={[6.8, 5.4, 2.4]} />
@@ -416,6 +480,34 @@ export const SuiteHotelSet: React.FC<{m: EiffelMats; f: number}> = ({m, f}) => {
       <Mesh mat={m.gold} p={[0.85, 0.905, -0.45]} s={[0.06, 0.094, 0.144]} />
       <mesh geometry={G.box} material={m.curtainGold} position={[-4.6, 2.8, -5.0]} rotation={[0, Math.sin(t * 1.2) * 0.05, 0]} scale={[0.65, 3.8, 0.12]} castShadow />
       <mesh geometry={G.box} material={m.curtainGold} position={[4.6, 2.8, -5.0]} rotation={[0, -Math.sin(t * 1.2) * 0.05, 0]} scale={[0.65, 3.8, 0.12]} castShadow />
+      {/* framed paintings in the wall panels */}
+      {[-3.2, 0, 3.2].map((px, i) => (<React.Fragment key={px}>
+        <mesh geometry={G.plane} material={new THREE.MeshToonMaterial({gradientMap: ramp, map: m.tex.painting})}
+          position={[px, 3.05, -4.975]} scale={[1.32 + (i === 1 ? 0.2 : 0), 1.66, 1]} />
+        <Mesh mat={m.gold} p={[px, 1.98, -4.99]} s={[1.5, 0.09, 0.04]} />
+      </React.Fragment>))}
+      {/* wall sconces */}
+      {[-1, 1].map((sx) => (<React.Fragment key={sx}>
+        <Mesh mat={m.gold} p={[sx * 5.8, 2.7, -2.2]} s={[0.12, 0.5, 0.12]} />
+        <mesh geometry={G.sph} material={m.warmGlow} position={[sx * 5.72, 3.02, -2.2]} scale={0.2} />
+        <Mesh mat={m.gold} p={[sx * 5.8, 2.7, 1.8]} s={[0.12, 0.5, 0.12]} />
+        <mesh geometry={G.sph} material={m.warmGlow} position={[sx * 5.72, 3.02, 1.8]} scale={0.2} />
+      </React.Fragment>))}
+      {/* table dressing: wine bottle, glasses, ashtray */}
+      <group position={[0.62, 0.86, -0.62]}>
+        <Mesh g={G.cyl} mat={m.trainBlue} p={[0, 0.2, 0]} s={[0.16, 0.4, 0.16]} />
+        <Mesh g={G.cyl} mat={m.trainBlue} p={[0, 0.44, 0]} s={[0.06, 0.16, 0.06]} />
+      </group>
+      {[[0.1, 0.55], [1.15, -0.35], [-1.05, 0.62]].map(([gx, gz], i) => (
+        <Mesh key={i} g={G.cyl} mat={m.ceramic} p={[gx, 0.9, gz]} s={[0.1, 0.09, 0.1]} />
+      ))}
+      <Mesh g={G.cyl} mat={m.blackMetal} p={[-0.7, 0.89, 0.72]} s={[0.24, 0.04, 0.24]} />
+      {/* sideboard with bottles + rug border */}
+      <Mesh mat={m.woodDark} p={[3.6, 0.5, -4.55]} s={[2.4, 0.9, 0.55]} />
+      {[-0.6, 0, 0.6].map((bx) => <Mesh key={bx} g={G.cyl} mat={m.trainBlue} p={[3.6 + bx, 1.1, -4.55]} s={[0.14, 0.34, 0.14]} />)}
+      <Top mat={m.creamWall} p={[0, 0.012, 0]} s={[7.6, 5.8]} />
+      <Top mat={m.gold} p={[0, 0.014, 0]} s={[7.3, 5.5]} />
+      <Top mat={m.velvetRed} p={[0, 0.016, 0]} s={[7.0, 5.2]} />
     </group>
   );
 };
@@ -464,6 +556,20 @@ export const StasiunSet: React.FC<{m: EiffelMats; f: number}> = ({m, f}) => (
     <MoneySuitcase m={m} p={[2.4, 0, 1.4]} /><MoneySuitcase m={m} p={[3.2, 0, 1.55]} ry={0.28} />
     {Array.from({length: 12}, (_, i) => { const ph = ((f / 30) * 0.35 + i / 12) % 1; const side = i % 2 === 0 ? 5.2 : -4.8;
       return <mesh key={i} geometry={G.sph} material={m.steam} position={[side + ph * 1.4, 0.2 + ph * 3.2, -0.7 + Math.sin(ph * 6 + i) * 0.35]} scale={(0.55 + ph * 1.9) * 0.56} />; })}
+    {/* station hall: back wall, sign, trusses, hanging lamps, benches, crates */}
+    <Mesh mat={m.stoneDark} p={[0, 3.2, -6.2]} s={[26, 6.4, 0.4]} />
+    {[-9.5, -6, -2.5, 1, 4.5, 8].map((tx) => <Mesh key={tx} mat={m.ironDark} p={[tx, 2.6, -5.9]} s={[0.4, 5.4, 0.4]} />)}
+    <mesh geometry={G.plane} material={new THREE.MeshToonMaterial({gradientMap: ramp, map: m.tex.stationSign, side: THREE.DoubleSide})}
+      position={[0, 3.9, -5.96]} scale={[4.4, 0.88, 1]} />
+    {[-4.5, 0, 4.5].map((lx) => (<React.Fragment key={'lamp' + lx}>
+      <Mesh g={G.cyl} mat={m.ironDark} p={[lx, 4.55, 1.6]} s={[0.04, 1.6, 0.04]} />
+      <mesh geometry={G.cone} material={m.ironDark} position={[lx, 3.78, 1.6]} rotation={[Math.PI, 0, 0]} scale={[0.62, 0.36, 0.62]} />
+      <mesh geometry={G.sph} material={m.warmGlow} position={[lx, 3.7, 1.6]} scale={0.2} />
+    </React.Fragment>))}
+    <BenchP m={m} p={[-5.6, 0, 3.4]} ry={Math.PI / 2} /><BenchP m={m} p={[5.6, 0, 3.4]} ry={-Math.PI / 2} />
+    {[[-3.6, 0, 4.1], [-4.3, 0, 4.4]].map(([cx, cy, cz], i) => <Mesh key={i} mat={m.woodMid} p={[cx, cy + 0.3, cz]} s={[0.62, 0.6, 0.62]} />)}
+    {Array.from({length: 8}, (_, i) => { const ph = ((f / 30) * 0.3 + i / 8) % 1; return (
+      <mesh key={'st' + i} geometry={G.sph} material={m.steam} position={[4.6 - ph * 2.2, 0.5 + ph * 2.6, -0.8 + Math.sin(ph * 5 + i) * 0.3]} scale={(0.5 + ph * 1.6) * 0.5} />); })}
   </group>
 );
 
@@ -475,9 +581,9 @@ export const PelabuhanSet: React.FC<{m: EiffelMats; f: number}> = ({m, f}) => {
     <group>
       <Mesh mat={m.waterNight} p={[0, -0.24, -2]} s={[32, 0.24, 28]} rec />
       <Mesh mat={m.woodFloor} p={[-2.4, -0.36, 2.0]} s={[15, 0.72, 6.4]} rec />
-      {[-6.5, -2.0, 2.5].map((bx) => <Mesh key={bx} g={G.cyl} mat={m.ironDark} p={[bx, 0.24, -0.8]} s={[0.38, 0.48, 0.38]} />)}
+      {[-6.5, -2.0, 2.5, 6.0].map((bx) => <Mesh key={bx} g={G.cyl} mat={m.ironDark} p={[bx, 0.24, -0.8]} s={[0.38, 0.48, 0.38]} />)}
       <ParisLamp m={m} p={[-5.2, 0, 4.0]} /><ParisLamp m={m} p={[1.8, 0, 4.0]} />
-      <group position={[5.4, bob, -2.8]} rotation={[0, 0, roll]}>
+      <group position={[3.2, bob, -3.8]} rotation={[0, 0, roll]}>
         <Mesh mat={m.shipHull} p={[0, 1.0, 0]} s={[11.5, 2.6, 4.0]} />
         <Mesh mat={m.shipWhite} p={[0.6, 3.2, 0]} s={[8.4, 1.9, 3.1]} />
         {[-2.6, -1.36, -0.12, 1.12, 2.36, 3.6].map((wx) => <Mesh key={wx} mat={m.warmGlow} p={[wx, 3.25, 1.58]} s={[0.65, 0.52, 0.08]} />)}
@@ -487,9 +593,26 @@ export const PelabuhanSet: React.FC<{m: EiffelMats; f: number}> = ({m, f}) => {
         </React.Fragment>))}
         <mesh geometry={G.box} material={m.woodMid} position={[-5.8, 1.25, 2.3]} rotation={[0, 0, 0.26]} scale={[3.4, 0.14, 1.05]} castShadow />
       </group>
-      {/* police siren beacons (pulsing) */}
-      <mesh geometry={G.sph} material={m.sirenRed} position={[-5.8, 2.5, -0.6]} scale={0.4 * siren} />
-      <mesh geometry={G.sph} material={m.sirenBlue} position={[-4.2, 2.5, -0.6]} scale={0.4 * siren} />
+      {/* police van on the quay (siren lights) */}
+      <group position={[-5.8, 0, 2.4]}>
+        <Mesh mat={m.blackMetal} p={[0, 0.58, 0]} s={[3.0, 0.92, 1.5]} />
+        <Mesh mat={m.ironDark} p={[1.28, 0.98, 0]} s={[1.15, 0.82, 1.42]} />
+        {[[-1.05, -0.75], [1.05, -0.75], [-1.05, 0.75], [1.05, 0.75]].map(([wx, wz], i) => (
+          <mesh key={i} geometry={G.cyl} material={m.ironDark} position={[wx, 0.3, wz]} rotation={[Math.PI / 2, 0, 0]} scale={[0.6, 0.24, 0.6]} />))}
+        <mesh geometry={G.sph} material={m.sirenRed} position={[-0.3, 1.48, 0]} scale={0.2 * siren} />
+        <mesh geometry={G.sph} material={m.sirenBlue} position={[0.3, 1.48, 0]} scale={0.2 * siren} />
+      </group>
+      {/* cargo: crates, barrels, rope coils */}
+      {[[-2.9, 0, 4.0, 0.62], [-3.6, 0, 4.3, 0.5], [-1.4, 0, 4.5, 0.44]].map(([cx, cy, cz, cs], i) => (
+        <Mesh key={i} mat={m.woodMid} p={[cx, cy + cs / 2, cz]} s={[cs, cs, cs]} />))}
+      {[-4.7, -4.1].map((bx, i) => <Mesh key={'bar' + bx} g={G.cyl} mat={m.woodDark} p={[bx, 0.42, 3.1 + i * 0.55]} s={[0.5, 0.84, 0.5]} />)}
+      <mesh geometry={G.torus} material={m.woodDark} position={[0.6, 0.08, 4.2]} rotation={[Math.PI / 2, 0, 0]} scale={[0.42, 0.42, 0.42]} />
+      {/* distant second boat silhouette */}
+      <group position={[-9.5, 0.1, -13]}>
+        <Mesh mat={m.blackMetal} p={[0, 0.7, 0]} s={[7.5, 1.6, 2.4]} />
+        <Mesh mat={m.blackMetal} p={[0.4, 2.0, 0]} s={[4.6, 1.2, 1.8]} />
+        <Mesh g={G.cyl} mat={m.blackMetal} p={[1.2, 3.1, 0]} s={[0.7, 1.6, 0.7]} />
+      </group>
       {Array.from({length: 10}, (_, i) => { const ph = ((f / 30) * 0.32 + i / 10) % 1; const fx = i % 2 === 0 ? 4.6 : 7.2;
         return <mesh key={i} geometry={G.sph} material={m.smoke} position={[fx - ph * 2.4, 6.6 + ph * 3.8, -2.8 + Math.sin(ph * 5 + i) * 0.35]} scale={(0.6 + ph * 2.1) * 0.76} />; })}
     </group>
@@ -521,6 +644,23 @@ export const KantorPoissonSet: React.FC<{m: EiffelMats; f: number}> = ({m, f}) =
         <Mesh mat={m.blackMetal} p={[0, 0.26, 0]} s={[0.24, 0.04, 0.05]} />
       </group>
       <CeilingFan m={m} p={[0, 4.1, -0.5]} f={f} speed={1.2} />
+      {/* night window + curtains */}
+      <mesh geometry={G.plane} material={new THREE.MeshBasicMaterial({color: new THREE.Color('#16233f')})} position={[2.6, 2.45, -4.27]} scale={[2.0, 2.6, 1]} />
+      <mesh geometry={G.sph} material={m.warmGlow} position={[2.15, 3.2, -4.24]} scale={0.16} />
+      <Mesh mat={m.woodDark} p={[2.6, 3.78, -4.3]} s={[2.3, 0.14, 0.16]} />
+      <Mesh mat={m.woodDark} p={[2.6, 1.12, -4.3]} s={[2.3, 0.16, 0.22]} />
+      {[-0.95, 0.95].map((bx) => <Mesh key={bx} mat={m.woodDark} p={[2.6 + bx, 2.45, -4.3]} s={[0.1, 2.7, 0.12]} />)}
+      <Mesh mat={m.woodDark} p={[2.6, 2.45, -4.3]} s={[0.06, 2.6, 0.1]} />
+      <mesh geometry={G.box} material={m.curtainGold} position={[1.42, 2.45, -4.2]} scale={[0.42, 2.9, 0.14]} castShadow />
+      <mesh geometry={G.box} material={m.curtainGold} position={[3.78, 2.45, -4.2]} scale={[0.42, 2.9, 0.14]} castShadow />
+      {/* bookshelf on the left wall + framed portrait */}
+      <Mesh mat={m.woodDark} p={[-5.2, 1.45, 0.9]} s={[0.5, 2.9, 3.2]} />
+      {[0.55, 1.05, 1.55, 2.05, 2.55].map((by) => <Mesh key={by} mat={m.woodMid} p={[-5.18, by, 0.9]} s={[0.46, 0.05, 2.9]} />)}
+      {Array.from({length: 22}, (_, i) => <Mesh key={i} mat={i % 3 === 0 ? m.inkRed : i % 3 === 1 ? m.trainBlue : m.woodMid} p={[-5.16, 0.78 + Math.floor(i / 11) * 1.0, -0.15 + (i % 11) * 0.24]} s={[0.28, 0.36, 0.14]} />)}
+      <Mesh mat={m.gold} p={[-0.9, 3.0, -4.26]} s={[0.9, 1.1, 0.06]} />
+      <mesh geometry={G.plane} material={new THREE.MeshToonMaterial({gradientMap: ramp, map: m.tex.painting})} position={[-0.9, 3.0, -4.22]} scale={[0.76, 0.96, 1]} />
+      <Top mat={m.creamWall} p={[0, 0.035, 0.2]} s={[4.4, 3.4]} />
+      <Top mat={m.velvetRed} p={[0, 0.037, 0.2]} s={[4.1, 3.1]} />
       {Array.from({length: 16}, (_, i) => { const bx = -1.4 + (i % 4) * 0.45, by = 1.0 + Math.floor(i / 4) * 0.32, bz = -0.4 + ((i * 7) % 5) * 0.24;
         const yy = by + Math.sin(t * 0.3 + i) * 0.12, xx = bx + Math.sin(t * 0.2 + i * 1.3) * 0.08;
         return <mesh key={i} geometry={G.sph} material={m.dust} position={[xx, yy, bz]} scale={0.036 * (0.5 + 0.5 * Math.abs(Math.sin(t + i)))} />; })}
