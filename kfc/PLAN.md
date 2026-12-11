@@ -18,7 +18,9 @@ Format: 9:16, 1080×1920 @ 30fps · 16 beat · 109.24s · audio master −14 LUF
 - [x] Preview iterasi: env GLB awalnya tidak tampil → akar masalah diriset (frameloop canvas) dan diperbaiki
       (preload di level komposisi + gate `src/Root.tsx`); anchor prop diambil dari geometri GLB
       (`/root/yt/tools/glb_probe.py`); kaca samping mobil opak → cutaway khusus lokasi parkiran
-- [ ] ACC user → render HD 8-shard + outro
+- [x] ACC user (16 still preview + audit QA subagent: cacat QA sudah diperbaiki — sleep, turn, yes, sell,
+      check, count, hook; plus bug "kolonel berdiri di dalam podium" yang ketahuan dari inspeksi mata)
+- [ ] Render HD 8-shard + outro Zmotion + publish release (workflow `Render KFC 3D Short (Parallel Shards)`)
 
 ## 9 lokasi (max 2 beat per lokasi)
 | lok | sumber | beat |
@@ -65,3 +67,19 @@ upgrade ke remotion ≥ 4.0.550 lalu panggil `invalidate()` setelah model mount.
   menganggap `st.cars` harus di y=0.
 - Beat `no` = tiga cut; hanya owner pada cut itu yang tampil (mencegah OCCL/FGBLOCK antar owner).
 - `SOLIDS` sengaja kosong: satu solid statis memicu CAMIN/OCCL palsu karena 9 lokasi dirender di origin.
+
+## Audit QA (subagent read-only) — ronde terakhir preview
+Verdict awal **BELUM** dengan 5 cacat prioritas; semuanya sudah ditindaklanjuti:
+1. `sleep` — Sanders tidak terbaca (kaca samping GLB opak) → kursi GLB dipakai (`y=0.62`), dua panel kaca
+   samping di-cutaway (`assets.ts`), lampu kabin + mood 0.7.
+2. `turn` — wajah terpotong & bintang terbaca "geometri nyasar" → push key diturunkan (1.12→1.0),
+   bintang dijadikan bintang emas (dodeca kecil).
+3. `yes` — jabat tangan tak terbaca → key jadi two-shot `[cook, colonel]` MS + posisi dirapatkan ke 0.95 m.
+4. `sell` — cek $2.000.000 terpotong → CU→MS; **plus bug tambahan**: Kolonel berdiri di dalam podium sehingga
+   kamera masuk badan podium → dia digeser ke samping podium, key az 24, podium dikecilkan.
+5. `check` — ruang terasa kosong → key jadi grup `[colonel, cheque]` + koin sisa harta & lampu hangat.
+Minor: `count` papan dinaikkan ke `y=5.25`; `hook` frame preview dipindah ke key stempel DITOLAK + mobil tua.
+
+Catatan proses: kelas bug "karakter berdiri di dalam prop" **tidak terjaring gate** (SOLIDS sengaja kosong
+karena 9 lokasi dirender di origin) — hanya ketahuan lewat inspeksi mata; karena itu inspeksi 16 still
+per ronde wajib, bukan opsional.
