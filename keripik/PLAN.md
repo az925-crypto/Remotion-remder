@@ -18,11 +18,12 @@ Sumber: `script.txt` (16 beat, dari user) + **7 environment GLB buatan user** (`
       (8 shard + mux master + **outro Zmotion otomatis** + GitHub Release)
 - [x] Preview 16 still (v1 → v3) → inspeksi mata; semua beat terbaca, ACC user diterima
 - [x] Audio master `public/keripik/master.mp3` (VO + parlor bed sintetis + SFX tersinkron) — **−14,3 LUFS**
-- [x] Render HD 8-shard + mux master + **outro Zmotion** + GitHub Release — run **48939427188** (8/8 shard + merge, 48 mnt)
+- [x] Render HD 8-shard + mux master + **outro Zmotion** + GitHub Release — run **48957020096** (v9, commit `a24c858`; 8/8 shard + merge)
   Final: `keripik-george-crum-full-Video.mp4` · 1080×1920 @30fps · **112,0 s** (107,47 + 4,53 outro)
-  · h264 + AAC stereo 48 kHz · **−14,3 LUFS** · 67,5 MB
-  → Release **`https://github.com/az925-crypto/Remotion-remder/releases/tag/keripik-full-Video-run-1`**
-  → Direct MP4 **`https://github.com/az925-crypto/Remotion-remder/releases/download/keripik-full-Video-run-1/keripik-george-crum-full-Video.mp4`**
+  · h264 + AAC stereo 48 kHz · **−14,3 LUFS** · 63,1 MB
+  → Release **`https://github.com/az925-crypto/Remotion-remder/releases/tag/keripik-full-Video-run-2`**
+  → Direct MP4 **`https://github.com/az925-crypto/Remotion-remder/releases/download/keripik-full-Video-run-2/keripik-george-crum-full-Video.mp4`**
+  (run #1 `keripik-full-Video-run-1` = versi sebelum revisi QA; run #2 = versi ACC user.)
 
 ## 10 lokasi (max 2 beat per lokasi)
 | lok | sumber | beat |
