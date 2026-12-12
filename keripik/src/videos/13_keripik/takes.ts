@@ -8,7 +8,8 @@ import {SHOT_REAL as R} from './timeline';
 export const PROPS: Props = {
   sign: [[0, 3.88, 0.62], [3.0, 0.7, 0.1]],           // MOON'S LAKE HOUSE board
   meja: [[0, 0.84, 0.2], [1.04, 0.25, 1.04]],          // GLB2 main dining table
-  plateThick: [[0.08, 0.86, 0.5], [0.5, 0.22, 0.5]],
+  plateThick: [[0.05, 0.86, 1.15], [0.42, 0.2, 0.42]],
+  plateBoard: [[0.5, 1.05, 0.12], [0.42, 0.2, 0.42]],
   bowl: [[1.02, 1.05, 0.05], [0.36, 0.28, 0.36]],
   menu: [[0.66, 1.18, 1.2], [0.25, 0.3, 0.06]],
   prep: [[0, 0.99, -0.5], [1.4, 0.12, 0.7]],           // GLB3 prep table (second / mad)
@@ -20,7 +21,7 @@ export const PROPS: Props = {
   bubbles: [[-0.2, 1.22, 0], [0.72, 0.14, 0.72]],      // boiling surface
   whitePlate: [[0.9, 1.04, 0.3], [0.56, 0.12, 0.56]],
   fork: [[0.86, 1.24, 0.34], [0.4, 0.4, 0.4]],
-  krek: [[0.28, 1.16, 1.28], [0.78, 0.6, 0.12]],       // KREK! burst plane
+  krek: [[0.3, 1.2, 1.0], [0.78, 0.6, 0.12]],       // KREK! burst plane
   stars: [[0, 1.15, -0.5], [0.95, 0.95, 0.3]],         // happy-star ring
   mountain: [[1.35, 0.55, 0.45], [1.7, 0.55, 1.25]],   // chip mountain
   bag: [[0, 2.55, -1.35], [1.2, 1.7, 0.4]],            // GLB7 SARATOGA CHIPS bag
@@ -31,8 +32,8 @@ export const PROPS: Props = {
 export const TAKES: Take[] = [
   {name: 'hook', why: 'dramatic split: George rage with the knife, then whip to the golden chips', keys: [
     K(R.hook, 'cook', 'MCU', 10, 14, 40, {push: 1.06}),
-    K(T('hook', 'balas'), ['cook', 'prop:plateThick'], 'MS', -16, 14, 44, {move: 'arc', lead: 0.2, dur: 0.8, push: 1.06}),
-    K(T('hook', 'camilan'), 'prop:bowl', 'MCU', 8, 18, 38, {move: 'whip', blur: 10}),
+    K(T('hook', 'balas'), 'prop:plateBoard', 'MCU', -6, 28, 38, {move: 'arc', lead: 0.2, dur: 0.8, push: 1.06}),
+    K(T('hook', 'camilan'), 'prop:bowl', 'MCU', 8, 22, 38, {move: 'whip', blur: 10}),
   ]},
   {name: 'place', why: 'establish the Moon\'s Lake House sign + lakeside, then to the cook', keys: [
     K(R.place, 'prop:sign', 'MS', 0, 12, 48, {push: 1.05}),

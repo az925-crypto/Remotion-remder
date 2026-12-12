@@ -63,6 +63,12 @@ function makeTextures() {
       for (let i = 0; i < 18; i++) { const a = i / 18 * TAU, r1 = 96 + (i % 3) * 14;
         g.lineWidth = 10 + (i % 2) * 3; g.beginPath(); g.moveTo(Math.cos(a) * 60, Math.sin(a) * 60); g.lineTo(Math.cos(a) * r1, Math.sin(a) * r1); g.stroke(); }
       return tex(c); })(),
+    starSprite: (() => { const c = cv(128, 128), g = c.getContext('2d')!;
+      g.clearRect(0, 0, 128, 128); g.translate(64, 64);
+      g.beginPath(); const N = 5; for (let i = 0; i < N * 2; i++) { const a = -Math.PI / 2 + i * Math.PI / N, r = i % 2 ? 22 : 52;
+        if (i) g.lineTo(Math.cos(a) * r, Math.sin(a) * r); else g.moveTo(Math.cos(a) * r, Math.sin(a) * r); } g.closePath();
+      g.fillStyle = '#ffe14a'; g.fill(); g.lineWidth = 6; g.strokeStyle = INK; g.stroke();
+      return tex(c); })(),
   };
 }
 type Tex = ReturnType<typeof makeTextures>;
@@ -100,6 +106,7 @@ function useKerMats() {
       red: T({color: '#c8432a'}),
       anger: glow('#ff3a2a', 0.92),
       angerBurst: new THREE.MeshBasicMaterial({map: t.angerBurst, transparent: true, depthWrite: false, toneMapped: false}),
+      starSprite: new THREE.MeshBasicMaterial({map: t.starSprite, transparent: true, depthWrite: false, toneMapped: false}),
       star: glow('#ffe14a'),
       gold: T({color: '#e8b23c'}, 1.5),
       menu: T({map: t.menu}),
@@ -202,13 +209,14 @@ export const PintuSet: React.FC<{m: KerMats; f: number; open?: number}> = ({m, f
 
 // ============================================================ procedural set 3: celah pintu (door slit)
 export const CelahSet: React.FC<{m: KerMats; f: number}> = ({m, f}) => (<>
-  {/* bright warm room seen through a narrow slit between two dark leaves */}
-  <Mesh g={G.plane} mat={m.wood} p={[-1.25, 1.4, 0]} s={[1.2, 3.0]} cast={false} />
-  <Mesh g={G.plane} mat={m.wood} p={[1.25, 1.4, 0]} s={[1.2, 3.0]} cast={false} />
-  <Mesh g={G.box} mat={m.glowWarm} p={[0, 1.4, -0.5]} s={[0.42, 2.7, 0.1]} cast={false} />
-  <Mesh g={G.plane} mat={m.glowGold} p={[0, 1.4, -0.9]} s={[2.4, 2.8]} cast={false} rec={false} />
   <Mesh g={G.plane} mat={m.wood} p={[0, 0.01, 0.6]} s={[9, 5]} r={[-Math.PI / 2, 0, 0]} cast={false} />
-  <Mesh g={G.plane} mat={m.wallDark} p={[0, 1.4, -2.6]} s={[9, 4]} cast={false} rec={false} />
+  <Mesh g={G.plane} mat={m.wall} p={[0, 1.6, -2.6]} s={[9, 4.5]} cast={false} rec={false} />
+  {/* a door frame on the left, its leaf swung open out of the way */}
+  <Mesh g={G.box} mat={m.wood} p={[-2.35, 1.35, -1.05]} s={[0.16, 2.7, 0.18]} />
+  <Mesh g={G.box} mat={m.wood} p={[-1.15, 1.35, -1.05]} s={[0.16, 2.7, 0.18]} />
+  <Mesh g={G.box} mat={m.wood} p={[-1.75, 2.66, -1.05]} s={[1.36, 0.18, 0.18]} />
+  <Mesh g={G.box} mat={m.woodDark} p={[-2.85, 1.3, -0.6]} s={[0.08, 2.5, 1.4]} r={[0, 0.6, 0]} />
+  <Mesh g={G.sph} mat={m.glowWarm} p={[-1.75, 1.5, -1.0]} s={0.5} cast={false} rec={false} />
 </>);
 
 /** simple kitchen door + glass pane, for "peeking from the door" (used inside the pan set) */
@@ -225,10 +233,10 @@ export const DoorJamb: React.FC<{m: KerMats; p: V3; ry?: number}> = ({m, p, ry =
 /** thick-cut fried potato slabs on a plate (the "too thick" dish) */
 export const ThickPotatoPlate: React.FC<{m: KerMats; p: V3; pushed?: number; ry?: number}> = ({m, p, pushed = 0, ry = 0}) => (
   <group position={p} rotation={[0, ry, 0]}>
-    <Mesh g={G.cyl} mat={m.plate} p={[0, 0.02, 0]} s={[0.5, 0.045, 0.5]} />
-    <Mesh g={G.cyl} mat={m.plateEdge} p={[0, 0.035, 0]} s={[0.42, 0.03, 0.42]} />
-    {[[-0.03, 0.16], [0.03, -0.05], [-0.08, -0.13], [0.09, 0.06], [0.0, 0.02], [-0.12, 0.0]].map(([x, z], i) => (
-      <Mesh key={i} mat={m.potato} p={[x + pushed, 0.12 + (i % 2) * 0.05, z]} s={[0.5, 0.16, 0.11]} r={[0, (i * 1.1) % 1.5 - 0.7, 0.06 * (i % 3 - 1)]} />
+    <Mesh g={G.cyl} mat={m.plate} p={[0, 0.02, 0]} s={[0.36, 0.04, 0.36]} />
+    <Mesh g={G.cyl} mat={m.plateEdge} p={[0, 0.035, 0]} s={[0.3, 0.025, 0.3]} />
+    {[[-0.02, 0.11], [0.03, -0.04], [-0.06, -0.09], [0.07, 0.03], [0.0, -0.01], [-0.09, 0.0]].map(([x, z], i) => (
+      <Mesh key={i} mat={m.potato} p={[x + pushed, 0.09 + (i % 2) * 0.03, z]} s={[0.3, 0.1, 0.075]} r={[0, (i * 1.1) % 1.5 - 0.7, 0.06 * (i % 3 - 1)]} />
     ))}
   </group>
 );
@@ -327,16 +335,17 @@ export const AngerBurst: React.FC<{m: KerMats; p: V3; sc?: number}> = ({m, p, sc
   return <mesh geometry={G.plane} material={m.angerBurst} position={p} quaternion={camera.quaternion} scale={[sc, sc, 1]} renderOrder={-1} />;
 };
 
-/** happy stars ringing a face at p */
-export const HappyStars: React.FC<{m: KerMats; p: V3; f: number; n?: number; r?: number; sc?: number}> = ({m, p, f, n = 7, r = 0.72, sc = 1}) => (
-  <group position={p}>
-    {Array.from({length: n}, (_, i) => { const a = (i / n) * TAU + f / 30; const rr = r * (0.8 + 0.2 * Math.sin(f / 5 + i));
-      return <group key={i} position={[Math.cos(a) * rr, 0.1 + Math.sin(a * 1.7) * rr, 0.05]} scale={sc * (0.5 + 0.5 * ((i % 3) / 2 + 0.5))}>
-        <Mesh g={G.box} mat={m.star} rec={false} s={[0.16, 0.04, 0.04]} r={[0, 0, Math.PI / 4]} />
-        <Mesh g={G.box} mat={m.star} rec={false} s={[0.16, 0.04, 0.04]} r={[0, 0, -Math.PI / 4]} />
-      </group>; })}
-  </group>
-);
+/** happy stars (billboarded sprites) ringing a face at p */
+export const HappyStars: React.FC<{m: KerMats; p: V3; f: number; n?: number; r?: number; sc?: number}> = ({m, p, f, n = 7, r = 0.72, sc = 1}) => {
+  const {camera} = useThree();
+  return (
+    <group position={p}>
+      {Array.from({length: n}, (_, i) => { const a = (i / n) * TAU + f / 30; const rr = r * (0.8 + 0.2 * Math.sin(f / 5 + i));
+        const s = (0.22 + (i % 3) * 0.06) * sc;
+        return <mesh key={i} geometry={G.plane} material={m.starSprite} position={[Math.cos(a) * rr, 0.1 + Math.sin(a * 1.7) * rr, 0.08]} quaternion={camera.quaternion} scale={[s, s, 1]} renderOrder={4} />; })}
+    </group>
+  );
+};
 
 /** the "KREK!" comic burst sprite (bilboarded to the camera) */
 export const KrekBurst: React.FC<{m: KerMats; p: V3; sc?: number}> = ({m, p, sc = 1}) => {

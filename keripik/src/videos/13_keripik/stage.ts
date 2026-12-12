@@ -47,7 +47,7 @@ export function stage(f: number): Stage {
     // ---------------------------------------------------------------- 04 thick (meja tamu close)
     case 'thick': {
       extra.push('plateThick', 'steam');
-      P.push({who: 'snob', p: [0, 0, 1.25], sit: true, ...seq(lf, [[0, 'idle', 'neutral'], [W('thick', 'gigitan') + 4, 'slump', 'worried']]), gaze: [0, 0.85, 0.2]});
+      P.push({who: 'snob', p: [0, 0, 0.95], sit: true, ...seq(lf, [[0, 'idle', 'neutral'], [W('thick', 'gigitan') + 4, 'slump', 'worried']]), gaze: [0, 0.85, 0.2]});
       P.push({who: 'youngman', p: [-1.3, 0, 1.05], ...seq(lf, [[0, 'present', 'neutral'], [W('thick', 'Tapi') , 'idle', 'neutral']]), gaze: [0, 1.2, 1.25]});
       break;
     }
@@ -98,14 +98,14 @@ export function stage(f: number): Stage {
     // ---------------------------------------------------------------- 12 crunch (meja tamu: bite + KREK!)
     case 'crunch': {
       extra.push('bowl', 'krek');
-      P.push({who: 'snob', p: [0, 0, 1.25], sit: true, ...seq(lf, [[0, 'idle', 'worried'], [W('crunch', 'menggigitnya') - 4, 'bounce', 'surprised']]), gaze: [0, 0.85, 0.2]});
+      P.push({who: 'snob', p: [0, 0, 0.95], sit: true, ...seq(lf, [[0, 'idle', 'worried'], [W('crunch', 'menggigitnya') - 4, 'bounce', 'surprised']]), gaze: [0, 0.85, 0.2]});
       break;
     }
     // ---------------------------------------------------------------- 13 shock (celah pintu: snob beaming + George peek)
     case 'shock': {
       extra.push('stars');
-      P.push({who: 'snob', p: [0, 0, -0.5], ...seq(lf, [[0, 'cheer', 'happy'], [W('shock', 'berbinar'), 'proud', 'grin']]), gaze: 'cam'});
-      P.push({who: 'cook', p: [0.95, 0, 0.95], ...seq(lf, [[0, 'idle', 'shock'], [W('shock', 'justru') - 6, 'shrug', 'surprised']]), gaze: [0, 1.2, -0.5]});
+      P.push({who: 'snob', p: [0.55, 0, 0.3], ...seq(lf, [[0, 'cheer', 'happy'], [W('shock', 'berbinar'), 'proud', 'grin']]), gaze: 'cam'});
+      P.push({who: 'cook', p: [-1.2, 0, 0.9], ...seq(lf, [[0, 'idle', 'shock'], [W('shock', 'justru') - 6, 'shrug', 'surprised']]), gaze: [0.55, 1.2, 0.3]});
       break;
     }
     // ---------------------------------------------------------------- 14 hit (wide dining room, more orders)

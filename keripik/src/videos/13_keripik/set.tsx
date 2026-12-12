@@ -17,8 +17,8 @@ export const useSetData = () => useKerMats();
 type P = {d: KerMats; f: number; st: Stage; cam: THREE.Vector3; vel: (THREE.Vector3 | null)[]; tod: Tod};
 
 // prop anchors consistent with PROPS in takes.ts
-const PLATE_THICK = [0.08, 0.8, 0.5] as const;   // on the meja-tamu table
-const BOWL_TABLE = [0.62, 0.8, 0.42] as const;
+const PLATE_THICK = [0.05, 0.8, 1.15] as const;   // on the meja-tamu table, in front of the snob
+const BOWL_TABLE = [0.55, 0.8, 1.15] as const;
 const MAIN_PLATE = [0.0, 0.85, 0.2] as const;    // GLB2 main table
 const SIDE_L = [-3.1, 0.85, -2.3] as const;
 const SIDE_R = [3.1, 0.85, -2.3] as const;
@@ -49,7 +49,7 @@ const Scene: React.FC<P> = ({d, f, st}) => {
     case 'thick':
       return (<>
         <MejaTamuSet m={d} f={f} />
-        <Chair m={d} p={[0, 0, 1.25]} ry={0} />
+        <Chair m={d} p={[0, 0, 0.95]} ry={0} />
         <ThickPotatoPlate m={d} p={[PLATE_THICK[0], PLATE_THICK[1], PLATE_THICK[2]]} ry={-0.2} />
         {has('steam') && <Steam m={d} p={[PLATE_THICK[0], PLATE_THICK[1] + 0.22, PLATE_THICK[2]]} f={f} />}
       </>);
@@ -96,14 +96,14 @@ const Scene: React.FC<P> = ({d, f, st}) => {
     case 'crunch':
       return (<>
         <MejaTamuSet m={d} f={f} />
-        <Chair m={d} p={[0, 0, 1.25]} ry={0} />
+        <Chair m={d} p={[0, 0, 0.95]} ry={0} />
         <ChipsBowl m={d} p={[BOWL_TABLE[0], BOWL_TABLE[1], BOWL_TABLE[2]]} f={f} sc={0.9} />
-        {has('krek') && <KrekBurst m={d} p={[0.28, 1.16, 1.28]} sc={1} />}
+        {has('krek') && <KrekBurst m={d} p={[0.3, 1.2, 1.0]} sc={1} />}
       </>);
     case 'shock':
       return (<>
         <CelahSet m={d} f={f} />
-        {has('stars') && <HappyStars m={d} p={[0, 1.15, -0.5]} f={f} r={0.7} />}
+        {has('stars') && <HappyStars m={d} p={[0.55, 1.35, 0.3]} f={f} r={0.72} sc={1.1} />}
       </>);
     case 'hit':
       return (<>
