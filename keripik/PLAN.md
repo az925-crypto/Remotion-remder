@@ -16,9 +16,9 @@ Sumber: `script.txt` (16 beat, dari user) + **7 environment GLB buatan user** (`
 - [x] Hard gates `GATES: PASS  hard=0  waived=0  warnings=218`; `check_keys` ok; `check_frames` PASS
 - [x] Workflow `.github/workflows/preview-keripik.yml` (16 still + 1 probe HUD) & `render-keripik.yml`
       (8 shard + mux master + **outro Zmotion otomatis** + GitHub Release)
-- [ ] Preview 16 still → inspeksi mata + QA → fix
+- [x] Preview 16 still (v1 → v3) → inspeksi mata; semua beat terbaca, siap ACC
 - [ ] ACC user
-- [ ] Audio master `public/keripik/master.mp3` (VO + BGM era public domain + SFX −14 LUFS)
+- [ ] Audio master `public/keripik/master.mp3` (VO + BGM era public domain + SFX −14 LUFS) — **sudah dibuat (−14,3 LUFS)**
 - [ ] Render HD 8-shard + release
 
 ## 10 lokasi (max 2 beat per lokasi)
@@ -64,4 +64,9 @@ sinkron (lihat `src/Root.tsx`).
   3. `mad` garis kemarahan 3D tampak seperti batang merah nyasar di tepi → ganti jadi billboard `AngerBurst`.
   4. `hook` kamera terlalu rendah (meja menutupi George) → naikkan `el` ke 14.
   5. `end` pull-back terlalu jauh (George mungil) → `push` 0.84 → 0.90.
-- **Preview v2 (menyusul)** diverifikasi ulang setelah perbaikan.
+- **Preview v2 (run 48937056323)** — semua beat berisi; masih: badannya muncul, tapi `shock` kacau (pintu split
+  memotong dua karakter + "bintang" tampil X), piring tebal belum terlihat, hook masih ramai.
+  Fix: redesign `CelahSet` (ruang hangat + pintu terbuka, tanpa daun split), `HappyStars` → sprite bintang
+  billboard, piring/mangkuk ke foreground, hook fokus ke prop (piring/mangkuk), `mad` MCU.
+- **Preview v3 (run 48937999074)** — final diinspeksi: 16 beat terbaca, `shock` = pelanggan berbinar + bintang,
+  hook = keripik tebal, `return`/`reject` ada pelayan+pintu. Siap ACC.
