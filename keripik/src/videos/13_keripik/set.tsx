@@ -6,7 +6,7 @@ import {getInputProps} from 'remotion';
 import type {Tod} from '../../engine/look/look';
 import {
   EnvNode, useKerMats, Shell, MejaTamuSet, PintuSet, CelahSet, DoorJamb, Counter, WoodBoard,
-  ThickPotatoPlate, ChipsBowl, ChefKnife, ThinSlices, PanFx, WhitePlateFork, KrekBurst, HappyStars,
+  ThickPotatoPlate, ChipsBowl, ChefKnife, ThinSlices, PanFx, FryPan, WhitePlateFork, KrekBurst, HappyStars,
   AngerBurst, ChipMountain, RaysGold, MenuCard, Steam, DebugHUD, type KerMats,
 } from './props';
 import type {Stage} from './stage';
@@ -30,8 +30,9 @@ const Scene: React.FC<P> = ({d, f, st}) => {
     case 'hook':
       return (<>
         <Shell m={d} />
-        <EnvNode loc="board" />
-        <ChipsBowl m={d} p={[BOARD_BOWL[0], BOARD_BOWL[1], BOARD_BOWL[2]]} f={f} sc={0.9} />
+        <EnvNode loc="kitchen" />
+        <ChipsBowl m={d} p={[0.45, 1.0, -0.4]} f={f} sc={0.9} />
+        <ChefKnife m={d} p={[-0.15, 1.02, -0.35]} ry={0.5} />
       </>);
     case 'place':
       return <EnvNode loc="lake" />;
@@ -81,30 +82,28 @@ const Scene: React.FC<P> = ({d, f, st}) => {
     case 'slice':
       return (<>
         <Shell m={d} />
-        <EnvNode loc="board" />
-        <WoodBoard m={d} p={[0, 1.03, 0.05]} s={[1.7, 0.06, 1.0]} />
-        <ChefKnife m={d} p={[-0.06, 1.1, 0.18]} ry={0} cut={(f / 30 * 3) % 1} />
-        <ThinSlices m={d} p={[0.12, 1.09, 0.2]} n={7} />
+        <WoodBoard m={d} p={[0, 0.98, 0.1]} s={[3.4, 0.12, 2.2]} />
+        <ChefKnife m={d} p={[-0.05, 1.07, 0.28]} ry={0} cut={(f / 30 * 3) % 1} />
+        <ThinSlices m={d} p={[0.18, 1.06, 0.32]} n={8} />
       </>);
     case 'fry':
       return (<>
         <Shell m={d} />
-        <EnvNode loc="pan" />
-        {has('panfx') && <PanFx m={d} p={[PAN[0], PAN[1], PAN[2]]} f={f} salt={has('salt') ? 1 : 0} r={0.95} />}
+        <FryPan m={d} p={[0, 1.0, 0.1]} f={f} salt={has('salt') ? 1 : 0} />
       </>);
     case 'dare':
       return (<>
         <Shell m={d} />
-        <EnvNode loc="pan" />
-        <DoorJamb m={d} p={[-1.95, 0, 0.6]} ry={0.4} />
-        <WhitePlateFork m={d} p={[WHITE_PLATE[0], WHITE_PLATE[1], WHITE_PLATE[2]]} f={f} />
+        <DoorJamb m={d} p={[-1.5, 0, -0.2]} ry={0.4} />
+        <Counter m={d} p={[0.75, 0, 0.5]} w={1.9} />
+        <WhitePlateFork m={d} p={[0.75, 0.68, 0.5]} f={f} />
       </>);
     case 'crunch':
       return (<>
         <Shell m={d} />
         <MejaTamuSet m={d} f={f} />
         <ChipsBowl m={d} p={[MEJA_BOWL[0], MEJA_BOWL[1], MEJA_BOWL[2]]} f={f} sc={0.55} />
-        {has('krek') && <KrekBurst m={d} p={[0.35, 1.55, -0.35]} sc={0.72} />}
+        {has('krek') && <KrekBurst m={d} p={[0.12, 1.62, -0.35]} sc={0.6} />}
       </>);
     case 'shock':
       return (<>
@@ -129,8 +128,8 @@ const Scene: React.FC<P> = ({d, f, st}) => {
       return (<>
         <Shell m={d} />
         <EnvNode loc="stage" />
-        {has('rays') && <RaysGold m={d} p={[1.1, 2.0, -1.2]} f={f} n={11} />}
-        {has('mountain') && <ChipMountain m={d} p={[0.95, 0, 0.35]} f={f} n={120} />}
+        {has('rays') && <RaysGold m={d} p={[1.7, 2.0, -1.2]} f={f} n={11} />}
+        {has('mountain') && <ChipMountain m={d} p={[1.7, 0, 0.2]} f={f} n={120} />}
       </>);
     default:
       return (<><Shell m={d} /><EnvNode loc="board" /></>);

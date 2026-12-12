@@ -24,7 +24,7 @@ export function stage(f: number): Stage {
     // ---------------------------------------------------------------- 01 hook (talenan + pisau): split drama
     case 'hook': {
       extra.push('plateThick', 'bowl', 'knife');
-      P.push({who: 'cook', p: [-0.55, 0, -0.85], ...seq(lf, [[0, 'cross', 'rage'], [W('hook', 'camilan') - 20, 'flex', 'rage']]), gaze: 'cam'});
+      P.push({who: 'cook', p: [0, 0, 0.7], ...seq(lf, [[0, 'cross', 'rage'], [W('hook', 'camilan') - 20, 'flex', 'rage']]), gaze: 'cam'});
       break;
     }
     // ---------------------------------------------------------------- 02 place (Moon's Lake House, 1853)
@@ -88,7 +88,7 @@ export function stage(f: number): Stage {
     // ---------------------------------------------------------------- 11 dare (piring putih + garpu terpental; George peek)
     case 'dare': {
       extra.push('plateFork', 'door');
-      P.push({who: 'cook', p: [-1.5, 0, 0.9], ...seq(lf, [[0, 'idle', 'smirk'], [W('dare', 'menunggu') - 8, 'cross', 'smug']]), gaze: [0.9, 1.1, 0.35]});
+      P.push({who: 'cook', p: [-1.3, 0, 0.6], ...seq(lf, [[0, 'idle', 'smirk'], [W('dare', 'menunggu') - 8, 'cross', 'smug']]), gaze: [0.75, 1.1, 0.5]});
       break;
     }
     // ---------------------------------------------------------------- 12 crunch (meja tamu: bite + KREK!)
@@ -125,7 +125,7 @@ export function stage(f: number): Stage {
     // ---------------------------------------------------------------- 16 end (panggung emas: proud George)
     case 'end': {
       extra.push('mountain', 'rays');
-      P.push({who: 'cook', p: [-0.35, 0, 1.0], ...seq(lf, [[0, 'proud', 'grin']]), gaze: 'cam'});
+      P.push({who: 'cook', p: [0.0, 0, 0.9], ...seq(lf, [[0, 'proud', 'grin']]), gaze: 'cam'});
       break;
     }
   }

@@ -9,25 +9,25 @@ export const PROPS: Props = {
   meja: [[0, 0.84, 0.2], [1.04, 0.25, 1.04]],           // GLB2 main dining table (hit)
   plateThick: [[0.05, 0.82, 0.55], [0.46, 0.2, 0.46]],   // meja-tamu thick plate
   plateBoard: [[0.0, 1.06, 0.12], [0.4, 0.18, 0.4]],     // GLB4 board thick plate (hook)
-  bowl: [[0.95, 1.06, 0.0], [0.36, 0.28, 0.36]],         // GLB4 board chips bowl (hook)
+  bowl: [[0.45, 1.0, -0.4], [0.36, 0.28, 0.36]],         // GLB4 board chips bowl (hook)
   menu: [[0.5, 1.2, 0.35], [0.25, 0.3, 0.06]],
   prep: [[0, 0.99, -0.5], [1.4, 0.12, 0.7]],
   door: [[0, 1.32, -1.55], [1.35, 1.35, 0.25]],
   counter: [[0, 0.9, 1.55], [1.3, 0.45, 0.5]],
-  board: [[0, 1.05, 0.05], [0.9, 0.06, 0.6]],
-  slice: [[0.02, 1.06, 0.05], [0.55, 0.05, 0.4]],
-  pan: [[-0.2, 1.12, 0], [0.95, 0.16, 0.95]],
-  bubbles: [[-0.2, 1.16, 0], [0.72, 0.12, 0.72]],
-  whitePlate: [[1.1, 1.04, 0.35], [0.56, 0.16, 0.56]],
-  krek: [[0.35, 1.55, -0.35], [0.55, 0.45, 0.12]],
+  board: [[0, 1.02, 0.1], [1.7, 0.08, 1.1]],
+  slice: [[0.18, 1.06, 0.32], [0.6, 0.06, 0.45]],
+  pan: [[0, 1.06, 0.1], [1.0, 0.16, 1.0]],
+  bubbles: [[0, 1.14, 0.1], [0.7, 0.12, 0.7]],
+  whitePlate: [[0.75, 0.72, 0.5], [0.56, 0.16, 0.56]],
+  krek: [[0.12, 1.62, -0.35], [0.5, 0.45, 0.12]],
   stars: [[0.55, 1.35, 0.3], [0.95, 0.95, 0.3]],
-  mountain: [[0.95, 0.7, 0.35], [1.6, 0.7, 1.1]],
+  mountain: [[1.7, 0.7, 0.2], [1.6, 0.7, 1.1]],
   bag: [[0, 2.55, -1.35], [1.2, 1.7, 0.4]],
 };
 
 export const TAKES: Take[] = [
   {name: 'hook', why: 'open tight on George (angry, arms crossed) then whip to the golden chips bowl', keys: [
-    K(R.hook, 'cook', 'MCU', 10, 16, 42, {push: 1.05}),
+    K(R.hook, 'cook', 'MCU', 10, 8, 42, {push: 1.05}),
     K(T('hook', 'camilan'), 'prop:bowl', 'MCU', 6, 22, 38, {move: 'whip', blur: 10}),
   ]},
   {name: 'place', why: 'wide establishing: the Moon\'s Lake House sign + lakeside, then the cook', keys: [
@@ -67,12 +67,12 @@ export const TAKES: Take[] = [
     K(T('fry', 'garam'), 'prop:bubbles', 'CU', 4, 24, 40, {move: 'pan', push: 1.04}),
   ]},
   {name: 'dare', why: 'the crisp chips on the white plate; George smirks from the kitchen door', keys: [
-    K(R.dare, 'prop:whitePlate', 'MS', -6, 22, 42, {push: 1.04}),
+    K(R.dare, ['cook', 'prop:whitePlate'], 'FS', -6, 7, 46, {push: 1.04}),
     K(T('dare', 'menunggu'), 'cook', 'MS', 12, 6, 42, {move: 'arc', lead: 0.2, dur: 0.9, push: 1.05}),
   ]},
   {name: 'crunch', why: 'the snob bites: KREK! at his side', keys: [
     K(R.crunch, 'snob', 'MS', -10, 6, 42, {push: 1.05}),
-    K(T('crunch', 'menggigitnya'), 'snob', 'MCU', 8, 5, 42, {move: 'dolly', dur: 0.6, push: 1.06}),
+    K(T('crunch', 'menggigitnya'), 'snob', 'MS', 8, 5, 42, {move: 'dolly', dur: 0.6, push: 1.06}),
   ]},
   {name: 'shock', why: 'his face lights up with stars; whip to George gaping at the door', keys: [
     K(R.shock, 'snob', 'MCU', 7, 5, 40, {push: 1.06}),
@@ -87,8 +87,8 @@ export const TAKES: Take[] = [
     K(T('boom', 'toko'), ['youngwoman', 'shopper'], 'MS', 9, 6, 46, {move: 'dolly', dur: 1.0, push: 1.04}),
   ]},
   {name: 'end', why: 'golden stage: proud George before the chip mountain; slow pull-back', keys: [
-    K(R.end, 'cook', 'MS', -6, 6, 46, {push: 1.02}),
-    K(T('end', 'industri'), 'cook', 'MS', 2, 5, 46, {move: 'dolly', dur: 1.5, push: 0.9}),
+    K(R.end, ['cook', 'prop:bag'], 'FS', -6, 6, 46, {push: 1.02}),
+    K(T('end', 'industri'), 'cook', 'MS', 2, 5, 46, {move: 'dolly', dur: 1.5, push: 0.95}),
   ]},
 ];
 
