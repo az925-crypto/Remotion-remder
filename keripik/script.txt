@@ -1,0 +1,16 @@
+[hook] Pelanggan ini terus mengembalikan kentang gorengnya karena dianggap terlalu tebal, dan balas dendam koki yang kesal justru melahirkan camilan paling laris di dunia.
+[place] Tahun delapan belas lima puluh tiga, di sebuah restoran mewah tepi danau di New York, bekerja seorang koki berbakat bernama George Crum.
+[order] Suatu sore, datang seorang pelanggan kaya yang terkenal sangat cerewet dan memesan sepiring kentang goreng.
+[thick] George menggoreng kentang seperti biasa dan menyajikannya hangat. Tapi baru satu gigitan, pelanggan itu langsung cemberut.
+[return] "Terlalu tebal dan lembek!" keluhnya sambil menyuruh pelayan mengembalikan piring itu ke dapur.
+[second] George menarik napas, lalu memotong kentang lebih tipis dan menggorengnya ulang.
+[reject] Tapi lagi-lagi piringnya dikembalikan! Pelanggan itu tetap mengomel kalau kentangnya masih kurang renyah.
+[mad] Kesabaran George langsung habis. Dia memutuskan memberi pelajaran kepada tamu sombong tersebut.
+[slice] Sambil menggerutu, George mengiris kentang setipis kertas sampai hampir tembus pandang.
+[fry] Dia mencemplungkannya ke minyak mendidih sampai mengeras keriting, lalu menaburkan garam dalam jumlah gila.
+[dare] Kentang itu bahkan terlalu keras untuk ditusuk garpu. George mengirimkannya keluar sambil menunggu si tamu marah besar.
+[crunch] Di meja makan, si pelanggan mengernyit, mengambil satu keping pakai tangan, lalu menggigitnya: krek!
+[shock] George sudah bersiap menghadapi amukan... tapi wajah pelanggan itu justru langsung berbinar bahagia!
+[hit] "Ini luar biasa! Aku mau tambah satu piring lagi!" serunya, membuat meja-meja di sebelahnya ikut memesan.
+[boom] Dalam sekejap, hidangan balas dendam itu menjadi menu paling dicari di seluruh negeri, sampai akhirnya dikemas ke dalam kantong plastik di setiap toko.
+[end] Niat awalnya cuma mengerjai pelanggan yang menyebalkan, tapi kemarahan sesaat itu malah melahirkan industri keripik kentang bernilai miliaran dolar.
