@@ -23,7 +23,7 @@ export const PROPS: Props = {
   fork: [[0.9, 1.3, 0.34], [0.4, 0.4, 0.4]],
   krek: [[0.1, 1.34, 0.25], [0.7, 0.55, 0.12]],        // KREK! burst plane
   stars: [[0.55, 1.35, 0.3], [0.95, 0.95, 0.3]],       // happy-star ring
-  mountain: [[0.75, 0.55, 0.4], [1.7, 0.55, 1.25]],    // chip mountain
+  mountain: [[0.95, 0.7, 0.3], [1.6, 0.7, 1.1]],      // chip mountain
   bag: [[0, 2.55, -1.35], [1.2, 1.7, 0.4]],            // GLB7 SARATOGA CHIPS bag
   shelfL: [[-2.71, 2.0, -2.5], [0.35, 2.4, 7.0]],
   shelfR: [[2.71, 2.0, -2.5], [0.35, 2.4, 7.0]],
@@ -32,7 +32,7 @@ export const PROPS: Props = {
 export const TAKES: Take[] = [
   {name: 'hook', why: 'dramatic split: George rage (crossed arms), the thick plate shunned, then whip to the golden chips', keys: [
     K(R.hook, 'cook', 'MCU', 10, 12, 40, {push: 1.06}),
-    K(T('hook', 'balas'), 'prop:plateBoard', 'MCU', -4, 24, 38, {move: 'arc', lead: 0.2, dur: 0.8, push: 1.06}),
+    K(T('hook', 'balas'), 'prop:plateBoard', 'CU', -4, 26, 36, {move: 'arc', lead: 0.2, dur: 0.8, push: 1.06}),
     K(T('hook', 'camilan'), 'prop:bowl', 'MCU', 6, 20, 38, {move: 'whip', blur: 10}),
   ]},
   {name: 'place', why: 'establish the Moon\'s Lake House sign + lakeside, then to the cook', keys: [
@@ -78,7 +78,7 @@ export const TAKES: Take[] = [
   ]},
   {name: 'crunch', why: 'the snob bites: KREK! right in the face', keys: [
     K(R.crunch, 'snob', 'MCU', -10, 5, 40, {push: 1.05}),
-    K(T('crunch', 'menggigitnya'), 'prop:krek', 'MCU', 6, 5, 40, {move: 'dolly', dur: 0.6, push: 1.06}),
+    K(T('crunch', 'menggigitnya'), 'snob', 'MCU', 6, 5, 40, {move: 'dolly', dur: 0.6, push: 1.06}),
   ]},
   {name: 'shock', why: 'his face lights up with stars; whip to George gaping at the door', keys: [
     K(R.shock, 'snob', 'MCU', 7, 5, 40, {push: 1.06}),
@@ -94,7 +94,7 @@ export const TAKES: Take[] = [
   ]},
   {name: 'end', why: 'golden stage: proud George before the chip mountain; slow pull-back and a hold', keys: [
     K(R.end, ['cook', 'prop:mountain'], 'FS', -6, 5, 44, {push: 1.04}),
-    K(T('end', 'industri'), 'cook', 'MS', 2, 5, 44, {move: 'dolly', dur: 1.5, push: 0.9}),
+    K(T('end', 'industri'), 'cook', 'MS', 2, 5, 44, {move: 'dolly', dur: 1.5, push: 0.92}),
   ]},
 ];
 

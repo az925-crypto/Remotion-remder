@@ -104,7 +104,7 @@ const Scene: React.FC<P> = ({d, f, st}) => {
         <Shell m={d} />
         <MejaTamuSet m={d} f={f} />
         <ChipsBowl m={d} p={[MEJA_BOWL[0], MEJA_BOWL[1], MEJA_BOWL[2]]} f={f} sc={0.6} />
-        {has('krek') && <KrekBurst m={d} p={[0.1, 1.34, 0.25]} sc={0.9} />}
+        {has('krek') && <KrekBurst m={d} p={[0.05, 1.42, -0.55]} sc={1.25} />}
       </>);
     case 'shock':
       return (<>
@@ -129,8 +129,8 @@ const Scene: React.FC<P> = ({d, f, st}) => {
       return (<>
         <Shell m={d} />
         <EnvNode loc="stage" />
-        {has('rays') && <RaysGold m={d} p={[0.9, 1.9, -1.2]} f={f} n={11} />}
-        {has('mountain') && <ChipMountain m={d} p={[0.75, 0, 0.4]} f={f} n={90} />}
+        {has('rays') && <RaysGold m={d} p={[1.2, 2.0, -1.2]} f={f} n={11} />}
+        {has('mountain') && <ChipMountain m={d} p={[0.95, 0, 0.3]} f={f} n={120} />}
       </>);
     default:
       return (<><Shell m={d} /><EnvNode loc="board" /></>);

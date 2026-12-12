@@ -368,12 +368,12 @@ export const KrekBurst: React.FC<{m: KerMats; p: V3; sc?: number}> = ({m, p, sc 
   return <mesh geometry={G.plane} material={m.krek} position={p} quaternion={camera.quaternion} scale={[1.5 * sc, 1.12 * sc, 1]} renderOrder={5} />;
 };
 
-/** mountain of golden chips (finale) */
-export const ChipMountain: React.FC<{m: KerMats; p: V3; f?: number; n?: number}> = ({m, p, f = 0, n = 70}) => (
+/** mountain of golden chips (finale) — piled curls, taller than wide */
+export const ChipMountain: React.FC<{m: KerMats; p: V3; f?: number; n?: number}> = ({m, p, f = 0, n = 120}) => (
   <group position={p}>
-    {Array.from({length: n}, (_, i) => { const ph = i * 2.399, rr = Math.sqrt(i / n) * 1.5, a = ph;
-      const y = (1 - i / n) * 0.95 + (i % 3) * 0.05;
-      return <Mesh key={i} g={G.dodeca} mat={i % 4 ? m.chip : m.chipDark} p={[Math.cos(a) * rr, y, Math.sin(a) * rr * 0.7]} s={[0.26, 0.14, 0.2]} r={[0.4 + i * 0.7, a, 0.3 + i]} />; })}
+    {Array.from({length: n}, (_, i) => { const ph = i * 2.399, rr = Math.sqrt(i / n) * 1.35, a = ph;
+      const y = (1 - i / n) * 1.45 + (i % 3) * 0.05;
+      return <Mesh key={i} g={G.dodeca} mat={i % 4 ? m.chip : m.chipDark} p={[Math.cos(a) * rr, y, Math.sin(a) * rr * 0.65]} s={[0.24, 0.13, 0.19]} r={[0.5 + i * 0.7, a, 0.3 + i * 0.9]} />; })}
   </group>
 );
 

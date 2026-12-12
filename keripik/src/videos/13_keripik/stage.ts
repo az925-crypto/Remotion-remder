@@ -127,7 +127,7 @@ export function stage(f: number): Stage {
     // ---------------------------------------------------------------- 16 end (panggung emas: proud George)
     case 'end': {
       extra.push('mountain', 'rays');
-      P.push({who: 'cook', p: [-0.9, 0, 1.05], ...seq(lf, [[0, 'proud', 'grin']]), gaze: 'cam'});
+      P.push({who: 'cook', p: [-0.35, 0, 1.0], ...seq(lf, [[0, 'proud', 'grin']]), gaze: 'cam'});
       break;
     }
   }
