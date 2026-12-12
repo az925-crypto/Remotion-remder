@@ -197,7 +197,8 @@ export const MejaTamuSet: React.FC<{m: KerMats; f: number}> = ({m, f}) => (<>
   <HangingLamp m={m} p={[0, 2.9, 0.4]} />
   {/* warm wall behind */}
   <Mesh g={G.plane} mat={m.wall} p={[0, 1.6, -3.0]} s={[9, 5]} rec={false} />
-  <Mesh g={G.plane} mat={m.paper} p={[0, 2.2, -2.96]} s={[2.2, 1.4]} rec={false} />
+  <Mesh g={G.box} mat={m.woodDark} p={[0, 2.2, -2.95]} s={[2.3, 1.5, 0.08]} cast={false} />
+  <Mesh g={G.plane} mat={m.wallDark} p={[0, 2.2, -2.9]} s={[2.0, 1.24]} rec={false} />
   <Mesh g={G.box} mat={m.woodDark} p={[0, -0.06, 0.2]} s={[7, 0.12, 7]} cast={false} />
 </>);
 

@@ -19,7 +19,7 @@ export const PROPS: Props = {
   pan: [[-0.2, 1.12, 0], [0.95, 0.16, 0.95]],
   bubbles: [[-0.2, 1.16, 0], [0.72, 0.12, 0.72]],
   whitePlate: [[0.5, 1.04, 0.35], [0.56, 0.16, 0.56]],
-  krek: [[0.62, 1.5, -0.3], [0.62, 0.5, 0.12]],
+  krek: [[0.35, 1.55, -0.35], [0.55, 0.45, 0.12]],
   stars: [[0.55, 1.35, 0.3], [0.95, 0.95, 0.3]],
   mountain: [[0.95, 0.7, 0.35], [1.6, 0.7, 1.1]],
   bag: [[0, 2.55, -1.35], [1.2, 1.7, 0.4]],
@@ -59,8 +59,8 @@ export const TAKES: Take[] = [
     K(T('mad', 'memutuskan'), 'cook', 'CU', -7, -2, 38, {move: 'dolly', dur: 0.6, push: 1.08}),
   ]},
   {name: 'slice', why: 'top-down on the board: the knife shaves the potato paper-thin', keys: [
-    K(R.slice, 'prop:board', 'CU', 0, 82, 40, {push: 1.03}),
-    K(T('slice', 'setipis'), 'prop:slice', 'CU', 0, 78, 36, {move: 'dolly', dur: 0.9, push: 1.03}),
+    K(R.slice, 'prop:board', 'MCU', 0, 80, 42, {push: 1.03}),
+    K(T('slice', 'setipis'), 'prop:slice', 'MCU', 0, 76, 40, {move: 'dolly', dur: 0.9, push: 1.03}),
   ]},
   {name: 'fry', why: 'the pan from above: golden chips in hot oil, then salt rains down', keys: [
     K(R.fry, 'prop:pan', 'MCU', 8, 30, 42, {push: 1.04}),
@@ -88,7 +88,7 @@ export const TAKES: Take[] = [
   ]},
   {name: 'end', why: 'golden stage: proud George + the chip mountain + the bag; slow pull-back', keys: [
     K(R.end, ['cook', 'prop:mountain'], 'FS', -6, 6, 46, {push: 1.03}),
-    K(T('end', 'industri'), ['cook', 'prop:bag'], 'MS', 2, 5, 46, {move: 'dolly', dur: 1.5, push: 0.94}),
+    K(T('end', 'industri'), 'cook', 'MS', 2, 5, 46, {move: 'dolly', dur: 1.5, push: 0.96}),
   ]},
 ];
 

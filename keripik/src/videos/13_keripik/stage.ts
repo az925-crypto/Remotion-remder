@@ -24,7 +24,7 @@ export function stage(f: number): Stage {
     // ---------------------------------------------------------------- 01 hook (talenan + pisau): split drama
     case 'hook': {
       extra.push('plateThick', 'bowl', 'knife');
-      P.push({who: 'cook', p: [-0.55, 0, -0.85], ...seq(lf, [[0, 'cross', 'angry'], [W('hook', 'camilan') - 20, 'flex', 'rage']]), gaze: 'cam'});
+      P.push({who: 'cook', p: [-0.55, 0, -0.85], ...seq(lf, [[0, 'cross', 'rage'], [W('hook', 'camilan') - 20, 'flex', 'rage']]), gaze: 'cam'});
       break;
     }
     // ---------------------------------------------------------------- 02 place (Moon's Lake House, 1853)

@@ -18,8 +18,8 @@ type P = {d: KerMats; f: number; st: Stage; cam: THREE.Vector3; vel: (THREE.Vect
 
 const MEJA_PLATE = [0.05, 0.8, 0.55] as const;
 const MEJA_BOWL = [0.62, 0.8, 0.55] as const;
-const BOARD_PLATE = [0.0, 1.06, 0.12] as const;
-const BOARD_BOWL = [0.95, 1.06, 0.0] as const;
+const BOARD_PLATE = [-1.15, 1.06, 0.12] as const;
+const BOARD_BOWL = [1.15, 1.06, 0.0] as const;
 const PAN = [-0.2, 1.0, 0.0] as const;
 const WHITE_PLATE = [0.5, 1.0, 0.35] as const;
 const COUNTER_P = [0, 0, 1.55] as const;
@@ -83,8 +83,8 @@ const Scene: React.FC<P> = ({d, f, st}) => {
       return (<>
         <Shell m={d} />
         <EnvNode loc="board" />
-        <ChefKnife m={d} p={[-0.02, 1.07, 0.05]} ry={0} cut={(f / 30 * 3) % 1} />
-        <ThinSlices m={d} p={[0.24, 1.06, 0.05]} n={7} />
+        <ChefKnife m={d} p={[-0.06, 1.07, 0.18]} ry={0} cut={(f / 30 * 3) % 1} />
+        <ThinSlices m={d} p={[0.12, 1.06, 0.2]} n={7} />
       </>);
     case 'fry':
       return (<>
@@ -104,7 +104,7 @@ const Scene: React.FC<P> = ({d, f, st}) => {
         <Shell m={d} />
         <MejaTamuSet m={d} f={f} />
         <ChipsBowl m={d} p={[MEJA_BOWL[0], MEJA_BOWL[1], MEJA_BOWL[2]]} f={f} sc={0.55} />
-        {has('krek') && <KrekBurst m={d} p={[0.62, 1.5, -0.3]} sc={0.9} />}
+        {has('krek') && <KrekBurst m={d} p={[0.35, 1.55, -0.35]} sc={0.72} />}
       </>);
     case 'shock':
       return (<>
