@@ -5,7 +5,7 @@ import * as THREE from 'three';
 import {getInputProps} from 'remotion';
 import type {Tod} from '../../engine/look/look';
 import {
-  EnvNode, useKerMats, Shell, MejaTamuSet, PintuSet, CelahSet, DoorJamb, Counter,
+  EnvNode, useKerMats, Shell, MejaTamuSet, PintuSet, CelahSet, DoorJamb, Counter, WoodBoard,
   ThickPotatoPlate, ChipsBowl, ChefKnife, ThinSlices, PanFx, WhitePlateFork, KrekBurst, HappyStars,
   AngerBurst, ChipMountain, RaysGold, MenuCard, Steam, DebugHUD, type KerMats,
 } from './props';
@@ -21,7 +21,7 @@ const MEJA_BOWL = [0.62, 0.8, 0.55] as const;
 const BOARD_PLATE = [-1.15, 1.06, 0.12] as const;
 const BOARD_BOWL = [1.15, 1.06, 0.0] as const;
 const PAN = [-0.2, 1.0, 0.0] as const;
-const WHITE_PLATE = [0.5, 1.0, 0.35] as const;
+const WHITE_PLATE = [1.1, 1.0, 0.35] as const;
 const COUNTER_P = [0, 0, 1.55] as const;
 
 const Scene: React.FC<P> = ({d, f, st}) => {
@@ -31,7 +31,6 @@ const Scene: React.FC<P> = ({d, f, st}) => {
       return (<>
         <Shell m={d} />
         <EnvNode loc="board" />
-        <ThickPotatoPlate m={d} p={[BOARD_PLATE[0], BOARD_PLATE[1], BOARD_PLATE[2]]} ry={-0.2} />
         <ChipsBowl m={d} p={[BOARD_BOWL[0], BOARD_BOWL[1], BOARD_BOWL[2]]} f={f} sc={0.9} />
       </>);
     case 'place':
@@ -54,7 +53,7 @@ const Scene: React.FC<P> = ({d, f, st}) => {
         <Shell m={d} />
         <PintuSet m={d} f={f} open={0.22} />
         <Counter m={d} p={[COUNTER_P[0], COUNTER_P[1], COUNTER_P[2]]} w={2.6} />
-        <ThickPotatoPlate m={d} p={[0.0, 0.95, 1.55]} ry={-0.1} />
+        <ThickPotatoPlate m={d} p={[0.0, 0.68, 1.55]} ry={-0.1} />
       </>);
     case 'second':
       return (<>
@@ -70,7 +69,7 @@ const Scene: React.FC<P> = ({d, f, st}) => {
         <Shell m={d} />
         <PintuSet m={d} f={f} open={0.6} />
         <Counter m={d} p={[COUNTER_P[0], COUNTER_P[1], COUNTER_P[2]]} w={2.6} />
-        <ThickPotatoPlate m={d} p={[0.2, 0.95, 1.55]} ry={-0.2} />
+        <ThickPotatoPlate m={d} p={[0.2, 0.68, 1.55]} ry={-0.2} />
       </>);
     case 'mad':
       return (<>
@@ -83,8 +82,9 @@ const Scene: React.FC<P> = ({d, f, st}) => {
       return (<>
         <Shell m={d} />
         <EnvNode loc="board" />
-        <ChefKnife m={d} p={[-0.06, 1.07, 0.18]} ry={0} cut={(f / 30 * 3) % 1} />
-        <ThinSlices m={d} p={[0.12, 1.06, 0.2]} n={7} />
+        <WoodBoard m={d} p={[0, 1.03, 0.05]} s={[1.7, 0.06, 1.0]} />
+        <ChefKnife m={d} p={[-0.06, 1.1, 0.18]} ry={0} cut={(f / 30 * 3) % 1} />
+        <ThinSlices m={d} p={[0.12, 1.09, 0.2]} n={7} />
       </>);
     case 'fry':
       return (<>

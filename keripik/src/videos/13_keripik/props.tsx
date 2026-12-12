@@ -69,6 +69,20 @@ function makeTextures() {
         if (i) g.lineTo(Math.cos(a) * r, Math.sin(a) * r); else g.moveTo(Math.cos(a) * r, Math.sin(a) * r); } g.closePath();
       g.fillStyle = '#ffe14a'; g.fill(); g.lineWidth = 6; g.strokeStyle = INK; g.stroke();
       return tex(c); })(),
+    picture: (() => { const c = cv(256, 192), g = c.getContext('2d')!;
+      const sky = g.createLinearGradient(0, 0, 0, 118); sky.addColorStop(0, '#8fb6d8'); sky.addColorStop(1, '#ecd0a6');
+      g.fillStyle = sky; g.fillRect(0, 0, 256, 118);
+      g.fillStyle = '#c9a24a'; g.beginPath(); g.arc(196, 54, 18, 0, 7); g.fill();
+      g.fillStyle = '#7fa06a'; g.beginPath(); g.moveTo(0, 192); g.lineTo(70, 96); g.lineTo(140, 148); g.lineTo(210, 92); g.lineTo(256, 132); g.lineTo(256, 192); g.closePath(); g.fill();
+      g.fillStyle = '#4f7a46'; g.beginPath(); g.moveTo(0, 192); g.lineTo(52, 150); g.lineTo(132, 176); g.lineTo(256, 150); g.lineTo(256, 192); g.closePath(); g.fill();
+      return tex(c); })(),
+    seascape: (() => { const c = cv(256, 192), g = c.getContext('2d')!;
+      const sky = g.createLinearGradient(0, 0, 0, 120); sky.addColorStop(0, '#9fc3d8'); sky.addColorStop(1, '#e9d6b0');
+      g.fillStyle = sky; g.fillRect(0, 0, 256, 120);
+      g.fillStyle = '#5a8fb0'; g.fillRect(0, 120, 256, 72);
+      g.strokeStyle = 'rgba(255,255,255,.5)'; g.lineWidth = 2; for (let i = 0; i < 10; i++) { g.beginPath(); g.moveTo(i * 28 + 6, 140 + (i % 4) * 12); g.lineTo(i * 28 + 24, 140 + (i % 4) * 12); g.stroke(); }
+      g.fillStyle = '#3a5a4a'; g.beginPath(); g.moveTo(40, 120); g.lineTo(70, 70); g.lineTo(100, 120); g.closePath(); g.fill();
+      return tex(c); })(),
   };
 }
 type Tex = ReturnType<typeof makeTextures>;
@@ -109,6 +123,8 @@ function useKerMats() {
       anger: glow('#ff3a2a', 0.92),
       angerBurst: new THREE.MeshBasicMaterial({map: t.angerBurst, transparent: true, depthWrite: false, toneMapped: false}),
       starSprite: new THREE.MeshBasicMaterial({map: t.starSprite, transparent: true, depthWrite: false, toneMapped: false}),
+      picture: T({map: t.picture}),
+      seascape: T({map: t.seascape}),
       star: glow('#ffe14a'),
       gold: T({color: '#e8b23c'}, 1.5),
       menu: T({map: t.menu}),
@@ -198,7 +214,7 @@ export const MejaTamuSet: React.FC<{m: KerMats; f: number}> = ({m, f}) => (<>
   {/* warm wall behind */}
   <Mesh g={G.plane} mat={m.wall} p={[0, 1.6, -3.0]} s={[9, 5]} rec={false} />
   <Mesh g={G.box} mat={m.woodDark} p={[0, 2.2, -2.95]} s={[2.3, 1.5, 0.08]} cast={false} />
-  <Mesh g={G.plane} mat={m.wallDark} p={[0, 2.2, -2.9]} s={[2.0, 1.24]} rec={false} />
+  <Mesh g={G.plane} mat={m.picture} p={[0, 2.2, -2.9]} s={[2.0, 1.24]} rec={false} />
   <Mesh g={G.box} mat={m.woodDark} p={[0, -0.06, 0.2]} s={[7, 0.12, 7]} cast={false} />
 </>);
 
@@ -249,11 +265,10 @@ export const DoorJamb: React.FC<{m: KerMats; p: V3; ry?: number}> = ({m, p, ry =
 /** thick-cut fried potato strips on a plate (the "too thick" dish) — many strips, visible plate rim */
 export const ThickPotatoPlate: React.FC<{m: KerMats; p: V3; pushed?: number; ry?: number}> = ({m, p, pushed = 0, ry = 0}) => (
   <group position={p} rotation={[0, ry, 0]}>
-    <Mesh g={G.cyl} mat={m.plate} p={[0, 0.02, 0]} s={[0.46, 0.045, 0.46]} />
-    <Mesh g={G.cyl} mat={m.plateEdge} p={[0, 0.05, 0]} s={[0.4, 0.02, 0.4]} />
-    <Mesh g={G.cyl} mat={m.plate} p={[0, 0.03, 0]} s={[0.47, 0.012, 0.47]} />
-    {Array.from({length: 16}, (_, i) => { const a = i * 1.7, rr = 0.05 + (i % 4) * 0.09;
-      return <Mesh key={i} mat={i % 3 ? m.potato : m.flesh} p={[Math.cos(a) * rr + pushed, 0.08 + (i % 5) * 0.035, Math.sin(a) * rr]} s={[0.24, 0.045, 0.05]} r={[0, a, 0.12]} />; })}
+    <Mesh g={G.cyl} mat={m.plate} p={[0, 0.02, 0]} s={[0.4, 0.045, 0.4]} />
+    <Mesh g={G.cyl} mat={m.plateEdge} p={[0, 0.05, 0]} s={[0.34, 0.02, 0.34]} />
+    {Array.from({length: 9}, (_, i) => { const c = i % 3, r = Math.floor(i / 3);
+      return <Mesh key={i} mat={m.potato} p={[(c - 1) * 0.13 + pushed, 0.075 + (r % 2) * 0.02, (r - 1) * 0.11]} s={[0.09, 0.055, 0.3]} r={[0, 0.12 * (c - 1), 0]} />; })}
   </group>
 );
 
@@ -273,11 +288,11 @@ export const Chip: React.FC<{m: KerMats; p: V3; s?: V3; r?: V3}> = ({m, p, s = [
   <Mesh g={G.dodeca} mat={m.chip} p={p} s={s} r={r} />
 );
 
-/** chef's knife lying/held */
+/** chef's knife (handle + blade aligned along +z; `cut` tilts the blade) */
 export const ChefKnife: React.FC<{m: KerMats; p: V3; ry?: number; cut?: number}> = ({m, p, ry = 0, cut = 0}) => (
   <group position={p} rotation={[0, ry, 0]}>
-    <Mesh g={G.box} mat={m.handle} p={[0, 0, -0.34]} s={[0.06, 0.05, 0.26]} />
-    <Mesh g={G.box} mat={m.metal} p={[0, cut * 0.06, 0.12]} s={[0.035, 0.1 - cut * 0.05, 0.66]} r={[cut * 0.3, 0, 0]} />
+    <Mesh g={G.box} mat={m.handle} p={[0, 0.03, -0.3]} s={[0.05, 0.05, 0.24]} />
+    <Mesh g={G.box} mat={m.metal} p={[0, 0.05, 0.16]} s={[0.035, 0.09, 0.62]} r={[cut * 0.2, 0, 0]} />
   </group>
 );
 
@@ -391,10 +406,10 @@ export const PanFx: React.FC<{m: KerMats; p: V3; f: number; salt?: number; r?: n
   const t = f / 30;
   return (
     <group position={p}>
-      <mesh geometry={G.cyl} material={m.oil} position={[0, 0.04, 0]} scale={[0.86, 0.03, 0.86]} />
+      <mesh geometry={G.cyl} material={m.oil} position={[0, 0.1, 0]} scale={[0.84, 0.03, 0.84]} />
       {Array.from({length: 44}, (_, i) => { const a = i * 2.3, rr = (i % 7) * 0.13, ph = (t * 1.8 + i * 0.31) % 1;
         const s = 0.03 + 0.045 * (1 - ph);
-        return <Mesh key={'b' + i} g={G.sph} mat={m.bubble} cast={false} rec={false} p={[Math.cos(a) * rr, 0.05 + ph * 0.09, Math.sin(a) * rr]} s={[s, s, s]} />; })}
+        return <Mesh key={'b' + i} g={G.sph} mat={m.bubble} cast={false} rec={false} p={[Math.cos(a) * rr, 0.11 + ph * 0.06, Math.sin(a) * rr]} s={[s, s, s]} />; })}
       {Array.from({length: 9}, (_, i) => { const a = i * 1.4; return <Mesh key={'c' + i} g={G.dodeca} mat={m.chip} p={[Math.cos(a) * r * 0.5, 0.07, Math.sin(a) * r * 0.5]} s={[0.17, 0.06, 0.13]} r={[0.3, a, 0.2]} />; })}
       {salt > 0 && Array.from({length: 40}, (_, i) => { const ph = ((t * 1.5 + i * 0.1) % 1) * salt; const a = i * 1.3, rr = (i % 6) * 0.1;
         return <Mesh key={'s' + i} g={G.box} mat={m.salt} cast={false} rec={false} p={[Math.cos(a) * rr, 1.3 - ph * 1.15, Math.sin(a) * rr]} s={[0.018, 0.018, 0.018]} />; })}
@@ -406,10 +421,15 @@ export const PanFx: React.FC<{m: KerMats; p: V3; f: number; salt?: number; r?: n
 /** a small service counter (foreground of the kitchen-pass set) */
 export const Counter: React.FC<{m: KerMats; p: V3; ry?: number; w?: number}> = ({m, p, ry = 0, w = 2.4}) => (
   <group position={p} rotation={[0, ry, 0]}>
-    <Mesh g={G.box} mat={m.woodDark} p={[0, 0.44, 0]} s={[w, 0.88, 0.8]} />
-    <Mesh g={G.box} mat={m.wood} p={[0, 0.9, 0]} s={[w + 0.12, 0.06, 0.92]} />
-    <Mesh g={G.box} mat={m.cream} p={[0, 0.2, 0.42]} s={[w - 0.2, 0.02, 0.04]} />
+    <Mesh g={G.box} mat={m.woodDark} p={[0, 0.3, 0]} s={[w, 0.6, 0.8]} />
+    <Mesh g={G.box} mat={m.wood} p={[0, 0.62, 0]} s={[w + 0.12, 0.06, 0.92]} />
+    <Mesh g={G.box} mat={m.cream} p={[0, 0.16, 0.42]} s={[w - 0.2, 0.02, 0.04]} />
   </group>
+);
+
+/** a wood cutting-board slab laid over the GLB board (hides the teal board for the slice beat) */
+export const WoodBoard: React.FC<{m: KerMats; p: V3; s?: V3}> = ({m, p, s = [1.6, 0.06, 0.95]}) => (
+  <Mesh g={G.box} mat={m.board} p={p} s={s} />
 );
 
 /** a dining chair for a seated character (seat top 0.46 m, matches sit:true hip ~0.5) */
