@@ -89,6 +89,8 @@ function useKerMats() {
       paper: T({map: t.paper}),
       cream: T({color: '#f3ecdb'}),
       wall: T({color: '#c9a878'}),
+      wallCool: T({color: '#e6e9ef'}),
+      wallWood: T({map: drawWood('#8a5a34', {planks: 8, vertical: true, seed: 11})}),
       wallDark: T({color: '#8a6a48'}),
       brass: T({color: '#caa14a'}, 1.4),
       metal: T({color: '#c4c8cf'}, 1.6),
@@ -158,6 +160,19 @@ export const EnvNode: React.FC<{loc: EnvLoc; clones?: number; cloneGap?: number;
 };
 
 // ============================================================ shared dressing
+/** a big closed room shell (floor + back/side walls + ceiling) so the light-blue canvas background
+ *  never shows through where the diorama GLBs end. Only rendered for interior locations. */
+export const Shell: React.FC<{m: KerMats; wall?: THREE.Material; h?: number; back?: number; ceil?: boolean}> = ({m, wall, h = 24, back = 20, ceil = true}) => {
+  const W = 60, D = 52, w = wall ?? m.wall;
+  return (<>
+    <Mesh g={G.plane} mat={m.wood} p={[0, -0.01, 0]} s={[W, D]} r={[-Math.PI / 2, 0, 0]} cast={false} />
+    <Mesh g={G.plane} mat={w} p={[0, h / 2, -back]} s={[W, h]} cast={false} rec={false} />
+    <Mesh g={G.plane} mat={w} p={[-W / 2, h / 2, -back + D / 2]} s={[D, h]} r={[0, Math.PI / 2, 0]} cast={false} rec={false} />
+    <Mesh g={G.plane} mat={w} p={[W / 2, h / 2, -back + D / 2]} s={[D, h]} r={[0, -Math.PI / 2, 0]} cast={false} rec={false} />
+    {ceil && <Mesh g={G.plane} mat={w} p={[0, h - 2, -back + D / 2]} s={[W, D]} r={[Math.PI / 2, 0, 0]} cast={false} rec={false} />}
+  </>);
+};
+
 export const HangingLamp: React.FC<{m: KerMats; p: V3; warm?: boolean}> = ({m, p}) => (
   <group position={p}>
     <Mesh g={G.cyl} mat={m.metalDark} p={[0, 0.5, 0]} s={[0.02, 1.0, 0.02]} cast={false} />
