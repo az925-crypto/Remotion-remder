@@ -30,10 +30,10 @@ export function stage(f: number): Stage {
     }
     // ---------------------------------------------------------------- 02 place (Moon's Lake House, 1853)
     case 'place': {
-      P.push({who: 'cook', p: [-1.3, 0, 2.6], act: 'present', expr: 'proud', gaze: 'cam'});
+      P.push({who: 'cook', p: [-1.3, 0, 1.6], act: 'present', expr: 'proud', gaze: 'cam'});
       // two strollers on the lakeside for life
-      P.push({who: 'shopper', p: [3.6, 0, 3.4], ...seq(lf, [[0, 'walk', 'happy']]), bg: true, dir: -1, gaze: [-1.3, 1, 2.6]});
-      P.push({who: 'youngman', p: [4.4, 0, 3.8], ...seq(lf, [[0, 'walk', 'neutral']]), bg: true, dir: -1, gaze: [-1.3, 1, 2.6]});
+      P.push({who: 'shopper', p: [2.7, 0, 1.9], ...seq(lf, [[0, 'walk', 'happy']]), bg: true, dir: -1, gaze: [-1.3, 1, 1.6]});
+      P.push({who: 'youngman', p: [3.4, 0, 2.15], ...seq(lf, [[0, 'walk', 'neutral']]), bg: true, dir: -1, gaze: [-1.3, 1, 1.6]});
       break;
     }
     // ---------------------------------------------------------------- 03 order (ruang makan klasik)

@@ -57,4 +57,11 @@ sinkron (lihat `src/Root.tsx`).
 - Setelah ganti bahasa/timing: remap semua `W()`/`T()` (lihat CATATAN-BIKIN-SHORT §8).
 
 ## Audit QA (ronde preview)
-Menyusul setelah preview pertama diinspeksi.
+- **Preview v1 (run 48935577644)** diinspeksi 16 still. Ditemukan & diperbaiki:
+  1. `return`, `reject`, `shock` kosong — kamera mundur melewati dinding yang ditaruh di sisi kamera
+     (set prosedural) → dinding menutup subjek. Fix: buang dinding sisi-kamera, pindah backdrop ke belakang subjek.
+  2. Badan pelanggan tertutup sandaran kursi (kamera di sisi depan) → putar kursi `ry=0` (sandaran di sisi jauh).
+  3. `mad` garis kemarahan 3D tampak seperti batang merah nyasar di tepi → ganti jadi billboard `AngerBurst`.
+  4. `hook` kamera terlalu rendah (meja menutupi George) → naikkan `el` ke 14.
+  5. `end` pull-back terlalu jauh (George mungil) → `push` 0.84 → 0.90.
+- **Preview v2 (menyusul)** diverifikasi ulang setelah perbaikan.

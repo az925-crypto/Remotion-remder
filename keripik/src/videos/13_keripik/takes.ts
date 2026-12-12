@@ -30,9 +30,9 @@ export const PROPS: Props = {
 
 export const TAKES: Take[] = [
   {name: 'hook', why: 'dramatic split: George rage with the knife, then whip to the golden chips', keys: [
-    K(R.hook, 'cook', 'MCU', 10, 5, 40, {push: 1.06}),
-    K(T('hook', 'balas'), ['cook', 'prop:plateThick'], 'MS', -16, 5, 44, {move: 'arc', lead: 0.2, dur: 0.8, push: 1.06}),
-    K(T('hook', 'camilan'), 'prop:bowl', 'MCU', 8, 8, 38, {move: 'whip', blur: 10}),
+    K(R.hook, 'cook', 'MCU', 10, 14, 40, {push: 1.06}),
+    K(T('hook', 'balas'), ['cook', 'prop:plateThick'], 'MS', -16, 14, 44, {move: 'arc', lead: 0.2, dur: 0.8, push: 1.06}),
+    K(T('hook', 'camilan'), 'prop:bowl', 'MCU', 8, 18, 38, {move: 'whip', blur: 10}),
   ]},
   {name: 'place', why: 'establish the Moon\'s Lake House sign + lakeside, then to the cook', keys: [
     K(R.place, 'prop:sign', 'MS', 0, 12, 48, {push: 1.05}),
@@ -60,8 +60,8 @@ export const TAKES: Take[] = [
     K(T('reject', 'dikembalikan'), 'cook', 'MCU', 14, 4, 38, {move: 'pullpush', bump: 0.55, dur: 0.6, push: 1.05}),
   ]},
   {name: 'mad', why: 'comic low-angle close-up of George losing his temper, rolling up his sleeves', keys: [
-    K(R.mad, 'cook', 'CU', 8, 0, 40, {push: 1.05}),
-    K(T('mad', 'memutuskan'), 'cook', 'CU', -7, -2, 38, {move: 'dolly', dur: 0.6, push: 1.1}),
+    K(R.mad, 'cook', 'MCU', 8, 0, 42, {push: 1.05}),
+    K(T('mad', 'memutuskan'), 'cook', 'CU', -7, -2, 38, {move: 'dolly', dur: 0.6, push: 1.08}),
   ]},
   {name: 'slice', why: 'top-down on the board: the knife shaves the potato paper-thin', keys: [
     K(R.slice, 'prop:board', 'ECU', 0, 36, 34, {push: 1.04}),
@@ -93,7 +93,7 @@ export const TAKES: Take[] = [
   ]},
   {name: 'end', why: 'golden stage: proud George before the chip mountain; slow pull-back and a hold', keys: [
     K(R.end, ['cook', 'prop:mountain'], 'FS', -6, 5, 44, {push: 1.04}),
-    K(T('end', 'industri'), 'cook', 'WS', 2, 4, 46, {move: 'dolly', dur: 1.5, push: 0.84}),
+    K(T('end', 'industri'), 'cook', 'WS', 2, 4, 46, {move: 'dolly', dur: 1.5, push: 0.9}),
   ]},
 ];
 

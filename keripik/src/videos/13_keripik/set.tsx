@@ -7,7 +7,7 @@ import type {Tod} from '../../engine/look/look';
 import {
   EnvNode, useKerMats, MejaTamuSet, PintuSet, CelahSet, DoorJamb,
   ThickPotatoPlate, ChipsBowl, ChefKnife, ThinSlices, PanFx, WhitePlateFork, KrekBurst, HappyStars,
-  AngerLines, ChipMountain, RaysGold, MenuCard, Chair, Steam, DebugHUD, type KerMats,
+  AngerLines, AngerBurst, ChipMountain, RaysGold, MenuCard, Chair, Steam, DebugHUD, type KerMats,
 } from './props';
 import type {Stage} from './stage';
 
@@ -41,15 +41,15 @@ const Scene: React.FC<P> = ({d, f, st}) => {
     case 'order':
       return (<>
         <EnvNode loc="dining" />
-        <Chair m={d} p={[0.15, 0, 1.55]} ry={Math.PI} />
-        <Chair m={d} p={[-3.1, 0, -0.7]} ry={Math.PI} />
+        <Chair m={d} p={[0.15, 0, 1.55]} ry={0} />
+        <Chair m={d} p={[-3.1, 0, -0.7]} ry={0} />
         {has('plate') && <ThickPotatoPlate m={d} p={[MAIN_PLATE[0], MAIN_PLATE[1], MAIN_PLATE[2]]} />}
         {has('menu') && <MenuCard m={d} p={[0.66, 1.18, 1.2]} ry={0.3} tilt={-0.15} />}
       </>);
     case 'thick':
       return (<>
         <MejaTamuSet m={d} f={f} />
-        <Chair m={d} p={[0, 0, 1.25]} ry={Math.PI} />
+        <Chair m={d} p={[0, 0, 1.25]} ry={0} />
         <ThickPotatoPlate m={d} p={[PLATE_THICK[0], PLATE_THICK[1], PLATE_THICK[2]]} ry={-0.2} />
         {has('steam') && <Steam m={d} p={[PLATE_THICK[0], PLATE_THICK[1] + 0.22, PLATE_THICK[2]]} f={f} />}
       </>);
@@ -74,7 +74,7 @@ const Scene: React.FC<P> = ({d, f, st}) => {
       return (<>
         <EnvNode loc="kitchen" />
         <ChefKnife m={d} p={[-0.15, 1.0, -0.35]} ry={0.3} />
-        {has('anger') && <AngerLines m={d} p={[0, 1.32, 0.7]} f={f} />}
+        {has('anger') && <AngerBurst m={d} p={[0, 1.34, 0.58]} sc={1.6} />}
       </>);
     case 'slice':
       return (<>
@@ -96,7 +96,7 @@ const Scene: React.FC<P> = ({d, f, st}) => {
     case 'crunch':
       return (<>
         <MejaTamuSet m={d} f={f} />
-        <Chair m={d} p={[0, 0, 1.25]} ry={Math.PI} />
+        <Chair m={d} p={[0, 0, 1.25]} ry={0} />
         <ChipsBowl m={d} p={[BOWL_TABLE[0], BOWL_TABLE[1], BOWL_TABLE[2]]} f={f} sc={0.9} />
         {has('krek') && <KrekBurst m={d} p={[0.28, 1.16, 1.28]} sc={1} />}
       </>);
@@ -111,9 +111,9 @@ const Scene: React.FC<P> = ({d, f, st}) => {
         <ChipsBowl m={d} p={[SIDE_L[0], SIDE_L[1], SIDE_L[2]]} f={f} sc={0.7} />
         <ChipsBowl m={d} p={[SIDE_R[0], SIDE_R[1], SIDE_R[2]]} f={f} sc={0.7} />
         <ChipsBowl m={d} p={[MAIN_PLATE[0], MAIN_PLATE[1], MAIN_PLATE[2]]} f={f} sc={0.9} />
-        <Chair m={d} p={[-3.1, 0, -0.7]} ry={Math.PI} />
-        <Chair m={d} p={[3.1, 0, -0.7]} ry={Math.PI} />
-        <Chair m={d} p={[1.7, 0, -3.2]} ry={Math.PI} />
+        <Chair m={d} p={[-3.1, 0, -0.7]} ry={0} />
+        <Chair m={d} p={[3.1, 0, -0.7]} ry={0} />
+        <Chair m={d} p={[1.7, 0, -3.2]} ry={0} />
       </>);
     case 'boom':
       return (<>

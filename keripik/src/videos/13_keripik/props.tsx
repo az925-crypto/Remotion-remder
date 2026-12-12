@@ -57,6 +57,12 @@ function makeTextures() {
       g.fillStyle = '#3a2a1a'; g.fillRect(0, 0, 128, 128);
       for (let i = 0; i < 260; i++) { const v = 40 + (i * 37) % 30; g.fillStyle = `rgba(${v + 30},${v + 12},${v},.6)`; g.fillRect((i * 53) % 128, (i * 97) % 128, 3, 2); }
       return tex(c, 2, 2); })(),
+    angerBurst: (() => { const c = cv(256, 256), g = c.getContext('2d')!;
+      g.clearRect(0, 0, 256, 256); g.translate(128, 128);
+      g.strokeStyle = '#d81f1f'; g.lineCap = 'round';
+      for (let i = 0; i < 18; i++) { const a = i / 18 * TAU, r1 = 96 + (i % 3) * 14;
+        g.lineWidth = 10 + (i % 2) * 3; g.beginPath(); g.moveTo(Math.cos(a) * 60, Math.sin(a) * 60); g.lineTo(Math.cos(a) * r1, Math.sin(a) * r1); g.stroke(); }
+      return tex(c); })(),
   };
 }
 type Tex = ReturnType<typeof makeTextures>;
@@ -93,6 +99,7 @@ function useKerMats() {
       bubble: new THREE.MeshToonMaterial({color: '#ffdf8a', transparent: true, opacity: 0.6}),
       red: T({color: '#c8432a'}),
       anger: glow('#ff3a2a', 0.92),
+      angerBurst: new THREE.MeshBasicMaterial({map: t.angerBurst, transparent: true, depthWrite: false, toneMapped: false}),
       star: glow('#ffe14a'),
       gold: T({color: '#e8b23c'}, 1.5),
       menu: T({map: t.menu}),
@@ -169,7 +176,7 @@ export const MejaTamuSet: React.FC<{m: KerMats; f: number}> = ({m, f}) => (<>
   {/* warm wall behind */}
   <Mesh g={G.plane} mat={m.wall} p={[0, 1.6, -3.0]} s={[9, 5]} rec={false} />
   <Mesh g={G.plane} mat={m.paper} p={[0, 2.2, -2.96]} s={[2.2, 1.4]} rec={false} />
-  <Mesh g={G.box} mat={m.woodDark} p={[0, 0.06, 0.2]} s={[7, 0.12, 7]} cast={false} />
+  <Mesh g={G.box} mat={m.woodDark} p={[0, -0.06, 0.2]} s={[7, 0.12, 7]} cast={false} />
 </>);
 
 // ============================================================ procedural set 2: pintu dapur (service door)
@@ -190,7 +197,7 @@ export const PintuSet: React.FC<{m: KerMats; f: number; open?: number}> = ({m, f
   </group>
   {/* dining side floor + a sliver of the room */}
   <Mesh g={G.plane} mat={m.wood} p={[0, 0.02, 0.4]} s={[7, 5]} r={[-Math.PI / 2, 0, 0]} cast={false} />
-  <Mesh g={G.plane} mat={m.wall} p={[0, 1.6, 2.6]} s={[9, 5]} rec={false} />
+  <Mesh g={G.plane} mat={m.wall} p={[0, 1.6, -3.8]} s={[10, 5]} rec={false} />
 </>);
 
 // ============================================================ procedural set 3: celah pintu (door slit)
@@ -200,7 +207,8 @@ export const CelahSet: React.FC<{m: KerMats; f: number}> = ({m, f}) => (<>
   <Mesh g={G.plane} mat={m.wood} p={[1.25, 1.4, 0]} s={[1.2, 3.0]} cast={false} />
   <Mesh g={G.box} mat={m.glowWarm} p={[0, 1.4, -0.5]} s={[0.42, 2.7, 0.1]} cast={false} />
   <Mesh g={G.plane} mat={m.glowGold} p={[0, 1.4, -0.9]} s={[2.4, 2.8]} cast={false} rec={false} />
-  <Mesh g={G.plane} mat={m.wallDark} p={[0, 1.4, 1.2]} s={[9, 4]} cast={false} rec={false} />
+  <Mesh g={G.plane} mat={m.wood} p={[0, 0.01, 0.6]} s={[9, 5]} r={[-Math.PI / 2, 0, 0]} cast={false} />
+  <Mesh g={G.plane} mat={m.wallDark} p={[0, 1.4, -2.6]} s={[9, 4]} cast={false} rec={false} />
 </>);
 
 /** simple kitchen door + glass pane, for "peeking from the door" (used inside the pan set) */
@@ -312,6 +320,12 @@ export const AngerLines: React.FC<{m: KerMats; p: V3; f: number; n?: number}> = 
       return <Mesh key={i} g={G.box} mat={m.anger} rec={false} p={[Math.cos(a) * r, Math.sin(a) * r, -0.05]} s={[0.3, 0.06, 0.02]} r={[0, 0, a]} />; })}
   </group>
 );
+
+/** comic anger lines billboarded behind a head (reads in a tight CU) */
+export const AngerBurst: React.FC<{m: KerMats; p: V3; sc?: number}> = ({m, p, sc = 1.2}) => {
+  const {camera} = useThree();
+  return <mesh geometry={G.plane} material={m.angerBurst} position={p} quaternion={camera.quaternion} scale={[sc, sc, 1]} renderOrder={-1} />;
+};
 
 /** happy stars ringing a face at p */
 export const HappyStars: React.FC<{m: KerMats; p: V3; f: number; n?: number; r?: number; sc?: number}> = ({m, p, f, n = 7, r = 0.72, sc = 1}) => (
