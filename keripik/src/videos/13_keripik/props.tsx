@@ -245,14 +245,14 @@ export const DoorJamb: React.FC<{m: KerMats; p: V3; ry?: number}> = ({m, p, ry =
 );
 
 // ============================================================ hero props
-/** thick-cut fried potato slabs on a plate (the "too thick" dish) */
+/** thick-cut fried potato strips on a plate (the "too thick" dish) — many strips, visible plate rim */
 export const ThickPotatoPlate: React.FC<{m: KerMats; p: V3; pushed?: number; ry?: number}> = ({m, p, pushed = 0, ry = 0}) => (
   <group position={p} rotation={[0, ry, 0]}>
-    <Mesh g={G.cyl} mat={m.plate} p={[0, 0.02, 0]} s={[0.36, 0.04, 0.36]} />
-    <Mesh g={G.cyl} mat={m.plateEdge} p={[0, 0.035, 0]} s={[0.3, 0.025, 0.3]} />
-    {[[-0.02, 0.11], [0.03, -0.04], [-0.06, -0.09], [0.07, 0.03], [0.0, -0.01], [-0.09, 0.0]].map(([x, z], i) => (
-      <Mesh key={i} mat={m.potato} p={[x + pushed, 0.09 + (i % 2) * 0.03, z]} s={[0.3, 0.1, 0.075]} r={[0, (i * 1.1) % 1.5 - 0.7, 0.06 * (i % 3 - 1)]} />
-    ))}
+    <Mesh g={G.cyl} mat={m.plate} p={[0, 0.02, 0]} s={[0.46, 0.045, 0.46]} />
+    <Mesh g={G.cyl} mat={m.plateEdge} p={[0, 0.05, 0]} s={[0.4, 0.02, 0.4]} />
+    <Mesh g={G.cyl} mat={m.plate} p={[0, 0.03, 0]} s={[0.47, 0.012, 0.47]} />
+    {Array.from({length: 16}, (_, i) => { const a = i * 1.7, rr = 0.05 + (i % 4) * 0.09;
+      return <Mesh key={i} mat={i % 3 ? m.potato : m.flesh} p={[Math.cos(a) * rr + pushed, 0.08 + (i % 5) * 0.035, Math.sin(a) * rr]} s={[0.24, 0.045, 0.05]} r={[0, a, 0.12]} />; })}
   </group>
 );
 
@@ -385,20 +385,31 @@ export const RaysGold: React.FC<{m: KerMats; p: V3; f: number; n?: number}> = ({
   </group>
 );
 
-/** animated overlays for the GLB pan (boiling bubbles + chips + raining salt), matches the GLB wajan at p */
-export const PanFx: React.FC<{m: KerMats; p: V3; f: number; salt?: number; r?: number}> = ({m, p, f, salt = 0, r = 0.9}) => {
+/** animated overlays for the GLB pan: a warm oil surface + many small bubbles inside it + chips + raining salt */
+export const PanFx: React.FC<{m: KerMats; p: V3; f: number; salt?: number; r?: number}> = ({m, p, f, salt = 0, r = 0.95}) => {
   const t = f / 30;
   return (
     <group position={p}>
-      {Array.from({length: 26}, (_, i) => { const a = i * 2.1, rr = (i % 5) * 0.13, ph = (t * 2 + i * 0.37) % 1;
-        const s = 0.05 + 0.07 * (1 - ph);
-        return <Mesh key={'b' + i} g={G.sph} mat={m.bubble} cast={false} rec={false} p={[Math.cos(a) * rr, 0.02 + ph * 0.2, Math.sin(a) * rr]} s={[s, s, s]} />; })}
-      {Array.from({length: 7}, (_, i) => { const a = i * 1.6; return <Mesh key={'c' + i} g={G.dodeca} mat={m.chip} p={[Math.cos(a) * r * 0.5, 0.06, Math.sin(a) * r * 0.5]} s={[0.2, 0.1, 0.15]} r={[0.4, a, 0.2]} />; })}
-      {salt > 0 && Array.from({length: 34}, (_, i) => { const ph = ((t * 1.5 + i * 0.11) % 1) * salt; const a = i * 1.3, rr = (i % 6) * 0.11;
-        return <Mesh key={'s' + i} g={G.box} mat={m.salt} cast={false} rec={false} p={[Math.cos(a) * rr, 1.4 - ph * 1.35, Math.sin(a) * rr]} s={[0.022, 0.022, 0.022]} />; })}
+      <mesh geometry={G.cyl} material={m.oil} position={[0, 0.04, 0]} scale={[0.86, 0.03, 0.86]} />
+      {Array.from({length: 44}, (_, i) => { const a = i * 2.3, rr = (i % 7) * 0.13, ph = (t * 1.8 + i * 0.31) % 1;
+        const s = 0.03 + 0.045 * (1 - ph);
+        return <Mesh key={'b' + i} g={G.sph} mat={m.bubble} cast={false} rec={false} p={[Math.cos(a) * rr, 0.05 + ph * 0.09, Math.sin(a) * rr]} s={[s, s, s]} />; })}
+      {Array.from({length: 9}, (_, i) => { const a = i * 1.4; return <Mesh key={'c' + i} g={G.dodeca} mat={m.chip} p={[Math.cos(a) * r * 0.5, 0.07, Math.sin(a) * r * 0.5]} s={[0.17, 0.06, 0.13]} r={[0.3, a, 0.2]} />; })}
+      {salt > 0 && Array.from({length: 40}, (_, i) => { const ph = ((t * 1.5 + i * 0.1) % 1) * salt; const a = i * 1.3, rr = (i % 6) * 0.1;
+        return <Mesh key={'s' + i} g={G.box} mat={m.salt} cast={false} rec={false} p={[Math.cos(a) * rr, 1.3 - ph * 1.15, Math.sin(a) * rr]} s={[0.018, 0.018, 0.018]} />; })}
+      <mesh geometry={G.cyl} material={m.glowGold} position={[0, -0.12, 0]} scale={[1.28, 0.02, 1.28]} />
     </group>
   );
 };
+
+/** a small service counter (foreground of the kitchen-pass set) */
+export const Counter: React.FC<{m: KerMats; p: V3; ry?: number; w?: number}> = ({m, p, ry = 0, w = 2.4}) => (
+  <group position={p} rotation={[0, ry, 0]}>
+    <Mesh g={G.box} mat={m.woodDark} p={[0, 0.44, 0]} s={[w, 0.88, 0.8]} />
+    <Mesh g={G.box} mat={m.wood} p={[0, 0.9, 0]} s={[w + 0.12, 0.06, 0.92]} />
+    <Mesh g={G.box} mat={m.cream} p={[0, 0.2, 0.42]} s={[w - 0.2, 0.02, 0.04]} />
+  </group>
+);
 
 /** a dining chair for a seated character (seat top 0.46 m, matches sit:true hip ~0.5) */
 export const Chair: React.FC<{m: KerMats; p: V3; ry?: number}> = ({m, p, ry = 0}) => (

@@ -37,9 +37,8 @@ export function stage(f: number): Stage {
     // ---------------------------------------------------------------- 03 order (ruang makan klasik)
     case 'order': {
       extra.push('menu', 'plate');
-      P.push({who: 'snob', p: [0.1, 0, -0.55], sit: true, ...seq(lf, [[0, 'idle', 'smug'], [W('order', 'memesan') - 20, 'point', 'smug']]), gaze: 'cam'});
-      P.push({who: 'youngman', p: [1.45, 0, 0.5], act: 'present', expr: 'neutral', gaze: [0.1, 1.3, -0.55]});
-      P.push({who: 'grandma', p: [-3.1, 0, -3.05], sit: true, act: 'idle', expr: 'neutral', bg: true});
+      P.push({who: 'snob', p: [0, 0, -0.35], sit: true, ...seq(lf, [[0, 'idle', 'smug'], [W('order', 'memesan') - 20, 'point', 'smug']]), gaze: 'cam'});
+      P.push({who: 'youngman', p: [1.3, 0, 0.25], act: 'present', expr: 'neutral', gaze: [0, 1.2, -0.35]});
       break;
     }
     // ---------------------------------------------------------------- 04 thick (meja tamu close)
@@ -77,8 +76,7 @@ export function stage(f: number): Stage {
     }
     // ---------------------------------------------------------------- 09 slice (talenan, top-down)
     case 'slice': {
-      extra.push('knife', 'slices');
-      P.push({who: 'cook', p: [-0.7, 0, -0.85], act: 'point', expr: 'angry', gaze: [0, 1.05, 0.05], pointUp: true});
+      extra.push('knife', 'slices');   // clean top-down prop shot (no floating head)
       break;
     }
     // ---------------------------------------------------------------- 10 fry (wajan: bubbles + salt)
@@ -109,10 +107,10 @@ export function stage(f: number): Stage {
     // ---------------------------------------------------------------- 14 hit (wide dining room, more orders)
     case 'hit': {
       extra.push('bowl');
-      P.push({who: 'snob', p: [0.1, 0, -0.55], ...seq(lf, [[0, 'cheer', 'happy'], [W('hit', 'tambah'), 'point', 'grin']]), gaze: 'cam', pointUp: true});
-      P.push({who: 'woman', p: [-3.1, 0, -3.05], sit: true, ...seq(lf, [[0, 'idle', 'neutral'], [W('hit', 'sebelahnya') - 6, 'point', 'surprised']]), gaze: [0.1, 1.3, -0.55]});
-      P.push({who: 'grandma', p: [3.1, 0, -3.05], sit: true, ...seq(lf, [[0, 'idle', 'neutral'], [W('hit', 'sebelahnya') - 4, 'point', 'happy']]), gaze: [0.1, 1.3, -0.55]});
-      P.push({who: 'shopper2', p: [0.7, 0, -4.6], sit: true, act: 'point', expr: 'surprised', gaze: [0.1, 1.3, -0.55]});
+      P.push({who: 'snob', p: [0.15, 0, -0.25], ...seq(lf, [[0, 'cheer', 'happy'], [W('hit', 'tambah'), 'point', 'grin']]), gaze: 'cam', pointUp: true});
+      P.push({who: 'woman', p: [-2.8, 0, -3.0], sit: true, ...seq(lf, [[0, 'idle', 'neutral'], [W('hit', 'sebelahnya') - 6, 'point', 'surprised']]), gaze: [0.15, 1.3, -0.25]});
+      P.push({who: 'grandma', p: [2.8, 0, -3.0], sit: true, ...seq(lf, [[0, 'idle', 'neutral'], [W('hit', 'sebelahnya') - 4, 'point', 'happy']]), gaze: [0.15, 1.3, -0.25]});
+      P.push({who: 'shopper2', p: [0.6, 0, -4.4], sit: true, act: 'point', expr: 'surprised', gaze: [0.15, 1.3, -0.25]});
       break;
     }
     // ---------------------------------------------------------------- 15 boom (lorong supermarket modern)

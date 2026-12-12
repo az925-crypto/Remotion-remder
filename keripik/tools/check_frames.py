@@ -14,8 +14,8 @@ ORDER = ['hook', 'place', 'order', 'thick', 'return', 'second', 'reject', 'mad',
 VOICE_END_F = 3225  # ceil(VOICE_END*30)
 
 # keep in sync with .github/workflows/preview-keripik.yml
-FRAMES = {'01_hook': 200, '02_place': 400, '03_order': 620, '04_thick': 830, '05_return': 1010,
-          '06_second': 1160, '07_reject': 1350, '08_mad': 1520, '09_slice': 1700, '10_fry': 1860,
+FRAMES = {'01_hook': 90, '02_place': 400, '03_order': 620, '04_thick': 830, '05_return': 1010,
+          '06_second': 1160, '07_reject': 1290, '08_mad': 1520, '09_slice': 1700, '10_fry': 1860,
           '11_dare': 2060, '12_crunch': 2240, '13_shock': 2420, '14_hit': 2600, '15_boom': 2850, '16_end': 3100}
 
 win = {name: (round(R[name] * 30), round((R[ORDER[i + 1]] if i + 1 < len(ORDER) else VOICE_END_F / 30) * 30))

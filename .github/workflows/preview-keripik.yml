@@ -83,13 +83,13 @@ jobs:
           # One representative frame per beat (total 3225 frames @30fps)
           FRAMES=(
             "probe:1520"
-            "01_hook:200"
+            "01_hook:90"
             "02_place:400"
             "03_order:620"
             "04_thick:830"
             "05_return:1010"
             "06_second:1160"
-            "07_reject:1350"
+            "07_reject:1290"
             "08_mad:1520"
             "09_slice:1700"
             "10_fry:1860"
