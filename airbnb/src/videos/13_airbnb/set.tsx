@@ -45,6 +45,10 @@ const Env: React.FC<{d: AbMats; f: number; st: Stage}> = ({d, f, st}) => {
         <EnvNode loc="boardroom" />
         {has('papers') && <Papers m={d} p={[0.1, 0.87, -0.35]} sc={1.3} />}
         {has('papers') && <Papers m={d} p={[-0.5, 0.87, -0.7]} sc={1.1} />}
+        {/* foreground dressing on the near table so the boardroom frame is not a bare tabletop */}
+        {has('papers') && <Laptop m={d} p={[-0.5, 0.87, -1.8]} ry={0.5} sc={1.5} screen="chart" />}
+        {has('papers') && <Papers m={d} p={[0.9, 0.87, -1.9]} sc={1.4} />}
+        {has('papers') && <Papers m={d} p={[-1.5, 0.87, -1.75]} sc={1.2} />}
       </>);
 
     // ---------------------------------------------------------------- 03 lorong supermarket (craft)

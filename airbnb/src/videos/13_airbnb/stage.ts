@@ -92,8 +92,8 @@ export function stage(f: number): Stage {
       extra.push('papers');
       // two investors flanking the central table divider (both faces stay clear); founders on the right
       P.push(
-        {who: 'banker', p: [-0.8, 0, -2.8], ...seq(lf, [[0, 'cross', 'smug'], [W('reject', 'menolak'), 'cross', 'smug']]), gaze: [3.2, 1.2, -3.6]},
-        {who: 'magee', p: [1.6, 0, -2.8], ...seq(lf, [[0, 'cross', 'smug'], [W('reject', 'menolak'), 'point', 'smug']]), gaze: [3.2, 1.2, -3.6]},
+        {who: 'banker', p: [-1.6, 0, -2.8], ...seq(lf, [[0, 'cross', 'smug'], [W('reject', 'menolak'), 'cross', 'smug']]), gaze: [3.2, 1.2, -3.6]},
+        {who: 'magee', p: [1.0, 0, -2.8], ...seq(lf, [[0, 'cross', 'smug'], [W('reject', 'menolak'), 'point', 'smug']]), gaze: [3.2, 1.2, -3.6]},
         {who: B, p: [3.2, 0, -3.6], ...seq(lf, [[0, 'present', 'worried'], [W('reject', 'menolak'), 'slump', 'sad']]), gaze: [0, 1.2, -1.8]},
         {who: J, p: [4.1, 0, -3.6], act: 'slump', expr: 'sad', gaze: [0, 1.2, -1.8]},
       );

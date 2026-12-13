@@ -56,9 +56,9 @@ export const TAKES: Take[] = [
     ] },
   { name: 'reject', why: 'two cold investors flanking the table divider, then the deflated founders (wall behind).',
     keys: [
-      K(R.reject, 'banker', 'MCU', -4, 4, 42),
-      K(T('reject', 'mengetuk'), 'magee', 'MCU', 6, 4, 42, {move: 'dolly', lead: 0.25, dur: 0.9, push: 1.05}),
-      K(T('reject', 'menolak'), ['youngman', 'man'], 'MS', -12, 6, 44, {move: 'arc', lead: 0.25, dur: 0.9, push: 1.05}),
+      K(R.reject, 'banker', 'MCU', -6, 8, 42),
+      K(T('reject', 'mengetuk'), 'magee', 'MCU', 6, 8, 42, {move: 'dolly', lead: 0.25, dur: 0.9, push: 1.05}),
+      K(T('reject', 'menolak'), ['youngman', 'man'], 'MS', -12, 8, 44, {move: 'arc', lead: 0.25, dur: 0.9, push: 1.05}),
     ] },
   { name: 'idea', why: 'the election street: tight MCU on the two founders with the campaign banner filling behind.',
     keys: [
