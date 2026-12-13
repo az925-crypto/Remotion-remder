@@ -90,13 +90,12 @@ export function stage(f: number): Stage {
     case 'reject': {
       loc = 'boardroom';
       extra.push('papers');
-      // investors on the left, the two founders on the right — never in the same camera line
+      // two investors flanking the central table divider (both faces stay clear); founders on the right
       P.push(
-        {who: 'banker', p: [-2.7, 0, -0.7], ...seq(lf, [[0, 'cross', 'smug'], [W('reject', 'menolak'), 'cross', 'smug']]), gaze: [-2.7, 1.2, 1.2]},
-        {who: 'magee', p: [-1.6, 0, -0.9], ...seq(lf, [[0, 'cross', 'smug'], [W('reject', 'menolak'), 'point', 'smug']]), gaze: [-1.6, 1.2, 1.2]},
-        {who: 'preacher', p: [-0.5, 0, -0.7], act: 'cross', expr: 'smug', gaze: [-0.5, 1.2, 1.2]},
-        {who: B, p: [3.0, 0, 1.1], ...seq(lf, [[0, 'present', 'worried'], [W('reject', 'menolak'), 'slump', 'sad']]), gaze: [-1.6, 1.2, -0.8]},
-        {who: J, p: [3.9, 0, 1.0], act: 'slump', expr: 'sad', gaze: [-1.6, 1.2, -0.8]},
+        {who: 'banker', p: [-1.6, 0, -0.7], ...seq(lf, [[0, 'cross', 'smug'], [W('reject', 'menolak'), 'cross', 'smug']]), gaze: [3.0, 1.2, 1.1]},
+        {who: 'magee', p: [1.0, 0, -0.7], ...seq(lf, [[0, 'cross', 'smug'], [W('reject', 'menolak'), 'point', 'smug']]), gaze: [3.0, 1.2, 1.1]},
+        {who: B, p: [3.0, 0, 1.1], ...seq(lf, [[0, 'present', 'worried'], [W('reject', 'menolak'), 'slump', 'sad']]), gaze: [0, 1.2, -0.8]},
+        {who: J, p: [3.9, 0, 1.0], act: 'slump', expr: 'sad', gaze: [0, 1.2, -0.8]},
       );
       break;
     }
@@ -119,8 +118,8 @@ export function stage(f: number): Stage {
       loc = 'supermarket';
       extra.push('trolley', 'design');
       P.push(
-        {who: B, p: [-1.8, 0, -0.1], ...seq(lf, [[0, 'idle', 'happy'], [W('craft', 'sereal'), 'present', 'happy'], [W('craft', 'mendesain'), 'present', 'proud']]), gaze: [-0.6, 0.9, 0.5]},
-        {who: J, p: [0.7, 0, -0.7], ...seq(lf, [[0, 'idle', 'happy'], [W('craft', 'mendesain'), 'present', 'happy']]), gaze: [1.9, 1.3, -0.4]},
+        {who: B, p: [2.2, 0, -0.4], ...seq(lf, [[0, 'idle', 'happy'], [W('craft', 'sereal'), 'present', 'happy'], [W('craft', 'mendesain'), 'present', 'proud']]), gaze: [1.9, 1.3, -0.4]},
+        {who: J, p: [1.3, 0, -0.9], ...seq(lf, [[0, 'idle', 'happy'], [W('craft', 'mendesain'), 'present', 'happy']]), gaze: [1.9, 1.3, -0.4]},
       );
       break;
     }

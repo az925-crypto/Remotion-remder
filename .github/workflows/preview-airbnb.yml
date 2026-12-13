@@ -95,7 +95,7 @@ jobs:
             "13_pitch:2830"
             "14_turn:3060"
             "15_quote:3340"
-            "16_end:3600"
+            "16_end:3700"
           )
           COMP="$COMPOSITION"
           for item in "${FRAMES[@]}"; do
