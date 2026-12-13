@@ -91,7 +91,7 @@ const Env: React.FC<{d: AbMats; f: number; st: Stage}> = ({d, f, st}) => {
     case 'yc':
       return (<>
         <EnvNode loc="yc" />
-        {has('cheque') && <Cheque m={d} p={[-1.25, 1.15, 0.15]} ry={0.3} sc={1.4} />}
+        {has('cheque') && <Cheque m={d} p={[0.4, 1.15, 0.2]} ry={-0.3} sc={1.4} />}
         {has('coins') && <Coins m={d} p={[-0.2, 1.2, 0.1]} n={14} spread={[1.4, 0.9]} y={1.5} seed={4} />}
         {has('dots') && <MapDots m={d} p={[0.75, 2.55, -4.5]} n={30} seed={2} />}
       </>);

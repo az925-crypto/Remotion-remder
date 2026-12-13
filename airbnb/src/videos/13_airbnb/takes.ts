@@ -25,7 +25,7 @@ export const PROPS: Props = {
   ycBox: [[0, 1.18, 0.05], [0.25, 0.33, 0.15]],
   ycMap: [[0.75, 2.55, -4.54], [3.2, 1.6, 0.05]],
   ycSign: [[0, 2.38, -1.46], [1.2, 0.45, 0.05]],
-  cheque: [[-1.25, 1.15, 0.15], [0.4, 0.2, 0.06]],
+  cheque: [[0.4, 1.15, 0.2], [0.4, 0.2, 0.06]],
 };
 
 export const TAKES: Take[] = [
@@ -56,21 +56,21 @@ export const TAKES: Take[] = [
     ] },
   { name: 'reject', why: 'two cold investors flanking the table divider, then the deflated founders (wall behind).',
     keys: [
-      K(R.reject, 'banker', 'MCU', -6, 4, 42),
-      K(T('reject', 'mengetuk'), 'magee', 'MCU', 6, 4, 42, {move: 'dolly', lead: 0.25, dur: 0.9, push: 1.05}),
-      K(T('reject', 'menolak'), ['youngman', 'man'], 'MS', -12, 4, 44, {move: 'arc', lead: 0.25, dur: 0.9, push: 1.05}),
+      K(R.reject, 'banker', 'MS', -6, 12, 42),
+      K(T('reject', 'mengetuk'), 'magee', 'MS', 6, 12, 42, {move: 'dolly', lead: 0.25, dur: 0.9, push: 1.05}),
+      K(T('reject', 'menolak'), ['youngman', 'man'], 'MS', -12, 8, 44, {move: 'arc', lead: 0.25, dur: 0.9, push: 1.05}),
     ] },
   { name: 'idea', why: 'the election street: tight MCU on the two founders with the campaign banner filling behind.',
     keys: [
-      K(R.idea, ['youngman', 'man'], 'MCU', -10, 2, 44),
-      K(T('idea', 'keputusasaan'), ['youngman', 'man'], 'MCU', -12, 2, 42, {move: 'dolly', lead: 0.25, dur: 0.9, push: 1.05}),
-      K(T('idea', 'peluang'), 'youngman', 'MCU', 8, 4, 40, {move: 'arc', lead: 0.2, dur: 0.7, push: 1.08}),
+      K(R.idea, ['youngman', 'man'], 'MCU', -10, 6, 42),
+      K(T('idea', 'keputusasaan'), 'youngman', 'MCU', -14, 6, 40, {move: 'dolly', lead: 0.25, dur: 0.9, push: 1.05}),
+      K(T('idea', 'peluang'), 'youngman', 'MCU', 8, 6, 40, {move: 'arc', lead: 0.2, dur: 0.7, push: 1.08}),
     ] },
   { name: 'craft', why: 'the founders in front of the stocked shelf, tight (shelf fills the background).',
     keys: [
-      K(R.craft, ['youngman', 'man'], 'MCU', -30, 6, 44),
-      K(T('craft', 'sereal'), ['youngman', 'man'], 'MCU', -40, 6, 44, {move: 'dolly', lead: 0.25, dur: 0.9, push: 1.05}),
-      K(T('craft', 'mendesain'), 'youngman', 'MCU', -30, 6, 42, {move: 'pan', lead: 0.2, dur: 0.8, push: 1.06}),
+      K(R.craft, 'youngman', 'MCU', 10, 6, 42),
+      K(T('craft', 'sereal'), ['youngman', 'man'], 'MCU', 0, 6, 42, {move: 'dolly', lead: 0.25, dur: 0.9, push: 1.05}),
+      K(T('craft', 'mendesain'), 'youngman', 'MCU', 12, 6, 40, {move: 'pan', lead: 0.2, dur: 0.8, push: 1.06}),
     ] },
   { name: 'glue', why: 'the night floor covered in boxes: the three gluing lids right against the back wall.',
     keys: [
@@ -80,9 +80,9 @@ export const TAKES: Take[] = [
     ] },
   { name: 'price', why: 'hero close-up: OBAMA O\u2019S beside CAP\u2019N MCCAIN\u2019S (separated), each tagged $40.',
     keys: [
-      K(R.price, ['prop:boxObama', 'prop:boxMccain'], 'MCU', 0, 2, 44),
-      K(T('price', 'Obama'), ['prop:boxObama', 'prop:boxMccain'], 'MCU', -6, 2, 44, {move: 'dolly', lead: 0.25, dur: 0.9, push: 1.06}),
-      K(T('price', 'dijual'), ['prop:boxObama', 'prop:boxMccain'], 'CU', 6, 2, 40, {move: 'arc', lead: 0.2, dur: 0.7, push: 1.06}),
+      K(R.price, ['prop:boxObama', 'prop:boxMccain'], 'MCU', 0, 0, 44),
+      K(T('price', 'Obama'), ['prop:boxObama', 'prop:boxMccain'], 'MCU', -6, 0, 44, {move: 'dolly', lead: 0.25, dur: 0.9, push: 1.06}),
+      K(T('price', 'dijual'), ['prop:boxObama', 'prop:boxMccain'], 'CU', 6, 0, 40, {move: 'arc', lead: 0.2, dur: 0.7, push: 1.06}),
     ] },
   { name: 'doubt', why: 'the $40 cereal stand: the seller, then a sneering passer-by (campaign banner behind).',
     keys: [
@@ -93,8 +93,8 @@ export const TAKES: Take[] = [
   { name: 'boom', why: 'the founder at the news desk, then the "$40 SEREAL PEMILU" front page (studio wall behind).',
     keys: [
       K(R.boom, 'youngman', 'MCU', 0, 6, 44),
-      K(T('boom', 'heboh'), 'prop:newsPaper', 'MS', -6, 4, 46, {move: 'dolly', lead: 0.25, dur: 0.9, push: 1.06}),
-      K(T('boom', 'Ratusan'), 'youngman', 'MCU', 12, 6, 42, {move: 'arc', lead: 0.25, dur: 0.9, push: 1.05}),
+      K(T('boom', 'heboh'), 'youngman', 'MCU', 8, 6, 42, {move: 'dolly', lead: 0.25, dur: 0.9, push: 1.06}),
+      K(T('boom', 'Ratusan'), 'youngman', 'MCU', -8, 6, 42, {move: 'arc', lead: 0.25, dur: 0.9, push: 1.05}),
     ] },
   { name: 'cash', why: 'the founders, then the $30,000 stack on the desk (brick wall behind).',
     keys: [

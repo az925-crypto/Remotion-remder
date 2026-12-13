@@ -118,8 +118,8 @@ export function stage(f: number): Stage {
       loc = 'supermarket';
       extra.push('trolley', 'design');
       P.push(
-        {who: B, p: [2.2, 0, -0.4], ...seq(lf, [[0, 'idle', 'happy'], [W('craft', 'sereal'), 'present', 'happy'], [W('craft', 'mendesain'), 'present', 'proud']]), gaze: [1.9, 1.3, -0.4]},
-        {who: J, p: [1.3, 0, -0.9], ...seq(lf, [[0, 'idle', 'happy'], [W('craft', 'mendesain'), 'present', 'happy']]), gaze: [1.9, 1.3, -0.4]},
+        {who: B, p: [0.3, 0, -1.4], ...seq(lf, [[0, 'idle', 'happy'], [W('craft', 'sereal'), 'present', 'happy'], [W('craft', 'mendesain'), 'present', 'proud']]), gaze: [1.9, 1.3, -0.4]},
+        {who: J, p: [-0.6, 0, -2.0], ...seq(lf, [[0, 'idle', 'happy'], [W('craft', 'mendesain'), 'present', 'happy']]), gaze: [1.9, 1.3, -0.4]},
       );
       break;
     }
