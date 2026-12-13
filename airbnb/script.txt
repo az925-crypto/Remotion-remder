@@ -1,0 +1,16 @@
+[hook] Perusahaan ini nyaris bangkrut karena hampir tidak ada yang mau memakai aplikasinya, jadi para pendirinya nekat berjualan kotak sereal pemilu seharga empat puluh dolar.
+[start] Tahun dua ribu delapan, tiga anak muda bernama Brian, Joe, dan Nathan meluncurkan situs penyewaan kasur di ruang tamu bernama AirBed and Breakfast.
+[flop] Sayangnya, ide itu dianggap gila. Tidak ada orang asing yang berani tidur di rumah orang lain, dan pengguna aplikasinya nyaris kosong.
+[debt] Tagihan menumpuk, tabungan habis, dan mereka terlilit utang kartu kredit hingga tiga puluh ribu dolar.
+[reject] Mereka mengetuk pintu berbagai investor, tapi semuanya menolak mentah-mentah.
+[idea] Di tengah keputusasaan menjelang pemilu presiden Amerika, mereka melihat peluang aneh yang tidak dipikirkan siapa pun.
+[craft] Mereka membeli sereal murah dari toko, lalu mendesain kotak kardus edisi terbatas bergambar dua kandidat presiden saat itu.
+[glue] Malam demi malam, di lantai apartemen sempit, mereka melipat dan mengelem seribu kotak sereal tersebut satu per satu pakai lem tembak.
+[price] Kotak sereal itu mereka beri nama Obama O's dan Cap'n McCain's, lalu dijual empat puluh dolar per kotak.
+[doubt] Orang-orang mengira mereka sudah gila—siapa yang mau membeli sekotak sereal biasa seharga makan malam mewah?
+[boom] Ternyata? Media langsung heboh meliput aksi konyol itu. Ratusan kotak laku dalam hitungan hari.
+[cash] Dari jualan sereal darurat itu, mereka berhasil mengumpulkan tiga puluh ribu dolar—cukup untuk membayar utang dan bertahan hidup beberapa bulan lagi.
+[pitch] Tapi keajaiban sebenarnya terjadi saat mereka wawancara di hadapan investor legendaris, Paul Graham.
+[turn] Awalnya Paul tidak yakin dengan ide sewa rumah mereka. Namun begitu melihat kotak sereal empat puluh dolar itu di atas meja, matanya langsung terbuka.
+[quote] "Kalau kalian sanggup menjual sereal biasa seharga empat puluh dolar, kalian pasti sanggup membuat orang menyewakan rumahnya," ujarnya sambil menyetujui pendanaan.
+[end] Dari sekotak sereal yang dilem di lantai apartemen, lahir raksasa travel bernilai puluhan miliar dolar bernama Airbnb.
