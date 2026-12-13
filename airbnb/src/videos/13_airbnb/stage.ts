@@ -80,8 +80,8 @@ export function stage(f: number): Stage {
     // ---------------------------------------------------------------- 04 debt (apartment)
     case 'debt': {
       loc = 'apartment';
-      extra.push('bills', 'meter');
-      P.push({who: B, p: [-0.9, 0, -0.9], ...seq(lf, [[0, 'slump', 'tired'], [W('debt', 'menumpuk'), 'slump', 'sad'], [W('debt', 'dolar'), 'shrug', 'worried']]), gaze: [1.7, 0.9, -2.45]});
+      extra.push('bills');
+      P.push({who: B, p: [0.4, 0, -1.9], ...seq(lf, [[0, 'slump', 'tired'], [W('debt', 'menumpuk'), 'slump', 'sad'], [W('debt', 'dolar'), 'shrug', 'worried']]), gaze: [1.7, 0.9, -2.45]});
       P.push(bgp('youngwoman', -3.2, -1.4, 1));
       break;
     }
@@ -106,11 +106,11 @@ export function stage(f: number): Stage {
       loc = 'campaign';
       extra.push('eureka');
       P.push(
-        {who: B, p: [-1.2, 0, 1.5], ...seq(lf, [[0, 'think', 'worried'], [W('idea', 'peluang'), 'eureka', 'surprised']]), gaze: 'cam'},
-        {who: J, p: [0.7, 0, 1.7], ...seq(lf, [[0, 'idle', 'worried'], [W('idea', 'peluang'), 'cheer', 'surprised']]), gaze: [-1.2, 1.3, 1.5]},
+        {who: B, p: [-1.2, 0, -1.0], ...seq(lf, [[0, 'think', 'worried'], [W('idea', 'peluang'), 'eureka', 'surprised']]), gaze: 'cam'},
+        {who: J, p: [0.7, 0, -0.9], ...seq(lf, [[0, 'idle', 'worried'], [W('idea', 'peluang'), 'cheer', 'surprised']]), gaze: [-1.2, 1.3, -1.0]},
       );
-      P.push(bgp('shopper', -4.6, -1.8, 1));
-      P.push(bgp('woman', 4.6, -1.8, -1));
+      P.push(bgp('shopper', -4.6, -3.0, 1));
+      P.push(bgp('woman', 4.6, -3.0, -1));
       break;
     }
 
@@ -130,9 +130,9 @@ export function stage(f: number): Stage {
       loc = 'cerealfloor';
       extra.push('glueBox');
       P.push(
-        {who: B, p: [-1.7, 0, -0.5], sit: true, ...seq(lf, [[0, 'idle', 'tired'], [W('glue', 'melipat'), 'present', 'happy'], [W('glue', 'lem'), 'present', 'grin']]), gaze: [-0.9, 0.6, -0.2]},
-        {who: J, p: [0.2, 0, -1.1], sit: true, act: 'present', expr: 'happy', gaze: [1.5, 0.6, -1.4]},
-        {who: N, p: [1.4, 0, -0.1], sit: true, act: 'present', expr: 'happy', gaze: [1.5, 0.6, -1.4]},
+        {who: B, p: [-1.5, 0, -2.0], sit: true, ...seq(lf, [[0, 'idle', 'tired'], [W('glue', 'melipat'), 'present', 'happy'], [W('glue', 'lem'), 'present', 'grin']]), gaze: [-0.9, 0.6, -2.2]},
+        {who: J, p: [-0.3, 0, -2.2], sit: true, act: 'present', expr: 'happy', gaze: [0.6, 0.6, -2.2]},
+        {who: N, p: [0.9, 0, -2.0], sit: true, act: 'present', expr: 'happy', gaze: [0.6, 0.6, -2.2]},
       );
       break;
     }
@@ -182,10 +182,10 @@ export function stage(f: number): Stage {
     case 'pitch': {
       loc = 'yc';
       P.push(
-        {who: B, p: [-3.4, 0, 0.5], ...seq(lf, [[0, 'present', 'worried'], [W('pitch', 'keajaiban'), 'present', 'neutral']]), gaze: [1.2, 1.2, -1.1]},
-        {who: J, p: [-2.3, 0, 0.55], act: 'idle', expr: 'worried', gaze: [1.2, 1.2, -1.1]},
-        {who: N, p: [-1.2, 0, 0.5], act: 'idle', expr: 'worried', gaze: [1.2, 1.2, -1.1]},
-        {who: PG, p: [1.2, 0, -1.1], ...seq(lf, [[0, 'cross', 'smug'], [W('pitch', 'Graham'), 'think', 'smug']]), talk: true, gaze: 'cam'},
+        {who: B, p: [1.4, 0, 0.5], ...seq(lf, [[0, 'present', 'worried'], [W('pitch', 'keajaiban'), 'present', 'neutral']]), gaze: [-1.3, 1.2, -0.9]},
+        {who: J, p: [2.4, 0, 0.55], act: 'idle', expr: 'worried', gaze: [-1.3, 1.2, -0.9]},
+        {who: N, p: [0.9, 0, 0.4], act: 'idle', expr: 'worried', gaze: [-1.3, 1.2, -0.9]},
+        {who: PG, p: [-1.3, 0, -0.9], ...seq(lf, [[0, 'cross', 'smug'], [W('pitch', 'Graham'), 'think', 'smug']]), talk: true, gaze: 'cam'},
       );
       break;
     }
@@ -193,10 +193,9 @@ export function stage(f: number): Stage {
     // ---------------------------------------------------------------- 14 turn (yc)
     case 'turn': {
       loc = 'yc';
-      extra.push('boxTable');
       P.push(
-        {who: B, p: [-1.6, 0, 0.8], ...seq(lf, [[0, 'present', 'happy'], [W('turn', 'meja'), 'push', 'happy']]), gaze: [0.15, 1.0, -0.05]},
-        {who: PG, p: [0.35, 0, -1.0], ...seq(lf, [[0, 'idle', 'worried'], [W('turn', 'yakin'), 'think', 'surprised'], [W('turn', 'terbuka'), 'present', 'shock']]), gaze: [0.05, 0.95, -0.05]},
+        {who: B, p: [0.8, 0, 0.7], ...seq(lf, [[0, 'present', 'happy'], [W('turn', 'meja'), 'push', 'happy']]), gaze: [0.05, 1.0, 0.05]},
+        {who: PG, p: [-1.3, 0, -0.9], ...seq(lf, [[0, 'idle', 'worried'], [W('turn', 'yakin'), 'think', 'surprised'], [W('turn', 'terbuka'), 'present', 'shock']]), gaze: [0.05, 0.95, 0.05]},
       );
       break;
     }
@@ -204,12 +203,12 @@ export function stage(f: number): Stage {
     // ---------------------------------------------------------------- 15 quote (yc)
     case 'quote': {
       loc = 'yc';
-      extra.push('cheque', 'coins', 'logo');
+      extra.push('cheque', 'coins');
       P.push(
-        {who: PG, p: [0, 0, -0.9], ...seq(lf, [[0, 'present', 'happy'], [W('quote', 'sanggup'), 'cheer', 'grin'], [W('quote', 'menyetujui'), 'present', 'happy']]), talk: true, gaze: 'cam'},
-        {who: B, p: [2.2, 0, 0.5], act: 'cheer', expr: 'grin', gaze: 'cam'},
-        {who: J, p: [3.2, 0, 0.55], act: 'cheer', expr: 'happy', gaze: 'cam'},
-        {who: N, p: [1.8, 0, 0.4], act: 'present', expr: 'happy', gaze: 'cam'},
+        {who: PG, p: [-1.3, 0, -0.9], ...seq(lf, [[0, 'present', 'happy'], [W('quote', 'sanggup'), 'cheer', 'grin'], [W('quote', 'menyetujui'), 'present', 'happy']]), talk: true, gaze: 'cam'},
+        {who: B, p: [1.4, 0, 0.5], act: 'cheer', expr: 'grin', gaze: 'cam'},
+        {who: J, p: [2.4, 0, 0.55], act: 'cheer', expr: 'happy', gaze: 'cam'},
+        {who: N, p: [0.9, 0, 0.4], act: 'present', expr: 'happy', gaze: 'cam'},
       );
       break;
     }

@@ -61,8 +61,8 @@ const Env: React.FC<{d: AbMats; f: number; st: Stage}> = ({d, f, st}) => {
         <EnvNode loc="cerealfloor" />
         {has('glueBox') && <CerealBox m={d} p={[-0.9, 0.62, -0.2]} ry={0.5} sc={2.4} kind="mccain" />}
         {has('glueBox') && <CerealBox m={d} p={[1.5, 0.62, -1.4]} ry={-0.4} sc={2.4} kind="obama" />}
-        {has('price') && <CerealBox m={d} p={[-0.32, 0.53, -0.5]} ry={0.18} sc={2.2} kind="obama" />}
-        {has('price') && <CerealBox m={d} p={[0.36, 0.53, -0.5]} ry={-0.18} sc={2.2} kind="mccain" />}
+        {has('price') && <CerealBox m={d} p={[-0.5, 0.53, -0.5]} ry={0.15} sc={2.0} kind="obama" />}
+        {has('price') && <CerealBox m={d} p={[0.5, 0.53, -0.5]} ry={-0.15} sc={2.0} kind="mccain" />}
       </>);
 
     // ---------------------------------------------------------------- 05 stand jualan pemilu (idea / doubt)
@@ -91,12 +91,9 @@ const Env: React.FC<{d: AbMats; f: number; st: Stage}> = ({d, f, st}) => {
     case 'yc':
       return (<>
         <EnvNode loc="yc" />
-        {has('boxTable') && <CerealBox m={d} p={[0.05, 1.35, -0.05]} ry={0.12} sc={2.0} kind="obama" />}
-        {has('cheque') && <Cheque m={d} p={[-0.9, 1.25, 0.5]} ry={0.3} sc={1.5} />}
-        {has('coins') && <Coins m={d} p={[0.9, 1.2, 0.4]} n={14} spread={[1.6, 1.0]} y={1.6} seed={4} />}
-        {has('logo') && <AirbnLogo m={d} p={[0.2, 2.7, -3.4]} ry={0.0} sc={1.7} />}
+        {has('cheque') && <Cheque m={d} p={[-1.25, 1.15, 0.15]} ry={0.3} sc={1.4} />}
+        {has('coins') && <Coins m={d} p={[-0.2, 1.2, 0.1]} n={14} spread={[1.4, 0.9]} y={1.5} seed={4} />}
         {has('dots') && <MapDots m={d} p={[0.75, 2.55, -4.5]} n={30} seed={2} />}
-        {has('dots') && <AirbnLogo m={d} p={[0.15, 2.35, -3.4]} ry={0.0} sc={1.9} />}
       </>);
 
     default:
