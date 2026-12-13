@@ -4,7 +4,7 @@
 import React from 'react';
 import * as THREE from 'three';
 import {useThree} from '@react-three/fiber';
-import {lookToon} from '../../engine/look/look';
+import {lookToon, type Tod} from '../../engine/look/look';
 import {getEnv, envStatus, envCount, type EnvLoc} from './assets';
 import type {V3} from '../../engine/core/clock';
 
@@ -165,6 +165,7 @@ function useAbMats() {
       green: T({color: '#2f6f4a'}),
       ink: T({color: INK}),
       coin: T({color: '#f2c742'}, 1.5),
+      floorExt: T({color: '#6a5b4c'}),   // ground extension under the dioramas (kills the "void" below the floor)
       cerealObama: T({map: t.cerealObama, side: THREE.DoubleSide}),
       cerealMccain: T({map: t.cerealMccain, side: THREE.DoubleSide}),
       bill: T({map: t.bill, side: THREE.DoubleSide}),
@@ -228,6 +229,12 @@ export const EnvNode: React.FC<{loc: EnvLoc; clones?: number; cloneGap?: number}
 };
 
 // ============================================================ story hero props
+/** a large ground plane just below the GLB floor top (0.0): the dioramas are open at the front, so without
+ *  this the camera sees the empty background below the floor edge. Visible only outside the GLB footprint. */
+export const Ground: React.FC<{m: AbMats}> = ({m}) => (
+  <mesh geometry={G.plane} material={m.floorExt} rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.02, 0]} scale={[60, 60, 1]} receiveShadow />
+);
+
 /** a box of election cereal: OBAMA O'S (blue) or CAP'N MCCAIN'S (red) — hero object of the story */
 export const CerealBox: React.FC<{m: AbMats; p: V3; ry?: number; sc?: number; kind?: 'obama' | 'mccain'}> = ({m, p, ry = 0, sc = 1, kind = 'obama'}) => (
   <group position={p} rotation={[0, ry, 0]} scale={sc}>

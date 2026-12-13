@@ -5,7 +5,7 @@ import {envCount} from './assets';
 import * as THREE from 'three';
 import type {Tod} from '../../engine/look/look';
 import {
-  useAbMats, EnvNode, CerealBox, Laptop, BigScreen, BillPile, DebtMeter, Papers, Eureka, Trolley, DesignScreen,
+  useAbMats, EnvNode, Ground, CerealBox, Laptop, BigScreen, BillPile, DebtMeter, Papers, Eureka, Trolley, DesignScreen,
   Newspaper, Microphone, PressFlash, CashStack, LunasBill, Cheque, Coins, AirbnLogo, MapDots, DebugHUD, type AbMats,
 } from './props';
 import type {Stage} from './stage';
@@ -104,7 +104,8 @@ const Env: React.FC<{d: AbMats; f: number; st: Stage}> = ({d, f, st}) => {
   }
 };
 
-export const SetBefore: React.FC<P> = ({d, f, st}) => (<>
+export const SetBefore: React.FC<P> = ({d, f, st, tod}) => (<>
+  {tod === 'workshop' && <Ground m={d} />}
   <Env d={d} f={f} st={st} />
   {!!(getInputProps() as {debug?: boolean} | null)?.debug && <DebugHUD loc={st.loc} />}
 </>);
