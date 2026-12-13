@@ -14,8 +14,8 @@ export const PROPS: Props = {
   screen0: [[0.7, 0.55, -1.4], [0.95, 0.62, 0.1]],
   bills: [[1.62, 0.85, -2.45], [0.4, 0.1, 0.35]],
   cashStack: [[1.7, 0.98, -2.5], [0.42, 0.3, 0.2]],
-  trolley: [[-0.6, 0.72, 0.5], [0.52, 0.72, 0.6]],
-  design: [[1.9, 1.35, -0.4], [0.7, 0.46, 0.12]],
+  trolley: [[-1.9, 0.72, -0.3], [0.52, 0.72, 0.6]],
+  design: [[2.7, 1.35, -1.6], [0.7, 0.46, 0.12]],
   floorBoxes: [[0, 0.36, -1.0], [2.0, 0.4, 1.6]],
   boxObama: [[-0.5, 0.53, -0.5], [0.36, 0.55, 0.2]],
   boxMccain: [[0.5, 0.53, -0.5], [0.36, 0.55, 0.2]],
@@ -56,9 +56,9 @@ export const TAKES: Take[] = [
     ] },
   { name: 'reject', why: 'two cold investors flanking the table divider, then the deflated founders (wall behind).',
     keys: [
-      K(R.reject, 'banker', 'MS', -6, 12, 42),
-      K(T('reject', 'mengetuk'), 'magee', 'MS', 6, 12, 42, {move: 'dolly', lead: 0.25, dur: 0.9, push: 1.05}),
-      K(T('reject', 'menolak'), ['youngman', 'man'], 'MS', -12, 8, 44, {move: 'arc', lead: 0.25, dur: 0.9, push: 1.05}),
+      K(R.reject, 'banker', 'MS', -6, 6, 42),
+      K(T('reject', 'mengetuk'), 'magee', 'MS', 6, 6, 42, {move: 'dolly', lead: 0.25, dur: 0.9, push: 1.05}),
+      K(T('reject', 'menolak'), ['youngman', 'man'], 'MS', -12, 6, 44, {move: 'arc', lead: 0.25, dur: 0.9, push: 1.05}),
     ] },
   { name: 'idea', why: 'the election street: tight MCU on the two founders with the campaign banner filling behind.',
     keys: [

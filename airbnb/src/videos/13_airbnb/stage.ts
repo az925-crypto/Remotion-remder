@@ -92,10 +92,10 @@ export function stage(f: number): Stage {
       extra.push('papers');
       // two investors flanking the central table divider (both faces stay clear); founders on the right
       P.push(
-        {who: 'banker', p: [-1.6, 0, -0.7], ...seq(lf, [[0, 'cross', 'smug'], [W('reject', 'menolak'), 'cross', 'smug']]), gaze: [3.0, 1.2, 1.1]},
-        {who: 'magee', p: [1.0, 0, -0.7], ...seq(lf, [[0, 'cross', 'smug'], [W('reject', 'menolak'), 'point', 'smug']]), gaze: [3.0, 1.2, 1.1]},
-        {who: B, p: [3.0, 0, 1.1], ...seq(lf, [[0, 'present', 'worried'], [W('reject', 'menolak'), 'slump', 'sad']]), gaze: [0, 1.2, -0.8]},
-        {who: J, p: [3.9, 0, 1.0], act: 'slump', expr: 'sad', gaze: [0, 1.2, -0.8]},
+        {who: 'banker', p: [-1.6, 0, -2.0], ...seq(lf, [[0, 'cross', 'smug'], [W('reject', 'menolak'), 'cross', 'smug']]), gaze: [3.0, 1.2, 1.1]},
+        {who: 'magee', p: [1.0, 0, -2.0], ...seq(lf, [[0, 'cross', 'smug'], [W('reject', 'menolak'), 'point', 'smug']]), gaze: [3.0, 1.2, 1.1]},
+        {who: B, p: [3.2, 0, -3.6], ...seq(lf, [[0, 'present', 'worried'], [W('reject', 'menolak'), 'slump', 'sad']]), gaze: [0, 1.2, -1.8]},
+        {who: J, p: [4.1, 0, -3.6], act: 'slump', expr: 'sad', gaze: [0, 1.2, -1.8]},
       );
       break;
     }
@@ -118,8 +118,8 @@ export function stage(f: number): Stage {
       loc = 'supermarket';
       extra.push('trolley', 'design');
       P.push(
-        {who: B, p: [0.3, 0, -1.4], ...seq(lf, [[0, 'idle', 'happy'], [W('craft', 'sereal'), 'present', 'happy'], [W('craft', 'mendesain'), 'present', 'proud']]), gaze: [1.9, 1.3, -0.4]},
-        {who: J, p: [-0.6, 0, -2.0], ...seq(lf, [[0, 'idle', 'happy'], [W('craft', 'mendesain'), 'present', 'happy']]), gaze: [1.9, 1.3, -0.4]},
+        {who: B, p: [0.4, 0, -1.2], ...seq(lf, [[0, 'idle', 'happy'], [W('craft', 'sereal'), 'present', 'happy'], [W('craft', 'mendesain'), 'present', 'proud']]), gaze: [2.7, 1.3, -1.6]},
+        {who: J, p: [-0.5, 0, -1.6], ...seq(lf, [[0, 'idle', 'happy'], [W('craft', 'mendesain'), 'present', 'happy']]), gaze: [2.7, 1.3, -1.6]},
       );
       break;
     }
