@@ -51,8 +51,8 @@ const Env: React.FC<{d: AbMats; f: number; st: Stage}> = ({d, f, st}) => {
     case 'supermarket':
       return (<>
         <EnvNode loc="supermarket" />
-        {has('trolley') && <Trolley m={d} p={[-1.9, 0, -0.3]} ry={0.35} sc={1.35} />}
-        {has('design') && <DesignScreen m={d} p={[2.7, 1.35, -1.6]} ry={-0.42} sc={1.4} />}
+        {has('trolley') && <Trolley m={d} p={[-3.0, 0, -3.6]} ry={0.35} sc={1.35} />}
+        {has('design') && <DesignScreen m={d} p={[3.0, 1.35, -3.6]} ry={-0.42} sc={1.4} />}
       </>);
 
     // ---------------------------------------------------------------- 04 lantai kotak sereal (glue / price)
@@ -69,7 +69,7 @@ const Env: React.FC<{d: AbMats; f: number; st: Stage}> = ({d, f, st}) => {
     case 'campaign':
       return (<>
         <EnvNode loc="campaign" />
-        {has('eureka') && <Eureka m={d} p={[-1.2, 2.15, -1.0]} f={f} sc={1.5} />}
+        {has('eureka') && <Eureka m={d} p={[-1.2, 2.15, 0.3]} f={f} sc={1.5} />}
         {has('box') && <CerealBox m={d} p={[0, 1.41, -0.35]} ry={0.1} sc={2.2} kind="obama" />}
         {has('box') && <CerealBox m={d} p={[0.5, 1.36, -0.5]} ry={-0.2} sc={2.0} kind="mccain" />}
       </>);
