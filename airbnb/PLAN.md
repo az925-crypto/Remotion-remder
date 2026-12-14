@@ -11,9 +11,9 @@ Format: 9:16, 1080×1920 @ 30fps · 16 beat · audio master −14 LUFS + outro Z
 - [ ] `words.json` + `timeline.ts` — `tools/build_words.py` (silencedetect) → `src/engine/tools/timeline.py`
 - [ ] `stage.ts` / `takes.ts` / `props.tsx` / `set.tsx` / `look.ts` / `solids.ts`
 - [ ] Preload GLB di level komposisi (`src/Root.tsx` gate `delayRender`, `assets.ts` cache) — pola `kfc/`
-- [~] Audio master `public/airbnb/master.mp3` — **placeholder VO-only** (voice.wav → mp3 192k stereo, −13,9 LUFS) supaya
-      `AUDIO.voice` & job merge tidak gagal; **wajib diganti** mix penuh (VO + BGM 2008 public-domain + SFX per beat)
-      sebelum render Full HD.
+- [x] Audio master `public/airbnb/master.mp3` (192k stereo, **−14,5 LUFS**) — VO + BGM CC0 *"Loyalty Freak Music – Dance
+      Robot ACTIVATE"* (Wikimedia Commons, CC-Zero, voice-carve EQ + ducking per beat) + SFX prosedural per beat
+      (`tools/mix_audio.py`).
 - [ ] `tools/check_keys.ts` + gates `hard=0` + `tsc --noEmit`
 - [ ] Preview 16 still → inspeksi mata + QA subagent → ACC user
 - [ ] Render HD 8-shard + outro Zmotion + release
