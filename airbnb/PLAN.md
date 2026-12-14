@@ -15,8 +15,9 @@ Format: 9:16, 1080×1920 @ 30fps · 16 beat · audio master −14 LUFS + outro Z
       Robot ACTIVATE"* (Wikimedia Commons, CC-Zero, voice-carve EQ + ducking per beat) + SFX prosedural per beat
       (`tools/mix_audio.py`).
 - [ ] `tools/check_keys.ts` + gates `hard=0` + `tsc --noEmit`
-- [ ] Preview 16 still → inspeksi mata + QA subagent → ACC user
-- [ ] Render HD 8-shard + outro Zmotion + release
+- [x] Preview 16 still → inspeksi mata + subagent QA (**16/16 PASS**) → ACC user
+- [x] Render HD 8-shard + outro Zmotion + release — run `49235431748`; final 1080×1920@30fps, **128,23 s**
+      (123,72 + 4,52 outro), h264 + AAC, 77,3 MB → Release **`airbnb-full-Video-run-1`**
 
 ## 7 lokasi (GLB user)
 | # | loc id | file | bbox (size) | beat (usulan) |
