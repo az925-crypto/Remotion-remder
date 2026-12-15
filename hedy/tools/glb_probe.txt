@@ -1,0 +1,178 @@
+== 01_karpet-merah-hollywood.glb
+   nodes=208 meshes=201 verts=8819 tris=7276 images=4 anims=0 lights=0
+   bbox  min=[-32.00,-0.24,-21.00] max=[32.00,13.05,25.00] size=[64.00,13.29,46.00]
+   -- lantai: cek min.y ≈ 0 (tempat karakter berdiri) --
+   -- mesh bertekstur (imgN = images[N] di GLB) --
+     img0 c=(  0.00, 4.35, -1.98) size=( 8.20, 1.25, 0.00) 
+     img1 c=( -4.40, 1.85, -3.89) size=( 1.72, 2.45, 0.00) 
+     img1 c=(  4.40, 1.85, -3.89) size=( 1.72, 2.45, 0.00) 
+     img2 c=( -4.85, 5.45, -3.41) size=( 0.84, 2.65, 0.00) 
+     img3 c=( -3.10, 0.01, -1.60) size=( 0.92, 0.00, 0.92) 
+     img3 c=( -3.10, 0.01,  0.20) size=( 0.92, 0.00, 0.92) 
+     img3 c=( -3.10, 0.01,  2.00) size=( 0.92, 0.00, 0.92) 
+     img3 c=(  3.10, 0.01, -1.60) size=( 0.92, 0.00, 0.92) 
+     img3 c=(  3.10, 0.01,  0.20) size=( 0.92, 0.00, 0.92) 
+     img3 c=(  3.10, 0.01,  2.00) size=( 0.92, 0.00, 0.92) 
+     img3 c=( -3.10, 0.01,  3.60) size=( 0.92, 0.00, 0.92) 
+     img3 c=(  3.10, 0.01,  3.60) size=( 0.92, 0.00, 0.92) 
+   -- 12 mesh terbesar (cari meja/mobil/papan lewat posisi+ukuran) --
+     img- c=(  0.00,-0.14,  2.00) size=(64.00, 0.20,46.00)
+     img- c=(-21.50, 4.60, -5.40) size=( 9.50, 9.20, 4.20)
+     img- c=( 21.50, 4.40, -5.40) size=( 9.50, 8.80, 4.20)
+     img- c=( 12.20, 3.90, -5.00) size=( 9.00, 7.80, 4.20)
+     img- c=(-12.20, 3.80, -5.00) size=( 9.00, 7.60, 4.20)
+     img- c=(  0.00,-0.05, -0.50) size=(58.00, 0.14,16.00)
+     img- c=(  0.00, 3.20, -4.80) size=(13.50, 6.40, 1.40)
+     img- c=( -5.60, 6.80, -2.50) size=( 2.24,12.50, 2.30)
+     img- c=(  5.60, 6.80, -2.50) size=( 2.24,12.50, 2.30)
+     img- c=(  0.00, 4.35, -3.20) size=( 8.60, 1.45, 2.40)
+     img- c=(-21.50, 8.90, -5.40) size=( 9.80, 0.35, 4.40)
+     img- c=( 21.50, 8.50, -5.40) size=( 9.80, 0.35, 4.40)
+   dumped glbtex/01_karpet-merah-hollywood__img0.png
+   dumped glbtex/01_karpet-merah-hollywood__img1.png
+   dumped glbtex/01_karpet-merah-hollywood__img2.png
+   dumped glbtex/01_karpet-merah-hollywood__img3.png
+
+== 02_ruang-kerja-malam.glb
+   nodes=111 meshes=109 verts=4135 tris=2598 images=4 anims=0 lights=0
+   bbox  min=[-10.00,-0.20,-4.80] max=[10.00,7.20,15.30] size=[20.00,7.40,20.10]
+   -- lantai: cek min.y ≈ 0 (tempat karakter berdiri) --
+   -- mesh bertekstur (imgN = images[N] di GLB) --
+     img0 c=(  0.00,-0.10,  5.20) size=(20.00, 0.20,20.00) 
+     img1 c=( -0.15, 0.93, -0.35) size=( 1.59, 0.00, 1.14) 
+     img2 c=(  1.06, 1.15, -0.48) size=( 0.31, 0.32, 0.08) 
+     img3 c=(  0.55, 2.45, -4.05) size=( 2.40, 1.25, 0.00) 
+   -- 12 mesh terbesar (cari meja/mobil/papan lewat posisi+ukuran) --
+     img0 c=(  0.00,-0.10,  5.20) size=(20.00, 0.20,20.00)
+     img- c=(  0.00, 3.60, -4.20) size=(20.00, 7.20, 0.24)
+     img- c=( -9.80, 3.60,  5.20) size=( 0.24, 7.20,20.00)
+     img- c=(  9.80, 3.60,  5.20) size=( 0.24, 7.20,20.00)
+     img- c=( -4.50, 3.60,  5.50) size=( 0.24, 7.20,19.60)
+     img- c=(  4.50, 3.60,  5.50) size=( 0.24, 7.20,19.60)
+     img- c=(  0.00, 0.68, -4.16) size=(20.00, 1.35, 0.28)
+     img- c=( -4.46, 0.68,  5.50) size=( 0.28, 1.35,19.60)
+     img- c=(  4.46, 0.68,  5.50) size=( 0.28, 1.35,19.60)
+     img- c=( -3.15, 1.38, -3.82) size=( 1.50, 2.75, 0.48)
+     img- c=(  0.00, 7.05, -4.12) size=(20.00, 0.22, 0.34)
+     img- c=(  0.00, 7.00, -2.50) size=(19.60, 0.24, 0.24)
+   dumped glbtex/02_ruang-kerja-malam__img0.png
+   dumped glbtex/02_ruang-kerja-malam__img1.png
+   dumped glbtex/02_ruang-kerja-malam__img2.png
+   dumped glbtex/02_ruang-kerja-malam__img3.png
+
+== 03_lautan-kapal-selam.glb
+   nodes=96 meshes=91 verts=5371 tris=5540 images=0 anims=0 lights=0
+   bbox  min=[-70.00,-0.60,-68.00] max=[70.00,8.95,52.00] size=[140.00,9.55,120.00]
+   -- lantai: cek min.y ≈ 0 (tempat karakter berdiri) --
+   -- mesh bertekstur (imgN = images[N] di GLB) --
+   -- 12 mesh terbesar (cari meja/mobil/papan lewat posisi+ukuran) --
+     img- c=(  0.00,-0.30, -8.00) size=(140.00, 0.60,120.00)
+     img- c=(-32.00, 1.50,-46.00) size=(26.00, 3.40, 4.00)
+     img- c=(  0.00, 0.90,-52.00) size=(34.00, 2.20, 4.00)
+     img- c=( 28.00, 1.20,-48.00) size=(22.00, 2.80, 4.00)
+     img- c=( -6.80, 7.60,-15.00) size=( 2.70, 2.70, 2.66)
+     img- c=( -3.80, 0.36,  0.50) size=( 5.52, 1.34, 2.00)
+     img- c=(  5.40, 0.62, -0.80) size=( 4.34, 0.85, 2.52)
+     img- c=( -1.12, 0.36,  0.18) size=( 1.97, 1.29, 1.47)
+     img- c=(  0.00, 0.02, -7.50) size=(26.00, 0.18, 0.55)
+     img- c=(  0.00, 0.02, -5.40) size=(26.00, 0.18, 0.55)
+     img- c=(  0.00, 0.02, -3.30) size=(26.00, 0.18, 0.55)
+     img- c=(  0.00, 0.02, -1.20) size=(26.00, 0.18, 0.55)
+
+== 04_ruang-musik-piano.glb
+   nodes=135 meshes=132 verts=4648 tris=2954 images=3 anims=0 lights=0
+   bbox  min=[-11.00,-0.20,-5.20] max=[11.00,7.20,14.80] size=[22.00,7.40,20.00]
+   -- lantai: cek min.y ≈ 0 (tempat karakter berdiri) --
+   -- mesh bertekstur (imgN = images[N] di GLB) --
+     img0 c=(  0.00,-0.10,  4.80) size=(22.00, 0.20,20.00) 
+     img1 c=(  0.00, 3.55, -4.47) size=( 4.65, 1.08, 0.00) 
+     img2 c=(  2.55, 0.80,  0.35) size=( 0.75, 0.00, 0.52) 
+   -- 12 mesh terbesar (cari meja/mobil/papan lewat posisi+ukuran) --
+     img0 c=(  0.00,-0.10,  4.80) size=(22.00, 0.20,20.00)
+     img- c=(  0.00, 3.60, -4.80) size=(22.00, 7.20, 0.24)
+     img- c=(-10.80, 3.60,  4.80) size=( 0.24, 7.20,20.00)
+     img- c=( 10.80, 3.60,  4.80) size=( 0.24, 7.20,20.00)
+     img- c=( -5.20, 3.60,  4.90) size=( 0.24, 7.20,19.60)
+     img- c=(  5.20, 3.60,  4.90) size=( 0.24, 7.20,19.60)
+     img- c=( -0.45, 1.65, -0.50) size=( 2.40, 0.97, 2.58)
+     img- c=( -0.20, 0.98, -0.20) size=( 2.44, 0.36, 1.98)
+     img- c=(  0.00, 7.02, -4.72) size=(22.00, 0.20, 0.32)
+     img- c=( -0.07, 0.98, -1.20) size=( 1.96, 0.36, 1.96)
+     img- c=(  5.06, 2.50, -1.20) size=( 0.16, 3.20, 2.20)
+     img- c=(  0.00, 1.25, -4.74) size=(22.00, 0.14, 0.28)
+   dumped glbtex/04_ruang-musik-piano__img0.png
+   dumped glbtex/04_ruang-musik-piano__img1.png
+   dumped glbtex/04_ruang-musik-piano__img2.png
+
+== 05_kantor-komando-al.glb
+   nodes=98 meshes=93 verts=3234 tris=2110 images=2 anims=0 lights=0
+   bbox  min=[-11.00,-0.20,-5.20] max=[11.00,7.20,14.80] size=[22.00,7.40,20.00]
+   -- lantai: cek min.y ≈ 0 (tempat karakter berdiri) --
+   -- mesh bertekstur (imgN = images[N] di GLB) --
+     img0 c=(  0.00, 2.55, -4.57) size=( 5.40, 2.70, 0.00) 
+     img1 c=(  0.00, 0.91, -0.15) size=( 0.81, 0.00, 0.61) 
+   -- 12 mesh terbesar (cari meja/mobil/papan lewat posisi+ukuran) --
+     img- c=(  0.00,-0.10,  4.80) size=(22.00, 0.20,20.00)
+     img- c=(  0.00, 3.60, -4.80) size=(22.00, 7.20, 0.24)
+     img- c=(-10.80, 3.60,  4.80) size=( 0.24, 7.20,20.00)
+     img- c=( 10.80, 3.60,  4.80) size=( 0.24, 7.20,20.00)
+     img- c=( -5.30, 3.60,  4.90) size=( 0.24, 7.20,19.60)
+     img- c=(  5.30, 3.60,  4.90) size=( 0.24, 7.20,19.60)
+     img- c=(  0.00, 0.58, -4.74) size=(22.00, 1.15, 0.28)
+     img- c=( -5.24, 0.58,  4.90) size=( 0.28, 1.15,19.60)
+     img- c=(  5.24, 0.58,  4.90) size=( 0.28, 1.15,19.60)
+     img- c=(  0.00, 2.55, -4.64) size=( 5.60, 2.85, 0.12)
+     img- c=(  0.00, 7.02, -2.20) size=(21.60, 0.24, 0.22)
+     img- c=(  0.00, 7.02,  1.20) size=(21.60, 0.24, 0.22)
+   dumped glbtex/05_kantor-komando-al__img0.png
+   dumped glbtex/05_kantor-komando-al__img1.png
+
+== 06_gudang-arsip-militer.glb
+   nodes=188 meshes=182 verts=5723 tris=4076 images=3 anims=0 lights=0
+   bbox  min=[-12.00,-0.20,-6.20] max=[12.00,7.40,15.80] size=[24.00,7.60,22.00]
+   -- lantai: cek min.y ≈ 0 (tempat karakter berdiri) --
+   -- mesh bertekstur (imgN = images[N] di GLB) --
+     img0 c=(  0.00,-0.10,  4.80) size=(24.00, 0.20,22.00) 
+     img1 c=( -0.52, 1.36, -0.95) size=( 0.68, 0.22, 0.00) 
+     img2 c=( -2.85, 0.39,  0.65) size=( 1.08, 0.78, 1.00) 
+     img2 c=( -2.82, 1.11,  0.62) size=( 0.87, 0.66, 0.82) 
+   -- 12 mesh terbesar (cari meja/mobil/papan lewat posisi+ukuran) --
+     img0 c=(  0.00,-0.10,  4.80) size=(24.00, 0.20,22.00)
+     img- c=(  0.00, 3.70, -5.80) size=(24.00, 7.40, 0.26)
+     img- c=(-11.80, 3.70,  4.80) size=( 0.26, 7.40,22.00)
+     img- c=( 11.80, 3.70,  4.80) size=( 0.26, 7.40,22.00)
+     img- c=( -5.60, 3.70,  4.90) size=( 0.26, 7.40,21.60)
+     img- c=(  5.60, 3.70,  4.90) size=( 0.26, 7.40,21.60)
+     img- c=( -0.52, 1.08, -2.40) size=( 0.96, 2.15, 0.92)
+     img- c=(  0.52, 1.08, -2.40) size=( 0.96, 2.15, 0.92)
+     img- c=( -1.55, 1.08, -2.40) size=( 0.96, 2.15, 0.92)
+     img- c=(  1.55, 1.08, -2.40) size=( 0.96, 2.15, 0.92)
+     img- c=(  0.00, 7.18, -3.00) size=(23.60, 0.26, 0.20)
+     img- c=(  0.00, 7.18,  0.20) size=(23.60, 0.26, 0.20)
+   dumped glbtex/06_gudang-arsip-militer__img0.png
+   dumped glbtex/06_gudang-arsip-militer__img1.png
+   dumped glbtex/06_gudang-arsip-militer__img2.png
+
+== 07_kota-modern-wifi.glb
+   nodes=239 meshes=237 verts=9197 tris=7860 images=2 anims=0 lights=0
+   bbox  min=[-48.00,-0.24,-40.00] max=[48.00,17.20,44.00] size=[96.00,17.44,84.00]
+   -- lantai: cek min.y ≈ 0 (tempat karakter berdiri) --
+   -- mesh bertekstur (imgN = images[N] di GLB) --
+     img0 c=(  0.00, 2.55, -2.44) size=( 2.45, 4.45, 0.00) 
+     img1 c=(  0.00, 0.98,  0.42) size=( 1.72, 1.06, 0.00) 
+   -- 12 mesh terbesar (cari meja/mobil/papan lewat posisi+ukuran) --
+     img- c=(  0.00,-0.14,  2.00) size=(96.00, 0.20,84.00)
+     img- c=( 13.00, 7.40,-18.00) size=( 4.20,14.80, 4.20)
+     img- c=(  5.00, 8.60,-20.00) size=( 3.80,17.20, 3.80)
+     img- c=(-18.00, 6.75,-16.00) size=( 4.20,13.50, 4.20)
+     img- c=( -3.00, 7.25,-21.00) size=( 4.00,14.50, 4.00)
+     img- c=(-11.00, 8.00,-19.00) size=( 3.80,16.00, 3.80)
+     img- c=( 20.00, 6.30,-15.00) size=( 4.00,12.60, 4.00)
+     img- c=( 21.00, 5.70, -6.00) size=( 3.80,11.40, 3.80)
+     img- c=(-21.00, 5.50, -6.00) size=( 3.80,11.00, 3.80)
+     img- c=( 19.00, 5.10,  4.00) size=( 3.60,10.20, 3.60)
+     img- c=( 15.00, 4.40, 14.00) size=( 3.80, 8.80, 3.80)
+     img- c=(-19.00, 4.75,  4.00) size=( 3.60, 9.50, 3.60)
+   dumped glbtex/07_kota-modern-wifi__img0.png
+   dumped glbtex/07_kota-modern-wifi__img1.png
+

@@ -1,0 +1,122 @@
+name: Preview Stills Hedy Lamarr (3D Shorts)
+
+on:
+  workflow_dispatch:
+    inputs:
+      look:
+        description: "Light tier (lite = fast premium, full = face shading + brush ink)"
+        required: true
+        type: choice
+        options:
+          - full
+          - lite
+        default: full
+      composition:
+        description: "Composition (Preview = 540x960 fast, Video = 1080x1920)"
+        required: true
+        type: choice
+        options:
+          - Preview
+          - Video
+        default: Preview
+
+permissions:
+  contents: read
+
+jobs:
+  stills:
+    name: Gates & 16-Beat Preview Stills
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: hedy/package-lock.json
+
+      - name: Install ffmpeg
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg
+
+      - name: Install system libraries for Chrome + WebGL
+        run: |
+          sudo apt-get install -y --no-install-recommends \
+            fonts-liberation libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 \
+            libdrm2 libgbm1 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 \
+            libxrandr2 libpango-1.0-0 libcairo2 || true
+
+      - name: Install dependencies
+        working-directory: hedy
+        run: npm ci
+
+      - name: Run engine hard gates (logic + framing)
+        working-directory: hedy
+        run: npx tsx --tsconfig src/videos/14_hedy/tsconfig.json src/engine/check/gates.ts
+
+      - name: Validate camera key order
+        working-directory: hedy
+        run: npx tsx --tsconfig src/videos/14_hedy/tsconfig.json tools/check_keys.ts
+
+      - name: Ensure Remotion headless Chrome
+        working-directory: hedy
+        run: npx remotion browser ensure
+
+      - name: Render 16 beat stills
+        working-directory: hedy
+        env:
+          VIDEO: "14_hedy"
+          REMOTION_LOOK: ${{ github.event.inputs.look || 'full' }}
+          COMPOSITION: ${{ github.event.inputs.composition || 'Preview' }}
+        run: |
+          mkdir -p out/stills
+          npx remotion bundle src/index.ts --out-dir=out/bundle
+          # One representative frame per beat (total 2910 frames @30fps)
+          FRAMES=(
+            "probe:560"
+            "01_hook:240"
+            "02_star:380"
+            "03_night:560"
+            "04_war:740"
+            "05_idea:940"
+            "06_team:1090"
+            "07_hop:1290"
+            "08_jam:1480"
+            "09_patent:1660"
+            "10_reject:1790"
+            "11_mock:1950"
+            "12_wait:2090"
+            "13_boom:2280"
+            "14_tech:2490"
+            "15_honor:2660"
+            "16_end:2860"
+          )
+          COMP="$COMPOSITION"
+          for item in "${FRAMES[@]}"; do
+            NAME="${item%%:*}"
+            FR="${item##*:}"
+            echo "=== Rendering $NAME (frame $FR) ==="
+            if [ "$NAME" = "probe" ]; then PROPS='{"voice":false,"debug":true}'; else PROPS='{"voice":false}'; fi
+            npx remotion still out/bundle "$COMP" "out/stills/${NAME}_f${FR}.png" \
+              --frame="$FR" \
+              --gl=swangle \
+              --log=verbose \
+              --props="$PROPS" > "out/stills/${NAME}.log" 2>&1 || { echo "STILL FAILED: $NAME"; tail -40 "out/stills/${NAME}.log"; exit 1; }
+            grep -E "^\[env\]" "out/stills/${NAME}.log" | head -3 || echo "(no [env] log for $NAME)"
+          done
+          ffmpeg -y -pattern_type glob -i "out/stills/[0-9]*.png" \
+            -filter_complex "scale=270:480,tile=4x4:padding=6:margin=6:color=0x181820" \
+            out/stills/contact_sheet.jpg
+
+      - name: Upload stills & contact sheet
+        uses: actions/upload-artifact@v4
+        with:
+          name: hedy-stills-${{ github.event.inputs.look || 'full' }}-${{ github.run_number }}
+          path: hedy/out/stills
+          retention-days: 14
