@@ -64,7 +64,7 @@ export function stage(f: number): Stage {
       loc = 'workshop';
       extra.push('nightStudy');
       P.push(
-        {who: HEDY, p: [-1.25, 0, -0.35], ...seq(lf, [[0, 'tired', 'neutral'], [W('night', 'gambar'), 'talk', 'tired']]), gaze: [-0.15, 0.95, -0.35]},
+        {who: HEDY, p: [1.45, 0, 0.55], ...seq(lf, [[0, 'tired', 'neutral'], [W('night', 'gambar'), 'talk', 'tired']]), gaze: [-0.15, 0.95, -0.35]},
       );
       break;
     }
@@ -80,7 +80,7 @@ export function stage(f: number): Stage {
       loc = 'workshop';
       extra.push('nightStudy', 'eureka');
       P.push(
-        {who: HEDY, p: [-1.25, 0, -0.35], ...seq(lf, [[0, 'shrug', 'worried'], [W('idea', 'cara'), 'point', 'surprised']]), gaze: [-0.15, 1.0, -0.35]},
+        {who: HEDY, p: [1.45, 0, 0.55], ...seq(lf, [[0, 'shrug', 'worried'], [W('idea', 'cara'), 'point', 'surprised']]), gaze: [-0.15, 1.0, -0.35]},
       );
       break;
     }
@@ -115,8 +115,8 @@ export function stage(f: number): Stage {
       loc = 'navy';
       extra.push('patentStamp');
       P.push(
-        {who: HEDY, p: [-1.45, 0, -0.15], ...seq(lf, [[0, 'idle', 'happy'], [W('patent', 'bangga'), 'cheer', 'proud']]), gaze: [0, 0.95, -0.15]},
-        {who: GEORGE, p: [1.45, 0, -0.15], ...seq(lf, [[0, 'idle', 'happy'], [W('patent', 'Amerika.'), 'cheer', 'grin']]), gaze: [0, 0.95, -0.15]},
+        {who: HEDY, p: [-0.85, 0, 0.55], ...seq(lf, [[0, 'idle', 'happy'], [W('patent', 'bangga'), 'cheer', 'proud']]), gaze: [0, 0.95, -0.15]},
+        {who: GEORGE, p: [0.85, 0, 0.55], ...seq(lf, [[0, 'idle', 'happy'], [W('patent', 'Amerika.'), 'cheer', 'grin']]), gaze: [0, 0.95, -0.15]},
       );
       break;
     }
@@ -125,9 +125,9 @@ export function stage(f: number): Stage {
       loc = 'navy';
       extra.push('patentFolder');
       P.push(
-        {who: GEN1, p: [0, 0, -1.25], ...seq(lf, [[0, 'cross', 'smug'], [W('reject', 'mentah-mentah.'), 'point', 'angry']]), gaze: [0, 1.2, 2.5]},
-        {who: GEN2, p: [-1.4, 0, -1.25], ...seq(lf, [[0, 'cross', 'smug'], [W('reject', 'menolaknya'), 'point', 'angry']]), gaze: [0, 1.2, 2.5]},
-        {who: GEN3, p: [1.4, 0, -1.25], ...seq(lf, [[0, 'idle', 'angry'], [W('reject', 'mentah-mentah.'), 'cross', 'smug']]), gaze: [0, 1.2, 2.5]},
+        {who: GEN1, p: [0, 0, 0.65], ...seq(lf, [[0, 'cross', 'smug'], [W('reject', 'mentah-mentah.'), 'point', 'angry']]), gaze: [0, 1.2, 3.0]},
+        {who: GEN2, p: [-1.25, 0, 0.5], ...seq(lf, [[0, 'cross', 'smug'], [W('reject', 'menolaknya'), 'point', 'angry']]), gaze: [0, 1.2, 3.0]},
+        {who: GEN3, p: [1.25, 0, 0.5], ...seq(lf, [[0, 'idle', 'angry'], [W('reject', 'mentah-mentah.'), 'cross', 'smug']]), gaze: [0, 1.2, 3.0]},
       );
       break;
     }
@@ -137,7 +137,7 @@ export function stage(f: number): Stage {
       extra.push('warBond');
       P.push(
         {who: GEN1, p: [-1.5, 0, 0.4], ...seq(lf, [[0, 'point', 'smug'], [W('mock', 'ejek'), 'push', 'angry']]), gaze: [-3.5, 1.4, 0.4]},
-        {who: HEDY, p: [1.5, 0, 0.1], ...seq(lf, [[0, 'slump', 'sad'], [W('mock', 'otak'), 'talk', 'worried']]), gaze: [1.5, 1.3, 4.0]},
+        {who: HEDY, p: [1.55, 0, 0.55], ...seq(lf, [[0, 'slump', 'sad'], [W('mock', 'otak'), 'talk', 'worried']]), gaze: [1.55, 1.3, 4.0]},
       );
       break;
     }
@@ -174,7 +174,7 @@ export function stage(f: number): Stage {
       loc = 'hollywood';
       extra.push('hallOfFame');
       P.push(
-        {who: HEDY, p: [0, 0, 0.9], ...seq(lf, [[0, 'cheer', 'proud'], [W('honor', 'legendaris.'), 'talk', 'happy']]), gaze: [0, 1.4, 5.0]},
+        {who: HEDY, p: [0, 0, 1.4], ...seq(lf, [[0, 'cheer', 'proud'], [W('honor', 'legendaris.'), 'talk', 'happy']]), gaze: [0, 1.4, 5.0]},
         bgp('man', -2.4, -0.8, 1),
         bgp('woman', 2.4, -0.8, -1),
         bgp('teacher', -3.3, -1.2, 1),

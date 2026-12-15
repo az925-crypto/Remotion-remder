@@ -35,32 +35,29 @@ const Env: React.FC<{d: HedyMats; f: number; st: Stage}> = ({d, f, st}) => {
       return (<>
         <EnvNode loc="hollywood" />
         {has('splitHook') && (<>
-          <FilmCamera m={d} p={[-2.1, 0, 0.8]} ry={0.45} sc={1.1} />
-          <PatentFolder m={d} p={[-0.95, 0.92, 0.5]} ry={0.2} sc={1.15} />
-          <WifiIcon m={d} p={[1.65, 2.0, -0.2]} sc={1.15} />
-          <BluetoothIcon m={d} p={[2.45, 1.55, 0.1]} sc={1.1} />
+          <FilmCamera m={d} p={[-1.95, 0, 0.7]} ry={0.45} sc={1.05} />
+          <PatentFolder m={d} p={[-0.95, 0.92, 0.5]} ry={0.2} sc={1.1} />
+          <WifiIcon m={d} p={[1.15, 2.15, 0.15]} sc={1.05} />
+          <BluetoothIcon m={d} p={[1.85, 1.65, 0.2]} sc={0.95} />
         </>)}
         {has('redCarpet') && (<>
           <Searchlights m={d} f={f} p={[0, 0, -2.5]} />
-          <FilmPoster m={d} p={[0, 1.5, -1.6]} sc={1.1} />
           <PressFlash m={d} p={[-1.9, 1.6, 0.6]} f={f} ph={0.2} />
           <PressFlash m={d} p={[1.9, 1.5, 0.8]} f={f} ph={1.1} />
           <PressFlash m={d} p={[0.3, 1.8, 0.4]} f={f} ph={2.0} />
         </>)}
         {has('warBond') && (<>
-          <WarBondStage m={d} p={[1.5, 0, 0.5]} sc={1.05} />
+          <WarBondStage m={d} p={[0.55, 0, 0.45]} sc={0.78} />
         </>)}
         {has('hallOfFame') && (<>
           <Searchlights m={d} f={f} p={[0, 0, -2.5]} />
-          <GoldFramePortrait m={d} p={[0, 1.35, -1.1]} sc={1.15} />
         </>)}
       </>);
 
     case 'workshop':
       return (<>
         <EnvNode loc="workshop" />
-        {has('nightStudy') && <BlueprintDesk m={d} p={[-0.15, 0.94, -0.35]} />}
-        {has('eureka') && <Eureka m={d} p={[-1.25, 2.35, -0.35]} f={f} sc={1.05} />}
+        {has('eureka') && <Eureka m={d} p={[1.45, 2.35, 0.55]} f={f} sc={1.0} />}
         {has('modernLab') && (<>
           <LabMonitors m={d} p={[-0.15, 0.95, -0.55]} />
           <PatentFolder m={d} p={[-0.15, 0.96, -0.15]} sc={1.2} />
@@ -85,8 +82,8 @@ const Env: React.FC<{d: HedyMats; f: number; st: Stage}> = ({d, f, st}) => {
     case 'piano':
       return (<>
         <EnvNode loc="piano" />
-        {has('pianoRoll') && <PianoRoll m={d} p={[1.95, 1.28, 0.55]} sc={0.95} />}
-        {has('freqBoard') && <FreqHopBoard m={d} p={[0.35, 2.05, 0.65]} f={f} sc={1.15} />}
+        {has('pianoRoll') && <PianoRoll m={d} p={[1.85, 0.9, 0.65]} sc={0.55} />}
+        {has('freqBoard') && <FreqHopBoard m={d} p={[0.35, 1.35, 0.55]} f={f} sc={0.85} />}
       </>);
 
     case 'navy':

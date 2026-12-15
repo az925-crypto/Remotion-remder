@@ -21,8 +21,8 @@ export const TAKES: Take[] = [
   { name: 'hook', why: 'dramatic split: general pushing patent toward camera on left, Hedy + glowing Wi-Fi/Bluetooth on right.',
     keys: [
       K(R.hook, ['cop', 'youngwoman'], 'WS', 0, 8, 50),
-      K(T('hook', 'cantik'), 'cop', 'MCU', -8, 4, 42, {move: 'dolly', lead: 0.2, dur: 0.7, push: 1.05}),
-      K(T('hook', 'Wi-Fi'), 'youngwoman', 'MCU', 8, 4, 42, {move: 'whip', lead: 0.15, dur: 0.45, push: 1.06}),
+      K(T('hook', 'cantik'), 'cop', 'MS', -8, 4, 42, {move: 'dolly', lead: 0.2, dur: 0.7, push: 1.05}),
+      K(T('hook', 'Wi-Fi'), ['youngwoman', 'prop:splitRight'], 'MS', 6, 4, 44, {move: 'whip', lead: 0.15, dur: 0.45, push: 1.05}),
     ] },
 
   { name: 'star', why: 'establishing Hollywood red carpet with crane-down, then arc to Hedy in front of giant poster.',
@@ -32,23 +32,23 @@ export const TAKES: Take[] = [
       K(T('star', 'Hollywood.'), 'youngwoman', 'MCU', 6, 3, 42, {move: 'dolly', lead: 0.2, dur: 0.7, push: 1.04}),
     ] },
 
-  { name: 'night', why: 'establishing dark study, then dolly in to Hedy bending over blueprints.',
+  { name: 'night', why: 'establishing dark study, then dolly in to Hedy beside blueprint desk.',
     keys: [
-      K(R.night, 'prop:blueprint', 'WS', 14, 12, 48),
-      K(T('night', 'Hedy'), ['youngwoman', 'prop:blueprint'], 'MS', -16, 6, 44, {move: 'dolly', lead: 0.2, dur: 0.8, push: 1.05}),
-      K(T('night', 'teknik.'), 'prop:blueprint', 'MCU', 10, 14, 40, {move: 'pan', lead: 0.2, dur: 0.7, push: 1.06}),
+      K(R.night, ['youngwoman', 'prop:blueprint'], 'WS', 12, 10, 48),
+      K(T('night', 'Hedy'), ['youngwoman', 'prop:blueprint'], 'MS', -10, 6, 44, {move: 'dolly', lead: 0.2, dur: 0.8, push: 1.05}),
+      K(T('night', 'teknik.'), 'youngwoman', 'MCU', 10, 5, 42, {move: 'pan', lead: 0.2, dur: 0.7, push: 1.05}),
     ] },
 
   { name: 'war', why: 'high wide ocean view of sub firing torpedo, deflected by red enemy jamming beam.',
     keys: [
-      K(R.war, 'prop:torpedo', 'WS', -10, 16, 52),
-      K(T('war', 'torpedo'), 'prop:torpedo', 'MS', 8, 12, 46, {move: 'dolly', lead: 0.25, dur: 1.0, push: 1.06}),
+      K(R.war, 'prop:torpedo', 'WS', -10, 14, 46),
+      K(T('war', 'torpedo'), 'prop:torpedo', 'MS', 8, 10, 40, {move: 'dolly', lead: 0.25, dur: 1.0, push: 1.06}),
     ] },
 
   { name: 'idea', why: 'back at desk: Hedy thinking, then push in on eureka bulb.',
     keys: [
-      K(R.idea, ['youngwoman', 'prop:blueprint'], 'MS', -12, 6, 44),
-      K(T('idea', 'cara'), 'youngwoman', 'MCU', 8, 2, 40, {move: 'dolly', lead: 0.2, dur: 0.7, push: 1.08}),
+      K(R.idea, ['youngwoman', 'prop:blueprint'], 'MS', -8, 6, 44),
+      K(T('idea', 'cara'), 'youngwoman', 'MS', 8, 4, 42, {move: 'dolly', lead: 0.2, dur: 0.7, push: 1.06}),
     ] },
 
   { name: 'team', why: 'establishing classic music room with grand piano, then two-shot of George and Hedy.',
@@ -84,7 +84,7 @@ export const TAKES: Take[] = [
   { name: 'mock', why: 'MCU general smirking & pointing to door, then whip-pan to Hedy at war-bond podium.',
     keys: [
       K(R.mock, 'cop', 'MCU', 8, 3, 40),
-      K(T('mock', 'ejek'), 'youngwoman', 'MCU', -8, 4, 42, {move: 'whip', lead: 0.15, dur: 0.45, push: 1.05}),
+      K(T('mock', 'ejek'), 'youngwoman', 'MS', -8, 6, 44, {move: 'whip', lead: 0.15, dur: 0.45, push: 1.05}),
     ] },
 
   { name: 'wait', why: 'dark dusty military archive establishing shot, then dolly in to spinning clock.',
@@ -107,8 +107,8 @@ export const TAKES: Take[] = [
 
   { name: 'honor', why: 'golden Hall of Fame stage establishing shot, then arc around Hedy and golden portrait.',
     keys: [
-      K(R.honor, 'prop:goldFrame', 'WS', 0, 12, 50),
-      K(T('honor', 'legendaris.'), ['youngwoman', 'prop:goldFrame'], 'MS', 12, 2, 44, {move: 'arc', lead: 0.2, dur: 0.9, push: 1.05}),
+      K(R.honor, 'youngwoman', 'MS', -10, 6, 46),
+      K(T('honor', 'legendaris.'), 'youngwoman', 'MS', 10, 4, 44, {move: 'arc', lead: 0.2, dur: 0.9, push: 1.05}),
     ] },
 
   { name: 'end', why: 'iconic duality: start tight on Hedy, slow pull-back revealing Hollywood camera & modern Wi-Fi.',
