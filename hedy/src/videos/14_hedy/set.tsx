@@ -12,7 +12,7 @@ import {
 } from './props';
 import type {Stage} from './stage';
 
-export const AUDIO: {voice: string | null; bed: string | null} = {voice: 'hedy/voice.wav', bed: null};
+export const AUDIO: {voice: string | null; bed: string | null} = {voice: 'hedy/master.mp3', bed: null};
 export const useSetData = () => useHedyMats();
 
 type P = {d: HedyMats; f: number; st: Stage; cam: THREE.Vector3; vel: (THREE.Vector3 | null)[]; tod: Tod};
